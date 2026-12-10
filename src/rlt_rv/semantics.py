@@ -1,91 +1,245 @@
 """Verification semantics as small, pure, total functions over finite enums.
 
-Nothing here performs I/O. Every function is a first-match decision table over
-finite inputs, so the module can be transcribed rule by rule into the RLT kernel
-or Lean. The tables are exported as data (``DECISION_TABLE``,
-``EFFECTIVE_TABLE``, ``OVERALL_GATES``) and the tests enumerate every input.
+Every decision is a first-match table whose guards are *data* (a tiny
+expression language: Eq, Flag, And, Or, Not, TRUE). The same tables are
+
+* evaluated here (``Table.evaluate``),
+* rendered to docs/DECISION_TABLE.md (``render_tables``),
+* exported to RLT formulas, about which the RLT kernel checks proofs
+  (``rlt_rv.formal``), and
+* compared with an independently written reference model
+  (``rlt_rv.reference``) over their complete finite input spaces.
+
+Nothing here performs I/O.
 
 Vocabularies
 ------------
-Outcome  (one engine kind, aggregated):  PASS | FAIL | BLOCKED | NOT_CHECKED
-Kind     (what a check establishes):     integrity | semantic
-Claim    (reviewer status, normalised):  PASS | FAIL | BLOCKED | NOT_RUN | NOT_APPLICABLE | INVALID
-Verdict  (consolidated):                 see models.CONSOLIDATED
+Outcome  (aggregated over runs of one kind): PASS | FAIL | BLOCKED | NOT_CHECKED
+Kind     (what a check establishes):         integrity | semantic
+Claim    (reviewer status, normalised):      PASS | FAIL | BLOCKED | NOT_RUN | NOT_APPLICABLE | INVALID
+Verdict  (consolidated):                     see VERDICTS
+Overall:                                     VERIFIED | FAIL | INCOMPLETE
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Callable, Iterable
+from typing import Iterable, Union
 
 OUTCOMES = ("PASS", "FAIL", "BLOCKED", "NOT_CHECKED")
 KINDS = ("integrity", "semantic")
 RUN_STATUSES = ("PASS", "FAIL", "BLOCKED", "STALE")
 CLAIM_VALUES = ("PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_APPLICABLE", "INVALID")
+VERDICTS = (
+    "VERIFIED_PASS", "VERIFIED_FAIL", "CONTRADICTORY", "CLAIMED_PASS", "CLAIMED_FAIL",
+    "BLOCKED", "UNRESOLVED", "MISSING", "NOT_APPLICABLE",
+)
+OVERALL = ("VERIFIED", "FAIL", "INCOMPLETE")
+
+# --------------------------------------------------------------------------- guard language
+
+Value = Union[str, int]
 
 
-# --------------------------------------------------------------------------- aggregation
+@dataclass(frozen=True)
+class Eq:
+    var: str
+    value: Value
+
+
+@dataclass(frozen=True)
+class Flag:
+    var: str
+
+
+@dataclass(frozen=True)
+class Not:
+    arg: "Expr"
+
+
+@dataclass(frozen=True)
+class And:
+    args: tuple
+
+
+@dataclass(frozen=True)
+class Or:
+    args: tuple
+
+
+@dataclass(frozen=True)
+class TrueE:
+    pass
+
+
+Expr = Union[Eq, Flag, Not, And, Or, TrueE]
+TRUE = TrueE()
+
+
+def AND(*xs: Expr) -> Expr:
+    return And(tuple(xs))
+
+
+def OR(*xs: Expr) -> Expr:
+    return Or(tuple(xs))
+
+
+def holds(e: Expr, env: dict) -> bool:
+    if isinstance(e, Eq):
+        return env[e.var] == e.value
+    if isinstance(e, Flag):
+        return env[e.var] is True
+    if isinstance(e, Not):
+        return not holds(e.arg, env)
+    if isinstance(e, And):
+        return all(holds(a, env) for a in e.args)
+    if isinstance(e, Or):
+        return any(holds(a, env) for a in e.args)
+    if isinstance(e, TrueE):
+        return True
+    raise TypeError(e)
+
+
+def show(e: Expr) -> str:
+    if isinstance(e, Eq):
+        return f"{e.var}={e.value}"
+    if isinstance(e, Flag):
+        return e.var
+    if isinstance(e, Not):
+        return f"not {show(e.arg)}"
+    if isinstance(e, And):
+        return "(" + " and ".join(show(a) for a in e.args) + ")"
+    if isinstance(e, Or):
+        return "(" + " or ".join(show(a) for a in e.args) + ")"
+    return "true"
+
+
+@dataclass(frozen=True)
+class Row:
+    id: str
+    when: str
+    guard: Expr
+    outcome: str
+
+    def to_dict(self) -> dict:
+        return {"id": self.id, "when": self.when, "guard": show(self.guard), "outcome": self.outcome}
+
+
+@dataclass(frozen=True)
+class Table:
+    name: str
+    inputs: tuple  # ((var, domain), ...); domain "bool" or a tuple of values
+    outcomes: tuple
+    rows: tuple
+
+    def domain(self, var: str):
+        d = dict(self.inputs)[var]
+        return (False, True) if d == "bool" else d
+
+    def evaluate(self, env: dict) -> tuple[str, str]:
+        """(outcome, rule id) of the first row whose guard holds."""
+        for var, _ in self.inputs:
+            if env[var] not in self.domain(var):
+                raise ValueError(f"{self.name}: {var}={env[var]!r} outside its domain")
+        for r in self.rows:
+            if holds(r.guard, env):
+                return r.outcome, r.id
+        raise AssertionError(f"{self.name} is not exhaustive at {env}")  # excluded by the tests
+
+
+# --------------------------------------------------------------------------- tables
+
+AGGREGATE = Table(
+    "aggregate",
+    (("fail", "bool"), ("blocked", "bool"), ("stale", "bool"), ("nonempty", "bool")),
+    OUTCOMES,
+    (
+        Row("A1", "some run FAIL", Flag("fail"), "FAIL"),
+        Row("A2", "some run BLOCKED or STALE", OR(Flag("blocked"), Flag("stale")), "BLOCKED"),
+        Row("A3", "runs present (all PASS)", Flag("nonempty"), "PASS"),
+        Row("A4", "no runs", TRUE, "NOT_CHECKED"),
+    ),
+)
+
+SEM, INT = Eq("required", "semantic"), Eq("required", "integrity")
+EFFECTIVE = Table(
+    "effective",
+    (("required", KINDS), ("integrity", OUTCOMES), ("semantic", OUTCOMES)),
+    OUTCOMES,
+    (
+        Row("S1", "required=semantic and semantic=FAIL", AND(SEM, Eq("semantic", "FAIL")), "FAIL"),
+        Row("S2", "required=semantic and semantic=NOT_CHECKED", AND(SEM, Eq("semantic", "NOT_CHECKED")), "NOT_CHECKED"),
+        Row("S3", "required=semantic and integrity in {FAIL, BLOCKED}",
+            AND(SEM, OR(Eq("integrity", "FAIL"), Eq("integrity", "BLOCKED"))), "BLOCKED"),
+        Row("S4", "required=semantic and semantic=BLOCKED", AND(SEM, Eq("semantic", "BLOCKED")), "BLOCKED"),
+        Row("S5", "required=semantic and semantic=PASS", AND(SEM, Eq("semantic", "PASS")), "PASS"),
+        # integrity requirements: only corresponding integrity checks count; semantic results never substitute
+        Row("I1", "required=integrity and corresponding integrity=FAIL", AND(INT, Eq("integrity", "FAIL")), "FAIL"),
+        Row("I2", "required=integrity and corresponding integrity=BLOCKED", AND(INT, Eq("integrity", "BLOCKED")), "BLOCKED"),
+        Row("I3", "required=integrity and corresponding integrity=PASS", AND(INT, Eq("integrity", "PASS")), "PASS"),
+        Row("I4", "required=integrity and corresponding integrity=NOT_CHECKED",
+            AND(INT, Eq("integrity", "NOT_CHECKED")), "NOT_CHECKED"),
+    ),
+)
+
+_P, _F = Flag("pass"), Flag("fail")
+_B, _NR, _NA = Flag("blocked"), Flag("not_run"), Flag("not_applicable")
+DECISION = Table(
+    "decision",
+    (("e", OUTCOMES), ("any", "bool"), ("pass", "bool"), ("fail", "bool"), ("blocked", "bool"),
+     ("not_run", "bool"), ("not_applicable", "bool"), ("invalid", "bool"), ("defective", "bool")),
+    VERDICTS,
+    (
+        Row("D1", "independent=PASS and some claim FAIL", AND(Eq("e", "PASS"), _F), "CONTRADICTORY"),
+        Row("D2", "independent=FAIL and some claim PASS", AND(Eq("e", "FAIL"), _P), "CONTRADICTORY"),
+        Row("D3", "independent=PASS", Eq("e", "PASS"), "VERIFIED_PASS"),
+        Row("D4", "independent=FAIL", Eq("e", "FAIL"), "VERIFIED_FAIL"),
+        Row("D5", "no claims", Not(Flag("any")), "MISSING"),
+        Row("D6", "claims include PASS and FAIL", AND(_P, _F), "CONTRADICTORY"),
+        Row("D7", "an invalid claim, or a PASS/FAIL claim with evidence problems",
+            OR(Flag("invalid"), Flag("defective")), "UNRESOLVED"),
+        Row("D8", "claims are PASS only", AND(_P, Not(OR(_B, _NR, _NA))), "CLAIMED_PASS"),
+        Row("D9", "claims are FAIL only", AND(_F, Not(OR(_B, _NR, _NA))), "CLAIMED_FAIL"),
+        Row("D10", "claims are NOT_APPLICABLE only", AND(_NA, Not(OR(_P, _F, _B, _NR))), "NOT_APPLICABLE"),
+        Row("D11", "claims are BLOCKED, optionally with NOT_RUN", AND(_B, Not(OR(_P, _F, _NA))), "BLOCKED"),
+        Row("D12", "any other combination", TRUE, "UNRESOLVED"),
+    ),
+)
+
+GATE_FLAGS = ("g2", "g3", "g4", "g5", "g6", "g7", "g8")
+OVERALL_TABLE = Table(
+    "overall",
+    (("mandatory", (0, 1, 2, 3)),) + tuple((g, "bool") for g in GATE_FLAGS),
+    OVERALL,
+    (
+        Row("O1", "G2 fails (a mandatory requirement is VERIFIED_FAIL)", Not(Flag("g2")), "FAIL"),
+        Row("O2", "G1 (mandatory count ≠ 0) and G2–G8 hold",
+            AND(Not(Eq("mandatory", 0)), *(Flag(g) for g in GATE_FLAGS)), "VERIFIED"),
+        Row("O3", "otherwise", TRUE, "INCOMPLETE"),
+    ),
+)
+
+TABLES = (AGGREGATE, EFFECTIVE, DECISION, OVERALL_TABLE)
+DECISION_TABLE = DECISION.rows
+EFFECTIVE_TABLE = EFFECTIVE.rows
+
+# --------------------------------------------------------------------------- functions
 
 
 def aggregate(runs: Iterable[str]) -> str:
-    """Combine run statuses of one kind.
-
-    FAIL dominates; then BLOCKED (a STALE run counts as BLOCKED: its result was
-    invalidated); all PASS -> PASS; no runs -> NOT_CHECKED.
-    """
+    """FAIL dominates; then BLOCKED or STALE; all PASS -> PASS; no runs -> NOT_CHECKED."""
     st = list(runs)
     for s in st:
         if s not in RUN_STATUSES:
             raise ValueError(f"unknown run status {s!r}")
-    if not st:
-        return "NOT_CHECKED"
-    if "FAIL" in st:
-        return "FAIL"
-    if any(s in ("BLOCKED", "STALE") for s in st):
-        return "BLOCKED"
-    return "PASS"
-
-
-# --------------------------------------------------------------------------- effective independent result
-
-
-@dataclass(frozen=True)
-class Rule:
-    id: str
-    when: str
-    outcome: str
-    test: Callable[..., bool]
-
-    def row(self) -> dict:
-        return {"id": self.id, "when": self.when, "outcome": self.outcome}
-
-
-EFFECTIVE_TABLE: tuple[Rule, ...] = (
-    # semantic requirements: integrity alone establishes nothing
-    Rule("S1", "required=semantic and semantic=FAIL", "FAIL", lambda k, i, s: k == "semantic" and s == "FAIL"),
-    Rule("S2", "required=semantic and semantic=NOT_CHECKED", "NOT_CHECKED", lambda k, i, s: k == "semantic" and s == "NOT_CHECKED"),
-    Rule("S3", "required=semantic and integrity in {FAIL, BLOCKED}", "BLOCKED", lambda k, i, s: k == "semantic" and i in ("FAIL", "BLOCKED")),
-    Rule("S4", "required=semantic and semantic=BLOCKED", "BLOCKED", lambda k, i, s: k == "semantic" and s == "BLOCKED"),
-    Rule("S5", "required=semantic and semantic=PASS", "PASS", lambda k, i, s: k == "semantic" and s == "PASS"),
-    # integrity requirements: any registered check counts
-    Rule("I1", "required=integrity and FAIL in {integrity, semantic}", "FAIL", lambda k, i, s: k == "integrity" and "FAIL" in (i, s)),
-    Rule("I2", "required=integrity and both NOT_CHECKED", "NOT_CHECKED", lambda k, i, s: k == "integrity" and i == s == "NOT_CHECKED"),
-    Rule("I3", "required=integrity and BLOCKED in {integrity, semantic}", "BLOCKED", lambda k, i, s: k == "integrity" and "BLOCKED" in (i, s)),
-    Rule("I4", "required=integrity otherwise (some PASS, none FAIL/BLOCKED)", "PASS", lambda k, i, s: k == "integrity"),
-)
+    env = {"fail": "FAIL" in st, "blocked": "BLOCKED" in st, "stale": "STALE" in st, "nonempty": bool(st)}
+    return AGGREGATE.evaluate(env)[0]
 
 
 def effective_independent(required: str, integrity: str, semantic: str) -> tuple[str, str]:
-    """(effective outcome, rule id) for one requirement."""
-    if required not in KINDS or integrity not in OUTCOMES or semantic not in OUTCOMES:
-        raise ValueError(f"bad input {(required, integrity, semantic)}")
-    for r in EFFECTIVE_TABLE:
-        if r.test(required, integrity, semantic):
-            return r.outcome, r.id
-    raise AssertionError("EFFECTIVE_TABLE is not exhaustive")  # unreachable; enforced by tests
-
-
-# --------------------------------------------------------------------------- claim profile and verdict
+    """(effective outcome, rule id). For an integrity requirement, `integrity` must be the
+    aggregate over *corresponding* integrity checks only (see reconcile)."""
+    return EFFECTIVE.evaluate({"required": required, "integrity": integrity, "semantic": semantic})
 
 
 @dataclass(frozen=True)
@@ -115,48 +269,15 @@ def profile(claims: Iterable[tuple[str, bool]]) -> Profile:
         if s not in CLAIM_VALUES:
             raise ValueError(f"unknown claim status {s!r}")
     return Profile(
-        any=bool(c),
-        pass_="PASS" in st,
-        fail="FAIL" in st,
-        blocked="BLOCKED" in st,
-        not_run="NOT_RUN" in st,
-        not_applicable="NOT_APPLICABLE" in st,
-        invalid="INVALID" in st,
+        any=bool(c), pass_="PASS" in st, fail="FAIL" in st, blocked="BLOCKED" in st,
+        not_run="NOT_RUN" in st, not_applicable="NOT_APPLICABLE" in st, invalid="INVALID" in st,
         defective=any(d for s, d in c if s in ("PASS", "FAIL")),
     )
 
 
-DECISION_TABLE: tuple[Rule, ...] = (
-    Rule("D1", "independent=PASS and some claim FAIL", "CONTRADICTORY", lambda e, p: e == "PASS" and p.fail),
-    Rule("D2", "independent=FAIL and some claim PASS", "CONTRADICTORY", lambda e, p: e == "FAIL" and p.pass_),
-    Rule("D3", "independent=PASS", "VERIFIED_PASS", lambda e, p: e == "PASS"),
-    Rule("D4", "independent=FAIL", "VERIFIED_FAIL", lambda e, p: e == "FAIL"),
-    Rule("D5", "no claims", "MISSING", lambda e, p: not p.any),
-    Rule("D6", "claims include PASS and FAIL", "CONTRADICTORY", lambda e, p: p.pass_ and p.fail),
-    Rule("D7", "an invalid claim, or a PASS/FAIL claim with evidence problems", "UNRESOLVED", lambda e, p: p.invalid or p.defective),
-    Rule("D8", "claims are PASS only", "CLAIMED_PASS",
-         lambda e, p: p.pass_ and not (p.blocked or p.not_run or p.not_applicable)),
-    Rule("D9", "claims are FAIL only", "CLAIMED_FAIL",
-         lambda e, p: p.fail and not (p.blocked or p.not_run or p.not_applicable)),
-    Rule("D10", "claims are NOT_APPLICABLE only", "NOT_APPLICABLE",
-         lambda e, p: p.not_applicable and not (p.pass_ or p.fail or p.blocked or p.not_run)),
-    Rule("D11", "claims are BLOCKED, optionally with NOT_RUN", "BLOCKED",
-         lambda e, p: p.blocked and not (p.pass_ or p.fail or p.not_applicable)),
-    Rule("D12", "any other combination", "UNRESOLVED", lambda e, p: True),
-)
-
-
 def decide(effective: str, prof: Profile) -> tuple[str, str]:
-    """(consolidated verdict, rule id). Total over OUTCOMES x Profile."""
-    if effective not in OUTCOMES:
-        raise ValueError(f"bad independent outcome {effective!r}")
-    for r in DECISION_TABLE:
-        if r.test(effective, prof):
-            return r.outcome, r.id
-    raise AssertionError("DECISION_TABLE is not exhaustive")
-
-
-# --------------------------------------------------------------------------- overall assessment
+    """(consolidated verdict, rule id)."""
+    return DECISION.evaluate({"e": effective, **prof.to_dict()})
 
 
 @dataclass(frozen=True)
@@ -166,6 +287,7 @@ class ReqFacts:
     verdict: str
     has_required_check: bool  # a registered check able to establish the required kind
     stale: bool = False
+    fresh: bool = True  # every run behind the verdict was executed in this reconcile
 
 
 OVERALL_GATES = (
@@ -176,14 +298,13 @@ OVERALL_GATES = (
     ("G5", "no claims for unregistered requirements"),
     ("G6", "validation reports no errors"),
     ("G7", "no mandatory requirement rests on a stale (invalidated) result"),
+    ("G8", "every mandatory result was freshly executed (no cached verification)"),
 )
 
 
-def overall(reqs: Iterable[ReqFacts], unregistered_claims: int, validation_errors: int) -> dict:
-    """VERIFIED iff all gates hold; FAIL iff G2 fails; else INCOMPLETE."""
-    rs = list(reqs)
-    mand = [r for r in rs if r.mandatory]
-    failing = {
+def gate_failures(reqs: Iterable[ReqFacts], unregistered_claims: int, validation_errors: int) -> dict[str, list[str]]:
+    mand = [r for r in reqs if r.mandatory]
+    return {
         "G1": [] if mand else ["(none registered)"],
         "G2": [r.id for r in mand if r.verdict == "VERIFIED_FAIL"],
         "G3": [r.id for r in mand if not r.has_required_check],
@@ -191,68 +312,51 @@ def overall(reqs: Iterable[ReqFacts], unregistered_claims: int, validation_error
         "G5": [f"{unregistered_claims} claim(s)"] if unregistered_claims else [],
         "G6": [f"{validation_errors} error(s)"] if validation_errors else [],
         "G7": [r.id for r in mand if r.stale],
+        "G8": [r.id for r in mand if not r.fresh],
     }
+
+
+def overall(reqs: Iterable[ReqFacts], unregistered_claims: int, validation_errors: int) -> dict:
+    """Gate computation over the requirement list, then the OVERALL table."""
+    rs = list(reqs)
+    failing = gate_failures(rs, unregistered_claims, validation_errors)
+    env = {"mandatory": min(sum(r.mandatory for r in rs), 3)}  # 3 stands for "3 or more"
+    env.update({g.lower(): not failing[g] for g in ("G2", "G3", "G4", "G5", "G6", "G7", "G8")})
+    status, rule = OVERALL_TABLE.evaluate(env)
     gates = [{"id": g, "holds": not failing[g], "requires": text, "failing": failing[g]} for g, text in OVERALL_GATES]
-    if failing["G2"]:
-        status = "FAIL"
+    mand = [r for r in rs if r.mandatory]
+    if status == "FAIL":
         reason = f"mandatory requirement(s) independently established as FAIL: {', '.join(failing['G2'])}"
-    elif all(g["holds"] for g in gates):
-        status = "VERIFIED"
-        reason = "every mandatory requirement is independently established as PASS and every gate holds"
+    elif status == "VERIFIED":
+        reason = "every mandatory requirement is independently established as PASS by freshly executed checks, and every gate holds"
     else:
         done = sum(r.verdict == "VERIFIED_PASS" for r in mand)
         open_gates = [g["id"] for g in gates if not g["holds"]]
         reason = f"{done} of {len(mand)} mandatory requirements independently established as PASS; open gates {', '.join(open_gates)}"
-        status = "INCOMPLETE"
-    return {"status": status, "reason": reason, "gates": gates}
+    return {"status": status, "rule": rule, "reason": reason, "gates": gates}
 
 
 # --------------------------------------------------------------------------- documentation
 
 
 def render_tables() -> str:
-    """Markdown rendering of every table in this module (docs/DECISION_TABLE.md)."""
+    """Markdown rendering of every table (docs/DECISION_TABLE.md)."""
     L = [
         "# Verification semantics — decision tables",
         "",
         "Generated from `src/rlt_rv/semantics.py` by `python -m rlt_rv.semantics`; the test suite",
-        "checks this file against the code. All tables are first-match and total over their inputs.",
+        "checks this file against the code. Every table is first-match; totality over its finite",
+        "domain is checked by exhaustive enumeration. Kernel-checked properties: `formal/README.md`.",
         "",
-        "## 1. Aggregation of runs of one kind",
-        "",
-        "`aggregate(runs)`: any FAIL → FAIL; else any BLOCKED or STALE → BLOCKED; else non-empty → PASS; empty → NOT_CHECKED.",
-        "",
-        "## 2. Effective independent result",
-        "",
-        "Inputs: required kind (integrity | semantic), integrity outcome, semantic outcome.",
-        "",
-        "| Rule | When | Outcome |",
-        "|---|---|---|",
     ]
-    L += [f"| {r.id} | {r.when} | {r.outcome} |" for r in EFFECTIVE_TABLE]
-    L += [
-        "",
-        "## 3. Consolidated verdict",
-        "",
-        "Inputs: effective independent outcome; claim profile (which claim statuses occur, and whether a",
-        "PASS/FAIL claim has evidence problems). Duplicate or unrecognised claims enter as INVALID.",
-        "",
-        "| Rule | When | Verdict |",
-        "|---|---|---|",
-    ]
-    L += [f"| {r.id} | {r.when} | {r.outcome} |" for r in DECISION_TABLE]
-    L += [
-        "",
-        "Consequences checked by the tests: VERIFIED_PASS ⇔ rule D3 ⇔ independent PASS with no FAIL claim;",
-        "VERIFIED_FAIL ⇔ rule D4 ⇔ independent FAIL with no PASS claim; reviewer claims alone reach CLAIMED_* at most.",
-        "",
-        "## 4. Overall assessment",
-        "",
-        "| Gate | Requires |",
-        "|---|---|",
-    ]
+    for t in TABLES:
+        dom = "; ".join(f"{v} ∈ {{{', '.join(map(str, t.domain(v)))}}}" for v, _ in t.inputs)
+        L += [f"## {t.name}", "", f"Inputs: {dom}.", "", "| Rule | When | Guard | Outcome |", "|---|---|---|---|"]
+        L += [f"| {r.id} | {r.when} | `{show(r.guard)}` | {r.outcome} |" for r in t.rows]
+        L.append("")
+    L += ["## Gates behind the overall table", "", "| Gate | Requires |", "|---|---|"]
     L += [f"| {g} | {t} |" for g, t in OVERALL_GATES]
-    L += ["", "VERIFIED iff every gate holds; FAIL iff G2 fails; otherwise INCOMPLETE.", ""]
+    L += ["", "`mandatory` counts mandatory requirements (3 stands for 3 or more); G1 is `mandatory ≠ 0`.", ""]
     return "\n".join(L)
 
 

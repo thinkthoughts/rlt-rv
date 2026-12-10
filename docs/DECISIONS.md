@@ -87,3 +87,49 @@
   inputs; undeclared reads (environment, network, other files) are outside the binding.
 - The Euler fixture's requirements come from a TSV template, so all are
   `semantic`; P-02's integrity checks therefore leave it `NOT_CHECKED`.
+
+# RLT-RV-003 — kernel correspondence
+
+## Findings and changes
+
+- **Rules I1–I4 (RLT-RV-002)** let a semantic PASS establish an integrity
+  requirement (old I4: "some PASS, none FAIL/BLOCKED"). Integrity requirements
+  now take exactly the outcome of their *corresponding* integrity checks
+  (declared `artifacts` ⊆ bound inputs); kernel theorems RV-T3/RV-T3b.
+- **Cached results** were presented like fresh ones. Runs now carry provenance
+  `executed` / `cached` (with `"authenticated": false`) / `stale`, a record
+  digest invalidates altered cache entries, and gate G8 keeps overall VERIFIED
+  for freshly executed results.
+- **RLT engine** checked only an exit code. It now binds to the kernel commit
+  (pinned, tracked files unmodified), crate versions and binary digest, the
+  proof digest, and the registered statement (checked goal, kernel form, mode,
+  Γ, axiom set and digest, convention); an accepted proof of another statement
+  is BLOCKED. Record mode uses `rlt explain --format json`.
+- **Tables as data.** Guards are a small expression language, so one source
+  feeds evaluation, documentation and RLT export.
+
+## Decisions
+
+- The table enters each theorem as an antecedent (`Graph → (H → C)`), so the
+  theorems are unconditional under ROBINSON-Q with Γ = ∅ and add no axioms,
+  definitions or kernel changes.
+- The proof generator is untrusted; its proofs count only through kernel ACCEPT.
+- REJECT maps to BLOCKED by default, following RLT's own reading (a rejection
+  leaves the statement's truth undetermined); `reject_as: FAIL` serves
+  certificate-validity requirements.
+- The reference model takes concrete inputs (claim lists, run lists,
+  requirement lists) and states each rule as set conditions, sharing no code
+  with the implementation.
+
+## Known limitations
+
+- Kernel theorems cover the transcribed graph; their link to the Python code is
+  the exhaustive computation C1 (`formal/README.md`).
+- Gate computation from requirement lists and table totality rest on
+  computation (bounded for lists of length > 2), since Robinson's Q has no induction.
+- RLT kernel identity covers commit, tracked-file cleanliness, crate versions
+  and binary digest; that the binary was built from that commit is assumed
+  (the replay builds it from the pinned commit itself).
+- Cached records are integrity-checked by digest but unauthenticated; they can
+  never satisfy G8.
+- The `lean` engine is unchanged from RLT-RV-002 (exit code and output patterns).

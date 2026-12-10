@@ -25,6 +25,8 @@ class ReplayPropagation(unittest.TestCase):
     def replay(self):
         env = {k: v for k, v in os.environ.items() if k not in ("RLT_RV_IN_REPLAY", "PYTHONPATH")}
         env.update(RLT_RV_REPLAY_SOURCE="1", PYTHON=sys.executable)
+        if not env.get("RLT_RV_RLT_ROOT"):
+            env["RLT_RV_SKIP_KERNEL"] = "1"  # nested replays reuse an existing RLT checkout or skip the kernel steps
         cp = subprocess.run(["sh", str(self.repo / "scripts" / "replay.sh")], cwd=self.repo, env=env,
                             capture_output=True, text=True, timeout=600)
         return cp.returncode, cp.stdout + cp.stderr
@@ -56,6 +58,13 @@ class ReplayPropagation(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         # caught by the regression suite (step 2) or the workspace comparison (step 3)
         self.assertTrue("differs from committed copy" in out or "DIFFERS" in out, out)
+        self.assertNotIn("REPLAY PASS", out)
+
+    def test_formal_artifact_drift_propagates(self):
+        p = self.repo / "formal" / "rlt" / "RV-T4-stale.rlt"
+        p.write_text(p.read_text() + "; drift\n")
+        code, out = self.replay()
+        self.assertNotEqual(code, 0, out)
         self.assertNotIn("REPLAY PASS", out)
 
     def test_build_failure_propagates(self):

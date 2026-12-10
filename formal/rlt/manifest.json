@@ -1,0 +1,199 @@
+{
+  "axiom_set": "ROBINSON-Q",
+  "codes": {
+    "kind": {
+      "integrity": 0,
+      "semantic": 1
+    },
+    "outcome": {
+      "BLOCKED": 2,
+      "FAIL": 1,
+      "NOT_CHECKED": 3,
+      "PASS": 0
+    },
+    "overall": {
+      "FAIL": 1,
+      "INCOMPLETE": 2,
+      "VERIFIED": 0
+    },
+    "verdict": {
+      "BLOCKED": 5,
+      "CLAIMED_FAIL": 4,
+      "CLAIMED_PASS": 3,
+      "CONTRADICTORY": 2,
+      "MISSING": 7,
+      "NOT_APPLICABLE": 8,
+      "UNRESOLVED": 6,
+      "VERIFIED_FAIL": 1,
+      "VERIFIED_PASS": 0
+    }
+  },
+  "convention": "NAT-LOGIC",
+  "format": "rlt-rv/formal/1",
+  "letters": {
+    "aggregate": {
+      "_out": "o",
+      "blocked": "b",
+      "fail": "f",
+      "nonempty": "n",
+      "stale": "t"
+    },
+    "decision": {
+      "_out": "v",
+      "any": "y",
+      "blocked": "b",
+      "defective": "d",
+      "e": "e",
+      "fail": "f",
+      "invalid": "x",
+      "not_applicable": "a",
+      "not_run": "r",
+      "pass": "p"
+    },
+    "effective": {
+      "_out": "o",
+      "integrity": "i",
+      "required": "k",
+      "semantic": "s"
+    },
+    "overall": {
+      "_out": "o",
+      "g2": "b",
+      "g3": "c",
+      "g4": "g",
+      "g5": "h",
+      "g6": "j",
+      "g7": "k",
+      "g8": "l",
+      "mandatory": "m"
+    }
+  },
+  "tables": {
+    "aggregate": {
+      "graph": "(or (and (= f 1) (= o 1)) (or (and (or (= b 1) (= t 1)) (and (not (= f 1)) (= o 2))) (or (and (= n 1) (and (not (= f 1)) (and (not (or (= b 1) (= t 1))) (= o 0)))) (and (not (= f 1)) (and (not (or (= b 1) (= t 1))) (and (not (= n 1)) (= o 3)))))))",
+      "sha256": "a47c58c71400f1c01eda239c6c62ccb9dec5466d9f17824c8769bf4a5af9c896"
+    },
+    "decision": {
+      "graph": "(or (and (and (= e 0) (= f 1)) (= v 2)) (or (and (and (= e 1) (= p 1)) (and (not (and (= e 0) (= f 1))) (= v 2))) (or (and (= e 0) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (= v 0)))) (or (and (= e 1) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (= v 1))))) (or (and (not (= y 1)) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (= v 7)))))) (or (and (and (= p 1) (= f 1)) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (= v 2))))))) (or (and (or (= x 1) (= d 1)) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (= v 6)))))))) (or (and (and (= p 1) (not (or (= b 1) (or (= r 1) (= a 1))))) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (and (not (or (= x 1) (= d 1))) (= v 3))))))))) (or (and (and (= f 1) (not (or (= b 1) (or (= r 1) (= a 1))))) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (and (not (or (= x 1) (= d 1))) (and (not (and (= p 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (= v 4)))))))))) (or (and (and (= a 1) (not (or (= p 1) (or (= f 1) (or (= b 1) (= r 1)))))) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (and (not (or (= x 1) (= d 1))) (and (not (and (= p 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (and (not (and (= f 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (= v 8))))))))))) (or (and (and (= b 1) (not (or (= p 1) (or (= f 1) (= a 1))))) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (and (not (or (= x 1) (= d 1))) (and (not (and (= p 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (and (not (and (= f 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (and (not (and (= a 1) (not (or (= p 1) (or (= f 1) (or (= b 1) (= r 1))))))) (= v 2)))))))))))) (and (not (and (= e 0) (= f 1))) (and (not (and (= e 1) (= p 1))) (and (not (= e 0)) (and (not (= e 1)) (and (not (not (= y 1))) (and (not (and (= p 1) (= f 1))) (and (not (or (= x 1) (= d 1))) (and (not (and (= p 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (and (not (and (= f 1) (not (or (= b 1) (or (= r 1) (= a 1)))))) (and (not (and (= a 1) (not (or (= p 1) (or (= f 1) (or (= b 1) (= r 1))))))) (and (not (and (= b 1) (not (or (= p 1) (or (= f 1) (= a 1)))))) (= v 6)))))))))))))))))))))))",
+      "sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828"
+    },
+    "effective": {
+      "graph": "(or (and (and (= k 1) (= s 1)) (= o 1)) (or (and (and (= k 1) (= s 3)) (and (not (and (= k 1) (= s 1))) (= o 3))) (or (and (and (= k 1) (or (= i 1) (= i 2))) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (= o 2)))) (or (and (and (= k 1) (= s 2)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (= o 2))))) (or (and (and (= k 1) (= s 0)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (and (not (and (= k 1) (= s 2))) (= o 0)))))) (or (and (and (= k 0) (= i 1)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (and (not (and (= k 1) (= s 2))) (and (not (and (= k 1) (= s 0))) (= o 1))))))) (or (and (and (= k 0) (= i 2)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (and (not (and (= k 1) (= s 2))) (and (not (and (= k 1) (= s 0))) (and (not (and (= k 0) (= i 1))) (= o 2)))))))) (or (and (and (= k 0) (= i 0)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (and (not (and (= k 1) (= s 2))) (and (not (and (= k 1) (= s 0))) (and (not (and (= k 0) (= i 1))) (and (not (and (= k 0) (= i 2))) (= o 0))))))))) (and (and (= k 0) (= i 3)) (and (not (and (= k 1) (= s 1))) (and (not (and (= k 1) (= s 3))) (and (not (and (= k 1) (or (= i 1) (= i 2)))) (and (not (and (= k 1) (= s 2))) (and (not (and (= k 1) (= s 0))) (and (not (and (= k 0) (= i 1))) (and (not (and (= k 0) (= i 2))) (and (not (and (= k 0) (= i 0))) (= o 3))))))))))))))))))",
+      "sha256": "96bb162bdf5fd655af563a919fd98ab9e9e399f9c2f05b0ff8086e3799d9bfcf"
+    },
+    "overall": {
+      "graph": "(or (and (not (= b 1)) (= o 1)) (or (and (and (not (= m 0)) (and (= b 1) (and (= c 1) (and (= g 1) (and (= h 1) (and (= j 1) (and (= k 1) (= l 1)))))))) (and (not (not (= b 1))) (= o 0))) (and (not (not (= b 1))) (and (not (and (not (= m 0)) (and (= b 1) (and (= c 1) (and (= g 1) (and (= h 1) (and (= j 1) (and (= k 1) (= l 1))))))))) (= o 2)))))",
+      "sha256": "e308f5ca22970e50a90045b044913a9f0065c3010de133f35a90d20eec8820ab"
+    }
+  },
+  "theorems": [
+    {
+      "file": "RV-T1-consensus.rlt",
+      "id": "RV-T1-consensus",
+      "sha256": "080229e34b703479084e5935c1607f927c629b5f39009ac26bfb3b6327f0d136",
+      "table": "decision",
+      "table_sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828",
+      "title": "reviewer consensus alone cannot establish VERIFIED_PASS: the verdict VERIFIED_PASS requires independent PASS",
+      "written_goal": "∀e. ∀y. ∀p. ∀f. ∀b. ∀r. ∀a. ∀x. ∀d. ∀v. ((((e = 0 ∧ f = 1) ∧ v = 2) ∨ (((e = 1 ∧ p = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ v = 2)) ∨ ((e = 0 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ v = 0))) ∨ ((e = 1 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ v = 1)))) ∨ ((¬(y = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ v = 7))))) ∨ (((p = 1 ∧ f = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ v = 2)))))) ∨ (((x = 1 ∨ d = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ v = 6))))))) ∨ (((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ v = 3)))))))) ∨ (((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 4))))))))) ∨ (((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1))))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 8)))))))))) ∨ (((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ v = 2))))))))))) ∨ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ (¬((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1))))) ∧ v = 6)))))))))))))))))))))) → (v = 0 → e = 0))"
+    },
+    {
+      "file": "RV-T1b-consensus-fail.rlt",
+      "id": "RV-T1b-consensus-fail",
+      "sha256": "ea296a96f05668c6de52971854891fd49d951a2f2a0da9844790f98d4e97f83a",
+      "table": "decision",
+      "table_sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828",
+      "title": "the verdict VERIFIED_FAIL requires independent FAIL",
+      "written_goal": "∀e. ∀y. ∀p. ∀f. ∀b. ∀r. ∀a. ∀x. ∀d. ∀v. ((((e = 0 ∧ f = 1) ∧ v = 2) ∨ (((e = 1 ∧ p = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ v = 2)) ∨ ((e = 0 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ v = 0))) ∨ ((e = 1 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ v = 1)))) ∨ ((¬(y = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ v = 7))))) ∨ (((p = 1 ∧ f = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ v = 2)))))) ∨ (((x = 1 ∨ d = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ v = 6))))))) ∨ (((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ v = 3)))))))) ∨ (((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 4))))))))) ∨ (((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1))))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 8)))))))))) ∨ (((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ v = 2))))))))))) ∨ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ (¬((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1))))) ∧ v = 6)))))))))))))))))))))) → (v = 1 → e = 1))"
+    },
+    {
+      "file": "RV-T2-integrity-alone.rlt",
+      "id": "RV-T2-integrity-alone",
+      "sha256": "33a658b518defeaf1136f9fb67763eb8ef6739d6970b31804fc5c986e55d2643",
+      "table": "effective",
+      "table_sha256": "96bb162bdf5fd655af563a919fd98ab9e9e399f9c2f05b0ff8086e3799d9bfcf",
+      "title": "integrity alone cannot establish a semantic requirement: effective PASS of a semantic requirement requires semantic PASS",
+      "written_goal": "∀k. ∀i. ∀s. ∀o. ((((k = 1 ∧ s = 1) ∧ o = 1) ∨ (((k = 1 ∧ s = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ o = 3)) ∨ (((k = 1 ∧ (i = 1 ∨ i = 2)) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ o = 2))) ∨ (((k = 1 ∧ s = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ o = 2)))) ∨ (((k = 1 ∧ s = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ o = 0))))) ∨ (((k = 0 ∧ i = 1) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ o = 1)))))) ∨ (((k = 0 ∧ i = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ o = 2))))))) ∨ (((k = 0 ∧ i = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ o = 0)))))))) ∨ ((k = 0 ∧ i = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ (¬((k = 0 ∧ i = 0)) ∧ o = 3))))))))))))))))) → ((k = 1 ∧ o = 0) → s = 0))"
+    },
+    {
+      "file": "RV-T2b-no-semantic-check.rlt",
+      "id": "RV-T2b-no-semantic-check",
+      "sha256": "a6057b1ee150451e9d0959339ee4a34a15cd59fa1a1b02dea0b6a85ea55f113d",
+      "table": "effective",
+      "table_sha256": "96bb162bdf5fd655af563a919fd98ab9e9e399f9c2f05b0ff8086e3799d9bfcf",
+      "title": "a semantic requirement without a semantic result is NOT_CHECKED, whatever its integrity checks show",
+      "written_goal": "∀k. ∀i. ∀s. ∀o. ((((k = 1 ∧ s = 1) ∧ o = 1) ∨ (((k = 1 ∧ s = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ o = 3)) ∨ (((k = 1 ∧ (i = 1 ∨ i = 2)) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ o = 2))) ∨ (((k = 1 ∧ s = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ o = 2)))) ∨ (((k = 1 ∧ s = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ o = 0))))) ∨ (((k = 0 ∧ i = 1) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ o = 1)))))) ∨ (((k = 0 ∧ i = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ o = 2))))))) ∨ (((k = 0 ∧ i = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ o = 0)))))))) ∨ ((k = 0 ∧ i = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ (¬((k = 0 ∧ i = 0)) ∧ o = 3))))))))))))))))) → ((k = 1 ∧ s = 3) → o = 3))"
+    },
+    {
+      "file": "RV-T3-integrity-correspondence.rlt",
+      "id": "RV-T3-integrity-correspondence",
+      "sha256": "5a1fea853dd6e042db15b3eba1d56a59fe0d71bcd71698a1b2c747d4d4d3825b",
+      "table": "effective",
+      "table_sha256": "96bb162bdf5fd655af563a919fd98ab9e9e399f9c2f05b0ff8086e3799d9bfcf",
+      "title": "an integrity requirement reaches PASS only through a corresponding integrity check PASS; semantic results never substitute",
+      "written_goal": "∀k. ∀i. ∀s. ∀o. ((((k = 1 ∧ s = 1) ∧ o = 1) ∨ (((k = 1 ∧ s = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ o = 3)) ∨ (((k = 1 ∧ (i = 1 ∨ i = 2)) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ o = 2))) ∨ (((k = 1 ∧ s = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ o = 2)))) ∨ (((k = 1 ∧ s = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ o = 0))))) ∨ (((k = 0 ∧ i = 1) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ o = 1)))))) ∨ (((k = 0 ∧ i = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ o = 2))))))) ∨ (((k = 0 ∧ i = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ o = 0)))))))) ∨ ((k = 0 ∧ i = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ (¬((k = 0 ∧ i = 0)) ∧ o = 3))))))))))))))))) → ((k = 0 ∧ o = 0) → i = 0))"
+    },
+    {
+      "file": "RV-T3b-integrity-unchecked.rlt",
+      "id": "RV-T3b-integrity-unchecked",
+      "sha256": "eb37073b1ea2f9e7c04d7eeb42a5c0bb5bc3f63fa0dbbd1b0738b8fc5f99f12b",
+      "table": "effective",
+      "table_sha256": "96bb162bdf5fd655af563a919fd98ab9e9e399f9c2f05b0ff8086e3799d9bfcf",
+      "title": "an integrity requirement without a corresponding integrity check is NOT_CHECKED, whatever its semantic checks show",
+      "written_goal": "∀k. ∀i. ∀s. ∀o. ((((k = 1 ∧ s = 1) ∧ o = 1) ∨ (((k = 1 ∧ s = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ o = 3)) ∨ (((k = 1 ∧ (i = 1 ∨ i = 2)) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ o = 2))) ∨ (((k = 1 ∧ s = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ o = 2)))) ∨ (((k = 1 ∧ s = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ o = 0))))) ∨ (((k = 0 ∧ i = 1) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ o = 1)))))) ∨ (((k = 0 ∧ i = 2) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ o = 2))))))) ∨ (((k = 0 ∧ i = 0) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ o = 0)))))))) ∨ ((k = 0 ∧ i = 3) ∧ (¬((k = 1 ∧ s = 1)) ∧ (¬((k = 1 ∧ s = 3)) ∧ (¬((k = 1 ∧ (i = 1 ∨ i = 2))) ∧ (¬((k = 1 ∧ s = 2)) ∧ (¬((k = 1 ∧ s = 0)) ∧ (¬((k = 0 ∧ i = 1)) ∧ (¬((k = 0 ∧ i = 2)) ∧ (¬((k = 0 ∧ i = 0)) ∧ o = 3))))))))))))))))) → ((k = 0 ∧ i = 3) → o = 3))"
+    },
+    {
+      "file": "RV-T4-stale.rlt",
+      "id": "RV-T4-stale",
+      "sha256": "95f1fc1e43b76fe28d223bf12215553c65ca7b206c20196d5fb52b844bb4063e",
+      "table": "aggregate",
+      "table_sha256": "a47c58c71400f1c01eda239c6c62ccb9dec5466d9f17824c8769bf4a5af9c896",
+      "title": "a stale result cannot establish PASS",
+      "written_goal": "∀f. ∀b. ∀t. ∀n. ∀o. (((f = 1 ∧ o = 1) ∨ (((b = 1 ∨ t = 1) ∧ (¬(f = 1) ∧ o = 2)) ∨ ((n = 1 ∧ (¬(f = 1) ∧ (¬((b = 1 ∨ t = 1)) ∧ o = 0))) ∨ (¬(f = 1) ∧ (¬((b = 1 ∨ t = 1)) ∧ (¬(n = 1) ∧ o = 3)))))) → (t = 1 → ¬(o = 0)))"
+    },
+    {
+      "file": "RV-T5a-contradiction-independent-pass.rlt",
+      "id": "RV-T5a-contradiction-independent-pass",
+      "sha256": "0bddac36d4f2f6b5e3adb5e6d504d4f8032615c96fa0b8980111d37f4d5da65b",
+      "table": "decision",
+      "table_sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828",
+      "title": "an independent PASS opposed by a FAIL claim stays CONTRADICTORY",
+      "written_goal": "∀e. ∀y. ∀p. ∀f. ∀b. ∀r. ∀a. ∀x. ∀d. ∀v. ((((e = 0 ∧ f = 1) ∧ v = 2) ∨ (((e = 1 ∧ p = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ v = 2)) ∨ ((e = 0 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ v = 0))) ∨ ((e = 1 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ v = 1)))) ∨ ((¬(y = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ v = 7))))) ∨ (((p = 1 ∧ f = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ v = 2)))))) ∨ (((x = 1 ∨ d = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ v = 6))))))) ∨ (((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ v = 3)))))))) ∨ (((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 4))))))))) ∨ (((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1))))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 8)))))))))) ∨ (((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ v = 2))))))))))) ∨ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ (¬((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1))))) ∧ v = 6)))))))))))))))))))))) → ((e = 0 ∧ f = 1) → v = 2))"
+    },
+    {
+      "file": "RV-T5b-contradiction-independent-fail.rlt",
+      "id": "RV-T5b-contradiction-independent-fail",
+      "sha256": "aa862f11ea654cf7b86da8eba8c598486b62cac9554566f28b11ef73a46ff5e8",
+      "table": "decision",
+      "table_sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828",
+      "title": "an independent FAIL opposed by a PASS claim stays CONTRADICTORY",
+      "written_goal": "∀e. ∀y. ∀p. ∀f. ∀b. ∀r. ∀a. ∀x. ∀d. ∀v. ((((e = 0 ∧ f = 1) ∧ v = 2) ∨ (((e = 1 ∧ p = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ v = 2)) ∨ ((e = 0 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ v = 0))) ∨ ((e = 1 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ v = 1)))) ∨ ((¬(y = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ v = 7))))) ∨ (((p = 1 ∧ f = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ v = 2)))))) ∨ (((x = 1 ∨ d = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ v = 6))))))) ∨ (((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ v = 3)))))))) ∨ (((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 4))))))))) ∨ (((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1))))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 8)))))))))) ∨ (((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ v = 2))))))))))) ∨ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ (¬((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1))))) ∧ v = 6)))))))))))))))))))))) → ((e = 1 ∧ p = 1) → v = 2))"
+    },
+    {
+      "file": "RV-T5c-contradiction-reviewers.rlt",
+      "id": "RV-T5c-contradiction-reviewers",
+      "sha256": "b3a19e4883009daf51bda2254c8c698d50493e06f8185aa621f067855fe02353",
+      "table": "decision",
+      "table_sha256": "474a40ee7e7f9fcd9dc2c27ca18d88c938f7d9deb6ff8e958e7cd56d60585828",
+      "title": "PASS and FAIL claims in a non-empty claim set always yield CONTRADICTORY (non-emptiness is stated, since the profile flag `any` is an independent variable of the table)",
+      "written_goal": "∀e. ∀y. ∀p. ∀f. ∀b. ∀r. ∀a. ∀x. ∀d. ∀v. ((((e = 0 ∧ f = 1) ∧ v = 2) ∨ (((e = 1 ∧ p = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ v = 2)) ∨ ((e = 0 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ v = 0))) ∨ ((e = 1 ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ v = 1)))) ∨ ((¬(y = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ v = 7))))) ∨ (((p = 1 ∧ f = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ v = 2)))))) ∨ (((x = 1 ∨ d = 1) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ v = 6))))))) ∨ (((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ v = 3)))))))) ∨ (((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 4))))))))) ∨ (((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1))))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ v = 8)))))))))) ∨ (((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1)))) ∧ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ v = 2))))))))))) ∨ (¬((e = 0 ∧ f = 1)) ∧ (¬((e = 1 ∧ p = 1)) ∧ (¬(e = 0) ∧ (¬(e = 1) ∧ (¬(¬(y = 1)) ∧ (¬((p = 1 ∧ f = 1)) ∧ (¬((x = 1 ∨ d = 1)) ∧ (¬((p = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((f = 1 ∧ ¬((b = 1 ∨ (r = 1 ∨ a = 1))))) ∧ (¬((a = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ (b = 1 ∨ r = 1)))))) ∧ (¬((b = 1 ∧ ¬((p = 1 ∨ (f = 1 ∨ a = 1))))) ∧ v = 6)))))))))))))))))))))) → ((y = 1 ∧ (p = 1 ∧ f = 1)) → v = 2))"
+    },
+    {
+      "file": "RV-T6-gates.rlt",
+      "id": "RV-T6-gates",
+      "sha256": "0a11a15697dec3cbeb1013fc7e78a31936b243164dd0579824062fcb25d43a58",
+      "table": "overall",
+      "table_sha256": "e308f5ca22970e50a90045b044913a9f0065c3010de133f35a90d20eec8820ab",
+      "title": "overall VERIFIED requires every gate: mandatory count ≠ 0 and G2–G8",
+      "written_goal": "∀m. ∀b. ∀c. ∀g. ∀h. ∀j. ∀k. ∀l. ∀o. (((¬(b = 1) ∧ o = 1) ∨ (((¬(m = 0) ∧ (b = 1 ∧ (c = 1 ∧ (g = 1 ∧ (h = 1 ∧ (j = 1 ∧ (k = 1 ∧ l = 1))))))) ∧ (¬(¬(b = 1)) ∧ o = 0)) ∨ (¬(¬(b = 1)) ∧ (¬((¬(m = 0) ∧ (b = 1 ∧ (c = 1 ∧ (g = 1 ∧ (h = 1 ∧ (j = 1 ∧ (k = 1 ∧ l = 1)))))))) ∧ o = 2)))) → (o = 0 → (¬(m = 0) ∧ (b = 1 ∧ (c = 1 ∧ (g = 1 ∧ (h = 1 ∧ (j = 1 ∧ (k = 1 ∧ l = 1)))))))))"
+    },
+    {
+      "file": "RV-T7-empty.rlt",
+      "id": "RV-T7-empty",
+      "sha256": "82f3ef84d933b65cdef6e39abef7f9d383dc68c0437546bc206ed6076691d590",
+      "table": "overall",
+      "table_sha256": "e308f5ca22970e50a90045b044913a9f0065c3010de133f35a90d20eec8820ab",
+      "title": "an empty mandatory requirement set cannot establish overall VERIFIED",
+      "written_goal": "∀m. ∀b. ∀c. ∀g. ∀h. ∀j. ∀k. ∀l. ∀o. (((¬(b = 1) ∧ o = 1) ∨ (((¬(m = 0) ∧ (b = 1 ∧ (c = 1 ∧ (g = 1 ∧ (h = 1 ∧ (j = 1 ∧ (k = 1 ∧ l = 1))))))) ∧ (¬(¬(b = 1)) ∧ o = 0)) ∨ (¬(¬(b = 1)) ∧ (¬((¬(m = 0) ∧ (b = 1 ∧ (c = 1 ∧ (g = 1 ∧ (h = 1 ∧ (j = 1 ∧ (k = 1 ∧ l = 1)))))))) ∧ o = 2)))) → (m = 0 → ¬(o = 0)))"
+    }
+  ]
+}

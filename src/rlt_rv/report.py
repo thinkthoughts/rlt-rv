@@ -154,6 +154,8 @@ def render_markdown(a: dict) -> str:
                 L.append(f"- {_esc(i)}")
             L.append("")
         ind, ex = r["independent"], r["explanation"]
+        L.append(f"Evidence basis: {r.get('evidence_basis', 'none')}.")
+        L.append("")
         L.append(
             f"Decision: rule {ex['rule']} ({ex['rule_text']}). Independent: **{ind['status']}** by rule "
             f"{ex['independent']['rule']} ({ex['independent']['rule_text']}); required {ind['required']}, "
@@ -162,8 +164,9 @@ def render_markdown(a: dict) -> str:
         for run in ind["runs"]:
             lab = f" ({run['label']})" if run.get("label") else ""
             log = f" — log `{run['log']}`" if run.get("log") else ""
+            corr = "" if run.get("corresponds") is None else (", corresponds" if run["corresponds"] else ", not corresponding")
             L.append(
-                f"- `{run['engine']}` [{run['kind']}, {run['provenance']}]{lab}: {run['status']} — {_esc(run['detail'])}{log}; "
+                f"- `{run['engine']}` [{run['kind']}, {run['provenance']}{corr}]{lab}: {run['status']} — {_esc(run['detail'])}{log}; "
                 f"binding `{run['binding']['digest'][:16]}…`"
             )
         L.append("")

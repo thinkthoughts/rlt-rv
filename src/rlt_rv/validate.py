@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-from .engines import spec_errors
+from .engines import check_inputs, check_kind, get_engine, spec_errors
 from .integrity import manifest
 from .util import RvError, canonical_json, sha256_file, walk_files
 from .workspace import Workspace
@@ -28,12 +28,28 @@ def validate_workspace(ws: Workspace) -> list[dict]:
         out.append(_f("error", "NO_REQUIREMENTS", "requirements", "no requirements registered (rlt-rv import requirements ...)"))
 
     checks = ws.checks()
+    by_id = {r["id"]: r for r in reqs}
+    for r in reqs:
+        if r.get("verification") == "integrity" and not r.get("artifacts"):
+            out.append(_f("error", "INTEGRITY_ARTIFACTS_UNDECLARED", "requirements",
+                          f"integrity requirement {r['id']} declares no artifacts; no check can correspond to it", r["id"]))
     for rid, items in sorted(checks.get("checks", {}).items()):
         if rid not in req_ids:
             out.append(_f("error", "CHECK_UNKNOWN_REQUIREMENT", "checks", f"checks registered for unknown requirement {rid}", rid))
+        req = by_id.get(rid, {})
         for i, spec in enumerate(items):
-            for e in spec_errors(spec):
+            errs = spec_errors(spec)
+            for e in errs:
                 out.append(_f("error", "CHECK_INVALID", "checks", f"{rid}[{i}]: {e}", rid))
+            if errs or req.get("verification") != "integrity":
+                continue
+            eng = get_engine(spec["engine"])
+            if check_kind(eng, spec) != "integrity":
+                out.append(_f("error", "CHECK_KIND_MISMATCH", "checks",
+                              f"{rid}[{i}]: semantic check registered for an integrity requirement (it can never establish it)", rid))
+            elif not set(req.get("artifacts", [])) <= set(check_inputs(eng, spec)):
+                out.append(_f("warning", "CHECK_NOT_CORRESPONDING", "checks",
+                              f"{rid}[{i}]: integrity check binds {check_inputs(eng, spec)}, not every declared artifact {req.get('artifacts', [])}", rid))
     for rel, digest in sorted(checks.get("assets", {}).items()):
         p = ws.assets_dir / rel
         if not p.is_file() or sha256_file(p) != digest:

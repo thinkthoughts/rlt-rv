@@ -38,7 +38,10 @@ def normalise_requirement(d: Any, where: str) -> dict:
     verification = str(d.get("verification", "semantic")).strip().lower()
     if verification not in ("semantic", "integrity"):
         raise RvError(f"{where}: verification must be 'semantic' or 'integrity'")
-    return {
+    artifacts = d.get("artifacts", [])
+    if not isinstance(artifacts, list) or not all(isinstance(a, str) and a for a in artifacts):
+        raise RvError(f"{where}: 'artifacts' must be a list of workspace-relative paths")
+    out = {
         "id": rid,
         "verification": verification,
         "title": str(d.get("title", "")).strip(),
@@ -47,6 +50,9 @@ def normalise_requirement(d: Any, where: str) -> dict:
         "fields": {str(k): str(v) for k, v in sorted(fields.items())},
         "source": str(d.get("source", where)),
     }
+    if artifacts:
+        out["artifacts"] = sorted(set(artifacts))
+    return out
 
 
 def load_requirements_source(path: Path, adapter: Adapter | None, display: str) -> list[dict]:

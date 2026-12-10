@@ -12,6 +12,7 @@ An engine is any object with:
 and optionally:
 
     version: str                              # part of every result binding (default "1")
+    def environment(self, spec, ctx) -> dict  # identity of external tools, part of the binding
     kinds: tuple[str, ...]                    # kinds it may establish; first is the default
     def inputs(self, spec: dict) -> list[str] # workspace-relative files the check reads
 
@@ -43,6 +44,7 @@ class Result:
     status: str  # PASS | FAIL | BLOCKED
     detail: str
     log: str = ""
+    evidence: dict | None = None  # structured, engine-specific provenance (e.g. RLT kernel identity)
 
 
 @dataclass
@@ -97,6 +99,10 @@ def engine_kinds(engine) -> tuple[str, ...]:
 
 def check_kind(engine, spec: dict) -> str:
     return spec.get("kind", engine_kinds(engine)[0])
+
+
+def check_environment(engine, spec: dict, ctx) -> dict:
+    return dict(engine.environment(spec, ctx)) if hasattr(engine, "environment") else {}
 
 
 def check_inputs(engine, spec: dict) -> list[str]:

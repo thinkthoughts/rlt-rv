@@ -162,7 +162,18 @@ class Engines(unittest.TestCase):
     def test_lean_and_rlt_blocked_when_absent(self):
         self.ctx.allow_exec = True
         self.assertEqual(get_engine("lean").run({"project": ".", "file": "A.lean", "lake": "no-such-lake-xyz"}, self.ctx).status, "BLOCKED")
-        self.assertEqual(get_engine("rlt").run({"file": "a.rlt", "binary": "no-such-rlt-xyz"}, self.ctx).status, "BLOCKED")
+        spec = {"engine": "rlt", "proof": "a.rlt", "statement": {"checked_goal": "0 = 0", "axiom_set": "ROBINSON-Q"},
+                "kernel": {"commit": "0" * 40}}
+        self.assertEqual(get_engine("rlt").check_spec(spec), [])
+        saved = {k: os.environ.pop(k) for k in ("RLT_RV_RLT_ROOT", "RLT_RV_RLT_BIN") if k in os.environ}
+        try:
+            self.assertEqual(get_engine("rlt").run(spec, self.ctx).status, "BLOCKED")
+            os.environ["RLT_RV_RLT_ROOT"] = str(Path(self.td.name))  # not an RLT checkout
+            self.assertEqual(get_engine("rlt").run(spec, self.ctx).status, "BLOCKED")
+        finally:
+            os.environ.pop("RLT_RV_RLT_ROOT", None)
+            os.environ.update(saved)
+        self.assertTrue(get_engine("rlt").check_spec({"engine": "rlt", "proof": "a.rlt"}))  # statement identity required
 
     def test_sha256_engine(self):
         p = Path(self.td.name) / "f"

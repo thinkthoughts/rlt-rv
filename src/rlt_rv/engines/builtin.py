@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 import subprocess
@@ -170,45 +171,145 @@ class LeanEngine:
 
 
 class RltEngine:
-    """{"engine": "rlt", "file": "<workspace-relative derivation>", "args": [...],
-        "binary": "rlt", "expect_stdout": "<regex>"}
+    """Structured RLT verification (RLT-RV-003).
 
-    Invokes the RLT checker (``rlt check FILE``) as an external program; the RLT
-    kernel itself is used as-is. BLOCKED when the binary is absent.
+    Proof mode:   {"engine": "rlt", "proof": "<workspace-relative .rlt file>", ...}
+    Record mode:  {"engine": "rlt", "record": "<RLT-root-relative statement record>", ...}
+    Common:       "statement": {checked_goal, kernel_form?, mode?, assumptions?, axiom_set, axiom_set_sha256?, convention?}
+                  "kernel": {"commit": "<40-hex RLT commit>"}
+                  "proof_sha256": "<hex>" (optional pin of the proof artifact)
+                  "reject_as": "BLOCKED" (default) | "FAIL"
+
+    PASS only when the pinned, unmodified RLT checkout ACCEPTs and the accepted
+    statement equals the registered one field by field; an accepted proof of a
+    different statement is BLOCKED. A kernel REJECT leaves the statement's truth
+    undetermined, so it maps to BLOCKED unless the check says "reject_as": "FAIL"
+    (for requirements of the form "this certificate is valid").
+    Requires RLT_RV_RLT_ROOT (and optionally RLT_RV_RLT_BIN).
     """
 
     name = "rlt"
     requires_exec = True
-    version = "1"
+    version = "2"
     kinds = ("semantic",)
 
     def inputs(self, spec: dict) -> list[str]:
-        return [spec["file"]] if isinstance(spec.get("file"), str) else []
+        return [spec["proof"]] if isinstance(spec.get("proof"), str) else []
 
     def check_spec(self, spec: dict) -> list[str]:
-        return [] if isinstance(spec.get("file"), str) else ["rlt: 'file' required"]
+        from ..rltkernel import STATEMENT_FIELDS
+
+        errs = []
+        if ("proof" in spec) == ("record" in spec):
+            errs.append("rlt: exactly one of 'proof' (workspace-relative) or 'record' (RLT-root-relative) required")
+        st = spec.get("statement")
+        if not isinstance(st, dict) or not st.get("checked_goal") or not st.get("axiom_set"):
+            errs.append("rlt: 'statement' with at least checked_goal and axiom_set required (registered statement identity)")
+        elif set(st) - set(STATEMENT_FIELDS):
+            errs.append(f"rlt: unknown statement fields {sorted(set(st) - set(STATEMENT_FIELDS))}")
+        commit = (spec.get("kernel") or {}).get("commit", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(commit)):
+            errs.append("rlt: 'kernel': {'commit': <40-hex RLT commit>} required")
+        if "proof_sha256" in spec and not HEX64_RE.match(str(spec["proof_sha256"])):
+            errs.append("rlt: proof_sha256 must be a 64-hex digest")
+        if spec.get("reject_as", "BLOCKED") not in ("BLOCKED", "FAIL"):
+            errs.append("rlt: reject_as must be BLOCKED or FAIL")
+        return errs
+
+    def environment(self, spec: dict, ctx: Context) -> dict:
+        from ..rltkernel import kernel_identity, locate
+
+        root, binary, why = locate()
+        if root is None:
+            return {"rlt": "unavailable", "reason": why}
+        env = {"rlt": kernel_identity(root, binary)}
+        if isinstance(spec.get("record"), str):
+            try:
+                rec = resolve_within(root, spec["record"])
+                env["record_sha256"] = sha256_file(rec) if rec.is_file() else None
+            except RvError:
+                env["record_sha256"] = None
+        return env
 
     def run(self, spec: dict, ctx: Context) -> Result:
+        import json as _json
+
+        from ..rltkernel import (
+            kernel_identity, locate, mismatches, parse_check_report, registered_statement, run as rlt_run,
+            statement_digest, statement_from_explain, statement_from_report, verdict_of,
+        )
+
         if not ctx.allow_exec:
             return Result("BLOCKED", "execution not permitted (run reconcile with --allow-exec)")
-        binary = shutil.which(spec.get("binary", "rlt"))
-        if not binary:
-            return Result("BLOCKED", f"{spec.get('binary', 'rlt')} not found on PATH")
-        try:
-            f = resolve_within(ctx.workspace, spec["file"])
-        except RvError as exc:
-            return Result("BLOCKED", str(exc))
-        argv = [binary, "check", str(f), *[_subst(a, ctx) for a in spec.get("args", [])]]
-        code, out, err = _run(argv, ctx.workspace, int(spec.get("timeout", ctx.default_timeout)))
-        log = f"$ rlt check {spec['file']}\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
-        if code is None:
-            return Result("BLOCKED", err, log)
-        if code != 0:
-            return Result("FAIL", f"rlt exit {code}", log)
-        pat = spec.get("expect_stdout")
-        if pat and not re.search(pat, out, re.MULTILINE):
-            return Result("FAIL", f"stdout lacks /{pat}/", log)
-        return Result("PASS", "rlt exit 0", log)
+        root, binary, why = locate()
+        if root is None:
+            return Result("BLOCKED", f"RLT unavailable: {why}")
+        ident = kernel_identity(root, binary)
+        pinned = spec["kernel"]["commit"]
+        evidence = {"kernel": ident, "pinned_commit": pinned}
+        if ident["commit"] != pinned:
+            return Result("BLOCKED", f"RLT checkout at {ident['commit']} differs from pinned commit {pinned}", evidence=evidence)
+        if ident["tree_clean"] is not True:
+            return Result("BLOCKED", "RLT checkout has modified tracked files (kernel integrity unestablished)", evidence=evidence)
+        required = registered_statement(spec["statement"])
+        evidence["registered_statement"] = required
+        evidence["registered_statement_sha256"] = statement_digest(required)
+        timeout = int(spec.get("timeout", ctx.default_timeout))
+
+        if "proof" in spec:
+            try:
+                proof = resolve_within(ctx.workspace, spec["proof"])
+            except RvError as exc:
+                return Result("BLOCKED", str(exc), evidence=evidence)
+            if not proof.is_file():
+                return Result("BLOCKED", f"proof {spec['proof']} not found", evidence=evidence)
+            psha = sha256_file(proof)
+            evidence["proof"] = {"path": spec["proof"], "sha256": psha}
+            if spec.get("proof_sha256") and psha != spec["proof_sha256"]:
+                return Result("BLOCKED", f"proof sha256 {psha[:16]}… differs from pinned {spec['proof_sha256'][:16]}…", evidence=evidence)
+            code, out, err = rlt_run(binary, root, ["check", str(proof)], timeout)
+            log = f"$ rlt check {spec['proof']}\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
+            reports = parse_check_report(out)
+            if code is None or len(reports) != 1:
+                return Result("BLOCKED", err or "unreadable rlt check report", log, evidence)
+            rep = reports[0]
+            verdict = verdict_of(rep)
+            actual = statement_from_report(rep)
+            evidence.update({"verdict": verdict, "verdict_line": rep.get("verdict", "").strip(), "exit": code,
+                             "proof_id": rep.get("proof id", "").strip(), "axioms_used": rep.get("axioms used", "").strip(),
+                             "report_sha256": hashlib.sha256(out.encode()).hexdigest()})
+        else:
+            code, out, err = rlt_run(binary, root, ["explain", spec["record"], "--format", "json"], timeout)
+            log = f"$ rlt explain {spec['record']} --format json\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
+            try:
+                doc = _json.loads(out)
+            except ValueError:
+                return Result("BLOCKED", err or "unreadable rlt explain output", log, evidence)
+            k = doc.get("kernel", {}) or {}
+            verdict = k.get("verdict", "UNKNOWN")
+            actual = statement_from_explain(doc)
+            state = (doc.get("record") or {}).get("state")
+            evidence.update({"verdict": verdict, "exit": code, "record": {"path": spec["record"], "state": state,
+                             "id": (doc.get("record") or {}).get("id")},
+                             "proof": {"path": k.get("proof"), "sha256": k.get("sha256")},
+                             "report_sha256": hashlib.sha256(out.encode()).hexdigest()})
+            if spec.get("proof_sha256") and k.get("sha256") != spec["proof_sha256"]:
+                return Result("BLOCKED", "record's proof differs from the pinned proof sha256", log, evidence)
+            if verdict == "ACCEPT" and code != 0:
+                return Result("BLOCKED", f"record not current (rlt explain exit {code}, state {state})", log, evidence)
+        evidence["statement"] = actual
+        evidence["statement_sha256"] = statement_digest({k: actual.get(k) for k in required})
+        if verdict == "ACCEPT" and code == 0:
+            diff = mismatches(required, actual)
+            if diff:
+                return Result("BLOCKED", "kernel accepted a different statement: " + "; ".join(diff), log, evidence)
+            return Result("PASS", f"RLT kernel ACCEPT of the registered statement at {pinned[:12]}", log, evidence)
+        if verdict == "REJECT":
+            st = spec.get("reject_as", "BLOCKED")
+            return Result(st, "RLT kernel REJECT (the statement's truth stays undetermined)", log, evidence)
+        if verdict == "EXPLORATORY":
+            return Result("BLOCKED", "RLT EXPLORATORY result (unregistered definitions; never authoritative)", log, evidence)
+        return Result("BLOCKED", f"RLT verdict {verdict} (exit {code})", log, evidence)
 
 
 BUILTIN_ENGINES = [Sha256Engine(), CommandEngine(), LeanEngine(), RltEngine()]

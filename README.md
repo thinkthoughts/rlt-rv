@@ -135,16 +135,43 @@ kind, each is `VERIFIED_PASS`, no claims target unregistered requirements,
 validation reports no errors, and no mandatory result is stale. It is `FAIL`
 when a mandatory requirement is `VERIFIED_FAIL`, and `INCOMPLETE` otherwise.
 
-### Result binding and caching
+### Integrity correspondence
+
+An integrity requirement declares the artifacts it concerns
+(`"verification": "integrity", "artifacts": ["path", …]`). Only integrity
+checks whose bound inputs include every declared artifact *correspond* to it
+and count toward its result (rules I1–I4); semantic results never substitute,
+a semantic check registered for an integrity requirement is a validation error
+(`CHECK_KIND_MISMATCH`), and an integrity requirement without declared
+artifacts is a validation error (`INTEGRITY_ARTIFACTS_UNDECLARED`).
+
+### Result binding, caching and provenance
 
 Each independent run records a binding: requirement id and content digest,
 check-spec digest, engine name and version, check kind, asset digests, digests
-of the files it reads (implied by the engine or declared with `"inputs"`), and
-the rlt-rv version. `reconcile` executes every check by default. `--cached`
-reuses a PASS/FAIL whose binding is unchanged and executes the rest;
-`--no-checks` executes nothing, reuses unchanged results and marks the rest
-`STALE` (counted as BLOCKED). Each run reports its provenance: `executed`,
-`reused` or `stale`.
+of the files it reads (implied by the engine or declared with `"inputs"`), the
+engine's tool environment (for `rlt`: kernel commit, clean tracked tree, crate
+versions, binary digest), and the rlt-rv version. Anything a program reads
+beyond these (environment variables, network, undeclared files, system
+libraries) is outside the binding.
+
+`reconcile` executes every check by default (provenance `executed`).
+`--cached` reuses a PASS/FAIL whose binding and record digest are unchanged
+and executes the rest; `--no-checks` executes nothing, reuses unchanged
+results and marks the rest `STALE` (counted as BLOCKED). Reused runs carry
+provenance `cached` and `"authenticated": false`; a requirement resting on
+any cached run has evidence basis `cached`, and overall `VERIFIED` requires
+freshly executed checks (gate G8).
+
+### Formalization
+
+`formal/` holds RLT proofs, checked by the RLT kernel, of the central
+properties (consensus cannot establish VERIFIED_PASS; integrity alone cannot
+establish a semantic requirement; semantic results cannot substitute for
+integrity; stale results cannot establish PASS; contradictions stay visible;
+overall VERIFIED needs every gate and a non-empty mandatory set), plus the
+exhaustive correspondence tests linking them to the code. See
+`formal/README.md`.
 
 ## Evidence resolution and integrity
 
@@ -175,39 +202,70 @@ adapter is a JSON file with the fields of `rlt_rv.adapters.Adapter`:
 
 ## Verification engines
 
-Built-ins: `sha256`, `command`, `lean` (`lake env lean FILE`), `rlt` (`rlt check FILE`).
-Engines that run programs need `reconcile --allow-exec` and report `BLOCKED`
-when their tool is absent. Checks come only from `import checks`; submissions
-never contribute executable checks. Check assets are copied into the workspace,
-hashed, and re-verified before each run.
+Built-ins: `sha256` (integrity), `command` (semantic, or integrity with
+`"kind": "integrity"`), `lean` (`lake env lean FILE`), `rlt` (structured RLT
+verification, below). Engines that run programs need `reconcile --allow-exec`
+and report `BLOCKED` when their tool is absent. Checks come only from
+`import checks`; submissions never contribute executable checks. Check assets
+are copied into the workspace, hashed, and re-verified before each run.
+
+### `rlt` engine
+
+```json
+{"engine": "rlt",
+ "proof": "requirements/assets/RV-T1-consensus.rlt",
+ "proof_sha256": "…",
+ "statement": {"checked_goal": "…", "kernel_form": "…", "mode": "unconditional",
+               "assumptions": "Γ = ∅", "axiom_set": "ROBINSON-Q", "axiom_set_sha256": "…", "convention": "NAT-LOGIC"},
+ "kernel": {"commit": "58f1d40b3e07fb0e2681e5208da319a1f388a7ce"}}
+```
+
+`"record": "statements/X.yaml"` (inside the RLT checkout, read with
+`rlt explain --format json`) replaces `"proof"` for registered RLT statement
+records. Set `RLT_RV_RLT_ROOT` to an RLT checkout (and optionally
+`RLT_RV_RLT_BIN`). The engine returns PASS only when the checkout is at the
+pinned commit with unmodified tracked files, the kernel ACCEPTs, and the
+accepted statement equals the registered one field by field; an accepted
+proof of a different statement is `BLOCKED`. A kernel REJECT leaves the
+statement undetermined, so it is `BLOCKED` unless the check sets
+`"reject_as": "FAIL"`. Each run stores structured evidence: kernel identity,
+proof digest, registered and proved statement with digests, verdict, report digest.
 
 Add an engine by implementing `name`, `requires_exec`, `check_spec(spec)` and
-`run(spec, ctx) -> Result`, then either call `rlt_rv.engines.register(engine)` or
+`run(spec, ctx) -> Result` (optionally `version`, `kinds`, `inputs(spec)`,
+`environment(spec, ctx)`), then call `rlt_rv.engines.register(engine)` or
 publish it under the `rlt_rv.engines` entry-point group.
 
-## Example verification workspace
+## Example verification workspaces
 
-`examples/euler1747/` holds a synthetic reviewer-input package and two synthetic
-reviewer submissions shaped like the Euler 1747 pilot, plus the generated
-workspace (`examples/euler1747/workspace/`) with its reconciliation matrix and
-consolidated assessment. See `examples/euler1747/README.md`.
+- `examples/euler1747/`: a synthetic reviewer-input package and two synthetic
+  reviewer submissions shaped like the Euler 1747 pilot, with the generated
+  workspace committed (`examples/euler1747/workspace/`).
+- `examples/rlt-semantics/`: rlt-rv verifies its own semantics through the
+  `rlt` engine: 12 kernel-checked theorems as semantic requirements and the
+  formal manifest as an integrity requirement; `build.sh` must reach overall
+  `VERIFIED` (built by the replay, since it depends on the local RLT build).
 
 ## Independent replay
 
 ```sh
-git clone https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
+git clone -b rlt-rv-003 https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
 sh scripts/replay.sh
 ```
 
-One command: fresh virtual-environment install, all regression tests, a rebuild
-of the example workspace compared byte for byte with the committed copy, a
-second rebuild confirming determinism, and digests of the generated reports.
-It ends with `REPLAY PASS`. Offline machines: `RLT_RV_REPLAY_SOURCE=1 sh scripts/replay.sh`.
+One command: fresh virtual-environment install; RLT fetched and built at the
+pinned commit (or `RLT_RV_RLT_ROOT`); every regression test, including those
+that run the RLT kernel; regeneration and kernel check of the formal artifacts
+against the committed copies; the rlt-semantics workspace reaching
+`VERIFIED`; byte-for-byte rebuilds of the Euler example. It ends with
+`REPLAY PASS`. Needs git, Rust/cargo and network access for the RLT build;
+`RLT_RV_SKIP_KERNEL=1` skips the kernel steps and says so in its final line.
 
 ## Tests
 
 ```sh
 python3 -m unittest discover -s tests -t .      # with the package installed, or PYTHONPATH=src
+RLT_RV_RLT_ROOT=/path/to/rlt python3 -m unittest discover -s tests -t .   # adds the RLT kernel tests
 ```
 
 Design decisions and known limitations: `docs/DECISIONS.md`.

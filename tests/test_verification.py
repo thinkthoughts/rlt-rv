@@ -51,7 +51,7 @@ register(Weird())
 class Base(unittest.TestCase):
     reqs = [
         {"id": "R-1", "title": "semantic requirement", "mandatory": True},
-        {"id": "R-2", "title": "integrity requirement", "mandatory": True, "verification": "integrity"},
+        {"id": "R-2", "title": "integrity requirement", "mandatory": True, "verification": "integrity", "artifacts": ["data.txt"]},
     ]
 
     def setUp(self):
@@ -252,10 +252,25 @@ class Binding(Base):
     def status(self, doc):
         return {r["id"]: (r["independent"]["status"], r["consolidated"], [x["provenance"] for x in r["independent"]["runs"]]) for r in doc["requirements"]}
 
-    def test_unchanged_inputs_reuse(self):
+    def test_unchanged_inputs_reuse_as_cached_not_fresh(self):
         doc = self.run_ok(mode="none")
-        self.assertEqual(self.status(doc), {"R-1": ("PASS", "VERIFIED_PASS", ["reused"]), "R-2": ("PASS", "VERIFIED_PASS", ["reused"])})
-        self.assertEqual(doc["overall"]["status"], "VERIFIED")
+        self.assertEqual(self.status(doc), {"R-1": ("PASS", "VERIFIED_PASS", ["cached"]), "R-2": ("PASS", "VERIFIED_PASS", ["cached"])})
+        self.assertEqual({r["id"]: r["evidence_basis"] for r in doc["requirements"]}, {"R-1": "cached", "R-2": "cached"})
+        # an unauthenticated cached PASS is never presented as fresh verification
+        self.assertEqual(doc["overall"]["status"], "INCOMPLETE")
+        g8 = next(g for g in doc["overall"]["gates"] if g["id"] == "G8")
+        self.assertEqual(g8["failing"], ["R-1", "R-2"])
+        self.assertFalse(doc["requirements"][0]["independent"]["runs"][0]["authenticated"])
+        self.assertEqual(self.run_ok()["overall"]["status"], "VERIFIED")  # fresh execution restores it
+
+    def test_altered_cache_record_is_stale(self):
+        p = self.ws.independent_dir / "results.json"
+        res = json.loads(p.read_text())
+        res["results"]["R-1"]["runs"][0]["status"] = "PASS"
+        res["results"]["R-1"]["runs"][0]["detail"] = "forged detail"
+        p.write_text(json.dumps(res))
+        st = self.status(self.run_ok(mode="none"))
+        self.assertEqual(st["R-1"][2], ["stale"])
 
     def test_input_change_invalidates(self):
         self.data.write_text("changed")
@@ -275,7 +290,7 @@ class Binding(Base):
         self.set_requirements(reqs)
         st = self.status(self.run_ok(mode="none"))
         self.assertEqual(st["R-1"][2], ["stale"])
-        self.assertEqual(st["R-2"][2], ["reused"])
+        self.assertEqual(st["R-2"][2], ["cached"])
 
     def test_check_spec_change_invalidates(self):
         checks = json.loads(json.dumps(self.checks))
@@ -293,8 +308,8 @@ class Binding(Base):
         self.set_requirements([dict(self.reqs[0], title="reworded"), self.reqs[1]])
         doc = self.run_ok(mode="cached")
         st = self.status(doc)
-        self.assertEqual((st["R-1"][2], st["R-2"][2]), (["executed"], ["reused"]))
-        self.assertEqual(doc["overall"]["status"], "VERIFIED")
+        self.assertEqual((st["R-1"][2], st["R-2"][2]), (["executed"], ["cached"]))
+        self.assertEqual(doc["overall"]["status"], "INCOMPLETE")  # R-2 rests on a cached result (G8)
 
     def test_result_moved_to_other_requirement_is_stale(self):
         p = self.ws.independent_dir / "results.json"

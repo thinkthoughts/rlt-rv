@@ -7,14 +7,15 @@
           "binding": {
             "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
             "check_sha256": "37f4585a24a3f99b10f2d9872c24ede6061a2e44cd4a3b9351e1498b6c005ebb",
-            "digest": "854b12c5f4caeab270de71d30aed9da77f6952264655c16b0f076d1fcc994db6",
+            "digest": "827cf870fcc73734a84137d981df3d80d0152aac63aec056ba05a3352419fca3",
             "engine": "command",
             "engine_version": "1",
+            "environment": {},
             "inputs": {},
             "kind": "integrity",
             "requirement": "P-02",
             "requirement_sha256": "0d0d8faf3a20f29e4d1665195e1490c8361106e1a6402a6f5ba1c3ebe818b3c8",
-            "rlt_rv_version": "0.2.0"
+            "rlt_rv_version": "0.3.0"
           },
           "detail": "exit 0; stdout matched /^RESULT PASS$/",
           "engine": "command",
@@ -24,22 +25,24 @@
           "log": "independent/logs/P-02.0.command.log",
           "log_sha256": "5b7dd1bddd1def3affcf7417d8ea2f2d1421f96f1be07b4590734c6204932670",
           "provenance": "executed",
+          "record_sha256": "584aa9742a85c2c568a81d1cbeca9c51ff01b70f015b5408f7f4d24ba926499c",
           "status": "PASS"
         },
         {
           "binding": {
             "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
             "check_sha256": "e12a98698e04a1e5953552e3d9d94d27cf64dddd966806ef11e9236684746aca",
-            "digest": "3dddcf8655e36d1893efe77277ebeea2066619c727bb25c2d38630401879cc49",
+            "digest": "7220faba583c73fba7318b2865014f0e4f5fd283181d04f6dfe27f2faba6f1b8",
             "engine": "sha256",
             "engine_version": "1",
+            "environment": {},
             "inputs": {
               "requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS": "ee574eebf4ad7fa61a2907e2896fe6622bdcf2019411f8c5e66a99f9f8f471d1"
             },
             "kind": "integrity",
             "requirement": "P-02",
             "requirement_sha256": "0d0d8faf3a20f29e4d1665195e1490c8361106e1a6402a6f5ba1c3ebe818b3c8",
-            "rlt_rv_version": "0.2.0"
+            "rlt_rv_version": "0.3.0"
           },
           "detail": "sha256(requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS) matches ee574eebf4ad7fa6…",
           "engine": "sha256",
@@ -47,6 +50,7 @@
           "kind": "integrity",
           "label": "package checksum list equals the published digest",
           "provenance": "executed",
+          "record_sha256": "667b1407c87f842138b7c6cfaf66026a4e29c675198fcb585160e0d974cba6aa",
           "status": "PASS"
         }
       ]
@@ -57,14 +61,15 @@
           "binding": {
             "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
             "check_sha256": "6d2d80338cf147daf88c8315e79a8c5741690f98313b808f5b02a8f5ea12f9fa",
-            "digest": "2f68b2f6fd002880a5d7f61f0c2fcb150347bdf8409727c3b0888058c2f4c71e",
+            "digest": "fbf9c8f4be06fd0f015695b72f78bcbfd0407bf4c3ef4969605753cd9e7ab70a",
             "engine": "command",
             "engine_version": "1",
+            "environment": {},
             "inputs": {},
             "kind": "semantic",
             "requirement": "R-A-09",
             "requirement_sha256": "ad43ea55c37db02020c9dd27ae69ba6a0a85fdf87076c3592f8ec1ccce859ad8",
-            "rlt_rv_version": "0.2.0"
+            "rlt_rv_version": "0.3.0"
           },
           "detail": "exit 0; stdout matched /^RESULT PASS$/",
           "engine": "command",
@@ -74,6 +79,7 @@
           "log": "independent/logs/R-A-09.0.command.log",
           "log_sha256": "0c55eab565cd82cb43a2f0c7174463435556a2a075d4efc9158f4512a6a07326",
           "provenance": "executed",
+          "record_sha256": "a18bfd2b227a4d12d88423187d02db4a411dad22fae7f48b0235bb026f751e18",
           "status": "PASS"
         }
       ]

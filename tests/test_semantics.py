@@ -35,8 +35,8 @@ def all_profiles():
         yield Profile(any=True, **d)
 
 
-def first_matches(table, *args):
-    return [r.id for r in table if r.test(*args)]
+def eff_eval(k, i, s):
+    return effective_independent(k, i, s)
 
 
 class Aggregate(unittest.TestCase):
@@ -64,7 +64,6 @@ class Effective(unittest.TestCase):
         for k, i, s in itertools.product(KINDS, OUTCOMES, OUTCOMES):
             out, rid = effective_independent(k, i, s)
             self.assertIn(out, OUTCOMES)
-            self.assertTrue(first_matches(EFFECTIVE_TABLE, k, i, s), (k, i, s))
             if k == "semantic":
                 # integrity checks alone never establish a semantic requirement
                 if s == "NOT_CHECKED":
@@ -75,11 +74,8 @@ class Effective(unittest.TestCase):
                 if s == "FAIL":
                     self.assertEqual(out, "FAIL")
             else:
-                if "FAIL" in (i, s):
-                    self.assertEqual(out, "FAIL")
-                if out == "PASS":
-                    self.assertIn("PASS", (i, s))
-                    self.assertFalse({"FAIL", "BLOCKED"} & {i, s})
+                # integrity requirement: exactly the corresponding integrity outcome; semantic never substitutes
+                self.assertEqual(out, i, (i, s))
 
     def test_every_rule_reachable(self):
         used = {effective_independent(k, i, s)[1] for k, i, s in itertools.product(KINDS, OUTCOMES, OUTCOMES)}
@@ -93,7 +89,6 @@ class Decision(unittest.TestCase):
             for p in all_profiles():
                 n += 1
                 verdict, rid = decide(e, p)
-                self.assertTrue(first_matches(DECISION_TABLE, e, p))
                 # VERIFIED_* exactly when the independent result is decisive and unopposed
                 self.assertEqual(verdict == "VERIFIED_PASS", e == "PASS" and not p.fail, (e, p))
                 self.assertEqual(verdict == "VERIFIED_FAIL", e == "FAIL" and not p.pass_, (e, p))
@@ -140,6 +135,7 @@ class Overall(unittest.TestCase):
         self.assertEqual(overall([self.facts()], 1, 0)["status"], "INCOMPLETE")
         self.assertEqual(overall([self.facts()], 0, 1)["status"], "INCOMPLETE")
         self.assertEqual(overall([self.facts(stale=True)], 0, 0)["status"], "INCOMPLETE")
+        self.assertEqual(overall([self.facts(fresh=False)], 0, 0)["status"], "INCOMPLETE")
 
     def test_missing_mandatory_check_blocks_verified(self):
         res = overall([self.facts(), self.facts(id="R2", has_required_check=False)], 0, 0)
