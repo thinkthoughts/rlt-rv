@@ -1,2 +1,180 @@
-# rlt-rv
-reciprocal verification
+# rlt-rv — reciprocal verification
+
+RLT-RV is an independent Reading Level Test engineering project: a small Python
+package that ingests reviewer submissions, registers machine-readable
+requirements, resolves and hash-checks the evidence each reviewer cites,
+reconciles every requirement across reviewers, and writes a consolidated
+Markdown and JSON assessment.
+
+Its central rule: **a reviewer's PASS is a claim.** A requirement reaches
+`VERIFIED_PASS` only when a verification engine run by rlt-rv itself establishes
+it. A reviewer-declared basis such as `VERIFIED` stays part of the claim.
+
+The Euler 1747 reciprocal verification pilot serves as the first integration
+fixture (`examples/euler1747/`); it informs the adapter design and governs
+nothing else.
+
+- Python 3.10+, standard library only (zero runtime dependencies)
+- Safe archive handling (zip, tar, directories)
+- Deterministic, byte-reproducible reports
+- Extension points for layout adapters and verification engines (Lean, RLT, custom)
+
+## Install
+
+```sh
+python3 -m pip install .            # from a checkout
+rlt-rv --version
+```
+
+## Quick start (copy-paste)
+
+The commands below build a two-reviewer workspace from nothing. They use only
+files created on the spot.
+
+```sh
+set -e
+D=$(mktemp -d) && cd "$D"
+
+# 1. requirements registry
+cat > requirements.json <<'EOF'
+{"schema": "rlt-rv/requirements/v1",
+ "requirements": [
+   {"id": "R-1", "title": "Statement fidelity", "mandatory": true},
+   {"id": "R-2", "title": "Finite computation",  "mandatory": true}]}
+EOF
+
+# 2. two reviewer submissions (rlt-rv native layout: compliance.json + evidence/ + SHA256SUMS)
+for rv in alice bob; do
+  mkdir -p $rv/evidence && echo "notes from $rv" > $rv/evidence/r1.txt
+done
+cat > alice/compliance.json <<'EOF'
+{"schema": "rlt-rv/compliance/v1", "claims": [
+  {"requirement": "R-1", "status": "PASS", "basis": "READ", "evidence": ["evidence/r1.txt"]},
+  {"requirement": "R-2", "status": "PASS", "basis": "VERIFIED", "evidence": ["r1.txt"]}]}
+EOF
+cat > bob/compliance.json <<'EOF'
+{"schema": "rlt-rv/compliance/v1", "claims": [
+  {"requirement": "R-1", "status": "FAIL", "evidence": ["evidence/r1.txt"]},
+  {"requirement": "R-2", "status": "PASS", "evidence": ["evidence/r1.txt"]}]}
+EOF
+for rv in alice bob; do (cd $rv && sha256sum compliance.json evidence/r1.txt > SHA256SUMS && zip -qr ../$rv.zip .); done
+
+# 3. one independent check: R-2 is established by a program rlt-rv runs itself
+cat > checks.json <<'EOF'
+{"schema": "rlt-rv/checks/v1",
+ "checks": {"R-2": [{"engine": "command",
+                     "argv": ["{python}", "-c", "print('RESULT', 'PASS' if sum(range(10)) == 45 else 'FAIL')"],
+                     "expect_stdout": "^RESULT PASS$"}]}}
+EOF
+
+# 4. the five operations
+rlt-rv init ws --requirements requirements.json
+rlt-rv -w ws import submission alice.zip --reviewer alice
+rlt-rv -w ws import submission bob.zip   --reviewer bob
+rlt-rv -w ws import checks checks.json
+rlt-rv -w ws validate
+rlt-rv -w ws reconcile --allow-exec
+rlt-rv -w ws report
+cat ws/reports/matrix.tsv
+```
+
+Expected matrix: `R-1` is `CONTRADICTORY` (alice PASS, bob FAIL) and `R-2` is
+`VERIFIED_PASS` (independent check PASS, no contradicting claim). Without
+`--allow-exec`, the command engine reports `BLOCKED` and `R-2` stays
+`CLAIMED_PASS`.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `rlt-rv init DIR [--requirements FILE] [--title T]` | create a workspace |
+| `rlt-rv import submission ARCHIVE --reviewer ID [--adapter A] [--sha256 HEX] [--replace]` | safely extract a submission, parse its compliance table, resolve evidence, check embedded SHA-256 lists, pin every file |
+| `rlt-rv import requirements FILE_OR_ARCHIVE [--adapter A] [--replace]` | register requirements from JSON, TSV/CSV, or a compliance *template* inside an archive |
+| `rlt-rv import checks FILE [--replace]` | register independent checks and their assets |
+| `rlt-rv validate [--json] [-v]` | structure, evidence and integrity findings; exit 1 on errors |
+| `rlt-rv reconcile [--allow-exec] [--no-checks] [--strict]` | run independent checks; write `reports/reconciliation.json`, `matrix.tsv`, `matrix.md` |
+| `rlt-rv report [--print]` | write `reports/assessment.md` and `assessment.json` |
+
+`-w/--workspace DIR` selects the workspace (default: current directory). Exit
+codes: 0 success, 1 validation errors (`validate`, or `reconcile --strict`), 2 usage or input errors.
+
+## Consolidated statuses
+
+| Status | Meaning |
+|---|---|
+| `VERIFIED_PASS` / `VERIFIED_FAIL` | independent engine result; every claim agrees or is silent |
+| `CONTRADICTORY` | reviewers disagree PASS vs FAIL, or a claim opposes the independent result |
+| `CLAIMED_PASS` / `CLAIMED_FAIL` | every answering reviewer agrees, evidence resolves and hashes hold; awaiting independent verification |
+| `BLOCKED` | reviewers report BLOCKED (optionally NOT_RUN) |
+| `UNRESOLVED` | mixed outcomes (e.g. PASS + BLOCKED, NOT_RUN) or evidence problems behind a PASS/FAIL |
+| `MISSING` | no reviewer submitted a claim |
+| `NOT_APPLICABLE` | every claim marks the requirement not applicable |
+
+The overall assessment reads `VERIFIED` only when every mandatory requirement is
+`VERIFIED_PASS`; `FAIL` when a mandatory requirement is `VERIFIED_FAIL`; otherwise `INCOMPLETE`.
+
+## Evidence resolution and integrity
+
+Evidence references are free text separated by the adapter's separator (`;`).
+Each one resolves, in order, through adapter aliases (`this report` → `REPORT.md`),
+an exact path under the submission root or an evidence root, a path-like token
+with the remaining words kept as a locator (`REPORT.md sec 3`), a unique basename,
+and finally a directory. Outcomes: `file`, `directory`, `unresolved`, `ambiguous`, `unsafe`.
+
+Integrity has three layers: the archive digest (optionally pinned with
+`--sha256`), the per-file manifest recorded at import and re-checked by every
+`validate`, and SHA256SUMS-style lists inside the submission (GNU and BSD
+formats). Each resolved evidence file is labelled `verified`, `mismatch`,
+`missing` or `unlisted`.
+
+## Layout adapters
+
+Built-ins: `generic` (compliance.json), `generic-tsv`, `euler1747`. A custom
+adapter is a JSON file with the fields of `rlt_rv.adapters.Adapter`:
+
+```json
+{"name": "my-layout", "format": "tsv",
+ "compliance_globs": ["*/CLAIMS.tsv"], "evidence_roots": ["artifacts", "."],
+ "checksum_globs": ["SHA256SUMS*"], "evidence_separator": ";",
+ "aliases": {"main report": "REPORT.md"},
+ "columns": {"status": "Outcome"}, "positional": {"id": 0, "status": 3, "evidence": 4}}
+```
+
+## Verification engines
+
+Built-ins: `sha256`, `command`, `lean` (`lake env lean FILE`), `rlt` (`rlt check FILE`).
+Engines that run programs need `reconcile --allow-exec` and report `BLOCKED`
+when their tool is absent. Checks come only from `import checks`; submissions
+never contribute executable checks. Check assets are copied into the workspace,
+hashed, and re-verified before each run.
+
+Add an engine by implementing `name`, `requires_exec`, `check_spec(spec)` and
+`run(spec, ctx) -> Result`, then either call `rlt_rv.engines.register(engine)` or
+publish it under the `rlt_rv.engines` entry-point group.
+
+## Example verification workspace
+
+`examples/euler1747/` holds a synthetic reviewer-input package and two synthetic
+reviewer submissions shaped like the Euler 1747 pilot, plus the generated
+workspace (`examples/euler1747/workspace/`) with its reconciliation matrix and
+consolidated assessment. See `examples/euler1747/README.md`.
+
+## Independent replay
+
+```sh
+git clone https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
+sh scripts/replay.sh
+```
+
+One command: fresh virtual-environment install, all regression tests, a rebuild
+of the example workspace compared byte for byte with the committed copy, a
+second rebuild confirming determinism, and digests of the generated reports.
+It ends with `REPLAY PASS`. Offline machines: `RLT_RV_REPLAY_SOURCE=1 sh scripts/replay.sh`.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests -t .      # with the package installed, or PYTHONPATH=src
+```
+
+Design decisions and known limitations: `docs/DECISIONS.md`.

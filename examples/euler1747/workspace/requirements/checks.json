@@ -1,0 +1,47 @@
+{
+  "assets": {
+    "checks/euler1747_sieve.py": "671cb0fd8a8a5e6ea40d6731b93a8e812bc527d5f83eb2234b88a03c7cc28530",
+    "checks/sha256sums_check.py": "d40c8b8c88fcee19605c8be0f5b0020aab068f4528b3678597e65750f8304517",
+    "package/B-REVIEWER-INPUT/COMPLIANCE.tsv": "9cc8985cbaa9dc79c5692f2cf752b739f04bd5cc4744bedfa0c25835fbf19f75",
+    "package/B-REVIEWER-INPUT/SHA256SUMS": "ee574eebf4ad7fa61a2907e2896fe6622bdcf2019411f8c5e66a99f9f8f471d1",
+    "package/B-REVIEWER-INPUT/VERIFICATION_SPEC.md": "9ce2101f0ffdd369055e889baf67c764b0b960b004cc240f83eddf31b04ce4d5"
+  },
+  "checks": {
+    "P-02": [
+      {
+        "argv": [
+          "{python}",
+          "-I",
+          "{assets}/checks/sha256sums_check.py",
+          "{assets}/package/B-REVIEWER-INPUT"
+        ],
+        "engine": "command",
+        "expect_exit": 0,
+        "expect_stdout": "^RESULT PASS$",
+        "label": "sha256sum -c of the reviewer input package"
+      },
+      {
+        "engine": "sha256",
+        "expect": "ee574eebf4ad7fa61a2907e2896fe6622bdcf2019411f8c5e66a99f9f8f471d1",
+        "file": "requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS",
+        "label": "package checksum list equals the published digest"
+      }
+    ],
+    "R-A-09": [
+      {
+        "argv": [
+          "{python}",
+          "-I",
+          "{assets}/checks/euler1747_sieve.py",
+          "1000000"
+        ],
+        "engine": "command",
+        "expect_exit": 0,
+        "expect_stdout": "^RESULT PASS$",
+        "label": "independent sieve, all n = 2 mod 4 up to 10^6",
+        "timeout": 600
+      }
+    ]
+  },
+  "schema": "rlt-rv/checks/v1"
+}

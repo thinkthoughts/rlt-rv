@@ -1,0 +1,41 @@
+{
+  "allow_exec": true,
+  "results": {
+    "P-02": {
+      "runs": [
+        {
+          "detail": "exit 0; stdout matched /^RESULT PASS$/",
+          "engine": "command",
+          "index": 0,
+          "label": "sha256sum -c of the reviewer input package",
+          "log": "independent/logs/P-02.0.command.log",
+          "log_sha256": "5b7dd1bddd1def3affcf7417d8ea2f2d1421f96f1be07b4590734c6204932670",
+          "status": "PASS"
+        },
+        {
+          "detail": "sha256(requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS) matches ee574eebf4ad7fa6…",
+          "engine": "sha256",
+          "index": 1,
+          "label": "package checksum list equals the published digest",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    "R-A-09": {
+      "runs": [
+        {
+          "detail": "exit 0; stdout matched /^RESULT PASS$/",
+          "engine": "command",
+          "index": 0,
+          "label": "independent sieve, all n = 2 mod 4 up to 10^6",
+          "log": "independent/logs/R-A-09.0.command.log",
+          "log_sha256": "0c55eab565cd82cb43a2f0c7174463435556a2a075d4efc9158f4512a6a07326",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "schema": "rlt-rv/independent/v1"
+}

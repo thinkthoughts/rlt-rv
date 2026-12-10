@@ -1,0 +1,161 @@
+{
+  "requirements": [
+    {
+      "acceptance": "Statement in report header",
+      "fields": {
+        "Acceptance": "Statement in report header",
+        "Level": "MUST",
+        "Part": "P",
+        "Requirement": "No prior verdict relied upon"
+      },
+      "id": "P-01",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:11",
+      "title": "No prior verdict relied upon"
+    },
+    {
+      "acceptance": "sha256sum -c of the package list",
+      "fields": {
+        "Acceptance": "sha256sum -c of the package list",
+        "Level": "MUST",
+        "Part": "P",
+        "Requirement": "Reviewer input package integrity verified"
+      },
+      "id": "P-02",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:12",
+      "title": "Reviewer input package integrity verified"
+    },
+    {
+      "acceptance": "Compliance table inspection",
+      "fields": {
+        "Acceptance": "Compliance table inspection",
+        "Level": "MUST",
+        "Part": "P",
+        "Requirement": "Every PASS or FAIL cites an evidence file"
+      },
+      "id": "P-03",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:13",
+      "title": "Every PASS or FAIL cites an evidence file"
+    },
+    {
+      "acceptance": "Own #check output of the headline declaration",
+      "fields": {
+        "Acceptance": "Own #check output of the headline declaration",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Headline formal statement has the declared type"
+      },
+      "id": "R-A-01",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:2",
+      "title": "Headline formal statement has the declared type"
+    },
+    {
+      "acceptance": "Side-by-side reading of definitions against the cited source",
+      "fields": {
+        "Acceptance": "Side-by-side reading of definitions against the cited source",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Formal definitions match the source paper's definitions"
+      },
+      "id": "R-A-02",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:3",
+      "title": "Formal definitions match the source paper's definitions"
+    },
+    {
+      "acceptance": "Own #print axioms output",
+      "fields": {
+        "Acceptance": "Own #print axioms output",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Axiom report of the headline declarations lists only standard axioms"
+      },
+      "id": "R-A-03",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:4",
+      "title": "Axiom report of the headline declarations lists only standard axioms"
+    },
+    {
+      "acceptance": "Own scan script and its output",
+      "fields": {
+        "Acceptance": "Own scan script and its output",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Source scan of the import closure finds no unexplained escape hatches"
+      },
+      "id": "R-A-04",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:5",
+      "title": "Source scan of the import closure finds no unexplained escape hatches"
+    },
+    {
+      "acceptance": "Statement reading plus a satisfying instance",
+      "fields": {
+        "Acceptance": "Statement reading plus a satisfying instance",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Conditional hypotheses are faithful and satisfiable"
+      },
+      "id": "R-A-05",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:6",
+      "title": "Conditional hypotheses are faithful and satisfiable"
+    },
+    {
+      "acceptance": "Audit section with provenance and scan",
+      "fields": {
+        "Acceptance": "Audit section with provenance and scan",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "External dependency audited"
+      },
+      "id": "R-A-06",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:7",
+      "title": "External dependency audited"
+    },
+    {
+      "acceptance": "Build log of a cold replay",
+      "fields": {
+        "Acceptance": "Build log of a cold replay",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Full build replayed from the pinned toolchain"
+      },
+      "id": "R-A-07",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:8",
+      "title": "Full build replayed from the pinned toolchain"
+    },
+    {
+      "acceptance": "Own sha256 output compared with published list",
+      "fields": {
+        "Acceptance": "Own sha256 output compared with published list",
+        "Level": "MUST",
+        "Part": "A",
+        "Requirement": "Evidence archive hashes match the published digests"
+      },
+      "id": "R-A-08",
+      "mandatory": true,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:9",
+      "title": "Evidence archive hashes match the published digests"
+    },
+    {
+      "acceptance": "Own computation script and its output",
+      "fields": {
+        "Acceptance": "Own computation script and its output",
+        "Level": "SHOULD",
+        "Part": "A",
+        "Requirement": "Independent finite computation agrees with the statement up to a stated bound"
+      },
+      "id": "R-A-09",
+      "mandatory": false,
+      "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:10",
+      "title": "Independent finite computation agrees with the statement up to a stated bound"
+    }
+  ],
+  "schema": "rlt-rv/requirements/v1"
+}

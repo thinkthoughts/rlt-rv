@@ -1,0 +1,413 @@
+{
+  "adapter": {
+    "aliases": {
+      "report": "REPORT.md",
+      "this report": "REPORT.md"
+    },
+    "checksum_globs": [
+      "SHA256SUMS",
+      "SHA256SUMS.*"
+    ],
+    "columns": {},
+    "compliance_globs": [
+      "COMPLIANCE.tsv",
+      "*/COMPLIANCE.tsv",
+      "*/*/COMPLIANCE.tsv"
+    ],
+    "description": "Euler 1747 reciprocal-verification pilot layout: COMPLIANCE.tsv (ID + four template columns, then status, basis, evidence, notes), evidence/, SHA256SUMS.review, REPORT.md",
+    "evidence_roots": [
+      "evidence",
+      "."
+    ],
+    "evidence_separator": ";",
+    "format": "tsv",
+    "name": "euler1747",
+    "null_refs": [
+      "",
+      "-",
+      "—",
+      "n/a",
+      "none"
+    ],
+    "positional": {
+      "basis": 6,
+      "evidence": 7,
+      "id": 0,
+      "notes": 8,
+      "status": 5
+    }
+  },
+  "checksum_coverage": {
+    "review/COMPLIANCE.tsv": "verified",
+    "review/REPORT.md": "verified",
+    "review/evidence/A01_check_attempt.txt": "verified",
+    "review/evidence/A02_definitions.txt": "verified",
+    "review/evidence/A03_axioms.txt": "verified",
+    "review/evidence/A04_scan.py": "verified",
+    "review/evidence/A04_scan.txt": "verified",
+    "review/evidence/A05_hypotheses.txt": "verified",
+    "review/evidence/A08_hashes.txt": "verified",
+    "review/evidence/A09_check.txt": "verified",
+    "review/evidence/P02_package.txt": "verified"
+  },
+  "checksum_lists": [
+    {
+      "entries": 11,
+      "list": "review/SHA256SUMS.review",
+      "mismatch": [],
+      "missing": [],
+      "unparsed_lines": [],
+      "unsafe": [],
+      "verified": [
+        "review/COMPLIANCE.tsv",
+        "review/REPORT.md",
+        "review/evidence/A01_check_attempt.txt",
+        "review/evidence/A02_definitions.txt",
+        "review/evidence/A03_axioms.txt",
+        "review/evidence/A04_scan.py",
+        "review/evidence/A04_scan.txt",
+        "review/evidence/A05_hypotheses.txt",
+        "review/evidence/A08_hashes.txt",
+        "review/evidence/A09_check.txt",
+        "review/evidence/P02_package.txt"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "basis": "READ",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A01_check_attempt.txt",
+          "ref": "evidence/A01_check_attempt.txt",
+          "sha256": "5342ca5eb763a3e3b6c475fdea88db1aae901d27f7133afb263e6836ad27fdcb"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A01_check_attempt.txt"
+      ],
+      "notes": "headline environment not buildable on reviewer hardware",
+      "requirement": "R-A-01",
+      "source": "review/COMPLIANCE.tsv:2",
+      "status": "BLOCKED",
+      "status_raw": "BLOCKED",
+      "status_valid": true
+    },
+    {
+      "basis": "READ",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A02_definitions.txt",
+          "ref": "evidence/A02_definitions.txt",
+          "sha256": "d85214df14dc2541f28079ead0d76bd90ec5f3c1f1d1aa36b161c80573ffe3d0"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A02_definitions.txt"
+      ],
+      "notes": "definitions agree with the cited source",
+      "requirement": "R-A-02",
+      "source": "review/COMPLIANCE.tsv:3",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "READ(CI)",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A03_axioms.txt",
+          "ref": "evidence/A03_axioms.txt",
+          "sha256": "df901ea742b184566b9b326025e670bca6b16a5f8baa965af3da6017ac52bbae"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A03_axioms.txt"
+      ],
+      "notes": "own axiom report needs the full environment",
+      "requirement": "R-A-03",
+      "source": "review/COMPLIANCE.tsv:4",
+      "status": "BLOCKED",
+      "status_raw": "BLOCKED",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A04_scan.txt",
+          "ref": "evidence/A04_scan.txt",
+          "sha256": "ca776d27e6330b5dd240d374bcac32d8d2a39660e9f89e8d3f9e5879dd4536d7"
+        },
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A04_scan.py",
+          "ref": "evidence/A04_scan.py",
+          "sha256": "c6477ed8fee3dae6063e62632dfc6792ae2b7c9a34decb103100348d58a6122b"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A04_scan.txt",
+        "evidence/A04_scan.py"
+      ],
+      "notes": "no unexplained escape hatches",
+      "requirement": "R-A-04",
+      "source": "review/COMPLIANCE.tsv:5",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "READ+VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A05_hypotheses.txt",
+          "ref": "A05_hypotheses.txt",
+          "sha256": "e313f69fa5701fc2b2e80252b53f6370d93e8728276dc6dd50c432d66e17fec5"
+        }
+      ],
+      "evidence_refs": [
+        "A05_hypotheses.txt"
+      ],
+      "notes": "bare file name; resolves by basename",
+      "requirement": "R-A-05",
+      "source": "review/COMPLIANCE.tsv:6",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "",
+      "evidence": [],
+      "evidence_refs": [],
+      "notes": "external audit deferred",
+      "requirement": "R-A-06",
+      "source": "review/COMPLIANCE.tsv:7",
+      "status": "NOT_RUN",
+      "status_raw": "NOT_RUN",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED(hashes)",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A08_hashes.txt",
+          "ref": "evidence/A08_hashes.txt",
+          "sha256": "02e4b06c6858c722213bb208e024cf935bfdaa12c0acf4e485210dedc797b88b"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A08_hashes.txt"
+      ],
+      "notes": "own hashes match the published list",
+      "requirement": "R-A-08",
+      "source": "review/COMPLIANCE.tsv:9",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/A09_check.txt",
+          "ref": "evidence/A09_check.txt",
+          "sha256": "6aa1f5bec42ed2fc70cf9cf729a0f2c537b16ac147b764c6874c16a6257259be"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/A09_check.txt"
+      ],
+      "notes": "own sieve, no failures",
+      "requirement": "R-A-09",
+      "source": "review/COMPLIANCE.tsv:10",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "-",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "(header)",
+          "path": "review/REPORT.md",
+          "ref": "REPORT.md (header)",
+          "sha256": "d77931847f070de1086072a9170620b14ec1325923a9a7104acf0d4085e52978"
+        }
+      ],
+      "evidence_refs": [
+        "REPORT.md (header)"
+      ],
+      "notes": "a prior verdict was consulted",
+      "requirement": "P-01",
+      "source": "review/COMPLIANCE.tsv:11",
+      "status": "FAIL",
+      "status_raw": "FAIL",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/P02_package.txt",
+          "ref": "evidence/P02_package.txt",
+          "sha256": "8f50cc8e9b2978d229b47c835cac90cdbc61bee1e90cc470d3f7e9f6ae46b7a6"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/P02_package.txt"
+      ],
+      "notes": "sha256sum -c OK",
+      "requirement": "P-02",
+      "source": "review/COMPLIANCE.tsv:12",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "-",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "(compliance section)",
+          "path": "review/REPORT.md",
+          "ref": "this report (compliance section)",
+          "sha256": "d77931847f070de1086072a9170620b14ec1325923a9a7104acf0d4085e52978",
+          "via": "alias"
+        }
+      ],
+      "evidence_refs": [
+        "this report (compliance section)"
+      ],
+      "notes": "alias resolves to REPORT.md",
+      "requirement": "P-03",
+      "source": "review/COMPLIANCE.tsv:13",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    }
+  ],
+  "compliance_file": "review/COMPLIANCE.tsv",
+  "manifest": {
+    "review/COMPLIANCE.tsv": {
+      "bytes": 2075,
+      "sha256": "bca465e4d7731594fa65cf637914e8d7dc33a8155ab70f70d40646f6392144e2"
+    },
+    "review/REPORT.md": {
+      "bytes": 218,
+      "sha256": "d77931847f070de1086072a9170620b14ec1325923a9a7104acf0d4085e52978"
+    },
+    "review/SHA256SUMS.review": {
+      "bytes": 978,
+      "sha256": "8ccf221fb76c31bdecc78d2e8d8cd22f49769dc5b043bc6d1558f0429e91fd01"
+    },
+    "review/evidence/A01_check_attempt.txt": {
+      "bytes": 118,
+      "sha256": "5342ca5eb763a3e3b6c475fdea88db1aae901d27f7133afb263e6836ad27fdcb"
+    },
+    "review/evidence/A02_definitions.txt": {
+      "bytes": 121,
+      "sha256": "d85214df14dc2541f28079ead0d76bd90ec5f3c1f1d1aa36b161c80573ffe3d0"
+    },
+    "review/evidence/A03_axioms.txt": {
+      "bytes": 120,
+      "sha256": "df901ea742b184566b9b326025e670bca6b16a5f8baa965af3da6017ac52bbae"
+    },
+    "review/evidence/A04_scan.py": {
+      "bytes": 125,
+      "sha256": "c6477ed8fee3dae6063e62632dfc6792ae2b7c9a34decb103100348d58a6122b"
+    },
+    "review/evidence/A04_scan.txt": {
+      "bytes": 126,
+      "sha256": "ca776d27e6330b5dd240d374bcac32d8d2a39660e9f89e8d3f9e5879dd4536d7"
+    },
+    "review/evidence/A05_hypotheses.txt": {
+      "bytes": 118,
+      "sha256": "e313f69fa5701fc2b2e80252b53f6370d93e8728276dc6dd50c432d66e17fec5"
+    },
+    "review/evidence/A08_hashes.txt": {
+      "bytes": 115,
+      "sha256": "02e4b06c6858c722213bb208e024cf935bfdaa12c0acf4e485210dedc797b88b"
+    },
+    "review/evidence/A09_check.txt": {
+      "bytes": 112,
+      "sha256": "6aa1f5bec42ed2fc70cf9cf729a0f2c537b16ac147b764c6874c16a6257259be"
+    },
+    "review/evidence/P02_package.txt": {
+      "bytes": 119,
+      "sha256": "8f50cc8e9b2978d229b47c835cac90cdbc61bee1e90cc470d3f7e9f6ae46b7a6"
+    }
+  },
+  "parse_findings": [
+    {
+      "code": "CLAIM_BLANK",
+      "message": "review/COMPLIANCE.tsv:8: R-A-07 has no status (treated as no claim)",
+      "requirement": "R-A-07",
+      "severity": "info"
+    }
+  ],
+  "reviewer": "reviewer-a",
+  "root": "review",
+  "schema": "rlt-rv/submission/v1",
+  "source": {
+    "copy": "source/reviewer-a-review.zip",
+    "kind": "zip",
+    "name": "reviewer-a-review.zip",
+    "pinned_sha256": "5f084c0fe89f5aca4b547f6897b59f0e66f8803bf3535b5898d87c516b87ce9f",
+    "sha256": "5f084c0fe89f5aca4b547f6897b59f0e66f8803bf3535b5898d87c516b87ce9f"
+  },
+  "table_meta": {
+    "header": [
+      "ID",
+      "Part",
+      "Level",
+      "Requirement",
+      "Acceptance",
+      "Status",
+      "Basis",
+      "Evidence",
+      "Notes"
+    ]
+  },
+  "tree_sha256": "5d057485cfb4140454ac82f4413a597e8a3ee914d80f768f366d4b1a4f51a015"
+}

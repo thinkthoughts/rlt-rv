@@ -1,0 +1,8 @@
+$ {python} -I {assets}/checks/sha256sums_check.py {assets}/package/B-REVIEWER-INPUT
+--- stdout
+OK   COMPLIANCE.tsv
+OK   VERIFICATION_SPEC.md
+entries 2; mismatches 0; unlisted 0
+RESULT PASS
+--- stderr
+--- exit 0

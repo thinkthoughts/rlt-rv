@@ -1,0 +1,13 @@
+ID	Part	Level	Requirement	Acceptance	Status	Basis	Evidence	Notes
+R-A-01	A	MUST	Headline formal statement has the declared type	Own #check output of the headline declaration					
+R-A-02	A	MUST	Formal definitions match the source paper's definitions	Side-by-side reading of definitions against the cited source					
+R-A-03	A	MUST	Axiom report of the headline declarations lists only standard axioms	Own #print axioms output					
+R-A-04	A	MUST	Source scan of the import closure finds no unexplained escape hatches	Own scan script and its output					
+R-A-05	A	MUST	Conditional hypotheses are faithful and satisfiable	Statement reading plus a satisfying instance					
+R-A-06	A	MUST	External dependency audited	Audit section with provenance and scan					
+R-A-07	A	MUST	Full build replayed from the pinned toolchain	Build log of a cold replay					
+R-A-08	A	MUST	Evidence archive hashes match the published digests	Own sha256 output compared with published list					
+R-A-09	A	SHOULD	Independent finite computation agrees with the statement up to a stated bound	Own computation script and its output					
+P-01	P	MUST	No prior verdict relied upon	Statement in report header					
+P-02	P	MUST	Reviewer input package integrity verified	sha256sum -c of the package list					
+P-03	P	MUST	Every PASS or FAIL cites an evidence file	Compliance table inspection					

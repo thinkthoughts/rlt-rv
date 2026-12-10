@@ -1,0 +1,3 @@
+SYNTHETIC FIXTURE - illustrative content for rlt-rv tests; describes no actual review.
+external audit (synthetic)
+edited after the checksum list was frozen

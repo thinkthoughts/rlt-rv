@@ -1,0 +1,388 @@
+{
+  "adapter": {
+    "aliases": {
+      "report": "REPORT.md",
+      "this report": "REPORT.md"
+    },
+    "checksum_globs": [
+      "SHA256SUMS",
+      "SHA256SUMS.*"
+    ],
+    "columns": {},
+    "compliance_globs": [
+      "COMPLIANCE.tsv",
+      "*/COMPLIANCE.tsv",
+      "*/*/COMPLIANCE.tsv"
+    ],
+    "description": "Euler 1747 reciprocal-verification pilot layout: COMPLIANCE.tsv (ID + four template columns, then status, basis, evidence, notes), evidence/, SHA256SUMS.review, REPORT.md",
+    "evidence_roots": [
+      "evidence",
+      "."
+    ],
+    "evidence_separator": ";",
+    "format": "tsv",
+    "name": "euler1747",
+    "null_refs": [
+      "",
+      "-",
+      "—",
+      "n/a",
+      "none"
+    ],
+    "positional": {
+      "basis": 6,
+      "evidence": 7,
+      "id": 0,
+      "notes": 8,
+      "status": 5
+    }
+  },
+  "checksum_coverage": {
+    "review/COMPLIANCE.tsv": "verified",
+    "review/REPORT.md": "verified",
+    "review/evidence/B_axioms.txt": "verified",
+    "review/evidence/B_defs.txt": "verified",
+    "review/evidence/B_env.txt": "verified",
+    "review/evidence/B_external.txt": "mismatch",
+    "review/evidence/B_package.txt": "verified",
+    "review/evidence/B_scan.txt": "verified",
+    "review/evidence/B_sieve.txt": "verified"
+  },
+  "checksum_lists": [
+    {
+      "entries": 9,
+      "list": "review/SHA256SUMS.review",
+      "mismatch": [
+        "review/evidence/B_external.txt"
+      ],
+      "missing": [],
+      "unparsed_lines": [],
+      "unsafe": [],
+      "verified": [
+        "review/COMPLIANCE.tsv",
+        "review/REPORT.md",
+        "review/evidence/B_axioms.txt",
+        "review/evidence/B_defs.txt",
+        "review/evidence/B_env.txt",
+        "review/evidence/B_package.txt",
+        "review/evidence/B_scan.txt",
+        "review/evidence/B_sieve.txt"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "basis": "-",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_env.txt",
+          "ref": "evidence/B_env.txt",
+          "sha256": "5e06b588fcaae2d11c0d03bcb098ab29b1fe2e9ed96009e11b155104e06bf345"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_env.txt"
+      ],
+      "notes": "environment unavailable",
+      "requirement": "R-A-01",
+      "source": "review/COMPLIANCE.tsv:2",
+      "status": "BLOCKED",
+      "status_raw": "BLOCKED",
+      "status_valid": true
+    },
+    {
+      "basis": "READ",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_defs.txt",
+          "ref": "evidence/B_defs.txt",
+          "sha256": "c1d0c4e55d2f2a3c8ce0d0def79299f07146359b89b3a1c5c68fc354a7b3fd46"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_defs.txt"
+      ],
+      "notes": "match",
+      "requirement": "R-A-02",
+      "source": "review/COMPLIANCE.tsv:3",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "READ(CI)",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_axioms.txt",
+          "ref": "evidence/B_axioms.txt",
+          "sha256": "3ace52e4078ddb9a6c6cf95648ee711f5b856f0227475c1f6818356f196222dc"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_axioms.txt"
+      ],
+      "notes": "CI output lists standard axioms",
+      "requirement": "R-A-03",
+      "source": "review/COMPLIANCE.tsv:4",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_scan.txt",
+          "ref": "evidence/B_scan.txt",
+          "sha256": "defff7327c61643a619ea542398ecda124fa1651b18d82cc105b5d7c3b0f5d48"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_scan.txt"
+      ],
+      "notes": "one unexplained native_decide found",
+      "requirement": "R-A-04",
+      "source": "review/COMPLIANCE.tsv:5",
+      "status": "FAIL",
+      "status_raw": "FAIL",
+      "status_valid": true
+    },
+    {
+      "basis": "READ",
+      "evidence": [
+        {
+          "candidates": [],
+          "kind": "unresolved",
+          "locator": "",
+          "path": null,
+          "ref": "evidence/B_hyp_missing.txt"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_hyp_missing.txt"
+      ],
+      "notes": "cited file absent from the archive",
+      "requirement": "R-A-05",
+      "source": "review/COMPLIANCE.tsv:6",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "mismatch",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_external.txt",
+          "ref": "evidence/B_external.txt",
+          "sha256": "99ee78b02366cb35b6ad81bf061dfadaf7545d877ed27b5999effcca4697da2b"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_external.txt"
+      ],
+      "notes": "file altered after SHA256SUMS freeze",
+      "requirement": "R-A-06",
+      "source": "review/COMPLIANCE.tsv:7",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_sieve.txt",
+          "ref": "evidence/B_sieve.txt",
+          "sha256": "dbcc6f99c01c980e1c00b6b39aaa68514f62699c1c483cbd3b75dfc17a1753ba"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_sieve.txt"
+      ],
+      "notes": "agrees to the stated bound",
+      "requirement": "R-A-09",
+      "source": "review/COMPLIANCE.tsv:8",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "-",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/REPORT.md",
+          "ref": "REPORT.md",
+          "sha256": "15f12360fcff2d3ee3d65d28e816f05186dfc192827eb8f9c2e62d483b645e57"
+        }
+      ],
+      "evidence_refs": [
+        "REPORT.md"
+      ],
+      "notes": "prior verdict consulted",
+      "requirement": "P-01",
+      "source": "review/COMPLIANCE.tsv:9",
+      "status": "FAIL",
+      "status_raw": "FAIL",
+      "status_valid": true
+    },
+    {
+      "basis": "VERIFIED",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/evidence/B_package.txt",
+          "ref": "evidence/B_package.txt",
+          "sha256": "be0fe12bed522766c179ade902558550d0e70bbd5d21b70672e2949ce60b3215"
+        }
+      ],
+      "evidence_refs": [
+        "evidence/B_package.txt"
+      ],
+      "notes": "reports a package mismatch",
+      "requirement": "P-02",
+      "source": "review/COMPLIANCE.tsv:10",
+      "status": "FAIL",
+      "status_raw": "FAIL",
+      "status_valid": true
+    },
+    {
+      "basis": "-",
+      "evidence": [],
+      "evidence_refs": [],
+      "notes": "no evidence cited",
+      "requirement": "P-03",
+      "source": "review/COMPLIANCE.tsv:11",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    },
+    {
+      "basis": "READ",
+      "evidence": [
+        {
+          "candidates": [],
+          "integrity": "verified",
+          "kind": "file",
+          "locator": "",
+          "path": "review/REPORT.md",
+          "ref": "REPORT.md",
+          "sha256": "15f12360fcff2d3ee3d65d28e816f05186dfc192827eb8f9c2e62d483b645e57"
+        }
+      ],
+      "evidence_refs": [
+        "REPORT.md"
+      ],
+      "notes": "claim for a requirement outside the registry",
+      "requirement": "R-Z-99",
+      "source": "review/COMPLIANCE.tsv:12",
+      "status": "PASS",
+      "status_raw": "PASS",
+      "status_valid": true
+    }
+  ],
+  "compliance_file": "review/COMPLIANCE.tsv",
+  "manifest": {
+    "review/COMPLIANCE.tsv": {
+      "bytes": 1786,
+      "sha256": "c4b44c93ecd7a7358da84e048ad77d4979d0835f26f9d5ded48f1dcc09218fe2"
+    },
+    "review/REPORT.md": {
+      "bytes": 119,
+      "sha256": "15f12360fcff2d3ee3d65d28e816f05186dfc192827eb8f9c2e62d483b645e57"
+    },
+    "review/SHA256SUMS.review": {
+      "bytes": 768,
+      "sha256": "9bf0743607b3234f2fe23d3eba3e5da929e198587b023ecbdb487042976a1278"
+    },
+    "review/evidence/B_axioms.txt": {
+      "bytes": 106,
+      "sha256": "3ace52e4078ddb9a6c6cf95648ee711f5b856f0227475c1f6818356f196222dc"
+    },
+    "review/evidence/B_defs.txt": {
+      "bytes": 111,
+      "sha256": "c1d0c4e55d2f2a3c8ce0d0def79299f07146359b89b3a1c5c68fc354a7b3fd46"
+    },
+    "review/evidence/B_env.txt": {
+      "bytes": 117,
+      "sha256": "5e06b588fcaae2d11c0d03bcb098ab29b1fe2e9ed96009e11b155104e06bf345"
+    },
+    "review/evidence/B_external.txt": {
+      "bytes": 156,
+      "sha256": "99ee78b02366cb35b6ad81bf061dfadaf7545d877ed27b5999effcca4697da2b"
+    },
+    "review/evidence/B_package.txt": {
+      "bytes": 113,
+      "sha256": "be0fe12bed522766c179ade902558550d0e70bbd5d21b70672e2949ce60b3215"
+    },
+    "review/evidence/B_scan.txt": {
+      "bytes": 119,
+      "sha256": "defff7327c61643a619ea542398ecda124fa1651b18d82cc105b5d7c3b0f5d48"
+    },
+    "review/evidence/B_sieve.txt": {
+      "bytes": 105,
+      "sha256": "dbcc6f99c01c980e1c00b6b39aaa68514f62699c1c483cbd3b75dfc17a1753ba"
+    }
+  },
+  "parse_findings": [
+    {
+      "code": "COLUMNS_POSITIONAL",
+      "message": "review/COMPLIANCE.tsv: header names not recognised; using positional columns {'id': 0, 'status': 5, 'basis': 6, 'evidence': 7, 'notes': 8}",
+      "severity": "info"
+    }
+  ],
+  "reviewer": "reviewer-b",
+  "root": "review",
+  "schema": "rlt-rv/submission/v1",
+  "source": {
+    "copy": "source/reviewer-b-review.tar",
+    "kind": "tar",
+    "name": "reviewer-b-review.tar",
+    "pinned_sha256": null,
+    "sha256": "0005a848337c77b08132e7b6d8b1ffa848ef87df0644f3d526d1360241338d0c"
+  },
+  "table_meta": {
+    "header": [
+      "ID",
+      "Part",
+      "Level",
+      "Requirement",
+      "Acceptance",
+      "Reviewer status",
+      "Evidence class",
+      "Evidence path(s)",
+      "Reviewer remarks"
+    ]
+  },
+  "tree_sha256": "288c776dc856d23642f7f748e0ed095ff9beab82fb6736b1db350e8d04f6f453"
+}

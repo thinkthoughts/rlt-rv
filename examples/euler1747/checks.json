@@ -1,0 +1,37 @@
+{
+  "schema": "rlt-rv/checks/v1",
+  "assets": [
+    "checks/euler1747_sieve.py",
+    "checks/sha256sums_check.py",
+    "package/B-REVIEWER-INPUT/COMPLIANCE.tsv",
+    "package/B-REVIEWER-INPUT/SHA256SUMS",
+    "package/B-REVIEWER-INPUT/VERIFICATION_SPEC.md"
+  ],
+  "checks": {
+    "R-A-09": [
+      {
+        "engine": "command",
+        "label": "independent sieve, all n = 2 mod 4 up to 10^6",
+        "argv": ["{python}", "-I", "{assets}/checks/euler1747_sieve.py", "1000000"],
+        "timeout": 600,
+        "expect_exit": 0,
+        "expect_stdout": "^RESULT PASS$"
+      }
+    ],
+    "P-02": [
+      {
+        "engine": "command",
+        "label": "sha256sum -c of the reviewer input package",
+        "argv": ["{python}", "-I", "{assets}/checks/sha256sums_check.py", "{assets}/package/B-REVIEWER-INPUT"],
+        "expect_exit": 0,
+        "expect_stdout": "^RESULT PASS$"
+      },
+      {
+        "engine": "sha256",
+        "label": "package checksum list equals the published digest",
+        "file": "requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS",
+        "expect": "ee574eebf4ad7fa61a2907e2896fe6622bdcf2019411f8c5e66a99f9f8f471d1"
+      }
+    ]
+  }
+}

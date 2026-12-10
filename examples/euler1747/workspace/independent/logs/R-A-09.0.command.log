@@ -1,0 +1,7 @@
+$ {python} -I {assets}/checks/euler1747_sieve.py 1000000
+--- stdout
+bound N = 1000000; |A cap [1,N]| = 87882; values n = 2 mod 4 checked: 250000
+failures: 0
+RESULT PASS
+--- stderr
+--- exit 0

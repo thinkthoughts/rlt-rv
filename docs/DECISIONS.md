@@ -1,0 +1,54 @@
+# RLT-RV-001 — implementation decisions and known limitations
+
+## Decisions
+
+1. **Claims and results live in separate vocabularies.** Reviewer statuses
+   (`PASS FAIL BLOCKED NOT_RUN NOT_APPLICABLE`), engine statuses (`PASS FAIL
+   BLOCKED`) and consolidated statuses are distinct types (`rlt_rv/models.py`).
+   `VERIFIED_*` is reachable only through an engine result; the reconciliation
+   tests assert that unanimous PASS claims with a declared `VERIFIED` basis stay
+   `CLAIMED_PASS`.
+2. **An independent result outranks agreement, and disagreement stays visible.**
+   An engine PASS/FAIL that a claim opposes yields `CONTRADICTORY`, never a quiet override.
+3. **Evidence problems block consensus.** A PASS/FAIL claim whose evidence is
+   unresolved, ambiguous, unsafe, absent or hash-mismatched makes the requirement `UNRESOLVED`.
+4. **Coverage gaps are reported beside the status.** One PASS from one of two
+   reviewers gives `CLAIMED_PASS` with coverage `1/2` and a "no claim" issue.
+5. **Executable checks come only from the workspace owner** (`import checks`),
+   run without a shell, need `--allow-exec`, and use assets copied into the
+   workspace and re-hashed before each run. Submissions are data only.
+6. **Standard library only.** JSON registries (no TOML/YAML dependency), `argparse`
+   CLI, `unittest` tests.
+7. **Determinism.** Sorted keys and iteration, no timestamps, workspace-relative
+   paths only, engine logs record the argv template (`{python}`) instead of local
+   paths. Example archives are built with fixed metadata (stored zip, ustar). The
+   committed example workspace is byte-identical on Python 3.10–3.13 in testing.
+8. **Workspace pinning.** Each import keeps a copy of the archive, a per-file
+   manifest and a tree digest; every `validate` re-hashes them.
+9. **Euler adapter.** Header-name matching with a positional fallback
+   (ID = column 0; status, basis, evidence, notes = columns 5–8), matching the
+   pilot's `COMPLIANCE.tsv` shape: ID plus four template columns, then four reviewer columns.
+   Blank status rows count as "no claim".
+10. **Five CLI operations.** `import` takes a kind (`submission`, `requirements`,
+    `checks`) so requirement registration and check registration stay inside the
+    requested command set. The consolidated replay is `scripts/replay.sh`.
+
+## Known limitations
+
+- The Euler adapter was designed from the pilot's compliance-table structure;
+  its exact header names were not available here, so imports of a real pilot
+  package rely on the positional fallback (reported as `COLUMNS_POSITIONAL`).
+  A first import of the real package is the recommended next check.
+- Evidence locators (`sec 3`, `(header)`) are recorded, not interpreted.
+- Embedded checksum lists other than SHA256SUMS-style text (e.g. TSV hash tables
+  such as `ARTIFACT-HASHES.tsv`) are not parsed; add their globs only once a
+  parser exists.
+- The `lean` and `rlt` engines wrap `lake env lean FILE` and `rlt check FILE`
+  with exit-code and output-pattern checks; richer result parsing (axiom reports,
+  RLT JSON output) is future work. Neither engine modifies Lean or the RLT kernel.
+- Reviewer identity is the id given at import; authenticity of a submission
+  beyond its pinned digest (signatures, provenance) is out of scope.
+- Archive byte-reproducibility of the example depends on `zipfile`/`tarfile`
+  emitting identical headers; a differing Python build would surface as a digest
+  difference in the replay, with the reconciliation itself unchanged.
+- Engine runs execute sequentially; `--no-checks` reuses earlier results.

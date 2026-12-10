@@ -1,0 +1,13 @@
+ID	Part	Level	Requirement	Acceptance	Status	Basis	Evidence	Notes
+R-A-01	A	MUST	Headline formal statement has the declared type	Own #check output of the headline declaration	BLOCKED	READ	evidence/A01_check_attempt.txt	headline environment not buildable on reviewer hardware
+R-A-02	A	MUST	Formal definitions match the source paper's definitions	Side-by-side reading of definitions against the cited source	PASS	READ	evidence/A02_definitions.txt	definitions agree with the cited source
+R-A-03	A	MUST	Axiom report of the headline declarations lists only standard axioms	Own #print axioms output	BLOCKED	READ(CI)	evidence/A03_axioms.txt	own axiom report needs the full environment
+R-A-04	A	MUST	Source scan of the import closure finds no unexplained escape hatches	Own scan script and its output	PASS	VERIFIED	evidence/A04_scan.txt; evidence/A04_scan.py	no unexplained escape hatches
+R-A-05	A	MUST	Conditional hypotheses are faithful and satisfiable	Statement reading plus a satisfying instance	PASS	READ+VERIFIED	A05_hypotheses.txt	bare file name; resolves by basename
+R-A-06	A	MUST	External dependency audited	Audit section with provenance and scan	NOT_RUN		-	external audit deferred
+R-A-07	A	MUST	Full build replayed from the pinned toolchain	Build log of a cold replay				
+R-A-08	A	MUST	Evidence archive hashes match the published digests	Own sha256 output compared with published list	PASS	VERIFIED(hashes)	evidence/A08_hashes.txt	own hashes match the published list
+R-A-09	A	SHOULD	Independent finite computation agrees with the statement up to a stated bound	Own computation script and its output	PASS	VERIFIED	evidence/A09_check.txt	own sieve, no failures
+P-01	P	MUST	No prior verdict relied upon	Statement in report header	FAIL	-	REPORT.md (header)	a prior verdict was consulted
+P-02	P	MUST	Reviewer input package integrity verified	sha256sum -c of the package list	PASS	VERIFIED	evidence/P02_package.txt	sha256sum -c OK
+P-03	P	MUST	Every PASS or FAIL cites an evidence file	Compliance table inspection	PASS	-	this report (compliance section)	alias resolves to REPORT.md

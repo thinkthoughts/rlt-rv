@@ -1,0 +1,12 @@
+ID	Part	Level	Requirement	Acceptance	Reviewer status	Evidence class	Evidence path(s)	Reviewer remarks
+R-A-01	A	MUST	Headline formal statement has the declared type	Own #check output of the headline declaration	BLOCKED	-	evidence/B_env.txt	environment unavailable
+R-A-02	A	MUST	Formal definitions match the source paper's definitions	Side-by-side reading of definitions against the cited source	PASS	READ	evidence/B_defs.txt	match
+R-A-03	A	MUST	Axiom report of the headline declarations lists only standard axioms	Own #print axioms output	PASS	READ(CI)	evidence/B_axioms.txt	CI output lists standard axioms
+R-A-04	A	MUST	Source scan of the import closure finds no unexplained escape hatches	Own scan script and its output	FAIL	VERIFIED	evidence/B_scan.txt	one unexplained native_decide found
+R-A-05	A	MUST	Conditional hypotheses are faithful and satisfiable	Statement reading plus a satisfying instance	PASS	READ	evidence/B_hyp_missing.txt	cited file absent from the archive
+R-A-06	A	MUST	External dependency audited	Audit section with provenance and scan	PASS	VERIFIED	evidence/B_external.txt	file altered after SHA256SUMS freeze
+R-A-09	A	SHOULD	Independent finite computation agrees with the statement up to a stated bound	Own computation script and its output	PASS	VERIFIED	evidence/B_sieve.txt	agrees to the stated bound
+P-01	P	MUST	No prior verdict relied upon	Statement in report header	FAIL	-	REPORT.md	prior verdict consulted
+P-02	P	MUST	Reviewer input package integrity verified	sha256sum -c of the package list	FAIL	VERIFIED	evidence/B_package.txt	reports a package mismatch
+P-03	P	MUST	Every PASS or FAIL cites an evidence file	Compliance table inspection	PASS	-	-	no evidence cited
+R-Z-99	Z	MUST	unregistered		PASS	READ	REPORT.md	claim for a requirement outside the registry

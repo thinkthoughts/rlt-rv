@@ -1,0 +1,670 @@
+{
+  "allow_exec": true,
+  "counts": {
+    "BLOCKED": 1,
+    "CLAIMED_FAIL": 1,
+    "CLAIMED_PASS": 2,
+    "CONTRADICTORY": 2,
+    "MISSING": 1,
+    "NOT_APPLICABLE": 0,
+    "UNRESOLVED": 4,
+    "VERIFIED_FAIL": 0,
+    "VERIFIED_PASS": 1
+  },
+  "inputs": {
+    "checks_sha256": "24ba64a4e3d1f1850596d7142215fcab4e38fed86430d32e36aec8c77b4ae737",
+    "digest": "e8f51e996273cce02767d6dcca3fc67015a0d77fc4505f5b355abcdca925abdf",
+    "independent_sha256": "4346d011ffce881d5bf924ed7578c151ab7682005c9837ca66fced5ad0c8a2c4",
+    "requirements_sha256": "bcffb3b44f087c8186028264727e9cae35260f39651d815b13496518b8774f4b",
+    "submissions": {
+      "reviewer-a": {
+        "adapter": "euler1747",
+        "archive_sha256": "5f084c0fe89f5aca4b547f6897b59f0e66f8803bf3535b5898d87c516b87ce9f",
+        "source": "reviewer-a-review.zip",
+        "tree_sha256": "5d057485cfb4140454ac82f4413a597e8a3ee914d80f768f366d4b1a4f51a015"
+      },
+      "reviewer-b": {
+        "adapter": "euler1747",
+        "archive_sha256": "0005a848337c77b08132e7b6d8b1ffa848ef87df0644f3d526d1360241338d0c",
+        "source": "reviewer-b-review.tar",
+        "tree_sha256": "288c776dc856d23642f7f748e0ed095ff9beab82fb6736b1db350e8d04f6f453"
+      }
+    }
+  },
+  "requirements": [
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "-",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "locator": "(header)",
+              "path": "review/REPORT.md",
+              "ref": "REPORT.md (header)",
+              "sha256": "d77931847f070de1086072a9170620b14ec1325923a9a7104acf0d4085e52978"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "a prior verdict was consulted",
+          "source": "review/COMPLIANCE.tsv:11",
+          "status": "FAIL"
+        },
+        "reviewer-b": {
+          "basis": "-",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/REPORT.md",
+              "ref": "REPORT.md",
+              "sha256": "15f12360fcff2d3ee3d65d28e816f05186dfc192827eb8f9c2e62d483b645e57"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "prior verdict consulted",
+          "source": "review/COMPLIANCE.tsv:9",
+          "status": "FAIL"
+        }
+      },
+      "consolidated": "CLAIMED_FAIL",
+      "coverage": "2/2",
+      "id": "P-01",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [],
+      "mandatory": true,
+      "title": "No prior verdict relied upon"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/P02_package.txt",
+              "ref": "evidence/P02_package.txt",
+              "sha256": "8f50cc8e9b2978d229b47c835cac90cdbc61bee1e90cc470d3f7e9f6ae46b7a6"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "sha256sum -c OK",
+          "source": "review/COMPLIANCE.tsv:12",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_package.txt",
+              "ref": "evidence/B_package.txt",
+              "sha256": "be0fe12bed522766c179ade902558550d0e70bbd5d21b70672e2949ce60b3215"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "reports a package mismatch",
+          "source": "review/COMPLIANCE.tsv:10",
+          "status": "FAIL"
+        }
+      },
+      "consolidated": "CONTRADICTORY",
+      "coverage": "2/2",
+      "id": "P-02",
+      "independent": {
+        "runs": [
+          {
+            "detail": "exit 0; stdout matched /^RESULT PASS$/",
+            "engine": "command",
+            "index": 0,
+            "label": "sha256sum -c of the reviewer input package",
+            "log": "independent/logs/P-02.0.command.log",
+            "log_sha256": "5b7dd1bddd1def3affcf7417d8ea2f2d1421f96f1be07b4590734c6204932670",
+            "status": "PASS"
+          },
+          {
+            "detail": "sha256(requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS) matches ee574eebf4ad7fa6…",
+            "engine": "sha256",
+            "index": 1,
+            "label": "package checksum list equals the published digest",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "issues": [
+        "claims: reviewer-a PASS, reviewer-b FAIL",
+        "independent result PASS contradicts claim FAIL from reviewer-b"
+      ],
+      "mandatory": true,
+      "title": "Reviewer input package integrity verified"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "-",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "locator": "(compliance section)",
+              "path": "review/REPORT.md",
+              "ref": "this report (compliance section)",
+              "sha256": "d77931847f070de1086072a9170620b14ec1325923a9a7104acf0d4085e52978"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "alias resolves to REPORT.md",
+          "source": "review/COMPLIANCE.tsv:13",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "-",
+          "evidence": [],
+          "evidence_problems": [
+            "no evidence cited"
+          ],
+          "notes": "no evidence cited",
+          "source": "review/COMPLIANCE.tsv:11",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "UNRESOLVED",
+      "coverage": "2/2",
+      "id": "P-03",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a PASS, reviewer-b PASS",
+        "reviewer-b: no evidence cited"
+      ],
+      "mandatory": true,
+      "title": "Every PASS or FAIL cites an evidence file"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "READ",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A01_check_attempt.txt",
+              "ref": "evidence/A01_check_attempt.txt",
+              "sha256": "5342ca5eb763a3e3b6c475fdea88db1aae901d27f7133afb263e6836ad27fdcb"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "headline environment not buildable on reviewer hardware",
+          "source": "review/COMPLIANCE.tsv:2",
+          "status": "BLOCKED"
+        },
+        "reviewer-b": {
+          "basis": "-",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_env.txt",
+              "ref": "evidence/B_env.txt",
+              "sha256": "5e06b588fcaae2d11c0d03bcb098ab29b1fe2e9ed96009e11b155104e06bf345"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "environment unavailable",
+          "source": "review/COMPLIANCE.tsv:2",
+          "status": "BLOCKED"
+        }
+      },
+      "consolidated": "BLOCKED",
+      "coverage": "2/2",
+      "id": "R-A-01",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a BLOCKED, reviewer-b BLOCKED",
+        "reviewer-a BLOCKED: headline environment not buildable on reviewer hardware",
+        "reviewer-b BLOCKED: environment unavailable"
+      ],
+      "mandatory": true,
+      "title": "Headline formal statement has the declared type"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "READ",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A02_definitions.txt",
+              "ref": "evidence/A02_definitions.txt",
+              "sha256": "d85214df14dc2541f28079ead0d76bd90ec5f3c1f1d1aa36b161c80573ffe3d0"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "definitions agree with the cited source",
+          "source": "review/COMPLIANCE.tsv:3",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "READ",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_defs.txt",
+              "ref": "evidence/B_defs.txt",
+              "sha256": "c1d0c4e55d2f2a3c8ce0d0def79299f07146359b89b3a1c5c68fc354a7b3fd46"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "match",
+          "source": "review/COMPLIANCE.tsv:3",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "CLAIMED_PASS",
+      "coverage": "2/2",
+      "id": "R-A-02",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [],
+      "mandatory": true,
+      "title": "Formal definitions match the source paper's definitions"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "READ(CI)",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A03_axioms.txt",
+              "ref": "evidence/A03_axioms.txt",
+              "sha256": "df901ea742b184566b9b326025e670bca6b16a5f8baa965af3da6017ac52bbae"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "own axiom report needs the full environment",
+          "source": "review/COMPLIANCE.tsv:4",
+          "status": "BLOCKED"
+        },
+        "reviewer-b": {
+          "basis": "READ(CI)",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_axioms.txt",
+              "ref": "evidence/B_axioms.txt",
+              "sha256": "3ace52e4078ddb9a6c6cf95648ee711f5b856f0227475c1f6818356f196222dc"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "CI output lists standard axioms",
+          "source": "review/COMPLIANCE.tsv:4",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "UNRESOLVED",
+      "coverage": "2/2",
+      "id": "R-A-03",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a BLOCKED, reviewer-b PASS",
+        "reviewer-a BLOCKED: own axiom report needs the full environment"
+      ],
+      "mandatory": true,
+      "title": "Axiom report of the headline declarations lists only standard axioms"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A04_scan.txt",
+              "ref": "evidence/A04_scan.txt",
+              "sha256": "ca776d27e6330b5dd240d374bcac32d8d2a39660e9f89e8d3f9e5879dd4536d7"
+            },
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A04_scan.py",
+              "ref": "evidence/A04_scan.py",
+              "sha256": "c6477ed8fee3dae6063e62632dfc6792ae2b7c9a34decb103100348d58a6122b"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "no unexplained escape hatches",
+          "source": "review/COMPLIANCE.tsv:5",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_scan.txt",
+              "ref": "evidence/B_scan.txt",
+              "sha256": "defff7327c61643a619ea542398ecda124fa1651b18d82cc105b5d7c3b0f5d48"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "one unexplained native_decide found",
+          "source": "review/COMPLIANCE.tsv:5",
+          "status": "FAIL"
+        }
+      },
+      "consolidated": "CONTRADICTORY",
+      "coverage": "2/2",
+      "id": "R-A-04",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a PASS, reviewer-b FAIL"
+      ],
+      "mandatory": true,
+      "title": "Source scan of the import closure finds no unexplained escape hatches"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "READ+VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A05_hypotheses.txt",
+              "ref": "A05_hypotheses.txt",
+              "sha256": "e313f69fa5701fc2b2e80252b53f6370d93e8728276dc6dd50c432d66e17fec5"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "bare file name; resolves by basename",
+          "source": "review/COMPLIANCE.tsv:6",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "READ",
+          "evidence": [
+            {
+              "kind": "unresolved",
+              "ref": "evidence/B_hyp_missing.txt"
+            }
+          ],
+          "evidence_problems": [
+            "evidence 'evidence/B_hyp_missing.txt' does not resolve to a submitted file"
+          ],
+          "notes": "cited file absent from the archive",
+          "source": "review/COMPLIANCE.tsv:6",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "UNRESOLVED",
+      "coverage": "2/2",
+      "id": "R-A-05",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a PASS, reviewer-b PASS",
+        "reviewer-b: evidence 'evidence/B_hyp_missing.txt' does not resolve to a submitted file"
+      ],
+      "mandatory": true,
+      "title": "Conditional hypotheses are faithful and satisfiable"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "",
+          "evidence": [],
+          "evidence_problems": [],
+          "notes": "external audit deferred",
+          "source": "review/COMPLIANCE.tsv:7",
+          "status": "NOT_RUN"
+        },
+        "reviewer-b": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "mismatch",
+              "kind": "file",
+              "path": "review/evidence/B_external.txt",
+              "ref": "evidence/B_external.txt",
+              "sha256": "99ee78b02366cb35b6ad81bf061dfadaf7545d877ed27b5999effcca4697da2b"
+            }
+          ],
+          "evidence_problems": [
+            "evidence review/evidence/B_external.txt fails its embedded sha256"
+          ],
+          "notes": "file altered after SHA256SUMS freeze",
+          "source": "review/COMPLIANCE.tsv:7",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "UNRESOLVED",
+      "coverage": "2/2",
+      "id": "R-A-06",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "claims: reviewer-a NOT_RUN, reviewer-b PASS",
+        "reviewer-b: evidence review/evidence/B_external.txt fails its embedded sha256",
+        "reviewer-a NOT_RUN: external audit deferred"
+      ],
+      "mandatory": true,
+      "title": "External dependency audited"
+    },
+    {
+      "claims": {},
+      "consolidated": "MISSING",
+      "coverage": "0/2",
+      "id": "R-A-07",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "reviewer-a: no claim",
+        "reviewer-b: no claim"
+      ],
+      "mandatory": true,
+      "title": "Full build replayed from the pinned toolchain"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "VERIFIED(hashes)",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A08_hashes.txt",
+              "ref": "evidence/A08_hashes.txt",
+              "sha256": "02e4b06c6858c722213bb208e024cf935bfdaa12c0acf4e485210dedc797b88b"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "own hashes match the published list",
+          "source": "review/COMPLIANCE.tsv:9",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "CLAIMED_PASS",
+      "coverage": "1/2",
+      "id": "R-A-08",
+      "independent": {
+        "runs": [],
+        "status": "NOT_CHECKED"
+      },
+      "issues": [
+        "reviewer-b: no claim"
+      ],
+      "mandatory": true,
+      "title": "Evidence archive hashes match the published digests"
+    },
+    {
+      "claims": {
+        "reviewer-a": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/A09_check.txt",
+              "ref": "evidence/A09_check.txt",
+              "sha256": "6aa1f5bec42ed2fc70cf9cf729a0f2c537b16ac147b764c6874c16a6257259be"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "own sieve, no failures",
+          "source": "review/COMPLIANCE.tsv:10",
+          "status": "PASS"
+        },
+        "reviewer-b": {
+          "basis": "VERIFIED",
+          "evidence": [
+            {
+              "integrity": "verified",
+              "kind": "file",
+              "path": "review/evidence/B_sieve.txt",
+              "ref": "evidence/B_sieve.txt",
+              "sha256": "dbcc6f99c01c980e1c00b6b39aaa68514f62699c1c483cbd3b75dfc17a1753ba"
+            }
+          ],
+          "evidence_problems": [],
+          "notes": "agrees to the stated bound",
+          "source": "review/COMPLIANCE.tsv:8",
+          "status": "PASS"
+        }
+      },
+      "consolidated": "VERIFIED_PASS",
+      "coverage": "2/2",
+      "id": "R-A-09",
+      "independent": {
+        "runs": [
+          {
+            "detail": "exit 0; stdout matched /^RESULT PASS$/",
+            "engine": "command",
+            "index": 0,
+            "label": "independent sieve, all n = 2 mod 4 up to 10^6",
+            "log": "independent/logs/R-A-09.0.command.log",
+            "log_sha256": "0c55eab565cd82cb43a2f0c7174463435556a2a075d4efc9158f4512a6a07326",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "issues": [],
+      "mandatory": false,
+      "title": "Independent finite computation agrees with the statement up to a stated bound"
+    }
+  ],
+  "reviewers": [
+    "reviewer-a",
+    "reviewer-b"
+  ],
+  "schema": "rlt-rv/reconciliation/v1",
+  "title": "Euler 1747 reciprocal verification pilot (synthetic fixture)",
+  "unregistered_claims": [
+    {
+      "requirement": "R-Z-99",
+      "reviewer": "reviewer-b"
+    }
+  ],
+  "validation": [
+    {
+      "code": "CHECKSUM_MISMATCH",
+      "message": "review/evidence/B_external.txt: sha256 differs from review/SHA256SUMS.review",
+      "scope": "submission:reviewer-b",
+      "severity": "error"
+    },
+    {
+      "code": "EVIDENCE_REQUIRED",
+      "message": "P-03: PASS claim cites no evidence",
+      "requirement": "P-03",
+      "scope": "submission:reviewer-b",
+      "severity": "error"
+    },
+    {
+      "code": "EVIDENCE_UNRESOLVED",
+      "message": "R-A-05: evidence 'evidence/B_hyp_missing.txt' does not resolve to a submitted file",
+      "requirement": "R-A-05",
+      "scope": "submission:reviewer-b",
+      "severity": "error"
+    },
+    {
+      "code": "EVIDENCE_HASH_MISMATCH",
+      "message": "R-A-06: evidence review/evidence/B_external.txt fails its embedded sha256",
+      "requirement": "R-A-06",
+      "scope": "submission:reviewer-b",
+      "severity": "error"
+    },
+    {
+      "code": "UNKNOWN_REQUIREMENT",
+      "message": "claim for unregistered requirement R-Z-99 (review/COMPLIANCE.tsv:12)",
+      "requirement": "R-Z-99",
+      "scope": "submission:reviewer-b",
+      "severity": "error"
+    },
+    {
+      "code": "MISSING_CLAIM",
+      "message": "no claim for mandatory requirement R-A-07",
+      "requirement": "R-A-07",
+      "scope": "submission:reviewer-a",
+      "severity": "warning"
+    },
+    {
+      "code": "MISSING_CLAIM",
+      "message": "no claim for mandatory requirement R-A-07",
+      "requirement": "R-A-07",
+      "scope": "submission:reviewer-b",
+      "severity": "warning"
+    },
+    {
+      "code": "MISSING_CLAIM",
+      "message": "no claim for mandatory requirement R-A-08",
+      "requirement": "R-A-08",
+      "scope": "submission:reviewer-b",
+      "severity": "warning"
+    },
+    {
+      "code": "ARCHIVE_PINNED",
+      "message": "archive sha256 matched the pinned digest 5f084c0fe89f5aca…",
+      "scope": "submission:reviewer-a",
+      "severity": "info"
+    },
+    {
+      "code": "ARCHIVE_UNPINNED",
+      "message": "archive imported without an expected digest; recorded 0005a848337c77b0…",
+      "scope": "submission:reviewer-b",
+      "severity": "info"
+    }
+  ]
+}
