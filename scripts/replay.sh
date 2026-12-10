@@ -16,6 +16,8 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PY=${PYTHON:-python3}
 WORK=$(mktemp -d)
+# Marks nested runs: tests that invoke this script skip themselves inside a replay.
+export RLT_RV_IN_REPLAY=1
 trap 'rm -rf "$WORK"' EXIT
 cd "$ROOT"
 

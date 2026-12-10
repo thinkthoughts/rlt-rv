@@ -11,24 +11,18 @@ ASSESS_SCHEMA = "rlt-rv/assessment/v1"
 ATTENTION = ("CONTRADICTORY", "VERIFIED_FAIL", "CLAIMED_FAIL", "BLOCKED", "UNRESOLVED", "MISSING")
 
 
-def overall(doc: dict) -> tuple[str, str]:
-    mand = [r for r in doc["requirements"] if r["mandatory"]]
-    if any(r["consolidated"] == "VERIFIED_FAIL" for r in mand):
-        return "FAIL", "a mandatory requirement is independently established as FAIL"
-    if mand and all(r["consolidated"] == "VERIFIED_PASS" for r in mand) and not doc["unregistered_claims"]:
-        return "VERIFIED", "every mandatory requirement is independently established as PASS"
-    done = sum(r["consolidated"] == "VERIFIED_PASS" for r in mand)
-    return "INCOMPLETE", f"{done} of {len(mand)} mandatory requirements independently established as PASS"
-
-
 def build_assessment(doc: dict) -> dict:
-    verdict, why = overall(doc)
+    ov = doc["overall"]
     errors = [f for f in doc["validation"] if f["severity"] == "error"]
     return {
         "schema": ASSESS_SCHEMA,
         "generator": f"rlt-rv {__version__}",
         "title": doc["title"],
-        "overall": {"status": verdict, "reason": why},
+        "overall": ov,
+        "independent_mode": doc["independent_mode"],
+        "mandatory_without_required_check": [
+            r["id"] for r in doc["requirements"] if r["mandatory"] and not r["explanation"]["has_required_check"]
+        ],
         "inputs": doc["inputs"],
         "reviewers": doc["reviewers"],
         "independent_execution_permitted": doc["allow_exec"],
@@ -61,7 +55,17 @@ def render_markdown(a: dict) -> str:
         "independent check establishes them."
     )
     L.append("")
-    L.append(f"Independent execution permitted: {'yes' if a['independent_execution_permitted'] else 'no (sha256 checks only)'}.")
+    L.append(
+        f"Independent execution permitted: {'yes' if a['independent_execution_permitted'] else 'no (non-executing engines only)'}; "
+        f"independent mode: {a['independent_mode']}."
+    )
+    L.append("")
+    L.append("## Overall gates")
+    L.append("")
+    L.append("| Gate | Holds | Requires | Open items |")
+    L.append("|---|---|---|---|")
+    for g in a["overall"]["gates"]:
+        L.append(f"| {g['id']} | {'yes' if g['holds'] else 'no'} | {g['requires']} | {_esc(', '.join(g['failing'])) or '—'} |")
     L.append("")
     L.append("## Inputs")
     L.append("")
@@ -87,16 +91,21 @@ def render_markdown(a: dict) -> str:
     L.append("## Reconciliation matrix")
     L.append("")
     rvs = a["reviewers"]
-    L.append("| Requirement | Mandatory | " + " | ".join(f"{r} (claim)" for r in rvs) + " | Independent | Consolidated |")
-    L.append("|" + "---|" * (len(rvs) + 4))
+    L.append("| Requirement | Mandatory | " + " | ".join(f"{r} (claim)" for r in rvs) + " | Integrity | Semantic | Independent | Consolidated | Rule |")
+    L.append("|" + "---|" * (len(rvs) + 7))
     for r in a["requirements"]:
         cells = []
         for rv in rvs:
             c = r["claims"].get(rv)
             cells.append("—" if c is None else c["status"] + ("!" if c["evidence_problems"] else ""))
-        L.append(f"| {r['id']} | {'yes' if r['mandatory'] else 'no'} | " + " | ".join(cells) + f" | {r['independent']['status']} | **{r['consolidated']}** |")
+        ind, ex = r["independent"], r["explanation"]
+        L.append(
+            f"| {r['id']} | {'yes' if r['mandatory'] else 'no'} | " + " | ".join(cells)
+            + f" | {ind['integrity']} | {ind['semantic']} | {ind['status']} | **{r['consolidated']}** | {ex['independent']['rule']}/{ex['rule']} |"
+        )
     L.append("")
-    L.append("`!` marks a claim whose cited evidence has a problem; `—` marks no claim.")
+    L.append("`!` marks a claim whose cited evidence has a problem; `—` marks no claim. "
+             "Rule: effective-independent rule / decision rule (docs/DECISION_TABLE.md).")
     L.append("")
     L.append("## Items needing attention")
     L.append("")
@@ -113,6 +122,12 @@ def render_markdown(a: dict) -> str:
             L.append(f"- **{rid}** {_esc(row['title'])}")
             for i in row["issues"]:
                 L.append(f"  - {_esc(i)}")
+        L.append("")
+    if a["mandatory_without_required_check"]:
+        any_att = True
+        L.append(f"### Mandatory requirements without a registered check of the required kind ({len(a['mandatory_without_required_check'])})")
+        L.append("")
+        L.append(", ".join(a["mandatory_without_required_check"]))
         L.append("")
     if a["unregistered_claims"]:
         any_att = True
@@ -138,12 +153,19 @@ def render_markdown(a: dict) -> str:
             for i in r["issues"]:
                 L.append(f"- {_esc(i)}")
             L.append("")
-        ind = r["independent"]
-        L.append(f"Independent: **{ind['status']}**")
+        ind, ex = r["independent"], r["explanation"]
+        L.append(
+            f"Decision: rule {ex['rule']} ({ex['rule_text']}). Independent: **{ind['status']}** by rule "
+            f"{ex['independent']['rule']} ({ex['independent']['rule_text']}); required {ind['required']}, "
+            f"integrity {ind['integrity']}, semantic {ind['semantic']}."
+        )
         for run in ind["runs"]:
             lab = f" ({run['label']})" if run.get("label") else ""
             log = f" — log `{run['log']}`" if run.get("log") else ""
-            L.append(f"- `{run['engine']}`{lab}: {run['status']} — {_esc(run['detail'])}{log}")
+            L.append(
+                f"- `{run['engine']}` [{run['kind']}, {run['provenance']}]{lab}: {run['status']} — {_esc(run['detail'])}{log}; "
+                f"binding `{run['binding']['digest'][:16]}…`"
+            )
         L.append("")
         if r["claims"]:
             L.append("| Reviewer | Claim | Declared basis | Evidence | Notes |")

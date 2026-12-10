@@ -92,26 +92,59 @@ Expected matrix: `R-1` is `CONTRADICTORY` (alice PASS, bob FAIL) and `R-2` is
 | `rlt-rv import requirements FILE_OR_ARCHIVE [--adapter A] [--replace]` | register requirements from JSON, TSV/CSV, or a compliance *template* inside an archive |
 | `rlt-rv import checks FILE [--replace]` | register independent checks and their assets |
 | `rlt-rv validate [--json] [-v]` | structure, evidence and integrity findings; exit 1 on errors |
-| `rlt-rv reconcile [--allow-exec] [--no-checks] [--strict]` | run independent checks; write `reports/reconciliation.json`, `matrix.tsv`, `matrix.md` |
+| `rlt-rv reconcile [--allow-exec] [--cached \| --no-checks] [--strict]` | run independent checks; write `reports/reconciliation.json`, `matrix.tsv`, `matrix.md` |
 | `rlt-rv report [--print]` | write `reports/assessment.md` and `assessment.json` |
 
 `-w/--workspace DIR` selects the workspace (default: current directory). Exit
 codes: 0 success, 1 validation errors (`validate`, or `reconcile --strict`), 2 usage or input errors.
 
-## Consolidated statuses
+## Verification semantics
+
+All decisions come from pure first-match tables in `src/rlt_rv/semantics.py`,
+rendered in `docs/DECISION_TABLE.md` (kept in sync by the tests):
+
+1. **Kinds.** Each check establishes `integrity` (an artifact equals a pinned
+   digest: `sha256`, or `command` with `"kind": "integrity"`) or `semantic`
+   (a mathematical or behavioural property: `command`, `lean`, `rlt`). Each
+   requirement declares `"verification": "semantic"` (default) or `"integrity"`.
+   Integrity checks alone leave a semantic requirement `NOT_CHECKED`, and a
+   failed or blocked integrity precondition turns a semantic PASS into `BLOCKED`.
+2. **Effective independent result** (rules S1–S5, I1–I4) from the integrity and
+   semantic outcomes.
+3. **Consolidated verdict** (rules D1–D12) from the effective result and the
+   claim profile.
 
 | Status | Meaning |
 |---|---|
-| `VERIFIED_PASS` / `VERIFIED_FAIL` | independent engine result; every claim agrees or is silent |
+| `VERIFIED_PASS` / `VERIFIED_FAIL` | effective independent result; every claim agrees or is silent |
 | `CONTRADICTORY` | reviewers disagree PASS vs FAIL, or a claim opposes the independent result |
 | `CLAIMED_PASS` / `CLAIMED_FAIL` | every answering reviewer agrees, evidence resolves and hashes hold; awaiting independent verification |
 | `BLOCKED` | reviewers report BLOCKED (optionally NOT_RUN) |
-| `UNRESOLVED` | mixed outcomes (e.g. PASS + BLOCKED, NOT_RUN) or evidence problems behind a PASS/FAIL |
+| `UNRESOLVED` | mixed outcomes, invalid or duplicate claims, or evidence problems behind a PASS/FAIL |
 | `MISSING` | no reviewer submitted a claim |
 | `NOT_APPLICABLE` | every claim marks the requirement not applicable |
 
-The overall assessment reads `VERIFIED` only when every mandatory requirement is
-`VERIFIED_PASS`; `FAIL` when a mandatory requirement is `VERIFIED_FAIL`; otherwise `INCOMPLETE`.
+Every row of `reconciliation.json` carries an `explanation`: the decision rule,
+the effective-independent rule, their inputs (required kind, integrity and
+semantic outcomes, run statuses, claim profile, per-reviewer claims), whether a
+check of the required kind is registered, and whether a result is stale.
+
+**Overall** is `VERIFIED` only when gates G1–G7 all hold: mandatory requirements
+exist, none is `VERIFIED_FAIL`, each has a registered check of the required
+kind, each is `VERIFIED_PASS`, no claims target unregistered requirements,
+validation reports no errors, and no mandatory result is stale. It is `FAIL`
+when a mandatory requirement is `VERIFIED_FAIL`, and `INCOMPLETE` otherwise.
+
+### Result binding and caching
+
+Each independent run records a binding: requirement id and content digest,
+check-spec digest, engine name and version, check kind, asset digests, digests
+of the files it reads (implied by the engine or declared with `"inputs"`), and
+the rlt-rv version. `reconcile` executes every check by default. `--cached`
+reuses a PASS/FAIL whose binding is unchanged and executes the rest;
+`--no-checks` executes nothing, reuses unchanged results and marks the rest
+`STALE` (counted as BLOCKED). Each run reports its provenance: `executed`,
+`reused` or `stale`.
 
 ## Evidence resolution and integrity
 

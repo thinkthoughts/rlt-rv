@@ -112,12 +112,14 @@ def cmd_validate(args) -> int:
 
 def cmd_reconcile(args) -> int:
     ws = _ws(args)
-    doc = reconcile(ws, allow_exec=args.allow_exec, run_checks=not args.no_checks)
+    mode = "none" if args.no_checks else "cached" if args.cached else "run"
+    doc = reconcile(ws, allow_exec=args.allow_exec, mode=mode)
     width = max([len(r["id"]) for r in doc["requirements"]] + [11])
     for r in doc["requirements"]:
         print(f"{r['id']:{width}}  {r['independent']['status']:11}  {r['consolidated']}")
     counts = ", ".join(f"{k} {v}" for k, v in doc["counts"].items() if v)
     print(f"reconciled {len(doc['requirements'])} requirement(s) across {len(doc['reviewers'])} reviewer(s): {counts}")
+    print(f"overall: {doc['overall']['status']} — {doc['overall']['reason']}")
     print(f"wrote {ws.rel(ws.reports_dir / 'reconciliation.json')}, matrix.tsv, matrix.md")
     errs = sum(f["severity"] == "error" for f in doc["validation"])
     return 1 if args.strict and errs else 0
@@ -165,7 +167,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("reconcile", parents=[common], help="run independent checks and reconcile claims per requirement")
     s.add_argument("--allow-exec", action="store_true", help=f"permit engines that run programs ({', '.join(available())})")
-    s.add_argument("--no-checks", action="store_true", help="reuse independent/results.json instead of running checks")
+    g = s.add_mutually_exclusive_group()
+    g.add_argument("--no-checks", action="store_true", help="execute nothing; reuse results whose binding is unchanged, mark the rest STALE")
+    g.add_argument("--cached", action="store_true", help="reuse cached PASS/FAIL results whose binding is unchanged; execute the rest")
     s.add_argument("--strict", action="store_true", help="exit 1 when validation reports errors")
     s.set_defaults(func=cmd_reconcile)
 

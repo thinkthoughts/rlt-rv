@@ -9,6 +9,17 @@ An engine is any object with:
     def check_spec(self, spec: dict) -> list[str]     # static validation, returns error messages
     def run(self, spec: dict, ctx: Context) -> Result
 
+and optionally:
+
+    version: str                              # part of every result binding (default "1")
+    kinds: tuple[str, ...]                    # kinds it may establish; first is the default
+    def inputs(self, spec: dict) -> list[str] # workspace-relative files the check reads
+
+Kinds: ``integrity`` (an artifact equals a pinned digest) or ``semantic``
+(a mathematical / behavioural property). A check may narrow its kind with
+``"kind"`` within the engine's ``kinds``; extra input files are declared with
+``"inputs": [...]`` and become part of the result binding.
+
 Register third-party engines through the ``rlt_rv.engines`` entry-point group
 (value: a zero-argument callable or class returning the engine), or at runtime
 with :func:`register`.
@@ -78,6 +89,37 @@ def _load() -> None:
             register(eng)
     except Exception:  # pragma: no cover - plugin failures must not break built-ins
         pass
+
+
+def engine_kinds(engine) -> tuple[str, ...]:
+    return tuple(getattr(engine, "kinds", ("semantic",)))
+
+
+def check_kind(engine, spec: dict) -> str:
+    return spec.get("kind", engine_kinds(engine)[0])
+
+
+def check_inputs(engine, spec: dict) -> list[str]:
+    implied = list(engine.inputs(spec)) if hasattr(engine, "inputs") else []
+    return sorted(set(implied + list(spec.get("inputs", []))))
+
+
+def spec_errors(spec) -> list[str]:
+    """Engine-independent validation plus the engine's own check_spec."""
+    if not isinstance(spec, dict) or not isinstance(spec.get("engine"), str):
+        return ["check needs an 'engine'"]
+    try:
+        eng = get_engine(spec["engine"])
+    except RvError as exc:
+        return [str(exc)]
+    errs = []
+    kinds = engine_kinds(eng)
+    if "kind" in spec and spec["kind"] not in kinds:
+        errs.append(f"{eng.name}: kind {spec['kind']!r} not in {list(kinds)}")
+    ins = spec.get("inputs", [])
+    if not isinstance(ins, list) or not all(isinstance(x, str) for x in ins):
+        errs.append("'inputs' must be a list of workspace-relative paths")
+    return errs + list(eng.check_spec(spec))
 
 
 def get_engine(name: str) -> Engine:

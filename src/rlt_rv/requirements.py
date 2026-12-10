@@ -35,8 +35,12 @@ def normalise_requirement(d: Any, where: str) -> dict:
     fields = d.get("fields", {})
     if not isinstance(fields, dict):
         raise RvError(f"{where}: 'fields' must be an object")
+    verification = str(d.get("verification", "semantic")).strip().lower()
+    if verification not in ("semantic", "integrity"):
+        raise RvError(f"{where}: verification must be 'semantic' or 'integrity'")
     return {
         "id": rid,
+        "verification": verification,
         "title": str(d.get("title", "")).strip(),
         "mandatory": bool(mand),
         "acceptance": str(d.get("acceptance", "")).strip(),
@@ -90,7 +94,7 @@ def merge_requirements(existing: list[dict], new: list[dict], replace: bool) -> 
 
 def load_checks_source(path: Path, assets_dest: Path, display: str) -> dict:
     """Validate a checks file and copy its declared assets into the workspace."""
-    from .engines import get_engine
+    from .engines import spec_errors
 
     data = load_json(path)
     if not isinstance(data, dict) or data.get("schema") not in (None, CHECKS_SCHEMA):
@@ -104,10 +108,7 @@ def load_checks_source(path: Path, assets_dest: Path, display: str) -> dict:
         if not isinstance(items, list) or not items:
             raise RvError(f"{display}: checks for {rid} must be a non-empty list")
         for i, spec in enumerate(items):
-            if not isinstance(spec, dict) or "engine" not in spec:
-                raise RvError(f"{display}: checks[{rid}][{i}] needs an 'engine'")
-            engine = get_engine(spec["engine"])
-            errs = engine.check_spec(spec)
+            errs = spec_errors(spec)
             if errs:
                 raise RvError(f"{display}: checks[{rid}][{i}]: " + "; ".join(errs))
         norm[rid] = items

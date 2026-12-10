@@ -11,7 +11,8 @@
       "id": "P-01",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:11",
-      "title": "No prior verdict relied upon"
+      "title": "No prior verdict relied upon",
+      "verification": "semantic"
     },
     {
       "acceptance": "sha256sum -c of the package list",
@@ -24,7 +25,8 @@
       "id": "P-02",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:12",
-      "title": "Reviewer input package integrity verified"
+      "title": "Reviewer input package integrity verified",
+      "verification": "semantic"
     },
     {
       "acceptance": "Compliance table inspection",
@@ -37,7 +39,8 @@
       "id": "P-03",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:13",
-      "title": "Every PASS or FAIL cites an evidence file"
+      "title": "Every PASS or FAIL cites an evidence file",
+      "verification": "semantic"
     },
     {
       "acceptance": "Own #check output of the headline declaration",
@@ -50,7 +53,8 @@
       "id": "R-A-01",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:2",
-      "title": "Headline formal statement has the declared type"
+      "title": "Headline formal statement has the declared type",
+      "verification": "semantic"
     },
     {
       "acceptance": "Side-by-side reading of definitions against the cited source",
@@ -63,7 +67,8 @@
       "id": "R-A-02",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:3",
-      "title": "Formal definitions match the source paper's definitions"
+      "title": "Formal definitions match the source paper's definitions",
+      "verification": "semantic"
     },
     {
       "acceptance": "Own #print axioms output",
@@ -76,7 +81,8 @@
       "id": "R-A-03",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:4",
-      "title": "Axiom report of the headline declarations lists only standard axioms"
+      "title": "Axiom report of the headline declarations lists only standard axioms",
+      "verification": "semantic"
     },
     {
       "acceptance": "Own scan script and its output",
@@ -89,7 +95,8 @@
       "id": "R-A-04",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:5",
-      "title": "Source scan of the import closure finds no unexplained escape hatches"
+      "title": "Source scan of the import closure finds no unexplained escape hatches",
+      "verification": "semantic"
     },
     {
       "acceptance": "Statement reading plus a satisfying instance",
@@ -102,7 +109,8 @@
       "id": "R-A-05",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:6",
-      "title": "Conditional hypotheses are faithful and satisfiable"
+      "title": "Conditional hypotheses are faithful and satisfiable",
+      "verification": "semantic"
     },
     {
       "acceptance": "Audit section with provenance and scan",
@@ -115,7 +123,8 @@
       "id": "R-A-06",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:7",
-      "title": "External dependency audited"
+      "title": "External dependency audited",
+      "verification": "semantic"
     },
     {
       "acceptance": "Build log of a cold replay",
@@ -128,7 +137,8 @@
       "id": "R-A-07",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:8",
-      "title": "Full build replayed from the pinned toolchain"
+      "title": "Full build replayed from the pinned toolchain",
+      "verification": "semantic"
     },
     {
       "acceptance": "Own sha256 output compared with published list",
@@ -141,7 +151,8 @@
       "id": "R-A-08",
       "mandatory": true,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:9",
-      "title": "Evidence archive hashes match the published digests"
+      "title": "Evidence archive hashes match the published digests",
+      "verification": "semantic"
     },
     {
       "acceptance": "Own computation script and its output",
@@ -154,7 +165,8 @@
       "id": "R-A-09",
       "mandatory": false,
       "source": "B-REVIEWER-INPUT.zip:B-REVIEWER-INPUT/COMPLIANCE.tsv:10",
-      "title": "Independent finite computation agrees with the statement up to a stated bound"
+      "title": "Independent finite computation agrees with the statement up to a stated bound",
+      "verification": "semantic"
     }
   ],
   "schema": "rlt-rv/requirements/v1"

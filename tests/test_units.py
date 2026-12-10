@@ -6,7 +6,6 @@ from rlt_rv.adapters import BUILTIN, parse_compliance, requirements_from_table
 from rlt_rv.evidence import FileIndex, resolve_ref
 from rlt_rv.integrity import check_list, coverage, parse_checksum_text
 from rlt_rv.models import normalise_claim_status
-from rlt_rv.reconcile import consolidate
 
 EULER = BUILTIN["euler1747"]
 
@@ -102,49 +101,6 @@ class Adapters(unittest.TestCase):
         self.assertEqual(normalise_claim_status("not run"), "NOT_RUN")
         self.assertEqual(normalise_claim_status("n/a"), "NOT_APPLICABLE")
         self.assertEqual(normalise_claim_status(" passed "), "PASS")
-
-
-def claim(status, problems=()):
-    return {"status": status, "notes": "", "evidence_problems": list(problems)}
-
-
-class Consolidation(unittest.TestCase):
-    R = ["a", "b"]
-
-    def c(self, ind, **claims):
-        return consolidate(ind, {k: claim(*v) if isinstance(v, tuple) else claim(v) for k, v in claims.items()}, self.R)[0]
-
-    def test_table(self):
-        cases = [
-            ("PASS", dict(a="PASS", b="PASS"), "VERIFIED_PASS"),
-            ("PASS", dict(), "VERIFIED_PASS"),
-            ("FAIL", dict(a="FAIL"), "VERIFIED_FAIL"),
-            ("PASS", dict(a="PASS", b="FAIL"), "CONTRADICTORY"),
-            ("FAIL", dict(a="PASS"), "CONTRADICTORY"),
-            ("NOT_CHECKED", dict(a="PASS", b="FAIL"), "CONTRADICTORY"),
-            ("NOT_CHECKED", dict(a="PASS", b="PASS"), "CLAIMED_PASS"),
-            ("NOT_CHECKED", dict(a="PASS"), "CLAIMED_PASS"),
-            ("BLOCKED", dict(a="PASS", b="PASS"), "CLAIMED_PASS"),
-            ("NOT_CHECKED", dict(a="FAIL", b="FAIL"), "CLAIMED_FAIL"),
-            ("NOT_CHECKED", dict(a="BLOCKED", b="BLOCKED"), "BLOCKED"),
-            ("NOT_CHECKED", dict(a="BLOCKED", b="NOT_RUN"), "BLOCKED"),
-            ("NOT_CHECKED", dict(a="BLOCKED", b="PASS"), "UNRESOLVED"),
-            ("NOT_CHECKED", dict(a="NOT_RUN"), "UNRESOLVED"),
-            ("NOT_CHECKED", dict(a="PASS", b=("PASS", ["unresolved ref"])), "UNRESOLVED"),
-            ("NOT_CHECKED", dict(a="INVALID"), "UNRESOLVED"),
-            ("NOT_CHECKED", dict(a="NOT_APPLICABLE", b="NOT_APPLICABLE"), "NOT_APPLICABLE"),
-            ("NOT_CHECKED", dict(), "MISSING"),
-            ("BLOCKED", dict(), "MISSING"),
-        ]
-        for ind, claims, want in cases:
-            with self.subTest(ind=ind, claims=claims):
-                self.assertEqual(self.c(ind, **claims), want)
-
-    def test_no_silent_promotion(self):
-        # Unanimous PASS claims with a reviewer-declared VERIFIED basis stay claims.
-        for ind in ("NOT_CHECKED", "BLOCKED"):
-            st = self.c(ind, a="PASS", b="PASS")
-            self.assertFalse(st.startswith("VERIFIED"), st)
 
 
 if __name__ == "__main__":

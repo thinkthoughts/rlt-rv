@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-from .engines import get_engine
+from .engines import spec_errors
 from .integrity import manifest
 from .util import RvError, canonical_json, sha256_file, walk_files
 from .workspace import Workspace
@@ -32,11 +32,7 @@ def validate_workspace(ws: Workspace) -> list[dict]:
         if rid not in req_ids:
             out.append(_f("error", "CHECK_UNKNOWN_REQUIREMENT", "checks", f"checks registered for unknown requirement {rid}", rid))
         for i, spec in enumerate(items):
-            try:
-                errs = get_engine(spec.get("engine", "")).check_spec(spec)
-            except RvError as exc:
-                errs = [str(exc)]
-            for e in errs:
+            for e in spec_errors(spec):
                 out.append(_f("error", "CHECK_INVALID", "checks", f"{rid}[{i}]: {e}", rid))
     for rel, digest in sorted(checks.get("assets", {}).items()):
         p = ws.assets_dir / rel

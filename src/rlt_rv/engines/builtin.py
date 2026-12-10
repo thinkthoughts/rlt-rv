@@ -45,6 +45,11 @@ class Sha256Engine:
 
     name = "sha256"
     requires_exec = False
+    version = "1"
+    kinds = ("integrity",)
+
+    def inputs(self, spec: dict) -> list[str]:
+        return [spec["file"]] if isinstance(spec.get("file"), str) else []
 
     def check_spec(self, spec: dict) -> list[str]:
         errs = []
@@ -76,6 +81,8 @@ class CommandEngine:
 
     name = "command"
     requires_exec = True
+    version = "1"
+    kinds = ("semantic", "integrity")
 
     def check_spec(self, spec: dict) -> list[str]:
         argv = spec.get("argv")
@@ -121,6 +128,13 @@ class LeanEngine:
 
     name = "lean"
     requires_exec = True
+    version = "1"
+    kinds = ("semantic",)
+
+    def inputs(self, spec: dict) -> list[str]:
+        if isinstance(spec.get("project"), str) and isinstance(spec.get("file"), str):
+            return [spec["project"].rstrip("/") + "/" + spec["file"]]
+        return []
 
     def check_spec(self, spec: dict) -> list[str]:
         errs = []
@@ -165,6 +179,11 @@ class RltEngine:
 
     name = "rlt"
     requires_exec = True
+    version = "1"
+    kinds = ("semantic",)
+
+    def inputs(self, spec: dict) -> list[str]:
+        return [spec["file"]] if isinstance(spec.get("file"), str) else []
 
     def check_spec(self, spec: dict) -> list[str]:
         return [] if isinstance(spec.get("file"), str) else ["rlt: 'file' required"]

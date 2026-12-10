@@ -78,18 +78,23 @@ class GenericWorkflow(unittest.TestCase):
         self.assertEqual(a["established_independently"], [])
 
     def test_independent_check_establishes_pass(self):
+        """A digest match (integrity) leaves R-3 a claim; a semantic check establishes it."""
         self._import_both()
         import hashlib
 
         digest = hashlib.sha256((self.ws / "submissions/rev-a/files/sub/evidence/r3.txt").read_bytes()).hexdigest()
-        (self.tmp / "checks.json").write_text(json.dumps({
-            "schema": "rlt-rv/checks/v1",
-            "checks": {"R-3": [{"engine": "sha256", "file": "submissions/rev-a/files/sub/evidence/r3.txt", "expect": digest}]},
-        }))
-        self.assertEqual(run("-w", self.ws, "import", "checks", self.tmp / "checks.json")[0], 0)
-        run("-w", self.ws, "reconcile")
-        rec = json.loads((self.ws / "reports/reconciliation.json").read_text())
-        self.assertEqual({r["id"]: r["consolidated"] for r in rec["requirements"]}["R-3"], "VERIFIED_PASS")
+        sha = {"engine": "sha256", "file": "submissions/rev-a/files/sub/evidence/r3.txt", "expect": digest}
+        sem = {"engine": "command", "argv": ["{python}", "-c", "print('RESULT PASS')"], "expect_stdout": "RESULT PASS"}
+
+        def verdict(checks):
+            (self.tmp / "checks.json").write_text(json.dumps({"schema": "rlt-rv/checks/v1", "checks": {"R-3": checks}}))
+            self.assertEqual(run("-w", self.ws, "import", "checks", self.tmp / "checks.json", "--replace")[0], 0)
+            run("-w", self.ws, "reconcile", "--allow-exec")
+            rec = json.loads((self.ws / "reports/reconciliation.json").read_text())
+            return {r["id"]: r["consolidated"] for r in rec["requirements"]}["R-3"]
+
+        self.assertEqual(verdict([sha]), "CLAIMED_PASS")
+        self.assertEqual(verdict([sha, sem]), "VERIFIED_PASS")
 
     def test_pinned_sha256_mismatch_rejected(self):
         code, out = run("-w", self.ws, "import", "submission", self.za, "--reviewer", "x", "--sha256", "0" * 64)

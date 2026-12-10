@@ -52,3 +52,38 @@
   emitting identical headers; a differing Python build would surface as a digest
   difference in the replay, with the reconciliation itself unchanged.
 - Engine runs execute sequentially; `--no-checks` reuses earlier results.
+
+# RLT-RV-002 — verification semantics
+
+## Review findings in RLT-RV-001 (all corrected)
+
+1. `reconcile --no-checks` reused `results.json` without checking it against the
+   current requirement, check spec or artifacts; a stale PASS could yield `VERIFIED_PASS`.
+2. A `sha256` (integrity) check alone produced `VERIFIED_PASS`, so a digest
+   match counted as mathematical verification.
+3. Duplicate claims from one reviewer kept the first; PASS then FAIL read as a clean PASS.
+4. Overall `VERIFIED` ignored validation errors (including workspace tampering)
+   and had no explicit gate on registered mandatory checks.
+5. An engine exception aborted reconciliation; an unknown engine status passed through.
+
+## Decisions
+
+- Decisions are pure functions over finite enums (`semantics.py`): `aggregate`,
+  `effective_independent`, `decide`, `overall`. The tests enumerate every input
+  (2 × 4 × 4 effective cases; 4 × all consistent claim profiles) and check every
+  rule is reachable.
+- Kinds: `integrity` versus `semantic`; requirement field `verification`.
+- Binding fields listed in the README; the binding digest is canonical-JSON SHA-256.
+- STALE aggregates as BLOCKED, so a partially invalidated requirement never reads PASS.
+- Duplicate claims become `INVALID` for that reviewer.
+- Engine exceptions and unknown statuses become `BLOCKED` with the error text.
+
+## Known limitations
+
+- A reused result's *status* is trusted from `results.json` when its binding
+  matches; the binding guards against changed inputs, while a hand-edited status
+  needs a default (executing) `reconcile` to correct. Reports mark reused runs.
+- `command` checks see only files declared in `"inputs"` plus assets as bound
+  inputs; undeclared reads (environment, network, other files) are outside the binding.
+- The Euler fixture's requirements come from a TSV template, so all are
+  `semantic`; P-02's integrity checks therefore leave it `NOT_CHECKED`.

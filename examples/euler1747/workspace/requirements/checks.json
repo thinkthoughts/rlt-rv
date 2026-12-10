@@ -18,6 +18,7 @@
         "engine": "command",
         "expect_exit": 0,
         "expect_stdout": "^RESULT PASS$",
+        "kind": "integrity",
         "label": "sha256sum -c of the reviewer input package"
       },
       {

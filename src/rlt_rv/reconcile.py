@@ -1,19 +1,15 @@
 """Requirement-level reconciliation of reviewer claims and independent results.
 
-Rules (see models.CONSOLIDATED):
+I/O and bookkeeping live here; every decision is delegated to the pure
+functions in :mod:`rlt_rv.semantics` (``aggregate``, ``effective_independent``,
+``decide``, ``overall``). Each consolidated verdict carries a machine-readable
+``explanation`` naming the rules that produced it and their inputs.
 
-  independent PASS/FAIL, no opposite claim      -> VERIFIED_PASS / VERIFIED_FAIL
-  independent PASS/FAIL, some claim opposite    -> CONTRADICTORY
-  no claims                                     -> MISSING
-  claims include both PASS and FAIL             -> CONTRADICTORY
-  a PASS/FAIL claim with evidence problems      -> UNRESOLVED
-  every claim PASS                              -> CLAIMED_PASS   (never VERIFIED_PASS)
-  every claim FAIL                              -> CLAIMED_FAIL
-  every claim NOT_APPLICABLE                    -> NOT_APPLICABLE
-  claims only BLOCKED (and NOT_RUN)             -> BLOCKED
-  anything else (e.g. PASS + BLOCKED, NOT_RUN)  -> UNRESOLVED
-
-A reviewer-declared basis such as "VERIFIED" stays part of the claim.
+Independent-check modes
+-----------------------
+run     execute every registered check (default)
+cached  reuse a cached PASS/FAIL whose binding is unchanged; execute the rest
+none    execute nothing; reuse results whose binding is unchanged, mark the rest STALE
 """
 
 from __future__ import annotations
@@ -21,170 +17,233 @@ from __future__ import annotations
 import hashlib
 import re
 
-from .engines import Context, get_engine
+from . import binding as bnd
+from .engines import Context, check_kind, get_engine
 from .models import CONSOLIDATED
-from .util import atomic_write_text, canonical_json, dump_json, sha256_file
+from .semantics import (
+    DECISION_TABLE,
+    EFFECTIVE_TABLE,
+    ReqFacts,
+    aggregate,
+    decide,
+    effective_independent,
+    overall,
+    profile,
+)
+from .util import atomic_write_text, canonical_json, dump_json, load_json, sha256_file
 from .validate import evidence_problems, validate_workspace
 from .workspace import Workspace
 
-RECON_SCHEMA = "rlt-rv/reconciliation/v1"
-RESULTS_SCHEMA = "rlt-rv/independent/v1"
+RECON_SCHEMA = "rlt-rv/reconciliation/v2"
+RESULTS_SCHEMA = "rlt-rv/independent/v2"
+MODES = ("run", "cached", "none")
+_RULE_TEXT = {r.id: r.when for r in DECISION_TABLE + EFFECTIVE_TABLE}
 
 
-def run_independent(ws: Workspace, allow_exec: bool, only: set[str] | None = None) -> dict:
+def _load_previous(ws: Workspace) -> dict:
+    p = ws.independent_dir / "results.json"
+    if p.is_file():
+        doc = load_json(p)
+        if doc.get("schema") == RESULTS_SCHEMA:
+            return doc.get("results", {})
+    return {}
+
+
+def _execute(ws: Workspace, rid: str, i: int, spec: dict, ctx: Context) -> dict:
+    eng = get_engine(spec["engine"])
+    try:
+        res = eng.run(spec, ctx)
+        status, detail, log = res.status, res.detail, res.log
+        if status not in ("PASS", "FAIL", "BLOCKED"):
+            status, detail = "BLOCKED", f"engine returned unknown status {res.status!r}"
+    except Exception as exc:  # an engine fault never becomes a result
+        status, detail, log = "BLOCKED", f"engine error: {type(exc).__name__}: {exc}", ""
+    entry = {"status": status, "detail": detail}
+    if log:
+        safe = re.sub(r"[^A-Za-z0-9._-]", "_", rid)
+        lp = ws.independent_dir / "logs" / f"{safe}.{i}.{eng.name}.log"
+        atomic_write_text(lp, log)
+        entry["log"] = ws.rel(lp)
+        entry["log_sha256"] = sha256_file(lp)
+    return entry
+
+
+def run_independent(ws: Workspace, allow_exec: bool, mode: str = "run") -> dict:
+    if mode not in MODES:
+        raise ValueError(mode)
     checks = ws.checks()
-    ctx = Context(workspace=ws.root, assets=ws.assets_dir, allow_exec=allow_exec, asset_hashes=checks.get("assets", {}))
-    logs = ws.independent_dir / "logs"
+    assets = checks.get("assets", {})
+    ctx = Context(workspace=ws.root, assets=ws.assets_dir, allow_exec=allow_exec, asset_hashes=assets)
+    reqs = {r["id"]: r for r in ws.requirements()}
+    previous = _load_previous(ws)
     results: dict[str, dict] = {}
     for rid, items in sorted(checks.get("checks", {}).items()):
-        if only and rid not in only:
-            continue
+        req = reqs.get(rid)
+        if req is None:
+            continue  # reported by validation as CHECK_UNKNOWN_REQUIREMENT
+        old_runs = {r.get("index"): r for r in previous.get(rid, {}).get("runs", [])}
         runs = []
         for i, spec in enumerate(items):
             eng = get_engine(spec["engine"])
-            res = eng.run(spec, ctx)
-            entry = {"engine": eng.name, "index": i, "status": res.status, "detail": res.detail}
+            b = bnd.compute(ws, req, spec, assets)
+            old = old_runs.get(i)
+            changed = bnd.differences(old.get("binding") if old else None, b)
+            base = {"engine": eng.name, "index": i, "kind": check_kind(eng, spec), "binding": b}
             if spec.get("label"):
-                entry["label"] = spec["label"]
-            if res.log:
-                safe = re.sub(r"[^A-Za-z0-9._-]", "_", rid)
-                lp = logs / f"{safe}.{i}.{eng.name}.log"
-                atomic_write_text(lp, res.log)
-                entry["log"] = ws.rel(lp)
-                entry["log_sha256"] = sha256_file(lp)
-            runs.append(entry)
-        st = [r["status"] for r in runs]
-        if "FAIL" in st:
-            agg = "FAIL"
-        elif all(s == "PASS" for s in st):
-            agg = "PASS"
-        else:
-            agg = "BLOCKED"
-        results[rid] = {"status": agg, "runs": runs}
-    doc = {"schema": RESULTS_SCHEMA, "allow_exec": allow_exec, "results": results}
-    dump_json(doc, ws.independent_dir / "results.json")
+                base["label"] = spec["label"]
+            reusable = not changed and old is not None
+            if mode == "none" or (mode == "cached" and reusable and old["status"] in ("PASS", "FAIL")):
+                if reusable:
+                    entry = {k: old[k] for k in ("status", "detail", "log", "log_sha256") if k in old}
+                    entry["provenance"] = "reused"
+                else:
+                    entry = {"status": "STALE", "detail": "result invalidated: " + "; ".join(changed), "provenance": "stale"}
+            else:
+                entry = _execute(ws, rid, i, spec, ctx)
+                entry["provenance"] = "executed"
+            runs.append({**base, **entry})
+        results[rid] = {"runs": runs}
+    doc = {"schema": RESULTS_SCHEMA, "allow_exec": allow_exec, "mode": mode, "results": results}
+    if mode != "none":
+        dump_json({k: v for k, v in doc.items() if k != "mode"}, ws.independent_dir / "results.json")
     return doc
 
 
-def _claim_view(c: dict) -> dict:
-    problems = []
-    for e in c["evidence"]:
-        problems += [msg for code, sev, msg in evidence_problems(e) if sev == "error"]
-    if c["status"] in ("PASS", "FAIL") and not c["evidence"]:
-        problems.append("no evidence cited")
-    if not c["status_valid"]:
-        problems.append(f"invalid status {c['status_raw']!r}")
-    return {
-        "status": c["status"] if c["status_valid"] else "INVALID",
-        "basis": c["basis"],
-        "notes": c["notes"],
-        "source": c["source"],
-        "evidence": [
-            {k: e.get(k) for k in ("ref", "kind", "path", "locator", "sha256", "integrity") if e.get(k) not in (None, "")}
-            for e in c["evidence"]
-        ],
-        "evidence_problems": problems,
-    }
+# --------------------------------------------------------------------------- claims
 
 
-def consolidate(independent: str, claims: dict[str, dict], reviewers: list[str]) -> tuple[str, list[str]]:
-    status, issues = _consolidate(independent, claims, reviewers)
-    if status in ("CONTRADICTORY", "UNRESOLVED", "BLOCKED") and claims:
-        summary = ", ".join(f"{rv} {c['status']}" for rv, c in sorted(claims.items()))
-        issues.insert(0, f"claims: {summary}")
-        for rv, c in sorted(claims.items()):
-            if c["status"] in ("BLOCKED", "NOT_RUN") and c["notes"]:
-                issues.append(f"{rv} {c['status']}: {c['notes']}")
-    return status, issues
+def claim_views(sub: dict) -> dict[str, dict]:
+    """Per-requirement claim view for one submission. Duplicate claims become INVALID."""
+    grouped: dict[str, list[dict]] = {}
+    for c in sub["claims"]:
+        grouped.setdefault(c["requirement"], []).append(c)
+    out = {}
+    for rid, cs in grouped.items():
+        c = cs[0]
+        problems = []
+        for e in c["evidence"]:
+            problems += [msg for code, sev, msg in evidence_problems(e) if sev == "error"]
+        if c["status"] in ("PASS", "FAIL") and not c["evidence"]:
+            problems.append("no evidence cited")
+        status = c["status"] if c["status_valid"] else "INVALID"
+        if not c["status_valid"]:
+            problems.append(f"invalid status {c['status_raw']!r}")
+        if len(cs) > 1:
+            status = "INVALID"
+            problems.append(f"{len(cs)} claims for this requirement ({', '.join(x['status_raw'] for x in cs)}; {', '.join(x['source'] for x in cs)})")
+        out[rid] = {
+            "status": status,
+            "basis": c["basis"],
+            "notes": c["notes"],
+            "source": c["source"],
+            "evidence": [
+                {k: e.get(k) for k in ("ref", "kind", "path", "locator", "sha256", "integrity") if e.get(k) not in (None, "")}
+                for e in c["evidence"]
+            ],
+            "evidence_problems": problems,
+        }
+    return out
 
 
-def _consolidate(independent: str, claims: dict[str, dict], reviewers: list[str]) -> tuple[str, list[str]]:
+def _issues(verdict: str, claims: dict[str, dict], reviewers: list[str], ind: dict) -> list[str]:
     issues: list[str] = []
-    statuses = {rv: c["status"] for rv, c in claims.items()}
-    decisive = {s for s in statuses.values() if s in ("PASS", "FAIL")}
+    if verdict in ("CONTRADICTORY", "UNRESOLVED", "BLOCKED") and claims:
+        issues.append("claims: " + ", ".join(f"{rv} {c['status']}" for rv, c in sorted(claims.items())))
+    if verdict == "CONTRADICTORY" and ind["status"] in ("PASS", "FAIL"):
+        opp = "FAIL" if ind["status"] == "PASS" else "PASS"
+        against = sorted(rv for rv, c in claims.items() if c["status"] == opp)
+        issues.append(f"independent result {ind['status']} contradicts claim {opp} from {', '.join(against)}")
     for rv in reviewers:
         if rv not in claims:
             issues.append(f"{rv}: no claim")
     for rv, c in sorted(claims.items()):
         for p in c["evidence_problems"]:
             issues.append(f"{rv}: {p}")
-
-    if independent in ("PASS", "FAIL"):
-        opposite = "FAIL" if independent == "PASS" else "PASS"
-        against = sorted(rv for rv, s in statuses.items() if s == opposite)
-        if against:
-            issues.append(f"independent result {independent} contradicts claim {opposite} from {', '.join(against)}")
-            return "CONTRADICTORY", issues
-        return f"VERIFIED_{independent}", issues
-    if independent == "BLOCKED":
-        issues.append("independent check blocked")
-    if not claims:
-        return "MISSING", issues
-    if decisive == {"PASS", "FAIL"}:
-        return "CONTRADICTORY", issues
-    if any(c["evidence_problems"] for c in claims.values() if c["status"] in ("PASS", "FAIL", "INVALID")):
-        return "UNRESOLVED", issues
-    sts = set(statuses.values())
-    if sts == {"PASS"}:
-        return "CLAIMED_PASS", issues
-    if sts == {"FAIL"}:
-        return "CLAIMED_FAIL", issues
-    if sts == {"NOT_APPLICABLE"}:
-        return "NOT_APPLICABLE", issues
-    if "BLOCKED" in sts and sts <= {"BLOCKED", "NOT_RUN"}:
-        return "BLOCKED", issues
-    return "UNRESOLVED", issues
+        if c["status"] in ("BLOCKED", "NOT_RUN") and c["notes"]:
+            issues.append(f"{rv} {c['status']}: {c['notes']}")
+    for r in ind["runs"]:
+        if r["status"] != "PASS":
+            issues.append(f"independent {r['kind']} check {r['engine']}[{r['index']}] {r['status']}: {r['detail']}")
+    if ind["status"] == "NOT_CHECKED":
+        if ind["required"] == "semantic" and ind["integrity"] != "NOT_CHECKED":
+            issues.append("integrity checks only; a semantic check is required to establish this requirement")
+        elif not ind["runs"]:
+            issues.append("no independent check registered")
+    return issues
 
 
-def reconcile(ws: Workspace, allow_exec: bool = False, run_checks: bool = True) -> dict:
+# --------------------------------------------------------------------------- reconcile
+
+
+def reconcile(ws: Workspace, allow_exec: bool = False, mode: str = "run") -> dict:
     findings = validate_workspace(ws)
-    if run_checks:
-        indep = run_independent(ws, allow_exec)
-    else:
-        p = ws.independent_dir / "results.json"
-        from .util import load_json
-
-        indep = load_json(p) if p.is_file() else {"schema": RESULTS_SCHEMA, "allow_exec": False, "results": {}}
+    indep = run_independent(ws, allow_exec, mode)
     reqs = ws.requirements()
+    req_ids = {r["id"] for r in reqs}
     reviewers = ws.reviewers()
     subs = {rv: ws.submission(rv) for rv in reviewers}
-    claims_by_req: dict[str, dict[str, dict]] = {}
+    by_req: dict[str, dict[str, dict]] = {}
     for rv, sub in subs.items():
-        seen = set()
-        for c in sub["claims"]:
-            if c["requirement"] in seen:
-                continue  # duplicates reported by validation; first claim wins
-            seen.add(c["requirement"])
-            claims_by_req.setdefault(c["requirement"], {})[rv] = _claim_view(c)
+        for rid, view in claim_views(sub).items():
+            by_req.setdefault(rid, {})[rv] = view
 
-    rows = []
+    rows, facts = [], []
     for r in reqs:
         rid = r["id"]
-        ind = indep["results"].get(rid, {"status": "NOT_CHECKED", "runs": []})
-        claims = claims_by_req.get(rid, {})
-        status, issues = consolidate(ind["status"], claims, reviewers)
+        required = r.get("verification", "semantic")
+        runs = indep["results"].get(rid, {}).get("runs", [])
+        i_out = aggregate(x["status"] for x in runs if x["kind"] == "integrity")
+        s_out = aggregate(x["status"] for x in runs if x["kind"] == "semantic")
+        eff, erule = effective_independent(required, i_out, s_out)
+        claims = by_req.get(rid, {})
+        prof = profile((c["status"], bool(c["evidence_problems"])) for c in claims.values())
+        verdict, drule = decide(eff, prof)
+        has_required = any(x["kind"] == "semantic" or required == "integrity" for x in runs)
+        stale = any(x["status"] == "STALE" for x in runs)
+        ind = {"status": eff, "required": required, "integrity": i_out, "semantic": s_out, "runs": runs}
         rows.append(
             {
                 "id": rid,
                 "title": r.get("title", ""),
                 "mandatory": r.get("mandatory", True),
-                "consolidated": status,
+                "consolidated": verdict,
                 "independent": ind,
                 "claims": claims,
                 "coverage": f"{len(claims)}/{len(reviewers)}",
-                "issues": issues,
+                "issues": _issues(verdict, claims, reviewers, ind),
+                "explanation": {
+                    "verdict": verdict,
+                    "rule": drule,
+                    "rule_text": _RULE_TEXT[drule],
+                    "independent": {
+                        "required": required,
+                        "integrity": i_out,
+                        "semantic": s_out,
+                        "effective": eff,
+                        "rule": erule,
+                        "rule_text": _RULE_TEXT[erule],
+                        "run_statuses": [f"{x['kind']}:{x['status']}" for x in runs],
+                    },
+                    "claim_profile": prof.to_dict(),
+                    "claims": {rv: {"status": c["status"], "evidence_defective": bool(c["evidence_problems"])} for rv, c in sorted(claims.items())},
+                    "has_required_check": has_required,
+                    "stale": stale,
+                },
             }
         )
-    unknown = sorted(
-        {(rv, c["requirement"]) for rv, s in subs.items() for c in s["claims"] if c["requirement"] not in {r["id"] for r in reqs}}
-    )
+        facts.append(ReqFacts(rid, r.get("mandatory", True), verdict, has_required, stale))
+
+    unknown = sorted({(rv, c["requirement"]) for rv, s in subs.items() for c in s["claims"] if c["requirement"] not in req_ids})
+    errors = sum(f["severity"] == "error" for f in findings)
+    verdict_all = overall(facts, len(unknown), errors)
     counts = {s: 0 for s in CONSOLIDATED}
     for row in rows:
         counts[row["consolidated"]] += 1
+    results_file = ws.independent_dir / "results.json"
     inputs = {
         "requirements_sha256": sha256_file(ws.requirements_file),
         "checks_sha256": sha256_file(ws.checks_file) if ws.checks_file.is_file() else None,
-        "independent_sha256": sha256_file(ws.independent_dir / "results.json") if (ws.independent_dir / "results.json").is_file() else None,
+        "independent_sha256": hashlib.sha256(canonical_json(indep["results"]).encode()).hexdigest(),
         "submissions": {
             rv: {"source": s["source"]["name"], "archive_sha256": s["source"]["sha256"], "tree_sha256": s["tree_sha256"], "adapter": s["adapter"]["name"]}
             for rv, s in subs.items()
@@ -197,7 +256,10 @@ def reconcile(ws: Workspace, allow_exec: bool = False, run_checks: bool = True) 
         "reviewers": reviewers,
         "inputs": inputs,
         "allow_exec": indep.get("allow_exec", False),
+        "independent_mode": mode,
+        "results_file_present": results_file.is_file(),
         "counts": counts,
+        "overall": verdict_all,
         "requirements": rows,
         "unregistered_claims": [{"reviewer": rv, "requirement": rid} for rv, rid in unknown],
         "validation": findings,
@@ -210,23 +272,24 @@ def reconcile(ws: Workspace, allow_exec: bool = False, run_checks: bool = True) 
 def _cell(c: dict | None) -> str:
     if c is None:
         return "—"
-    s = c["status"]
-    if c["evidence_problems"]:
-        s += "!"
-    return s
+    return c["status"] + ("!" if c["evidence_problems"] else "")
 
 
 def write_matrix(ws: Workspace, doc: dict) -> None:
     rvs = doc["reviewers"]
-    head = ["requirement", "mandatory", *[f"claim:{r}" for r in rvs], "independent", "consolidated"]
+    head = ["requirement", "mandatory", *[f"claim:{r}" for r in rvs], "integrity", "semantic", "independent", "consolidated", "rule"]
     lines = ["\t".join(head)]
-    md = ["| Requirement | Mandatory | " + " | ".join(f"{r} (claim)" for r in rvs) + " | Independent | Consolidated |",
-          "|" + "---|" * (len(rvs) + 4)]
+    md = [
+        "| Requirement | Mandatory | " + " | ".join(f"{r} (claim)" for r in rvs) + " | Integrity | Semantic | Independent | Consolidated | Rule |",
+        "|" + "---|" * (len(rvs) + 7),
+    ]
     for row in doc["requirements"]:
         cells = [_cell(row["claims"].get(r)) for r in rvs]
         mand = "yes" if row["mandatory"] else "no"
-        lines.append("\t".join([row["id"], mand, *cells, row["independent"]["status"], row["consolidated"]]))
-        md.append(f"| {row['id']} | {mand} | " + " | ".join(cells) + f" | {row['independent']['status']} | **{row['consolidated']}** |")
+        ind = row["independent"]
+        rule = f"{row['explanation']['independent']['rule']}/{row['explanation']['rule']}"
+        lines.append("\t".join([row["id"], mand, *cells, ind["integrity"], ind["semantic"], ind["status"], row["consolidated"], rule]))
+        md.append(f"| {row['id']} | {mand} | " + " | ".join(cells) + f" | {ind['integrity']} | {ind['semantic']} | {ind['status']} | **{row['consolidated']}** | {rule} |")
     atomic_write_text(ws.reports_dir / "matrix.tsv", "\n".join(lines) + "\n")
-    legend = "\n\n`!` marks a claim whose cited evidence has a problem; `—` marks no claim.\n"
+    legend = "\n\n`!` marks a claim whose cited evidence has a problem; `—` marks no claim. Rule = effective-independent rule / decision rule (see docs/DECISION_TABLE.md).\n"
     atomic_write_text(ws.reports_dir / "matrix.md", "\n".join(md) + legend)

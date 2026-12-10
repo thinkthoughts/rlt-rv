@@ -11,11 +11,12 @@
     "VERIFIED_FAIL": 0,
     "VERIFIED_PASS": 1
   },
+  "independent_mode": "run",
   "inputs": {
-    "checks_sha256": "24ba64a4e3d1f1850596d7142215fcab4e38fed86430d32e36aec8c77b4ae737",
-    "digest": "e8f51e996273cce02767d6dcca3fc67015a0d77fc4505f5b355abcdca925abdf",
-    "independent_sha256": "4346d011ffce881d5bf924ed7578c151ab7682005c9837ca66fced5ad0c8a2c4",
-    "requirements_sha256": "bcffb3b44f087c8186028264727e9cae35260f39651d815b13496518b8774f4b",
+    "checks_sha256": "685bae27b639a38989e1cb7e85ee3d8b46aaea7d4a5e73711f500df5d6a542c0",
+    "digest": "cf50281249065742e094cb109f9fbc66fbfdf2ef3018c816df9f832e6bf9eef9",
+    "independent_sha256": "010948addf7d56d47633066827052fe7565d804de91a7cacd328d54a8d9f6436",
+    "requirements_sha256": "41e28dd7aedc1c6027aafddffc65e91592e214ce9212c315fc5ebd83ae32a3cf",
     "submissions": {
       "reviewer-a": {
         "adapter": "euler1747",
@@ -30,6 +31,82 @@
         "tree_sha256": "288c776dc856d23642f7f748e0ed095ff9beab82fb6736b1db350e8d04f6f453"
       }
     }
+  },
+  "overall": {
+    "gates": [
+      {
+        "failing": [],
+        "holds": true,
+        "id": "G1",
+        "requires": "at least one mandatory requirement is registered"
+      },
+      {
+        "failing": [],
+        "holds": true,
+        "id": "G2",
+        "requires": "no mandatory requirement is VERIFIED_FAIL"
+      },
+      {
+        "failing": [
+          "P-01",
+          "P-02",
+          "P-03",
+          "R-A-01",
+          "R-A-02",
+          "R-A-03",
+          "R-A-04",
+          "R-A-05",
+          "R-A-06",
+          "R-A-07",
+          "R-A-08"
+        ],
+        "holds": false,
+        "id": "G3",
+        "requires": "every mandatory requirement has a registered check of the required kind"
+      },
+      {
+        "failing": [
+          "P-01",
+          "P-02",
+          "P-03",
+          "R-A-01",
+          "R-A-02",
+          "R-A-03",
+          "R-A-04",
+          "R-A-05",
+          "R-A-06",
+          "R-A-07",
+          "R-A-08"
+        ],
+        "holds": false,
+        "id": "G4",
+        "requires": "every mandatory requirement is VERIFIED_PASS"
+      },
+      {
+        "failing": [
+          "1 claim(s)"
+        ],
+        "holds": false,
+        "id": "G5",
+        "requires": "no claims for unregistered requirements"
+      },
+      {
+        "failing": [
+          "5 error(s)"
+        ],
+        "holds": false,
+        "id": "G6",
+        "requires": "validation reports no errors"
+      },
+      {
+        "failing": [],
+        "holds": true,
+        "id": "G7",
+        "requires": "no mandatory requirement rests on a stale (invalidated) result"
+      }
+    ],
+    "reason": "0 of 11 mandatory requirements independently established as PASS; open gates G3, G4, G5, G6",
+    "status": "INCOMPLETE"
   },
   "requirements": [
     {
@@ -70,12 +147,53 @@
       },
       "consolidated": "CLAIMED_FAIL",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": true,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": false
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "FAIL"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "FAIL"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D9",
+        "rule_text": "claims are FAIL only",
+        "stale": false,
+        "verdict": "CLAIMED_FAIL"
+      },
       "id": "P-01",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
-      "issues": [],
+      "issues": [
+        "no independent check registered"
+      ],
       "mandatory": true,
       "title": "No prior verdict relied upon"
     },
@@ -116,31 +234,103 @@
       },
       "consolidated": "CONTRADICTORY",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": true,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "FAIL"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "PASS",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [
+            "integrity:PASS",
+            "integrity:PASS"
+          ],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D6",
+        "rule_text": "claims include PASS and FAIL",
+        "stale": false,
+        "verdict": "CONTRADICTORY"
+      },
       "id": "P-02",
       "independent": {
+        "integrity": "PASS",
+        "required": "semantic",
         "runs": [
           {
+            "binding": {
+              "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
+              "check_sha256": "37f4585a24a3f99b10f2d9872c24ede6061a2e44cd4a3b9351e1498b6c005ebb",
+              "digest": "854b12c5f4caeab270de71d30aed9da77f6952264655c16b0f076d1fcc994db6",
+              "engine": "command",
+              "engine_version": "1",
+              "inputs": {},
+              "kind": "integrity",
+              "requirement": "P-02",
+              "requirement_sha256": "0d0d8faf3a20f29e4d1665195e1490c8361106e1a6402a6f5ba1c3ebe818b3c8",
+              "rlt_rv_version": "0.2.0"
+            },
             "detail": "exit 0; stdout matched /^RESULT PASS$/",
             "engine": "command",
             "index": 0,
+            "kind": "integrity",
             "label": "sha256sum -c of the reviewer input package",
             "log": "independent/logs/P-02.0.command.log",
             "log_sha256": "5b7dd1bddd1def3affcf7417d8ea2f2d1421f96f1be07b4590734c6204932670",
+            "provenance": "executed",
             "status": "PASS"
           },
           {
+            "binding": {
+              "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
+              "check_sha256": "e12a98698e04a1e5953552e3d9d94d27cf64dddd966806ef11e9236684746aca",
+              "digest": "3dddcf8655e36d1893efe77277ebeea2066619c727bb25c2d38630401879cc49",
+              "engine": "sha256",
+              "engine_version": "1",
+              "inputs": {
+                "requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS": "ee574eebf4ad7fa61a2907e2896fe6622bdcf2019411f8c5e66a99f9f8f471d1"
+              },
+              "kind": "integrity",
+              "requirement": "P-02",
+              "requirement_sha256": "0d0d8faf3a20f29e4d1665195e1490c8361106e1a6402a6f5ba1c3ebe818b3c8",
+              "rlt_rv_version": "0.2.0"
+            },
             "detail": "sha256(requirements/assets/package/B-REVIEWER-INPUT/SHA256SUMS) matches ee574eebf4ad7fa6…",
             "engine": "sha256",
             "index": 1,
+            "kind": "integrity",
             "label": "package checksum list equals the published digest",
+            "provenance": "executed",
             "status": "PASS"
           }
         ],
-        "status": "PASS"
+        "semantic": "NOT_CHECKED",
+        "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a PASS, reviewer-b FAIL",
-        "independent result PASS contradicts claim FAIL from reviewer-b"
+        "integrity checks only; a semantic check is required to establish this requirement"
       ],
       "mandatory": true,
       "title": "Reviewer input package integrity verified"
@@ -177,14 +367,54 @@
       },
       "consolidated": "UNRESOLVED",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": true,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": true,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D7",
+        "rule_text": "an invalid claim, or a PASS/FAIL claim with evidence problems",
+        "stale": false,
+        "verdict": "UNRESOLVED"
+      },
       "id": "P-03",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a PASS, reviewer-b PASS",
-        "reviewer-b: no evidence cited"
+        "reviewer-b: no evidence cited",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Every PASS or FAIL cites an evidence file"
@@ -226,15 +456,55 @@
       },
       "consolidated": "BLOCKED",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": true,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": false
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "BLOCKED"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "BLOCKED"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D11",
+        "rule_text": "claims are BLOCKED, optionally with NOT_RUN",
+        "stale": false,
+        "verdict": "BLOCKED"
+      },
       "id": "R-A-01",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a BLOCKED, reviewer-b BLOCKED",
         "reviewer-a BLOCKED: headline environment not buildable on reviewer hardware",
-        "reviewer-b BLOCKED: environment unavailable"
+        "reviewer-b BLOCKED: environment unavailable",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Headline formal statement has the declared type"
@@ -276,12 +546,53 @@
       },
       "consolidated": "CLAIMED_PASS",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D8",
+        "rule_text": "claims are PASS only",
+        "stale": false,
+        "verdict": "CLAIMED_PASS"
+      },
       "id": "R-A-02",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
-      "issues": [],
+      "issues": [
+        "no independent check registered"
+      ],
       "mandatory": true,
       "title": "Formal definitions match the source paper's definitions"
     },
@@ -322,14 +633,54 @@
       },
       "consolidated": "UNRESOLVED",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": true,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "BLOCKED"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D12",
+        "rule_text": "any other combination",
+        "stale": false,
+        "verdict": "UNRESOLVED"
+      },
       "id": "R-A-03",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a BLOCKED, reviewer-b PASS",
-        "reviewer-a BLOCKED: own axiom report needs the full environment"
+        "reviewer-a BLOCKED: own axiom report needs the full environment",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Axiom report of the headline declarations lists only standard axioms"
@@ -378,13 +729,53 @@
       },
       "consolidated": "CONTRADICTORY",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": true,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "FAIL"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D6",
+        "rule_text": "claims include PASS and FAIL",
+        "stale": false,
+        "verdict": "CONTRADICTORY"
+      },
       "id": "R-A-04",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
-        "claims: reviewer-a PASS, reviewer-b FAIL"
+        "claims: reviewer-a PASS, reviewer-b FAIL",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Source scan of the import closure finds no unexplained escape hatches"
@@ -425,14 +816,54 @@
       },
       "consolidated": "UNRESOLVED",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": true,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": true,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D7",
+        "rule_text": "an invalid claim, or a PASS/FAIL claim with evidence problems",
+        "stale": false,
+        "verdict": "UNRESOLVED"
+      },
       "id": "R-A-05",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a PASS, reviewer-b PASS",
-        "reviewer-b: evidence 'evidence/B_hyp_missing.txt' does not resolve to a submitted file"
+        "reviewer-b: evidence 'evidence/B_hyp_missing.txt' does not resolve to a submitted file",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Conditional hypotheses are faithful and satisfiable"
@@ -468,15 +899,55 @@
       },
       "consolidated": "UNRESOLVED",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": true,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": true,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "NOT_RUN"
+          },
+          "reviewer-b": {
+            "evidence_defective": true,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D7",
+        "rule_text": "an invalid claim, or a PASS/FAIL claim with evidence problems",
+        "stale": false,
+        "verdict": "UNRESOLVED"
+      },
       "id": "R-A-06",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "claims: reviewer-a NOT_RUN, reviewer-b PASS",
+        "reviewer-a NOT_RUN: external audit deferred",
         "reviewer-b: evidence review/evidence/B_external.txt fails its embedded sha256",
-        "reviewer-a NOT_RUN: external audit deferred"
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "External dependency audited"
@@ -485,14 +956,45 @@
       "claims": {},
       "consolidated": "MISSING",
       "coverage": "0/2",
+      "explanation": {
+        "claim_profile": {
+          "any": false,
+          "blocked": false,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": false
+        },
+        "claims": {},
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D5",
+        "rule_text": "no claims",
+        "stale": false,
+        "verdict": "MISSING"
+      },
       "id": "R-A-07",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
         "reviewer-a: no claim",
-        "reviewer-b: no claim"
+        "reviewer-b: no claim",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Full build replayed from the pinned toolchain"
@@ -518,13 +1020,49 @@
       },
       "consolidated": "CLAIMED_PASS",
       "coverage": "1/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": false,
+        "independent": {
+          "effective": "NOT_CHECKED",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S2",
+          "rule_text": "required=semantic and semantic=NOT_CHECKED",
+          "run_statuses": [],
+          "semantic": "NOT_CHECKED"
+        },
+        "rule": "D8",
+        "rule_text": "claims are PASS only",
+        "stale": false,
+        "verdict": "CLAIMED_PASS"
+      },
       "id": "R-A-08",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [],
+        "semantic": "NOT_CHECKED",
         "status": "NOT_CHECKED"
       },
       "issues": [
-        "reviewer-b: no claim"
+        "reviewer-b: no claim",
+        "no independent check registered"
       ],
       "mandatory": true,
       "title": "Evidence archive hashes match the published digests"
@@ -566,19 +1104,74 @@
       },
       "consolidated": "VERIFIED_PASS",
       "coverage": "2/2",
+      "explanation": {
+        "claim_profile": {
+          "any": true,
+          "blocked": false,
+          "defective": false,
+          "fail": false,
+          "invalid": false,
+          "not_applicable": false,
+          "not_run": false,
+          "pass": true
+        },
+        "claims": {
+          "reviewer-a": {
+            "evidence_defective": false,
+            "status": "PASS"
+          },
+          "reviewer-b": {
+            "evidence_defective": false,
+            "status": "PASS"
+          }
+        },
+        "has_required_check": true,
+        "independent": {
+          "effective": "PASS",
+          "integrity": "NOT_CHECKED",
+          "required": "semantic",
+          "rule": "S5",
+          "rule_text": "required=semantic and semantic=PASS",
+          "run_statuses": [
+            "semantic:PASS"
+          ],
+          "semantic": "PASS"
+        },
+        "rule": "D3",
+        "rule_text": "independent=PASS",
+        "stale": false,
+        "verdict": "VERIFIED_PASS"
+      },
       "id": "R-A-09",
       "independent": {
+        "integrity": "NOT_CHECKED",
+        "required": "semantic",
         "runs": [
           {
+            "binding": {
+              "assets_sha256": "9f64ae94be32a81fa3a9ed5d0b4d0b1644f636825b9b5306cfcc81799f2b35ba",
+              "check_sha256": "6d2d80338cf147daf88c8315e79a8c5741690f98313b808f5b02a8f5ea12f9fa",
+              "digest": "2f68b2f6fd002880a5d7f61f0c2fcb150347bdf8409727c3b0888058c2f4c71e",
+              "engine": "command",
+              "engine_version": "1",
+              "inputs": {},
+              "kind": "semantic",
+              "requirement": "R-A-09",
+              "requirement_sha256": "ad43ea55c37db02020c9dd27ae69ba6a0a85fdf87076c3592f8ec1ccce859ad8",
+              "rlt_rv_version": "0.2.0"
+            },
             "detail": "exit 0; stdout matched /^RESULT PASS$/",
             "engine": "command",
             "index": 0,
+            "kind": "semantic",
             "label": "independent sieve, all n = 2 mod 4 up to 10^6",
             "log": "independent/logs/R-A-09.0.command.log",
             "log_sha256": "0c55eab565cd82cb43a2f0c7174463435556a2a075d4efc9158f4512a6a07326",
+            "provenance": "executed",
             "status": "PASS"
           }
         ],
+        "semantic": "PASS",
         "status": "PASS"
       },
       "issues": [],
@@ -586,11 +1179,12 @@
       "title": "Independent finite computation agrees with the statement up to a stated bound"
     }
   ],
+  "results_file_present": true,
   "reviewers": [
     "reviewer-a",
     "reviewer-b"
   ],
-  "schema": "rlt-rv/reconciliation/v1",
+  "schema": "rlt-rv/reconciliation/v2",
   "title": "Euler 1747 reciprocal verification pilot (synthetic fixture)",
   "unregistered_claims": [
     {

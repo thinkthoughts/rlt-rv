@@ -12,7 +12,12 @@
       {
         "engine": "command",
         "label": "independent sieve, all n = 2 mod 4 up to 10^6",
-        "argv": ["{python}", "-I", "{assets}/checks/euler1747_sieve.py", "1000000"],
+        "argv": [
+          "{python}",
+          "-I",
+          "{assets}/checks/euler1747_sieve.py",
+          "1000000"
+        ],
         "timeout": 600,
         "expect_exit": 0,
         "expect_stdout": "^RESULT PASS$"
@@ -22,9 +27,15 @@
       {
         "engine": "command",
         "label": "sha256sum -c of the reviewer input package",
-        "argv": ["{python}", "-I", "{assets}/checks/sha256sums_check.py", "{assets}/package/B-REVIEWER-INPUT"],
+        "argv": [
+          "{python}",
+          "-I",
+          "{assets}/checks/sha256sums_check.py",
+          "{assets}/package/B-REVIEWER-INPUT"
+        ],
         "expect_exit": 0,
-        "expect_stdout": "^RESULT PASS$"
+        "expect_stdout": "^RESULT PASS$",
+        "kind": "integrity"
       },
       {
         "engine": "sha256",
