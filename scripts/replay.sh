@@ -40,7 +40,12 @@ else
 fi
 
 say "2/5 regression tests"
-"$VPY" -m unittest discover -s tests -t . -v 2>&1 | tail -n 4
+if "$VPY" -m unittest discover -s tests -t . -v > "$WORK/tests.log" 2>&1; then
+  tail -n 4 "$WORK/tests.log"
+else
+  cat "$WORK/tests.log" >&2
+  exit 1
+fi
 
 say "3/5 rebuild example workspace and compare with the committed copy"
 RLT_RV="$RV" PYTHON="$VPY" sh examples/euler1747/build.sh "$WORK/ws1" > "$WORK/build1.log" 2>&1 || { cat "$WORK/build1.log"; exit 1; }
