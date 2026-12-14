@@ -19,9 +19,15 @@ nothing else.
 - Deterministic, byte-reproducible reports
 - Extension points for layout adapters and verification engines (Lean, RLT, custom)
 
+## RLT SDK (RLT-SDK-001, developer preview)
+
+`sdk/` holds `rlt-sdk`, a Python interface to RLT (`prove`, `verify`, `audit`) and to
+comparative verification, with a per-user installer from pinned sources and `rlt-sdk doctor`.
+See `sdk/README.md` and `docs/RLT-SDK-001-REPORT.md`.
+
 ## Comparative verification (RLT-RV-004)
 
-Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable. Result digests establish deterministic content identity, not authentication or complete environment identity.
+Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable (inherited mounts are read-only inside the sandbox since RLT-SDK-001). Result digests establish deterministic content identity, not authentication or complete environment identity.
 
 `rlt-rv compare` checks a reported defect and its correction: a baseline and a
 candidate commit run the same registered cases inside an isolated sandbox,
