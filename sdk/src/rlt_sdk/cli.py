@@ -1,0 +1,158 @@
+"""`rlt-sdk` command line.
+
+Exit status: the RLT / RLT-RV exit for the result (audit: 0 VERIFIED, 1 NOT_VERIFIED or
+STATEMENT_MISMATCH, 2 INVALID_REQUEST or EXECUTION_ERROR, 3 IDENTITY_MISMATCH; compare: the
+RLT-RV-004 overall exit), 5 when the process gave no trustworthy response (TIMEOUT, PROCESS_ERROR,
+OUTPUT_ERROR, DIGEST_MISMATCH), 6 when RLT is missing or not the pinned identity, 64 usage errors.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import _pins
+from .discovery import IdentityError, MissingDependency
+from .results import SDK_STATUSES
+
+EXIT_PROCESS = 5
+EXIT_ENVIRONMENT = 6
+
+
+def _client(a):
+    from .client import RLT
+    kw = {}
+    for k in ("convention", "axiom_set", "mode"):
+        if getattr(a, k, None):
+            kw[k] = getattr(a, k)
+    return RLT(a.rlt_root, a.rlt_bin, strict=not a.allow_unpinned, timeout=a.timeout, **kw)
+
+
+def _emit(a, res) -> int:
+    if a.json:
+        print(json.dumps(res.to_dict(), indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        print(res.summary())
+    if res.status in SDK_STATUSES:
+        return EXIT_PROCESS
+    return res.exit if isinstance(res.exit, int) else EXIT_PROCESS
+
+
+def _context(p):
+    p.add_argument("--convention", help="statement convention (default NAT-DEC)")
+    p.add_argument("--axiom-set", dest="axiom_set", help="registered axiom set (default PEANO-ARITH)")
+    p.add_argument("--assume", action="append", default=[], metavar="NAME=TEXT",
+                   help="an assumption (makes the statement conditional); repeatable")
+    p.add_argument("--definitions", help="registered definitions file inside the RLT checkout")
+    p.add_argument("--id", help="claim id")
+
+
+def _assumptions(a):
+    out = []
+    for s in a.assume:
+        if "=" not in s:
+            raise SystemExit(f"--assume expects NAME=TEXT, got {s!r}")
+        n, t = s.split("=", 1)
+        out.append({"name": n.strip(), "written": t.strip()})
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="rlt-sdk", description="RLT SDK developer preview: prove, audit and compare "
+                                 "locally with the pinned RLT executable (no AI model, no network).")
+    ap.add_argument("--version", action="version", version=f"rlt-sdk {_pins.SDK_VERSION} (RLT {_pins.RLT_COMMIT})")
+    ap.add_argument("--rlt-root", help="RLT checkout (default: discovered)")
+    ap.add_argument("--rlt-bin", help="rlt executable (default: <root>/target/release/rlt)")
+    ap.add_argument("--allow-unpinned", action="store_true", help="run an RLT that differs from the pin (reported)")
+    ap.add_argument("--timeout", type=float, default=300.0, help="seconds per RLT process (default 300)")
+    ap.add_argument("--json", action="store_true", help="structured output (rlt-sdk/result/1)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser("doctor", help="diagnose the installation (offline)")
+    d.add_argument("--verify-lib", action="store_true", help="also verify every RLT library entry (slow)")
+    sub.add_parser("info", help="pins, located executable and identity")
+
+    p = sub.add_parser("prove", help="bounded proof discovery for one statement; proofs are kernel-replayed")
+    p.add_argument("statement")
+    _context(p)
+    for k in _pins.DISCOVERY_CEILINGS:
+        p.add_argument(f"--{k}", type=int, help=f"discovery bound (max {_pins.DISCOVERY_CEILINGS[k]})")
+
+    v = sub.add_parser("verify", help="check a supplied certificate for exactly this statement")
+    v.add_argument("statement")
+    v.add_argument("certificate")
+    _context(v)
+
+    au = sub.add_parser("audit", help="audit one rlt-claim/1 file ('-' for stdin)")
+    au.add_argument("claim")
+    au.add_argument("--out", help="write the full rlt-audit/1 response here")
+
+    vr = sub.add_parser("verify-result", help="recompute an rlt-audit/1 result_sha256 (not a proof replay)")
+    vr.add_argument("file")
+
+    c = sub.add_parser("compare", help="RLT-RV-004 comparative verification of an experiment")
+    c.add_argument("experiment")
+    c.add_argument("--out")
+    c.add_argument("--allow-exec", action="store_true", help="authorize running subject code inside the sandbox")
+    c.add_argument("--skip-rlt", action="store_true")
+
+    dm = sub.add_parser("demo", help="run the local demonstrations (see rlt_sdk.demos)")
+    dm.add_argument("which", nargs="?", default="all")
+    dm.add_argument("--allow-exec", action="store_true", help="include the comparative demonstrations (5-7)")
+
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "doctor":
+            from . import doctor
+            a.rlt_root, a.rlt_bin = a.rlt_root, a.rlt_bin
+            return doctor.main(a)
+        if a.cmd == "demo":
+            from . import demos
+            return demos.main(a)
+        r = _client(a)
+        if a.cmd == "info":
+            info = {"sdk": _pins.SDK_VERSION, "pins": {"rlt_commit": _pins.RLT_COMMIT, "rlt_rv": _pins.RLT_RV_VERSION,
+                    "formats": [_pins.CLAIM_FORMAT, _pins.AUDIT_FORMAT, _pins.EXPERIMENT_FORMAT, _pins.SDK_RESULT_FORMAT]},
+                    "identity": r.identity.to_dict(), "context": r.context, "axiom_sets": r.axiom_sets(),
+                    "conventions": r.conventions()}
+            print(json.dumps(info, indent=2, ensure_ascii=False))
+            return 0
+        if a.cmd == "prove":
+            bounds = {k: getattr(a, k) for k in _pins.DISCOVERY_CEILINGS if getattr(a, k) is not None}
+            claim = r.claim(a.statement, id=a.id, assumptions=_assumptions(a), definitions=a.definitions,
+                            discover=True, bounds=bounds or None)
+            return _emit(a, r.audit(claim))
+        if a.cmd == "verify":
+            claim = r.claim(a.statement, id=a.id, assumptions=_assumptions(a), definitions=a.definitions,
+                            certificate=a.certificate)
+            return _emit(a, r.audit(claim))
+        if a.cmd == "audit":
+            res = r.audit(json.loads(sys.stdin.read()) if a.claim == "-" else a.claim)
+            if a.out and res.document is not None:
+                doc = dict(res.document)
+                if res.environment is not None:
+                    doc["environment"] = res.environment
+                with open(a.out, "w", encoding="utf-8") as f:
+                    json.dump(doc, f, indent=2, ensure_ascii=False, sort_keys=True)
+                    f.write("\n")
+            return _emit(a, res)
+        if a.cmd == "verify-result":
+            ok = r.verify_result(a.file)
+            print(("digest verified: " if ok else "DIGEST MISMATCH: ") + a.file
+                  + " (internal consistency only; not a proof replay, not origin authentication)")
+            return 0 if ok else 1
+        if a.cmd == "compare":
+            return _emit(a, r.compare(a.experiment, a.out, allow_exec=a.allow_exec, skip_rlt=a.skip_rlt))
+    except (MissingDependency, IdentityError) as exc:
+        print(f"rlt-sdk: {exc}", file=sys.stderr)
+        print("rlt-sdk: run `rlt-sdk doctor` for a full diagnosis", file=sys.stderr)
+        return EXIT_ENVIRONMENT
+    except (ValueError, OSError) as exc:
+        print(f"rlt-sdk: {exc}", file=sys.stderr)
+        return 64
+    return 64
+
+
+if __name__ == "__main__":
+    sys.exit(main())

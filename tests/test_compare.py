@@ -186,6 +186,60 @@ class TestSandbox(unittest.TestCase):
 
 
 @unittest.skipIf(ISO is not None, f"isolation unavailable: {ISO}")
+class TestSandboxHardening(unittest.TestCase):
+    """RLT-SDK-001 review: inherited mounts, host processes, /dev/shm, output and process limits."""
+
+    def run_py(self, code: str, **kw):
+        with tempfile.TemporaryDirectory() as td:
+            Path(td, "p.py").write_text(code)
+            return sandbox.run_isolated(Path(td), [sandbox.interpreter(), "-I", "-B", "p.py"],
+                                        timeout=kw.get("timeout", 20), memory_mb=512,
+                                        max_output=kw.get("max_output", 1 << 20))
+
+    def test_every_inherited_mount_is_read_only(self):
+        r = self.run_py(
+            "import json\nrows = []\n"
+            "for line in open('/proc/self/mountinfo'):\n"
+            "    f = line.split()\n    rows.append((f[4], f[5].split(',')))\n"
+            "print(json.dumps(rows))\n")
+        # a mount point listed twice is stacked: only the last (topmost) mount is reachable
+        rows = list(dict(json.loads(r.stdout)).items())
+        own = {"/mnt", "/mnt/rv/work", "/tmp", "/proc", "/dev/shm", *sandbox.HIDDEN}
+        writable = [mp for mp, opts in rows if "ro" not in opts and mp not in own and not mp.startswith("/mnt/rv/")
+                    and not any(mp.startswith(h + "/") for h in sandbox.HIDDEN)]
+        self.assertEqual(writable, [], "inherited mounts left writable inside the sandbox")
+        self.assertIn("/", [mp for mp, opts in rows if "ro" in opts])
+
+    def test_host_processes_are_not_visible(self):
+        r = self.run_py("import os\nprint(len([p for p in os.listdir('/proc') if p.isdigit()]))\n")
+        self.assertLessEqual(int(r.stdout), 3)
+
+    def test_dev_shm_is_private(self):
+        if not os.path.isdir("/dev/shm") or not os.access("/dev/shm", os.W_OK):
+            self.skipTest("no writable /dev/shm on the host")
+        with tempfile.NamedTemporaryFile(dir="/dev/shm", prefix="rv-host-") as marker:
+            name = os.path.basename(marker.name)
+            r = self.run_py("import os\nprint(sorted(os.listdir('/dev/shm')))\n"
+                            "open('/dev/shm/rv-from-sandbox', 'w').write('x')\n")
+            self.assertNotIn(name, r.stdout.decode())
+        self.assertFalse(os.path.exists("/dev/shm/rv-from-sandbox"))
+
+    def test_unbounded_output_is_drained_with_bounded_capture(self):
+        r = self.run_py("import os\nos.write(1, b'y' * (32 << 20))\n", max_output=4096)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(len(r.stdout), 4096)
+        self.assertTrue(r.stdout_truncated)
+
+    @unittest.skipIf(os.getuid() == 0, "RLIMIT_NPROC does not bind uid 0")
+    def test_process_count_is_limited(self):
+        r = self.run_py("import os, time\nn = 0\ntry:\n"
+                        "    while n < 100000:\n"
+                        "        if os.fork() == 0:\n            time.sleep(5); os._exit(0)\n"
+                        "        n += 1\nexcept OSError:\n    pass\nprint(n)\n", timeout=30)
+        self.assertLess(int(r.stdout or b"0"), 100000)
+
+
+@unittest.skipIf(ISO is not None, f"isolation unavailable: {ISO}")
 class TestComparative(unittest.TestCase):
     def run_variant(self, edit=None, files=None, rlt=False):
         with Variant(edit, files) as v:
