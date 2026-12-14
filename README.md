@@ -19,6 +19,19 @@ nothing else.
 - Deterministic, byte-reproducible reports
 - Extension points for layout adapters and verification engines (Lean, RLT, custom)
 
+## Comparative verification (RLT-RV-004)
+
+`rlt-rv compare` checks a reported defect and its correction: a baseline and a
+candidate commit run the same registered cases inside an isolated sandbox,
+optional RLT `rlt-claim/1` certificates are audited by `rlt audit`, and a
+deterministic JSON and Markdown assessment separates a reproduced defect from
+an execution error, and a correction shown on registered cases from universal
+correctness. See `docs/RLT-RV-004.md` and `examples/rv004-synthetic/`.
+
+```sh
+rlt-rv compare run examples/rv004-synthetic/experiment.json --out /tmp/rv004 --allow-exec --rlt-root PATH/TO/rlt
+```
+
 ## Install
 
 ```sh
