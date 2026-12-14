@@ -101,8 +101,36 @@ def main(argv=None) -> int:
     dm.add_argument("which", nargs="?", default="all")
     dm.add_argument("--allow-exec", action="store_true", help="include the comparative demonstrations (5-7)")
 
+    ln = sub.add_parser("lean", help="optional independent Lean-export verification (OxiLean backend, RLT-OXI-001)")
+    lsub = ln.add_subparsers(dest="lean_cmd", required=True)
+    lsub.add_parser("status", help="is the optional OxiLean backend (and the Nanoda comparison engine) available?")
+    lv = lsub.add_parser("verify", help="verify targets of a lean4export file through the RLT-RV OxiLean adapter")
+    lv.add_argument("export")
+    lv.add_argument("--target", action="append", required=True, help="declaration to verify (repeatable)")
+    lv.add_argument("--challenge", help="export stating the targets with sorry (statement correspondence)")
+    lv.add_argument("--statement-digest", action="append", default=[], metavar="NAME=SHA256",
+                    help="registered statement-closure digest of a target (alternative to --challenge)")
+    lv.add_argument("--axiom", action="append", help="permitted axiom (repeatable; default propext, Classical.choice, Quot.sound)")
+    lv.add_argument("--kind", action="append", help="permitted target kind (default thm)")
+    lv.add_argument("--decl-fuel", help="per-declaration fuel, N or 2^K (default 2^24)")
+    lv.add_argument("--decl-timeout", type=int, help="per-declaration deadline in seconds")
+    lv.add_argument("--wall-timeout", type=int, help="whole-run deadline in seconds (default 600)")
+    lv.add_argument("--oxilean", help="oxilean-verify executable")
+    lv.add_argument("--provenance", help="its build provenance")
+    lv.add_argument("--out", help="write the full rlt-rv/lean-backend-report/1 here")
+    ld = lsub.add_parser("digest", help="RLT statement-closure digest of a declaration (to register a statement)")
+    ld.add_argument("export")
+    ld.add_argument("target")
+    lc = lsub.add_parser("compare", help="declaration-level comparison of the available engines on one export")
+    lc.add_argument("export")
+    lc.add_argument("--out")
+    lsub.add_parser("demo", help="local demonstration: independent Lean engines, no AI model")
+
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "lean":
+            from . import lean_cli
+            return lean_cli.main(a)
         if a.cmd == "doctor":
             from . import doctor
             a.rlt_root, a.rlt_bin = a.rlt_root, a.rlt_bin

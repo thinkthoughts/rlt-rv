@@ -25,3 +25,22 @@ INSTALL_FORMAT = "rlt-sdk/install/1"
 
 # Prover ceilings published by the rlt-claim/1 schema (discovery bounds).
 DISCOVERY_CEILINGS = {"depth": 12, "rounds": 1000, "nodes": 200000, "witnesses": 1000, "budget": 10000000}
+
+# ---- RLT-OXI-001: optional independent Lean-export verification backend (OxiLean) ----
+# Optional: nothing above depends on it, and the SDK installs and verifies without it.
+# Identity of the registered build (the executable digest is recorded per installation in
+# its build provenance, written by rlt-oxi-001/baseline.sh of thinkthoughts/oxilean).
+OXILEAN_REPOSITORY = "https://github.com/thinkthoughts/oxilean"
+OXILEAN_SOURCE_COMMIT = "906967a92fe89636fbf6c03b4baba748c0d30345"  # = cool-japan/oxilean 0.1.7 tree
+OXILEAN_HARNESS_BRANCH = "rlt-oxi-001"
+OXILEAN_VERSION = "0.1.7"
+OXILEAN_LEAN4EXPORT_COMMIT = "0b77e12952ad39077d80d8bd6b66d601f225c321"  # Lean v4.37.0-rc1 bin/leanexport
+OXILEAN_CARGO_LOCK_SHA256 = "7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13"  # RLT-generated
+OXILEAN_RUST_TOOLCHAIN = "1.97.0"
+# Reference digest of the release executable built from the above with rustc 1.97.0 on
+# Linux x86_64 (path-remapped). Informational: identity is enforced against the local
+# build provenance, which must record the source, lockfile and toolchain above.
+OXILEAN_REFERENCE_EXECUTABLE_SHA256 = "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0"
+LEAN_BACKEND_REQUEST_FORMAT = "rlt-rv/lean-backend-request/1"
+LEAN_BACKEND_REPORT_FORMAT = "rlt-rv/lean-backend-report/1"
+LEAN_STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")

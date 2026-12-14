@@ -111,8 +111,21 @@ def run_checks(root=None, binary=None, *, verify_lib: bool = False) -> list[dict
     return out
 
 
+def optional_checks() -> list[dict]:
+    """Optional components (RLT-OXI-001). Their absence never fails the doctor."""
+    try:
+        from .lean_backends import nanoda_status, oxilean_status
+        o, n = oxilean_status(), nanoda_status()
+    except Exception as exc:  # report, never crash the doctor
+        return [{"check": "lean backend", "status": "WARN", "detail": f"optional; status unavailable: {exc}"}]
+    return [{"check": "lean backend", "status": "OK",
+             "detail": ("OxiLean available: " if o.available else "optional OxiLean backend not installed: ") + o.detail},
+            {"check": "lean compare", "status": "OK",
+             "detail": ("Nanoda harness available" if n.available else "optional Nanoda comparison engine not installed")}]
+
+
 def main(args) -> int:
-    rows = run_checks(args.rlt_root, args.rlt_bin, verify_lib=args.verify_lib)
+    rows = run_checks(args.rlt_root, args.rlt_bin, verify_lib=args.verify_lib) + optional_checks()
     if args.json:
         print(json.dumps({"format": "rlt-sdk/doctor/1", "sdk": _pins.SDK_VERSION, "checks": rows}, indent=2,
                          ensure_ascii=False))
