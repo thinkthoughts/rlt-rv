@@ -7,7 +7,8 @@ that this module can establish and verify. There is no unisolated fallback.
 Backend `unshare` (Linux user namespaces): a fresh user, network, PID and
 mount namespace per run. Inside it every inherited mount is first remounted
 read-only (fail closed: a mount that cannot be made read-only, or whose path
-cannot be read unambiguously, aborts the run), /proc is a fresh procfs of the
+cannot be read unambiguously, aborts the run; a mount point the user cannot
+even look up is skipped, being unreachable for the subject too), /proc is a fresh procfs of the
 new PID namespace (or an empty tmpfs where procfs cannot be mounted), /dev/shm
 is a private tmpfs, the network has only an unconfigured loopback; /home,
 /root, /tmp, /var/tmp and /run/user are replaced by empty tmpfs mounts (the interpreter's own prefix is re-bound read-only if it lived
@@ -70,6 +71,9 @@ READONLY_ROOT = (
     # Every inherited mount becomes read-only before anything else is mounted. Fail closed.
     "for m in $(awk '{print $5}' /proc/self/mountinfo); do\n"
     "  case \"$m\" in *\\\\*) echo 'rv-sandbox: ambiguous mount path' >&2; exit 125;; esac\n"
+    # A mount point the sandboxed user cannot even look up (e.g. under a root-only directory) is
+    # equally unreachable for the subject, which runs with the same host credentials: skip it.
+    "  stat \"$m\" > /dev/null 2>&1 || continue\n"
     "  mount -o remount,bind,ro \"$m\" 2>/dev/null || { echo \"rv-sandbox: cannot make $m read-only\" >&2; exit 125; }\n"
     "done\n"
     "mount -t proc -o nosuid,nodev,noexec rvproc /proc 2>/dev/null || mount -t tmpfs -o ro,mode=0555 rvnoproc /proc\n"
@@ -135,7 +139,7 @@ def probe() -> dict:
 
 def describe() -> dict:
     return {"backend": BACKEND, "namespaces": ["user", "network", "pid", "mount"], "network": "denied",
-            "inherited_mounts": "read-only (fail closed)", "proc": "fresh procfs of the run's PID namespace",
+            "inherited_mounts": "read-only (fail closed); mount points the user cannot look up are left unreachable", "proc": "fresh procfs of the run's PID namespace",
             "dev_shm": "private tmpfs (16 MiB)", "process_limit": "RLIMIT_NPROC: processes of this user + 256",
             "hidden": list(HIDDEN), "work": f"{WORK_MOUNT} (read-only)", "scratch": "/tmp (tmpfs, 64 MiB)",
             "environment": sorted(_env()), "residual_exposure": RESIDUAL}

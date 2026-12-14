@@ -201,8 +201,11 @@ class TestSandboxHardening(unittest.TestCase):
             "import json\nrows = []\n"
             "for line in open('/proc/self/mountinfo'):\n"
             "    f = line.split()\n    rows.append((f[4], f[5].split(',')))\n"
-            "print(json.dumps(rows))\n")
-        # a mount point listed twice is stacked: only the last (topmost) mount is reachable
+            "import os\n"
+            "def reachable(p):\n    try:\n        os.stat(p); return True\n    except OSError:\n        return False\n"
+            "print(json.dumps([(mp, o) for mp, o in rows if reachable(mp)]))\n")
+        # a mount point listed twice is stacked: only the last (topmost) mount is reachable;
+        # mount points the subject cannot look up at all are left out (sandbox.READONLY_ROOT skips them)
         rows = list(dict(json.loads(r.stdout)).items())
         own = {"/mnt", "/mnt/rv/work", "/tmp", "/proc", "/dev/shm", *sandbox.HIDDEN}
         writable = [mp for mp, opts in rows if "ro" not in opts and mp not in own and not mp.startswith("/mnt/rv/")
