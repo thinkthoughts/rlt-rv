@@ -21,6 +21,8 @@ nothing else.
 
 ## Comparative verification (RLT-RV-004)
 
+Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable. Result digests establish deterministic content identity, not authentication or complete environment identity.
+
 `rlt-rv compare` checks a reported defect and its correction: a baseline and a
 candidate commit run the same registered cases inside an isolated sandbox,
 optional RLT `rlt-claim/1` certificates are audited by `rlt audit`, and a
@@ -142,10 +144,10 @@ the effective-independent rule, their inputs (required kind, integrity and
 semantic outcomes, run statuses, claim profile, per-reviewer claims), whether a
 check of the required kind is registered, and whether a result is stale.
 
-**Overall** is `VERIFIED` only when gates G1–G7 all hold: mandatory requirements
+**Overall** is `VERIFIED` only when gates G1–G8 all hold: mandatory requirements
 exist, none is `VERIFIED_FAIL`, each has a registered check of the required
 kind, each is `VERIFIED_PASS`, no claims target unregistered requirements,
-validation reports no errors, and no mandatory result is stale. It is `FAIL`
+validation reports no errors, no mandatory result is stale, and mandatory checks are freshly executed. It is `FAIL`
 when a mandatory requirement is `VERIFIED_FAIL`, and `INCOMPLETE` otherwise.
 
 ### Integrity correspondence
@@ -262,16 +264,16 @@ publish it under the `rlt_rv.engines` entry-point group.
 ## Independent replay
 
 ```sh
-git clone -b rlt-rv-003 https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
+git clone -b rlt-rv-004 https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
 sh scripts/replay.sh
 ```
 
 One command: fresh virtual-environment install; RLT fetched and built at the
-pinned commit (or `RLT_RV_RLT_ROOT`); every regression test, including those
+pinned commit (or `RLT_RV_RLT_ROOT`); regression tests (recursive replay tests are skipped), including those
 that run the RLT kernel; regeneration and kernel check of the formal artifacts
 against the committed copies; the rlt-semantics workspace reaching
 `VERIFIED`; byte-for-byte rebuilds of the Euler example. It ends with
-`REPLAY PASS`. Needs git, Rust/cargo and network access for the RLT build;
+`REPLAY PASS`. Includes the RV-004 comparative demonstration and a second pinned RLT build for the audit interface. Needs git, Rust/cargo, network access for the builds, and Linux user namespaces for comparative execution;
 `RLT_RV_SKIP_KERNEL=1` skips the kernel steps and says so in its final line.
 
 ## Tests
