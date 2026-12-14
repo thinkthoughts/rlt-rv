@@ -221,7 +221,7 @@ def compare_engines(export, *, oxilean=None, nanoda=None, oxilean_args: Iterable
         engines["nanoda"] = n.executable
     if not engines:
         raise MissingDependency("no Lean verification engine available: " + o.detail + "; " + n.detail)
-    return _cmp(str(export), engines, oxilean_args=tuple(oxilean_args), timeout_s=timeout_s)
+    return _cmp(str(export), engines, oxilean_args=tuple(oxilean_args), timeout_s=timeout_s, include_lean=True)
 
 
 __all__ = ["OxiLean", "LeanBackendResult", "BackendStatus", "oxilean_status", "nanoda_status", "compare_engines",

@@ -79,11 +79,12 @@ def render_matrix(m: dict) -> str:
     lines = [f"{Path(m['export']['path']).name}: {m['export']['records']} records; engines "
              + ", ".join(f"{e['engine']} ({e['status']})" for e in m["engines"]),
              "classes: " + ", ".join(f"{k} {v}" for k, v in m["classes"].items())]
+    lines.append("cells: engine=OUTCOME/CLOSURE-OUTCOME (registered vocabulary; native verdicts in --json)")
     for row in m["rows"]:
-        if row["class"] in ("agree_verified",):
+        if row["class"] == "agree_pass":
             continue
-        cells = "  ".join(f"{e}={row['engines'][e]['local']}/{row['engines'][e]['closure']}" for e in engines)
-        lines.append(f"  {row['class']:30} {row['record']:40} {cells}")
+        cells = "  ".join(f"{e}={row['cells'][e]['outcome']}/{row['closure'][e]['outcome']}" for e in engines)
+        lines.append(f"  {row['class']:24} {row['record']:36} {cells}")
     return "\n".join(lines)
 
 

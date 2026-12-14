@@ -1,82 +1,106 @@
 """Declaration-level comparison of independent Lean verification engines (RLT-OXI-001 §C).
 
-Engines are run on the *same* export file and their verdicts are joined per declaration
-record (the unit OxiLean reports: one record per definition/theorem/axiom, one per inductive
-bundle), using RLT's own reader to map each engine's names onto records.
+Implements the registered outcome vocabulary and comparison rules of RLT-OXI-001
+(thinkthoughts/oxilean, branch rlt-oxi-001, ``rlt-oxi-001/registry/outcomes.json``,
+registered in commit f0a3e76f140ce839593b000da255081e91867496 before the registered run).
 
-For every engine and record RLT derives two verdicts:
+Every cell holds a common outcome with identical definitions for every engine, beside the
+engine's native verdict and diagnostic:
 
-    local    what the engine said about the record itself
-    closure  "verified" only if the record AND every record in its dependency closure
-             (computed by RLT) were verified locally; "rejected" if any was rejected;
-             otherwise unresolved
+    PASS         the exact registered declaration and proof are accepted
+    FAIL         the checker explicitly rejects the proof
+    UNSUPPORTED  no verdict: unsupported feature or deterministic resource limit
+    TIMEOUT      the execution exceeded its registered wall-clock limit
+    ERROR        malformed input, export incompatibility or execution failure
+    NOT_RUN      verification was not attempted
 
-Engines differ in how they treat dependents of a bad declaration: OxiLean refuses them
-itself ("depends on rejected declaration"), Nanoda checks each declaration against the
-environment of all exported declarations. Comparing closure verdicts makes the two
-commensurable; a difference only in local verdicts is classed as dependency propagation.
-
-Row classes (the reconciliation vocabulary):
-
-    agree_verified, agree_rejected       closure verdicts agree
-    dependency_propagation               local verdicts differ, closure verdicts agree
-    missing_feature                      an engine reports a named unsupported feature
-    resource_limit                       an engine ran out of fuel, time or memory
-    export_compatibility                 an engine refused the file (or a record) as input
-    execution_error                      an engine crashed or produced no usable output
-    possible_kernel_disagreement         closure verdicts: verified on one side, rejected on the other
-    single_engine                        only one engine produced a verdict
+A declaration's outcome comes only from a declaration-level verdict naming it; a successful
+process exit is never evidence of PASS. Records are joined via RLT's own lean4export reader;
+closure outcomes use RLT's dependency closure. Row classes separate kernel disagreements from
+coverage differences, export failures, execution errors and resource limitations.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import subprocess
 import tempfile
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import lean_export
-from .oxilean import decl_outcome, run_backend
+from .oxilean import run_backend
 
-V, R, U = "verified", "rejected", "unresolved"
+REGISTRY_COMMIT = "f0a3e76f140ce839593b000da255081e91867496"
+REGISTRY_SHA256 = "8952b0c49e0b925738b24c37b5b22b8e337514853e79722b5f01f7971f041cb2"
+OUTCOMES = ("PASS", "FAIL", "UNSUPPORTED", "TIMEOUT", "ERROR", "NOT_RUN")
+ROW_CLASSES = ("kernel_disagreement", "agree_pass", "agree_fail", "dependency_propagation", "export_failure",
+               "execution_error", "resource_limitation", "coverage_difference", "not_run")
+_RESOURCE_WORDS = ("resource limit", "deadline", "fuel", "overflowed its stack", "memory allocation", "out of memory")
+
+
+def cell(outcome: str, native=None, diagnostic=None, subkind=None) -> dict:
+    c = {"outcome": outcome, "native_verdict": native, "diagnostic": diagnostic}
+    if subkind:
+        c["subkind"] = subkind
+    return c
 
 
 @dataclass
 class EngineRun:
     engine: str
-    status: str  # ok | refused | error | timeout
+    status: str  # completed | refused | timeout | aborted | failed | not_run
     detail: str = ""
-    records: dict = field(default_factory=dict)  # record -> {"verdict": v|r|unsupported, "detail", "class"}
+    records: dict = field(default_factory=dict)  # record -> cell
     resources: dict = field(default_factory=dict)
     identity: dict = field(default_factory=dict)
 
 
-def run_oxilean(exe: str, export: str, exp: lean_export.Export, *, args=(), timeout_s=600, memory_mib=4096) -> EngineRun:
-    argv = [exe, "--no-color", "--quiet", "--json", "-", "--json-full", *args, export]
-    r = run_backend(argv, wall_timeout_s=timeout_s, memory_mib=memory_mib)
-    res = {k: r.get(k) for k in ("exit_code", "wall_s", "max_rss_kib_children", "timed_out")}
+def _all(exp, c) -> dict:
+    return {rec: dict(c) for rec, _ in exp.records}
+
+
+def _res(r) -> dict:
+    return {k: r.get(k) for k in ("exit_code", "wall_s", "max_rss_kib_children", "timed_out")}
+
+
+def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) -> EngineRun:
+    r = run_backend([exe, "--no-color", "--quiet", "--json", "-", "--json-full", *args, export],
+                    wall_timeout_s=timeout_s, memory_mib=memory_mib)
     if not r["started"]:
-        return EngineRun("oxilean", "error", r["error"], resources=res)
+        return EngineRun("oxilean", "failed", r["error"], _all(exp, cell("ERROR", None, r["error"], "execution_failure")))
+    res = _res(r)
+    err = r["stderr"].decode(errors="replace").strip()[-300:]
     if r["timed_out"]:
-        return EngineRun("oxilean", "timeout", f"killed after {timeout_s} s", resources=res)
+        return EngineRun("oxilean", "timeout", f"killed after {timeout_s} s",
+                         _all(exp, cell("TIMEOUT", None, f"whole run killed after {timeout_s} s")), res)
     if r["exit_code"] == 2:
-        return EngineRun("oxilean", "refused", r["stderr"].decode(errors="replace").strip()[-300:], resources=res)
+        return EngineRun("oxilean", "refused", err, _all(exp, cell("ERROR", "exit 2", err, "export_incompatibility")), res)
     try:
         doc = json.loads(r["stdout"])
-    except json.JSONDecodeError:
-        return EngineRun("oxilean", "error", f"exit {r['exit_code']}, no JSON report", resources=res)
-    out = {}
-    for d in doc["decls"]:
-        o = decl_outcome(d["verdict"], d["detail"])
-        out[d["name"]] = {"verdict": d["verdict"], "detail": d["detail"], "outcome": o}
-    return EngineRun("oxilean", "ok", f"exit {r['exit_code']}", out, res, {"version": doc["tool"]["version"]})
+        decls = doc["decls"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        sub = "resource_limit" if any(w in err for w in _RESOURCE_WORDS) else "execution_failure"
+        c = cell("UNSUPPORTED", f"exit {r['exit_code']}", err, sub) if sub == "resource_limit" else \
+            cell("ERROR", f"exit {r['exit_code']}", err or "no JSON report", sub)
+        return EngineRun("oxilean", "aborted" if sub == "resource_limit" else "failed", err, _all(exp, c), res)
+    seen = {}
+    for d in decls:
+        v, det = d["verdict"], d["detail"]
+        if v == "verified":
+            seen[d["name"]] = cell("PASS", v, det)
+        elif v == "rejected":
+            seen[d["name"]] = cell("FAIL", v, det)
+        else:
+            sub = ("dependency" if "dependency on an unsupported declaration" in (det or "")
+                   else "resource_limit" if any(w in (det or "") for w in _RESOURCE_WORDS) else "feature")
+            seen[d["name"]] = cell("UNSUPPORTED", v, det, sub)
+    out = {rec: seen.get(rec, cell("ERROR", None, "no declaration-level verdict in the report", "missing_evidence"))
+           for rec, _ in exp.records}
+    return EngineRun("oxilean", "completed", f"exit {r['exit_code']}", out, res, {"version": doc.get("tool", {}).get("version")})
 
 
-def run_nanoda(exe: str, export: str, exp: lean_export.Export, *, timeout_s=600, memory_mib=4096,
-               stack_bytes=512 * 1024 * 1024) -> EngineRun:
+def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=512 * 1024 * 1024) -> EngineRun:
     cfg = {"export_file_path": str(Path(export).resolve()), "unsafe_permit_all_axioms": True,
            "unpermitted_axiom_hard_error": False, "nat_extension": True, "string_extension": True,
            "num_threads": 1, "stack_size_bytes": stack_bytes, "print_success_message": False}
@@ -87,116 +111,147 @@ def run_nanoda(exe: str, export: str, exp: lean_export.Export, *, timeout_s=600,
         r = run_backend([exe, cfg_path], wall_timeout_s=timeout_s, memory_mib=memory_mib)
     finally:
         os.unlink(cfg_path)
-    res = {k: r.get(k) for k in ("exit_code", "wall_s", "max_rss_kib_children", "timed_out")}
     if not r["started"]:
-        return EngineRun("nanoda", "error", r["error"], resources=res)
-    if r["timed_out"]:
-        return EngineRun("nanoda", "timeout", f"killed after {timeout_s} s", resources=res)
-    if r["exit_code"] == 2:
-        return EngineRun("nanoda", "refused", r["stderr"].decode(errors="replace").strip()[-300:], resources=res)
-    per_decl = {}
+        return EngineRun("nanoda", "failed", r["error"], _all(exp, cell("ERROR", None, r["error"], "execution_failure")))
+    res = _res(r)
+    err = r["stderr"].decode(errors="replace").strip()[-300:]
+    if r["exit_code"] == 2 and not r["timed_out"]:
+        return EngineRun("nanoda", "refused", err, _all(exp, cell("ERROR", "refused", err, "export_incompatibility")), res)
+    lines = {}
     for line in r["stdout"].decode(errors="replace").splitlines():
         try:
             x = json.loads(line)
-            per_decl[x["name"]] = x
+            lines[x["name"]] = x
         except (json.JSONDecodeError, KeyError):
-            return EngineRun("nanoda", "error", f"unparseable output line {line[:80]!r}", resources=res)
-    if r["exit_code"] not in (0, 1):
-        tail = r["stderr"].decode(errors="replace").strip()[-300:]
-        limit = any(x in tail for x in ("overflowed its stack", "memory allocation", "out of memory"))
-        return EngineRun("nanoda", "resource_limit" if limit else "error",
-                         f"exit {r['exit_code']} after {len(per_decl)} declarations: {tail}", resources=res)
-    out = {}
+            continue  # a torn last line after an abort carries no verdict
+    finished = not r["timed_out"] and r["exit_code"] in (0, 1)
+    if finished:
+        status, detail = "completed", f"exit {r['exit_code']}"
+    elif r["timed_out"]:
+        status, detail = "timeout", f"killed after {timeout_s} s"
+    else:
+        status = "aborted"
+        detail = f"exit {r['exit_code']} after {len(lines)} declarations: {err}"
+    resource_abort = status == "aborted" and any(w in err for w in _RESOURCE_WORDS)
+    out, stopped = {}, False
     for rec, _kind in exp.records:
-        members = [n for n in exp.declarations if exp.record_of(n) == rec] if rec in exp.declarations and exp.declarations[rec].bundle else [rec]
-        seen = [per_decl.get(m) for m in members]
-        if any(s is None for s in seen):
-            out[rec] = {"verdict": "absent", "detail": "no verdict for " + ", ".join(m for m, s in zip(members, seen) if s is None),
-                        "outcome": "ABSENT"}
-        elif any(s["verdict"] == "rejected" for s in seen):
-            bad = next(s for s in seen if s["verdict"] == "rejected")
-            out[rec] = {"verdict": R, "detail": f"{bad['name']}: {bad['detail']} [{bad.get('at')}]", "outcome": "REJECTED"}
-        elif any(s["verdict"] == "error" for s in seen):
-            bad = next(s for s in seen if s["verdict"] == "error")
-            out[rec] = {"verdict": "error", "detail": f"{bad['name']}: internal panic {bad['detail']!r} at {bad.get('at')}",
-                        "outcome": "EXECUTION_ERROR"}
+        d = exp.declarations.get(rec)
+        members = [n for n in exp.declarations if exp.record_of(n) == rec] if d is not None and d.bundle else [rec]
+        got = [lines.get(m) for m in members]
+        if all(g is not None for g in got):
+            bad = next((g for g in got if g["verdict"] == "rejected"), None)
+            err_line = next((g for g in got if g["verdict"] == "error"), None)
+            if bad:
+                out[rec] = cell("FAIL", "rejected", f"{bad['name']}: {bad['detail']} [{bad.get('at')}]")
+            elif err_line:
+                out[rec] = cell("ERROR", "error", f"{err_line['name']}: internal panic {err_line['detail']!r} at {err_line.get('at')}",
+                                "execution_failure")
+            else:
+                out[rec] = cell("PASS", "verified")
+        elif finished:
+            out[rec] = cell("ERROR", None, "no declaration-level verdict although the run finished", "missing_evidence")
+        elif status == "timeout":
+            out[rec] = cell("TIMEOUT", None, detail)
+        elif not stopped:
+            stopped = True  # the record being checked when the process stopped
+            out[rec] = cell("UNSUPPORTED", f"exit {r['exit_code']}", err, "resource_limit") if resource_abort else \
+                cell("ERROR", f"exit {r['exit_code']}", err, "execution_failure")
         else:
-            out[rec] = {"verdict": V, "detail": None, "outcome": "VERIFIED"}
-    return EngineRun("nanoda", "ok", f"exit {r['exit_code']}", out, res)
+            out[rec] = cell("NOT_RUN", None, "after the process stopped", "after_abort")
+    return EngineRun("nanoda", status, detail, out, res)
 
 
-def closure_verdicts(exp: lean_export.Export, run: EngineRun) -> dict[str, str]:
-    """record -> closure verdict (verified / rejected / unresolved) for one engine run."""
-    rec_closure: dict[str, set] = {}
-    for rec, _ in exp.records:
-        names, missing = exp.closure({rec})
-        rec_closure[rec] = {exp.record_of(n) for n in names} | ({"<missing>"} if missing else set())
+def lean_native_run(exp, native: dict | None) -> EngineRun:
+    """Lean's native source check, joined on the declarations its module declares."""
+    if native is None:
+        return EngineRun("lean", "not_run", "no registered source",
+                         _all(exp, cell("NOT_RUN", None, "no registered source", "not_in_scope")))
+    own = set(native.get("declarations", []))
     out = {}
-    for rec, members in rec_closure.items():
-        loc = [run.records.get(m, {}).get("verdict") for m in members]
-        if "<missing>" in members or R in loc:
-            out[rec] = R
-        elif all(x == V for x in loc):
-            out[rec] = V
+    for rec, _ in exp.records:
+        if rec not in own:
+            out[rec] = cell("NOT_RUN", None, "imported declaration (outside the module checked)", "not_in_scope")
+        elif native["exit_code"] == 0:
+            out[rec] = cell("PASS", "lean exit 0", f"{native['module']}.lean checked by Lean (source)")
         else:
-            out[rec] = U
+            out[rec] = cell("ERROR", f"lean exit {native['exit_code']}", "source check failed (no declaration-level attribution)",
+                            "execution_failure")
+    return EngineRun("lean", "completed", f"exit {native['exit_code']}", out,
+                     {"wall_s": native.get("wall_s"), "max_rss_kib": native.get("max_rss_kib")})
+
+
+_ORDER = {"TIMEOUT": 0, "UNSUPPORTED": 1, "ERROR": 2, "NOT_RUN": 3}
+
+
+def closure_outcomes(exp, run: EngineRun) -> dict[str, dict]:
+    """record -> {"outcome", "subkind"} per the registered closure rule. Lean's native outcome
+    concerns the module's source declaration; its closure outcome is its own outcome."""
+    out = {}
+    for rec, _ in exp.records:
+        if run.engine == "lean":
+            c = run.records[rec]
+            out[rec] = {"outcome": c["outcome"], **({"subkind": c["subkind"]} if c.get("subkind") else {})}
+            continue
+        names, missing = exp.closure({rec})
+        members = sorted({exp.record_of(n) for n in names})
+        cells = [run.records.get(m, cell("NOT_RUN", subkind="missing")) for m in members]
+        outs = [c["outcome"] for c in cells]
+        if missing or "FAIL" in outs:
+            out[rec] = {"outcome": "FAIL", **({"subkind": "undeclared_constant"} if missing and "FAIL" not in outs else {})}
+        elif all(o == "PASS" for o in outs):
+            out[rec] = {"outcome": "PASS"}
+        else:
+            worst = min((c for c in cells if c["outcome"] != "PASS"), key=lambda c: _ORDER[c["outcome"]])
+            out[rec] = {"outcome": worst["outcome"], **({"subkind": worst["subkind"]} if worst.get("subkind") else {})}
     return out
 
 
-def classify(rec: str, runs: list[EngineRun], closures: dict[str, dict]) -> tuple[str, dict]:
-    cells = {}
-    for run in runs:
-        if run.status != "ok":
-            cells[run.engine] = {"local": run.status, "closure": run.status}
-        else:
-            loc = run.records.get(rec, {})
-            cells[run.engine] = {"local": loc.get("verdict", "absent"), "closure": closures[run.engine].get(rec),
-                                 **({"detail": loc["detail"]} if loc.get("detail") else {}),
-                                 **({"outcome": loc["outcome"]} if "outcome" in loc else {})}
-    ok = [e for e in cells if cells[e]["local"] in (V, R, "unsupported")]
-    if any(cells[e]["local"] == "refused" for e in cells):
-        return "export_compatibility", cells
-    if any(cells[e].get("outcome") == "EXECUTION_ERROR" for e in cells):
-        return "execution_error", cells
-    if any(cells[e]["local"] in ("error", "timeout", "resource_limit") for e in cells):
-        return ("resource_limit" if any(cells[e]["local"] in ("timeout", "resource_limit") for e in cells)
-                else "execution_error"), cells
-    if len(ok) < 2:
-        return "single_engine", cells
-    outs = [cells[e].get("outcome", "") for e in ok]
-    if any(o == "RESOURCE_LIMIT" for o in outs):
-        return "resource_limit", cells
-    if any(o == "UNSUPPORTED_FEATURE" for o in outs):
-        return "missing_feature", cells
-    closures_ = {cells[e]["closure"] for e in ok}
-    if closures_ == {V}:
-        return ("agree_verified" if {cells[e]["local"] for e in ok} == {V} else "dependency_propagation"), cells
-    if closures_ == {R}:
-        return ("agree_rejected" if len({cells[e]["local"] for e in ok}) == 1 else "dependency_propagation"), cells
-    if V in closures_ and R in closures_:
-        return "possible_kernel_disagreement", cells
-    if {cells[e]["local"] for e in ok} == {V}:
-        return "dependency_propagation", cells  # locally verified everywhere; a dependency is unresolved somewhere
-    return ("resource_limit" if any(o == "UNSUPPORTED_DEPENDENCY" for o in outs) else "missing_feature"), cells
+def classify(cells: dict, closures: dict) -> str:
+    """Registered row classes, first match wins (registry/outcomes.json, row_classes)."""
+    ran = [e for e in cells if cells[e]["outcome"] != "NOT_RUN" and closures[e]["outcome"] != "NOT_RUN"]
+    cl = {e: closures[e]["outcome"] for e in ran}
+    if "PASS" in cl.values() and "FAIL" in cl.values():
+        return "kernel_disagreement"
+    if len(ran) >= 2:
+        loc = {cells[e]["outcome"] for e in ran}
+        if set(cl.values()) == {"PASS"}:
+            return "agree_pass" if loc == {"PASS"} else "dependency_propagation"
+        if set(cl.values()) == {"FAIL"}:
+            return "agree_fail" if len(loc) == 1 else "dependency_propagation"
+    subs = [(cells[e]["outcome"], cells[e].get("subkind")) for e in cells] + \
+           [(closures[e]["outcome"], closures[e].get("subkind")) for e in closures]
+    if any(o == "ERROR" and s in ("export_incompatibility", "malformed_input") for o, s in subs):
+        return "export_failure"
+    if any(o == "ERROR" and s in ("execution_failure", "missing_evidence") for o, s in subs):
+        return "execution_error"
+    if any(o == "TIMEOUT" or (o == "UNSUPPORTED" and s == "resource_limit") for o, s in subs):
+        return "resource_limitation"
+    if any(o == "UNSUPPORTED" for o, _ in subs) and any(cl.get(e) in ("PASS", "FAIL") for e in ran):
+        return "coverage_difference"
+    return "not_run"
 
 
-def compare_engines(export: str, engines: dict[str, str], *, oxilean_args=(), timeout_s=600, memory_mib=4096) -> dict:
-    """Run every available engine on one export; return the declaration-level reconciliation."""
+def compare_engines(export: str, engines: dict[str, str], *, oxilean_args=(), timeout_s=900, memory_mib=4096,
+                    lean_native: dict | None = None, include_lean: bool = False) -> dict:
     exp = lean_export.read(export)
     runs = []
     if engines.get("oxilean"):
         runs.append(run_oxilean(engines["oxilean"], export, exp, args=oxilean_args, timeout_s=timeout_s, memory_mib=memory_mib))
     if engines.get("nanoda"):
         runs.append(run_nanoda(engines["nanoda"], export, exp, timeout_s=timeout_s, memory_mib=memory_mib))
-    closures = {r.engine: closure_verdicts(exp, r) if r.status == "ok" else {} for r in runs}
+    if include_lean or lean_native is not None:
+        runs.append(lean_native_run(exp, lean_native))
+    closures = {r.engine: closure_outcomes(exp, r) for r in runs}
     rows = []
     for rec, kind in exp.records:
-        cls, cells = classify(rec, runs, closures)
-        rows.append({"record": rec, "kind": kind, "class": cls, "engines": cells})
+        cells = {r.engine: r.records[rec] for r in runs}
+        cls = {r.engine: closures[r.engine][rec] for r in runs}
+        rows.append({"record": rec, "kind": kind, "class": classify(cells, cls), "cells": cells, "closure": cls})
     counts: dict[str, int] = {}
     for row in rows:
         counts[row["class"]] = counts.get(row["class"], 0) + 1
-    return {"export": {"path": export, "sha256": exp.sha256, "records": len(exp.records),
+    return {"registry": {"commit": REGISTRY_COMMIT, "sha256": REGISTRY_SHA256},
+            "export": {"path": export, "sha256": exp.sha256, "records": len(exp.records),
                        "lean_version": exp.lean_version, "format": exp.format_version},
             "engines": [{"engine": r.engine, "status": r.status, "detail": r.detail, "resources": r.resources,
                          "identity": r.identity} for r in runs],

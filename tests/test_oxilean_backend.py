@@ -392,3 +392,66 @@ class EngineMapping(StubCase):
         self.plan_for("admitted.plain.json", 0)
         self.assertEqual(eng.run(self.spec("simple_add.admitted.ndjson", reject_as="FAIL"), self.ctx()).status, "BLOCKED")
         self.assertTrue(spec_errors({"engine": "oxilean", "request": {}}))
+
+
+class RegisteredOutcomeRules(StubCase):
+    """RLT-OXI-001 registry/outcomes.json: common vocabulary, closure rule, row classes."""
+
+    def test_row_classes(self):
+        from rlt_rv.backends.engines import cell, classify
+        P, F = cell("PASS", "verified"), cell("FAIL", "rejected")
+        cp, cf = {"outcome": "PASS"}, {"outcome": "FAIL"}
+        nr = cell("NOT_RUN", None, None, "not_in_scope")
+        cnr = {"outcome": "NOT_RUN"}
+        self.assertEqual(classify({"a": P, "b": P, "lean": nr}, {"a": cp, "b": cp, "lean": cnr}), "agree_pass")
+        self.assertEqual(classify({"a": P, "b": F}, {"a": cp, "b": cf}), "kernel_disagreement")
+        self.assertEqual(classify({"a": F, "b": P}, {"a": cf, "b": cf}), "dependency_propagation")
+        self.assertEqual(classify({"a": F, "b": F}, {"a": cf, "b": cf}), "agree_fail")
+        u = cell("UNSUPPORTED", "unsupported", "x", "feature")
+        self.assertEqual(classify({"a": P, "b": u}, {"a": cp, "b": {"outcome": "UNSUPPORTED", "subkind": "feature"}}),
+                         "coverage_difference")
+        r = cell("UNSUPPORTED", "unsupported", "fuel", "resource_limit")
+        self.assertEqual(classify({"a": P, "b": r}, {"a": cp, "b": {"outcome": "UNSUPPORTED", "subkind": "resource_limit"}}),
+                         "resource_limitation")
+        t = cell("TIMEOUT")
+        self.assertEqual(classify({"a": P, "b": t}, {"a": cp, "b": {"outcome": "TIMEOUT"}}), "resource_limitation")
+        x = cell("ERROR", "refused", "x", "export_incompatibility")
+        self.assertEqual(classify({"a": P, "b": x}, {"a": cp, "b": {"outcome": "ERROR", "subkind": "export_incompatibility"}}),
+                         "export_failure")
+        self.assertEqual(classify({"a": P, "b": nr}, {"a": cp, "b": cnr}), "not_run")
+        # a kernel disagreement takes precedence over everything else
+        self.assertEqual(classify({"a": P, "b": F, "c": x}, {"a": cp, "b": cf, "c": {"outcome": "ERROR", "subkind": "export_incompatibility"}}),
+                         "kernel_disagreement")
+
+    def test_missing_evidence_is_never_pass(self):
+        from rlt_rv.backends import lean_export
+        from rlt_rv.backends.engines import run_oxilean
+        exp = lean_export.read(LEAN / "simple_add.solution.ndjson")
+
+        def drop(d):
+            d["decls"] = [x for x in d["decls"] if x["name"] != "instAddNat"]
+            d["totals"]["verified"] -= 1
+        doc = json.loads((DATA / "pass.plain.json").read_text())
+        drop(doc)
+        self.plan.write_text(json.dumps({"stdout": json.dumps(doc), "exit": 0}))
+        run = run_oxilean(str(self.stub), str(LEAN / "simple_add.solution.ndjson"), exp)
+        self.assertEqual(run.records["instAddNat"]["outcome"], "ERROR")
+        self.assertEqual(run.records["instAddNat"]["subkind"], "missing_evidence")
+        from rlt_rv.backends.engines import closure_outcomes
+        self.assertEqual(closure_outcomes(exp, run)["simple_add"]["outcome"], "ERROR")  # exit 0 did not make it PASS
+
+    def test_nanoda_abort_mapping(self):
+        from rlt_rv.backends import lean_export
+        from rlt_rv.backends.engines import run_nanoda
+        exp = lean_export.read(LEAN / "simple_add.solution.ndjson")
+        recs = [r for r, _ in exp.records]
+        members = lambda rec: [n for n in exp.declarations if exp.record_of(n) == rec]
+        first = members(recs[0])
+        out = "".join(json.dumps({"name": n, "kind": "x", "verdict": "verified", "detail": None, "at": None}) + "\n" for n in first)
+        self.plan.write_text(json.dumps({"stdout": out, "exit": 134,
+                                         "stderr": "thread '<unknown>' has overflowed its stack\nfatal runtime error: stack overflow, aborting\n"}))
+        run = run_nanoda(str(self.stub), str(LEAN / "simple_add.solution.ndjson"), exp)
+        self.assertEqual(run.status, "aborted")
+        self.assertEqual(run.records[recs[0]]["outcome"], "PASS")
+        self.assertEqual((run.records[recs[1]]["outcome"], run.records[recs[1]]["subkind"]), ("UNSUPPORTED", "resource_limit"))
+        self.assertEqual(run.records[recs[2]]["outcome"], "NOT_RUN")

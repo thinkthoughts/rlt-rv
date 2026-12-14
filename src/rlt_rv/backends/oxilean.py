@@ -72,6 +72,10 @@ UNSUPPORTED_FEATURE = "UNSUPPORTED_FEATURE"
 UNSUPPORTED_DEPENDENCY = "UNSUPPORTED_DEPENDENCY"
 ABSENT = "ABSENT"
 
+# The registered common declaration-level vocabulary (RLT-OXI-001 registry/outcomes.json).
+COMMON_OUTCOME = {VERIFIED: "PASS", REJECTED: "FAIL", REJECTED_DEPENDENCY: "FAIL", RESOURCE_LIMIT: "UNSUPPORTED",
+                  UNSUPPORTED_FEATURE: "UNSUPPORTED", UNSUPPORTED_DEPENDENCY: "UNSUPPORTED", ABSENT: "ERROR"}
+
 SORRY = lean_export.SORRY_AXIOM
 DEFAULT_LIMITS = {"preset": "default", "decl_fuel": "2^24", "decl_timeout_s": None, "wall_timeout_s": 600,
                   "memory_mib": 4096, "stack_size_mib": 512}
@@ -528,8 +532,9 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
     outcomes = {}
     for name in sorted(exp.declarations):
         rec = by_record[exp.record_of(name)]
-        outcomes[name] = {"record": rec["name"], "outcome": decl_outcome(rec["verdict"], rec["detail"]),
-                          **({"detail": rec["detail"]} if rec["detail"] else {})}
+        o = decl_outcome(rec["verdict"], rec["detail"])
+        outcomes[name] = {"record": rec["name"], "outcome": o, "common": COMMON_OUTCOME[o],
+                          "native_verdict": rec["verdict"], **({"detail": rec["detail"]} if rec["detail"] else {})}
 
     # ---- per target ------------------------------------------------------------------
     kinds = set(req.get("kinds", ["thm"]))
