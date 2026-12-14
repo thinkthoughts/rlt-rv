@@ -1,0 +1,10 @@
+{
+  "format": "rlt-claim/1",
+  "id": "RV004-RESIDUE-59",
+  "note": "Quotient-remainder witness behind residue(59) = 29: 59 = 1 x 30 + 29.",
+  "statement": {"written": "59 = 1 × 30 + 29", "convention": "NAT-DEC", "mode": "unconditional"},
+  "axiom_set": {"id": "PEANO-ARITH", "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"},
+  "discovery": {"bounds": {"depth": 4}},
+  "evidence": {"physical": {"applicability": "not-applicable", "reason": "arithmetic relationship of a software specification"}},
+  "submitted_by": {"kind": "tool", "name": "rlt-rv compare (RLT-RV-004 synthetic demonstration)"}
+}

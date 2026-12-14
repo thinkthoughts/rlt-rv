@@ -1,0 +1,136 @@
+{
+  "claim": {
+    "id": "RV004-RESIDUE-59",
+    "sha256": "d2e991b358e8fbf778ad07b317886d949d69a2f2fe6b18ce7dad4bb671a23328",
+    "statement_sha256": "1e59ea887fdc418112a5b42a462c3986c92793c2a5cf1d86fea549950a2fab7b",
+    "submitted_by": {
+      "kind": "tool",
+      "name": "rlt-rv compare (RLT-RV-004 synthetic demonstration)"
+    }
+  },
+  "discovery": {
+    "certificate": {
+      "path": "target/rlt-audit/1e59ea887fdc4181/RV004-RESIDUE-59.rlt",
+      "sha256": "b62d35ca866fb525c6d7681637f1a3f420a073ae26be85babbc7a2758303e837"
+    },
+    "depth_found": 0,
+    "goal_sha256": "ff894f8fe3bf1f83d08643394e42d70b1423494b84cd0646ac79be732ceca4ed",
+    "replay": {
+      "method": "certificate re-read from disk and checked by the kernel through the `rlt check` path, separately from the search",
+      "sha256": "b62d35ca866fb525c6d7681637f1a3f420a073ae26be85babbc7a2758303e837",
+      "status": "REPRODUCED",
+      "verdict": "ACCEPT"
+    },
+    "status": "PROVED"
+  },
+  "errors": [],
+  "evidence": {
+    "computational": [],
+    "mathematical": {
+      "scope": "relative to the stated axiom set and convention; axioms remain assumptions; establishes the checked statement only",
+      "status": "ESTABLISHED"
+    },
+    "physical": {
+      "applicability": "not-applicable",
+      "claims": [],
+      "reason": "arithmetic relationship of a software specification",
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  "exit": 0,
+  "format": "rlt-audit/1",
+  "identity": {
+    "mismatches": [],
+    "status": "CURRENT"
+  },
+  "kernel": {
+    "assumptions": [],
+    "axiom_set": {
+      "file": "spec/peano-arith.rlt",
+      "id": "PEANO-ARITH",
+      "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"
+    },
+    "axioms_used": [
+      "add_succ",
+      "add_zero",
+      "mul_succ",
+      "mul_zero"
+    ],
+    "certificate": {
+      "origin": "discovered",
+      "path": "target/rlt-audit/1e59ea887fdc4181/RV004-RESIDUE-59.rlt",
+      "sha256": "b62d35ca866fb525c6d7681637f1a3f420a073ae26be85babbc7a2758303e837"
+    },
+    "checked_goal": "59 = (1 × 30) + 29",
+    "cites": [],
+    "definitions": null,
+    "proof_id": "RV004-RESIDUE-59",
+    "proved": "59 = (1 × 30) + 29",
+    "report_sha256": "6404ca0330640965300b71b69984d52cad3effc3a1dd6d786487172758769681",
+    "result_kind": "closed (one equation between numeral expressions; it establishes this statement only, not a general theorem)",
+    "rules_used": [
+      "cong",
+      "inst",
+      "refl",
+      "symm",
+      "trans"
+    ],
+    "status": "ACCEPT",
+    "steps": "423",
+    "verdict_line": "ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH",
+    "written_goal": "59 = 1 × 30 + 29"
+  },
+  "lean": {
+    "references": [],
+    "status": "NOT_REQUESTED"
+  },
+  "limits": {
+    "discovery_bounds": {
+      "budget": 20000,
+      "depth": 4,
+      "nodes": 4000,
+      "rounds": 32,
+      "witnesses": 12
+    },
+    "discovery_stats": {
+      "budget_exhausted": false,
+      "calls": 1,
+      "depth_reached": 0,
+      "max_nodes": 389,
+      "node_limit_hit": false,
+      "saturations": 1
+    },
+    "max_citation_depth": 8,
+    "max_cited_checks": 64,
+    "max_claim_bytes": 1048576,
+    "max_inline_certificate_bytes": 1048576
+  },
+  "obligations": [],
+  "replay": {
+    "method": "certificate re-read from disk and checked by the kernel through the `rlt check` path, separately from the search",
+    "sha256": "b62d35ca866fb525c6d7681637f1a3f420a073ae26be85babbc7a2758303e837",
+    "status": "REPRODUCED",
+    "verdict": "ACCEPT"
+  },
+  "result_sha256": "f69f67e6a8c1472909b519d8d91380391a82cf3eab74a4e8bdc9ae966b93af0b",
+  "rlt": {
+    "axiom_sets": {
+      "PEANO-ADD": "1a3f83444a06fdfbd02c9af2a5881b47137ba102a675a4e012c84be477b10a0d",
+      "PEANO-ARITH": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4",
+      "ROBINSON-Q": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c"
+    },
+    "definitions_nat_def": {
+      "file": "spec/definitions.rlt",
+      "sha256": "122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda"
+    },
+    "interface_version": "1.0.0",
+    "package_version": "0.1.0",
+    "registry_sha256": "f5cc1dc95f8471e065d9a7229032cdb32ad70c6f9a7e1b12598da77c770c633e"
+  },
+  "semantic": {
+    "proposed": null,
+    "recorded_status": "none"
+  },
+  "source": null,
+  "status": "VERIFIED"
+}

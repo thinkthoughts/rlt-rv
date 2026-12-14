@@ -1,0 +1,10 @@
+{
+  "format": "rlt-claim/1",
+  "id": "RV004-THIRTY",
+  "note": "The modulus of wheel30: (1 + 1) x 3 x 5 = 30. Found by bounded discovery and replayed by the RLT kernel.",
+  "statement": {"written": "(1 + 1) × 3 × 5 = 30", "convention": "NAT-DEC", "mode": "unconditional"},
+  "axiom_set": {"id": "PEANO-ARITH", "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"},
+  "discovery": {"bounds": {"depth": 4}},
+  "evidence": {"physical": {"applicability": "not-applicable", "reason": "arithmetic relationship of a software specification"}},
+  "submitted_by": {"kind": "tool", "name": "rlt-rv compare (RLT-RV-004 synthetic demonstration)"}
+}
