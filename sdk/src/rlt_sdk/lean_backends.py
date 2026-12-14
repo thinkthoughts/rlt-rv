@@ -102,11 +102,13 @@ def _locate(executable=None, provenance=None) -> tuple[str | None, str | None, s
     if not exe:
         return None, None, ("oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch "
                             "rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY")
+    explicit = executable is not None
     exe = str(Path(exe).resolve())
-    prov = provenance or os.environ.get("RLT_SDK_OXILEAN_PROVENANCE")
-    if not prov:
-        cand = Path(exe).parent / "build-provenance.json"
-        prov = str(cand) if cand.is_file() else None
+    beside = Path(exe).parent / "build-provenance.json"
+    # An explicitly given executable pairs with the provenance beside it before the environment's,
+    # which describes the environment's executable.
+    prov = provenance or (str(beside) if explicit and beside.is_file() else None) \
+        or os.environ.get("RLT_SDK_OXILEAN_PROVENANCE") or (str(beside) if beside.is_file() else None)
     return exe, (str(Path(prov).resolve()) if prov else None), ""
 
 

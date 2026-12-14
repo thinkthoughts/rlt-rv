@@ -54,7 +54,10 @@ class WithoutOxiLean(unittest.TestCase):
             exe.write_text("#!/bin/sh\n")
             exe.chmod(0o755)
             (Path(td) / "build-provenance.json").write_text(json.dumps({"source_commit": "0" * 40}))
-            st = oxilean_status(str(exe))
+            st = oxilean_status(str(exe))  # the provenance beside it, whatever the environment says
+            self.assertFalse(st.available)
+            self.assertIn("differs from the SDK pins", st.detail)
+            st = oxilean_status(str(exe), str(Path(td) / "build-provenance.json"))
             self.assertFalse(st.available)
             self.assertIn("differs from the SDK pins", st.detail)
 
