@@ -12,6 +12,8 @@
 #   --cargo-offline    pass --offline to cargo (needs the crates already in ~/.cargo)
 #   --python PY        Python >= 3.10 to use           (default python3)
 #   --skip-lib         do not materialize the generated certificates the theorem library cites
+#                      (they need PyYAML: taken from PY, else installed into the venv, from --wheels
+#                      when offline; skipped with a note when unavailable)
 #
 # Steps: preflight; RLT at the pinned commit; cargo build --release --locked; generated
 # certificates checked against their pinned manifests; a virtual environment with rlt-rv and
@@ -80,15 +82,6 @@ BIN_SHA=$(sha256sum "$BIN" | cut -d' ' -f1)
 RUSTC=$(cd "$PREFIX/rlt" && rustc --version 2>/dev/null || echo unknown)
 echo "rlt executable sha256 $BIN_SHA ($RUSTC)"
 
-if [ "$LIB" = 1 ]; then
-  say "generated certificates cited by the theorem library (checked against pinned manifests)"
-  for g in rlt006 rlt007s1 rlt007s4; do
-    (cd "$PREFIX/rlt" && "$PY" "scripts/gen-$g.py" "$BIN" --materialize-only > /dev/null \
-      && sha256sum -c --quiet "tests/$g/manifest.sha256") || die "tests/$g/gen does not match its manifest"
-    echo "tests/$g/gen: matches manifest"
-  done
-fi
-
 say "Python environment"
 "$PY" -m venv "$PREFIX/venv"
 VPY="$PREFIX/venv/bin/python"
@@ -99,6 +92,35 @@ else
   "$VPY" -m pip install -q --disable-pip-version-check "$RV" "$SDK" || die "pip install failed (offline: --wheels DIR)"
 fi
 "$PREFIX/venv/bin/rlt-sdk" --version
+
+if [ "$LIB" = 1 ]; then
+  say "generated certificates cited by the theorem library (checked against pinned manifests)"
+  # RLT's generators read YAML. Use a Python that has PyYAML; otherwise add it to the SDK's
+  # environment (from --wheels when offline). Without it the library certificates are skipped,
+  # and `rlt-sdk doctor --verify-lib` reports how to materialize them later.
+  GENPY=""
+  if "$PY" -c 'import yaml' 2>/dev/null; then GENPY=$PY
+  elif "$VPY" -c 'import yaml' 2>/dev/null; then GENPY=$VPY
+  else
+    if [ -n "$WHEELS" ]; then
+      "$VPY" -m pip install -q --disable-pip-version-check --no-index --find-links "$WHEELS" pyyaml 2>/dev/null && GENPY=$VPY
+    else
+      "$VPY" -m pip install -q --disable-pip-version-check pyyaml 2>/dev/null && GENPY=$VPY
+    fi
+    [ -n "$GENPY" ] && echo "PyYAML installed into $PREFIX/venv (needed by RLT's certificate generators)"
+  fi
+  if [ -z "$GENPY" ]; then
+    echo "note: PyYAML unavailable; generated library certificates skipped (proofs, audits and comparisons do not need them)"
+    LIB=0
+  else
+    for g in rlt006 rlt007s1 rlt007s4; do
+      (cd "$PREFIX/rlt" && "$GENPY" "scripts/gen-$g.py" "$BIN" --materialize-only > /dev/null) \
+        || die "RLT generator scripts/gen-$g.py failed"
+      (cd "$PREFIX/rlt" && sha256sum -c --quiet "tests/$g/manifest.sha256") || die "tests/$g/gen does not match its manifest"
+      echo "tests/$g/gen: matches manifest"
+    done
+  fi
+fi
 
 say "links and manifest"
 LINKS=""

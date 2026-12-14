@@ -26,7 +26,7 @@ INSTALL_ARGS=""
 KEEP=0
 while [ $# -gt 0 ]; do
   case $1 in
-    --rlt-source|--wheels) INSTALL_ARGS="$INSTALL_ARGS $1 $2"; shift 2 ;;
+    --rlt-source|--wheels|--python) INSTALL_ARGS="$INSTALL_ARGS $1 $2"; shift 2 ;;
     --keep) KEEP=1; shift ;;
     *) echo "acceptance: unknown option $1" >&2; exit 64 ;;
   esac
