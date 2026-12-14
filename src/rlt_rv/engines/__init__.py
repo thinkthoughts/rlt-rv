@@ -26,7 +26,8 @@ Register third-party engines through the ``rlt_rv.engines`` entry-point group
 with :func:`register`.
 
 Built-ins: ``sha256`` (artifact digest), ``command`` (argv, exit code, stdout
-pattern), ``lean`` (``lake env lean FILE``), ``rlt`` (``rlt check FILE``).
+pattern), ``lean`` (``lake env lean FILE``), ``rlt`` (``rlt check FILE``),
+``oxilean`` (a lean4export file through the RLT-OXI-001 OxiLean adapter; optional).
 Engines that run programs need ``--allow-exec``; without it they report BLOCKED.
 """
 

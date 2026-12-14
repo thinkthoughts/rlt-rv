@@ -96,6 +96,14 @@ a reproduced defect (D5), a correction on registered cases (D6), regression and
 negative controls (D7), and separate mathematical, computational and physical
 evidence (D8).
 
+## Optional: independent Lean-export verification (RLT-OXI-001)
+
+`rlt-sdk lean status | verify | digest | compare | demo` check Lean proofs exported with
+lean4export through OxiLean's `oxilean-verify`, held to account by RLT-RV (identity, exact
+export, statement correspondence, dependency closure, axiom policy, resource limits). It is
+optional: nothing else needs it, and without it `rlt-sdk lean status` says so. See
+[docs/RLT-OXI-001.md](../docs/RLT-OXI-001.md).
+
 ## Security boundaries (developer preview)
 
 - Use comparative execution with **trusted local fixtures only**. The sandbox

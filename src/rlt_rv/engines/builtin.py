@@ -312,4 +312,6 @@ class RltEngine:
         return Result("BLOCKED", f"RLT verdict {verdict} (exit {code})", log, evidence)
 
 
-BUILTIN_ENGINES = [Sha256Engine(), CommandEngine(), LeanEngine(), RltEngine()]
+from ..backends.oxilean import OxileanEngine  # noqa: E402  (RLT-OXI-001; optional backend, BLOCKED when absent)
+
+BUILTIN_ENGINES = [Sha256Engine(), CommandEngine(), LeanEngine(), RltEngine(), OxileanEngine()]

@@ -702,3 +702,61 @@ def assess(report: dict) -> str:
             k not in t for t in report["targets"].values() for k in REQUIREMENTS[5:]):
         return "UNRESOLVED"
     return "VERIFIED_PASS"
+
+
+# --------------------------------------------------------------------------------------
+# rlt-rv verification engine
+# --------------------------------------------------------------------------------------
+class OxileanEngine:
+    """{"engine": "oxilean", "request": {<rlt-rv/lean-backend-request/1>}, "reject_as": "BLOCKED" | "FAIL"}
+
+    Paths in the request are workspace-relative (or absolute). PASS only for VERIFIED_PASS.
+    A proof rejection leaves the statement's truth undetermined, so it maps to BLOCKED unless
+    the check says "reject_as": "FAIL" (as with the rlt engine). Every other assessment is
+    BLOCKED. The full backend report is the result's evidence.
+    """
+
+    name = "oxilean"
+    requires_exec = True
+    version = "1"
+    kinds = ("semantic",)
+
+    def inputs(self, spec: dict) -> list[str]:
+        r = spec.get("request") if isinstance(spec.get("request"), dict) else {}
+        out = []
+        for k in ("export", "challenge"):
+            p = (r.get(k) or {}).get("path") if isinstance(r.get(k), dict) else None
+            if isinstance(p, str) and not os.path.isabs(p):
+                out.append(p)
+        return out
+
+    def check_spec(self, spec: dict) -> list[str]:
+        errs = []
+        if not isinstance(spec.get("request"), dict):
+            return ["oxilean: 'request' (rlt-rv/lean-backend-request/1) required"]
+        errs += [f"oxilean: {e}" for e in validate_request(spec["request"])]
+        if spec.get("reject_as", "BLOCKED") not in ("BLOCKED", "FAIL"):
+            errs.append("oxilean: reject_as must be BLOCKED or FAIL")
+        return errs
+
+    def environment(self, spec: dict, ctx) -> dict:
+        b = spec["request"]["backend"]
+        return {"oxilean": {"executable_sha256": b["sha256"], "version": b["version"],
+                            "lean4export_commit": b["lean4export_commit"], "source": b["source"]}}
+
+    def run(self, spec: dict, ctx):
+        from ..engines import Result
+        if not ctx.allow_exec:
+            return Result("BLOCKED", "execution not permitted (run reconcile with --allow-exec)")
+        rep = verify(spec["request"], base_dir=ctx.workspace)
+        a = rep["assessment"]
+        why = "; ".join(f"{k}: {v['detail']}" for k, v in rep["requirements"].items() if v["status"] != SATISFIED)
+        why += "".join(f"; {t}.{k}: {v['detail']}" for t, reqs in rep["targets"].items()
+                       for k, v in reqs.items() if v["status"] != SATISFIED)
+        detail = f"oxilean {a}" + (f" ({why.lstrip('; ')[:500]})" if why else "")
+        log = json.dumps(rep, indent=1, sort_keys=True)
+        if a == "VERIFIED_PASS":
+            return Result("PASS", detail, log, evidence=rep)
+        if a == "PROOF_REJECTED" and spec.get("reject_as", "BLOCKED") == "FAIL":
+            return Result("FAIL", detail, log, evidence=rep)
+        return Result("BLOCKED", detail, log, evidence=rep)

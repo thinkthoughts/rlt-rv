@@ -353,3 +353,36 @@ class LiveOxiLean(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EngineMapping(StubCase):
+    """The rlt-rv engine: PASS only for VERIFIED_PASS; a rejection is BLOCKED unless reject_as FAIL."""
+
+    def ctx(self, allow=True):
+        from rlt_rv.engines import Context
+        return Context(workspace=LEAN, assets=LEAN, allow_exec=allow)
+
+    def spec(self, export, challenge=None, **kw):
+        return {"engine": "oxilean", "request": self.request(export, challenge=challenge), **kw}
+
+    def plan_for(self, report, code):
+        self.plan.write_text(json.dumps({"stdout": (DATA / report).read_text(), "exit": code}))
+
+    def test_registered_and_mapped(self):
+        from rlt_rv.engines import get_engine, spec_errors
+        eng = get_engine("oxilean")
+        s = self.spec("simple_add.solution.ndjson", "simple_add.challenge.ndjson")
+        self.assertEqual(spec_errors(s), [])
+        self.assertEqual(eng.run(s, self.ctx(False)).status, "BLOCKED")
+        self.plan_for("pass.compare.json", 0)
+        r = eng.run(s, self.ctx())
+        self.assertEqual(r.status, "PASS")
+        self.assertEqual(r.evidence["assessment"], "VERIFIED_PASS")
+        self.plan_for("pass.plain.json", 0)
+        self.assertEqual(eng.run(self.spec("simple_add.solution.ndjson"), self.ctx()).status, "BLOCKED")  # exit 0, no statement
+        self.plan_for("invalid.plain.json", 1)
+        self.assertEqual(eng.run(self.spec("simple_add.invalid-term.ndjson"), self.ctx()).status, "BLOCKED")
+        self.assertEqual(eng.run(self.spec("simple_add.invalid-term.ndjson", reject_as="FAIL"), self.ctx()).status, "FAIL")
+        self.plan_for("admitted.plain.json", 0)
+        self.assertEqual(eng.run(self.spec("simple_add.admitted.ndjson", reject_as="FAIL"), self.ctx()).status, "BLOCKED")
+        self.assertTrue(spec_errors({"engine": "oxilean", "request": {}}))
