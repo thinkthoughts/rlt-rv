@@ -78,6 +78,15 @@ Exit status of `rlt-sdk lean verify`: 0 VERIFIED_PASS, 1 PROOF_REJECTED / NOT_ES
 3 UNRESOLVED, 2 INVALID, 69 backend unavailable. Without OxiLean, `rlt-sdk lean status` exits 0
 and says so; every other SDK command behaves as before.
 
+## Declaration-level outcomes (RLT-RV specification)
+
+Engine comparisons use the reusable RLT-RV specification [`spec/verification-outcomes.json`](../spec/README.md)
+(version 1.0.0): PASS / FAIL / UNSUPPORTED / TIMEOUT / ERROR / NOT_RUN beside each checker's native
+verdict and diagnostic, an evidence rule under which a process exit is never PASS, and row classes
+that keep kernel disagreements apart from coverage, export, execution and resource differences.
+The engine comparison, this adapter and `python -m rlt_rv.outcome_report` load the same file and
+record its SHA-256; unknown, missing or altered vocabulary is refused.
+
 ## Trust boundary
 
 The adapter trusts the backend's *kernel verdicts* and checks everything around them. A

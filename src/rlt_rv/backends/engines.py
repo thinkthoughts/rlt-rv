@@ -28,18 +28,38 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .. import outcomes as _spec_mod
 from . import lean_export
 from .oxilean import run_backend
 
+# The vocabulary, closure rule and row classes come from the RLT-RV specification
+# spec/verification-outcomes.json (rlt_rv.outcomes), loaded and verified at use; the
+# study-specific engine profiles of RLT-OXI-001 were registered in its registry/outcomes.json.
 REGISTRY_COMMIT = "f0a3e76f140ce839593b000da255081e91867496"
 REGISTRY_SHA256 = "8952b0c49e0b925738b24c37b5b22b8e337514853e79722b5f01f7971f041cb2"
-OUTCOMES = ("PASS", "FAIL", "UNSUPPORTED", "TIMEOUT", "ERROR", "NOT_RUN")
-ROW_CLASSES = ("kernel_disagreement", "agree_pass", "agree_fail", "dependency_propagation", "export_failure",
-               "execution_error", "resource_limitation", "coverage_difference", "not_run")
+_SPEC: _spec_mod.OutcomeSpec | None = None
+
+
+def spec() -> _spec_mod.OutcomeSpec:
+    global _SPEC
+    if _SPEC is None:
+        _SPEC = _spec_mod.load_spec()
+    return _SPEC
+
+
+def use_spec(s: _spec_mod.OutcomeSpec) -> None:
+    """Run comparisons under a given (verified) specification."""
+    global _SPEC
+    _SPEC = s
+
+
+OUTCOMES = _spec_mod.IMPLEMENTED[_spec_mod.CURRENT_VERSION]["outcomes"]
+ROW_CLASSES = tuple(n for n, _ in _spec_mod.IMPLEMENTED[_spec_mod.CURRENT_VERSION]["row_classes"])
 _RESOURCE_WORDS = ("resource limit", "deadline", "fuel", "overflowed its stack", "memory allocation", "out of memory")
 
 
 def cell(outcome: str, native=None, diagnostic=None, subkind=None) -> dict:
+    spec().check_outcome(outcome, subkind)
     c = {"outcome": outcome, "native_verdict": native, "diagnostic": diagnostic}
     if subkind:
         c["subkind"] = subkind
@@ -194,7 +214,7 @@ def closure_outcomes(exp, run: EngineRun) -> dict[str, dict]:
             continue
         names, missing = exp.closure({rec})
         members = sorted({exp.record_of(n) for n in names})
-        cells = [run.records.get(m, cell("NOT_RUN", subkind="missing")) for m in members]
+        cells = [run.records.get(m) or cell("ERROR", None, "no cell for this record", "missing_evidence") for m in members]
         outs = [c["outcome"] for c in cells]
         if missing or "FAIL" in outs:
             out[rec] = {"outcome": "FAIL", **({"subkind": "undeclared_constant"} if missing and "FAIL" not in outs else {})}
@@ -207,7 +227,17 @@ def closure_outcomes(exp, run: EngineRun) -> dict[str, dict]:
 
 
 def classify(cells: dict, closures: dict) -> str:
-    """Registered row classes, first match wins (registry/outcomes.json, row_classes)."""
+    """Row classes of the specification, first match wins. Unknown outcomes are refused."""
+    sp = spec()
+    for e in cells:
+        sp.check_outcome(cells[e]["outcome"], cells[e].get("subkind"))
+        sp.check_outcome(closures[e]["outcome"], closures[e].get("subkind"))
+    name = _classify(cells, closures)
+    sp.check_row_class(name)
+    return name
+
+
+def _classify(cells: dict, closures: dict) -> str:
     ran = [e for e in cells if cells[e]["outcome"] != "NOT_RUN" and closures[e]["outcome"] != "NOT_RUN"]
     cl = {e: closures[e]["outcome"] for e in ran}
     if "PASS" in cl.values() and "FAIL" in cl.values():
@@ -250,7 +280,8 @@ def compare_engines(export: str, engines: dict[str, str], *, oxilean_args=(), ti
     counts: dict[str, int] = {}
     for row in rows:
         counts[row["class"]] = counts.get(row["class"], 0) + 1
-    return {"registry": {"commit": REGISTRY_COMMIT, "sha256": REGISTRY_SHA256},
+    return {"outcome_spec": spec().identity(),
+            "study_registry": {"commit": REGISTRY_COMMIT, "sha256": REGISTRY_SHA256},
             "export": {"path": export, "sha256": exp.sha256, "records": len(exp.records),
                        "lean_version": exp.lean_version, "format": exp.format_version},
             "engines": [{"engine": r.engine, "status": r.status, "detail": r.detail, "resources": r.resources,

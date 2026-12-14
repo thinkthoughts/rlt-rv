@@ -22,4 +22,4 @@ rlt-rv = "rlt_rv.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rlt_rv = ["py.typed"]
+rlt_rv = ["py.typed", "data/*.json"]

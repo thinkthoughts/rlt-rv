@@ -423,7 +423,12 @@ def _resolve(base: Path | None, p: str) -> str:
 def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
     """Run the backend for one request and return the deterministic RLT backend report."""
     base = Path(base_dir) if base_dir is not None else None
-    report = {"format": REPORT_FORMAT, "backend": BACKEND, "request_sha256": hashlib.sha256(canonical(req)).hexdigest(),
+    from ..outcomes import load_spec
+    sp = load_spec()
+    for o in COMMON_OUTCOME.values():
+        sp.check_outcome(o)
+    report = {"format": REPORT_FORMAT, "backend": BACKEND, "outcome_spec": sp.identity(),
+              "request_sha256": hashlib.sha256(canonical(req)).hexdigest(),
               "requirements": {}, "targets": {}, "declarations": {}, "disagreements": [], "resources": {}}
     reqs = report["requirements"]
 

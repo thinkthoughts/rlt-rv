@@ -1,0 +1,64 @@
+{
+ "spec": "rlt-rv/verification-outcomes",
+ "version": "1.0.0",
+ "status": "registered",
+ "title": "Declaration-level verification outcomes and disagreement classification (RLT-RV)",
+ "scope": "Any comparison of independent proof checkers at declaration level in RLT-RV. Engine-neutral: each study registers, beside this file, how each engine's native verdicts map onto these outcomes (an engine profile).",
+ "provenance": "First registered for RLT-OXI-001 (thinkthoughts/oxilean rlt-oxi-001, registry/outcomes.json, commit f0a3e76f140ce839593b000da255081e91867496); this file carries the same definitions, engine-neutral.",
+ "versioning": "A change to any definition, subkind, rule or class is a new version with a new file in spec/history/ and a new pinned digest. Published versions are immutable. Evidence records the version and SHA-256 of the file it was produced under, and is always read under that version.",
+ "outcomes": {
+  "PASS": "the exact registered declaration and proof are accepted",
+  "FAIL": "the checker explicitly rejects the proof",
+  "UNSUPPORTED": "the checker cannot establish a verdict because of an unsupported feature or a deterministic resource limit",
+  "TIMEOUT": "the execution exceeds its registered wall-clock limit",
+  "ERROR": "malformed input, export incompatibility or execution failure",
+  "NOT_RUN": "verification was not attempted"
+ },
+ "subkinds": {
+  "PASS": [],
+  "FAIL": ["undeclared_constant"],
+  "UNSUPPORTED": ["feature", "resource_limit", "dependency"],
+  "TIMEOUT": [],
+  "ERROR": ["malformed_input", "export_incompatibility", "execution_failure", "missing_evidence"],
+  "NOT_RUN": ["engine_unavailable", "not_in_scope", "after_abort"]
+ },
+ "subkind_definitions": {
+  "undeclared_constant": "closure only: the dependency closure names a constant the export does not declare",
+  "feature": "a named feature the checker does not implement",
+  "resource_limit": "a deterministic resource limit (fuel, depth, stack, memory, per-declaration deadline)",
+  "dependency": "the declaration rests on one the checker could not establish",
+  "malformed_input": "the input is not a well-formed export",
+  "export_incompatibility": "the checker refuses a well-formed export (format, record shape, declaration kind)",
+  "execution_failure": "the checker crashed, failed internally or produced no usable report",
+  "missing_evidence": "the run finished without a declaration-level verdict naming this declaration",
+  "engine_unavailable": "the engine is not configured or installed",
+  "not_in_scope": "the declaration lies outside what this engine was asked to check",
+  "after_abort": "the process stopped before reaching the declaration"
+ },
+ "cell": {
+  "fields": ["outcome", "native_verdict", "diagnostic", "subkind"],
+  "rule": "every cell keeps the checker's native verdict and diagnostic unchanged beside the common outcome"
+ },
+ "evidence_rule": "A declaration's outcome comes only from a declaration-level verdict that names it. A successful process exit is never evidence of PASS: a declaration without such a verdict is ERROR/missing_evidence (the run finished) or NOT_RUN/after_abort (the run stopped before it).",
+ "closure_rule": {
+  "definition": "An engine's closure outcome for a declaration, over its dependency closure computed by RLT",
+  "PASS": "the declaration and every declaration in its closure are PASS",
+  "FAIL": "any declaration in the closure is FAIL, or the closure names an undeclared constant",
+  "otherwise": ["TIMEOUT", "UNSUPPORTED", "ERROR", "NOT_RUN"],
+  "otherwise_rule": "the first of these present in the closure"
+ },
+ "row_classes": [
+  {"name": "kernel_disagreement", "kind": "contradiction", "definition": "two engines with genuine verdicts disagree: one closure PASS, another closure FAIL"},
+  {"name": "agree_pass", "kind": "agreement", "definition": "every engine with an outcome reports local PASS and closure PASS (at least two engines)"},
+  {"name": "agree_fail", "kind": "agreement", "definition": "every engine with an outcome reports closure FAIL and the same local outcome (at least two engines)"},
+  {"name": "dependency_propagation", "kind": "agreement", "definition": "closure outcomes agree (all PASS or all FAIL) and local outcomes differ"},
+  {"name": "export_failure", "kind": "export", "definition": "an engine reports ERROR with subkind malformed_input or export_incompatibility"},
+  {"name": "execution_error", "kind": "execution", "definition": "an engine reports ERROR with subkind execution_failure or missing_evidence"},
+  {"name": "resource_limitation", "kind": "resource", "definition": "an engine reports TIMEOUT, or UNSUPPORTED with subkind resource_limit, in the cell or its closure"},
+  {"name": "coverage_difference", "kind": "coverage", "definition": "an engine reports UNSUPPORTED (feature or dependency) where another reports PASS or FAIL"},
+  {"name": "not_run", "kind": "incomplete", "definition": "fewer than two engines produced a declaration-level outcome (cell and closure) for the declaration"}
+ ],
+ "row_class_rule": "the first class, in the order listed, whose condition holds",
+ "engine_with_outcome": "an engine whose cell and closure outcomes are both other than NOT_RUN",
+ "disagreement_rule": "Only rows of kind contradiction are disagreements between kernels. Rows of kind coverage, export, execution, resource and incomplete are reported separately and never counted as disagreements."
+}
