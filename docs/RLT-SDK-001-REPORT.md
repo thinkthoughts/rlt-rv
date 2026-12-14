@@ -107,7 +107,7 @@ per-process timeouts that kill the process group; typed process failures (`TIMEO
 
 `sdk/scripts/install.sh` (per user, no root): preflight with specific missing-dependency messages;
 RLT fetched at the pin and verified; `cargo build --release --locked`; generated certificates
-materialized and checked against their manifests (needed by `rlt deps --verify-lib`; a fresh
+materialized with PyYAML and checked against their manifests (needed by `rlt deps --verify-lib`; a fresh
 checkout otherwise fails it, a finding recorded in rlt `docs/RLT-SDK-001.md`); virtual
 environment with rlt-rv and rlt-sdk; `install.json` with all identities; links in
 `~/.local/bin`; `rlt-sdk doctor`. `uninstall.sh` removes the prefix and only links into it.
@@ -164,9 +164,17 @@ sh sdk/scripts/acceptance.sh                               # as an ordinary user
 
 ### CI on the new branches
 
-rlt-rv `rlt-sdk-001` runs the existing replay and the new `sdk-acceptance` job on Python 3.10
-and 3.13; rlt `rlt-sdk-001` runs the existing pipeline. Results are listed in the pull-request
-description or handoff, not asserted here before they finish.
+| Run | Commit | Jobs | Result |
+|---|---|---|---|
+| rlt-rv 49207393858 | `d2f736c` | replay 3.10/3.13 success; **sdk-acceptance 3.13 failure** | a clean runner lacks PyYAML, which RLT's certificate generators import; the installer stopped |
+| rlt-rv 49208458734 | `e5f46ae` | replay 3.10, 3.13; sdk-acceptance 3.10, 3.13 | **all success** (SDK ACCEPTANCE PASS, 16 SDK tests, 35/35 demonstration checks, isolation sandbox OK) |
+| rlt 49207241228 | `5c16760` | fmt, clippy, Lean, `verify.sh`, GDT comparison | in progress at the time of writing (the same pipeline passed on `06763c7`, run 49196376180) |
+
+The fix: the installer takes PyYAML from the chosen Python, else installs it into the SDK's
+virtual environment (from `--wheels` when offline), else skips the generated library
+certificates with a note; verified locally with a Python that lacks PyYAML. On the runner the
+RLT executable hash was `d9c68f13…`, different from this workspace's `7c1c1a25…`: executable
+identity is per build host, which is why the installer records it rather than pinning it.
 
 ## Remaining limitations
 
