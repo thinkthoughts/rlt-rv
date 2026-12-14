@@ -27,7 +27,7 @@ See `sdk/README.md` and `docs/RLT-SDK-001-REPORT.md`.
 
 ## Comparative verification (RLT-RV-004)
 
-Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable (inherited mounts are read-only inside the sandbox since RLT-SDK-001). Result digests establish deterministic content identity, not authentication or complete environment identity.
+Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable (inherited mounts are read-only inside the sandbox since RLT-SDK-001; since RLT-RV-005 locked per-mount flags are preserved, the result is proved by mount ID and the subject holds no capabilities — see docs/RLT-RV-005.md). Result digests establish deterministic content identity, not authentication or complete environment identity.
 
 `rlt-rv compare` checks a reported defect and its correction: a baseline and a
 candidate commit run the same registered cases inside an isolated sandbox,
