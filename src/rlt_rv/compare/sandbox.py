@@ -1,23 +1,40 @@
-"""Isolated execution of untrusted subject code (RLT-RV-004).
+"""Isolated execution of untrusted subject code (RLT-RV-004; mount handling RLT-RV-005).
 
 Subject repositories and their harnesses are untrusted. They run only when the
 caller authorizes execution explicitly, and only inside an isolation backend
 that this module can establish and verify. There is no unisolated fallback.
 
 Backend `unshare` (Linux user namespaces): a fresh user, network, PID and
-mount namespace per run. Inside it every inherited mount is first remounted
-read-only (fail closed: a mount that cannot be made read-only, or whose path
-cannot be read unambiguously, aborts the run; a mount point the user cannot
-even look up is skipped, being unreachable for the subject too), /proc is a fresh procfs of the
-new PID namespace (or an empty tmpfs where procfs cannot be mounted), /dev/shm
-is a private tmpfs, the network has only an unconfigured loopback; /home,
-/root, /tmp, /var/tmp and /run/user are replaced by empty tmpfs mounts (the interpreter's own prefix is re-bound read-only if it lived
-there); the run directory is bound read-only at /mnt/rv/work and a separate
-empty tmpfs is the only writable scratch (/tmp). The process tree also gets a
-scrubbed environment, closed stdin, CPU, address-space, file-size,
-open-file and process-count limits, a wall-clock timeout that kills the whole
-namespace, and output capture that stores at most the cap while draining the
-rest (RLT-SDK-001 hardening).
+mount namespace per run. The first process inside is the in-namespace
+initializer (`nsinit.py`, run by the sandbox's own interpreter), which uses
+mount(2) directly:
+
+* every inherited mount reachable through its path is made read-only: mounts
+  already read-only are kept, writable ones are remounted read-only with their
+  kernel-locked per-mount flags (nosuid, nodev, noexec, atime) preserved, and
+  the result is proved by mount ID; a mount that cannot be secured, or a
+  mountinfo record that cannot be read unambiguously, aborts the run (fail
+  closed). Mounts unreachable by path (stacked under other mounts, or under a
+  directory the user cannot look up) are left alone, being unreachable for
+  the subject too;
+* /proc is a fresh procfs of the new PID namespace (or an empty read-only
+  tmpfs where procfs cannot be mounted), /dev/shm is a private tmpfs, the
+  network has only an unconfigured loopback;
+* /home, /root, /var/tmp and /run/user are replaced by empty read-only tmpfs
+  mounts and /tmp by an empty 64 MiB scratch tmpfs (with /dev/shm, the only
+  writable places); when the interpreter itself is
+  installed under one of them, only its executable and installation prefix
+  are bound back read-only, at their own paths (a virtual environment is not
+  needed: the sandbox runs the environment's base interpreter);
+* the run directory is bound read-only at /mnt/rv/work;
+* every capability is dropped (bounding, ambient, inheritable, permitted and
+  effective sets) and no_new_privs is set before the subject starts, so the
+  subject cannot unmount, remount or otherwise undo any of the above.
+
+The process tree also gets a scrubbed environment, closed stdin, CPU,
+address-space, file-size, open-file and process-count limits, a wall-clock
+timeout that kills the whole namespace, and output capture that stores at most
+the cap while draining the rest (RLT-SDK-001 hardening).
 
 What remains visible: read-only system directories (/usr, /etc, …). That is
 recorded in every provenance record as `residual_exposure`.
@@ -25,6 +42,7 @@ recorded in every provenance record as `residual_exposure`.
 
 from __future__ import annotations
 
+import json
 import os
 import resource
 import shlex
@@ -56,44 +74,55 @@ class RunResult:
     seconds: float
 
 
-def _python_paths() -> list[str]:
-    """Interpreter directories that must stay visible inside the sandbox."""
-    cands = {os.path.realpath(sys.base_prefix), os.path.realpath(sys.prefix),
-             os.path.dirname(os.path.realpath(sys.executable))}
-    return sorted(p for p in cands if any(p == h or p.startswith(h + "/") for h in HIDDEN))
+def _hidden(p: str) -> bool:
+    return any(p == h or p.startswith(h + "/") for h in HIDDEN)
 
 
 def interpreter() -> str:
+    """The interpreter that runs inside the sandbox: the real executable (a virtual environment's base)."""
     return os.path.realpath(sys.executable)
 
 
-READONLY_ROOT = (
-    # Every inherited mount becomes read-only before anything else is mounted. Fail closed.
-    "for m in $(awk '{print $5}' /proc/self/mountinfo); do\n"
-    "  case \"$m\" in *\\\\*) echo 'rv-sandbox: ambiguous mount path' >&2; exit 125;; esac\n"
-    # A mount point the sandboxed user cannot even look up (e.g. under a root-only directory) is
-    # equally unreachable for the subject, which runs with the same host credentials: skip it.
-    "  stat \"$m\" > /dev/null 2>&1 || continue\n"
-    "  mount -o remount,bind,ro \"$m\" 2>/dev/null || { echo \"rv-sandbox: cannot make $m read-only\" >&2; exit 125; }\n"
-    "done\n"
-    "mount -t proc -o nosuid,nodev,noexec rvproc /proc 2>/dev/null || mount -t tmpfs -o ro,mode=0555 rvnoproc /proc\n"
-    "if [ -d /dev/shm ]; then mount -t tmpfs -o mode=1777,size=16m rvshm /dev/shm; fi")
+def exposed_interpreter_files() -> list[dict]:
+    """Interpreter files under hidden directories that are bound back (read-only) inside the sandbox.
+
+    Only the executable and its installation prefix (standard library, shared library) are
+    required, plus pyvenv.cfg for an executable copied into a virtual environment; the rest of
+    a virtual environment is not, since `interpreter()` resolves to the executable that actually
+    runs (for a symlinked environment, the base interpreter). Paths outside the hidden
+    directories stay visible anyway.
+    """
+    exe = interpreter()
+    prefixes = []
+    for p in sorted({os.path.realpath(sys.base_prefix), os.path.realpath(sys.base_exec_prefix)}):
+        if _hidden(p) and not any(p.startswith(q + "/") for q in prefixes):
+            prefixes.append(p)
+    out = [{"path": p, "kind": "dir"} for p in prefixes]
+    if _hidden(exe) and not any(exe.startswith(p + "/") for p in prefixes):
+        out.append({"path": exe, "kind": "file"})
+        # An executable copied into a virtual environment (`venv --copies`) locates its standard
+        # library through the environment's pyvenv.cfg: that one file is required too.
+        venv = os.path.realpath(sys.prefix)
+        cfg = os.path.join(venv, "pyvenv.cfg")
+        if exe.startswith(venv + "/") and os.path.isfile(cfg):
+            out.append({"path": cfg, "kind": "file"})
+    return out
 
 
-def _script(workdir: Path, argv: list[str], keep: list[str]) -> str:
-    q = shlex.quote
-    lines = ["set -e", READONLY_ROOT, "mount -t tmpfs -o mode=0755 rvroot /mnt", f"mkdir -p {WORK_MOUNT} /mnt/rv/keep",
-             f"mount --bind {q(str(workdir))} {WORK_MOUNT}"]
-    for i, k in enumerate(keep):
-        lines += [f"mkdir -p /mnt/rv/keep/{i}", f"mount --bind {q(k)} /mnt/rv/keep/{i}"]
-    for h in HIDDEN:
-        lines.append(f"if [ -d {h} ]; then mount -t tmpfs -o mode=0700 rvhide {h}; fi")
-    for i, k in enumerate(keep):
-        lines += [f"mkdir -p {q(k)}", f"mount --bind /mnt/rv/keep/{i} {q(k)}",
-                  f"mount -o remount,bind,ro {q(k)}"]
-    lines += [f"mount -o remount,bind,ro {WORK_MOUNT}", "mount -t tmpfs -o mode=1777,size=64m rvtmp /tmp",
-              f"cd {WORK_MOUNT}", "exec " + " ".join(q(a) for a in argv)]
-    return "\n".join(lines)
+def _python_paths() -> list[str]:
+    """Paths of `exposed_interpreter_files()` (compatibility with RLT-RV-004 callers)."""
+    return [k["path"] for k in exposed_interpreter_files()]
+
+
+_NSINIT = (Path(__file__).with_name("nsinit.py")).read_text(encoding="utf-8")
+
+
+def _command(workdir: Path, argv: list[str], keep: list[dict], faults: dict | None = None) -> list[str]:
+    cfg = {"workdir": str(workdir), "work_mount": WORK_MOUNT, "hidden": list(HIDDEN), "keep": keep,
+           "argv": list(argv)}
+    if faults:
+        cfg["faults"] = faults
+    return _base_cmd() + [interpreter(), "-I", "-S", "-B", "-c", _NSINIT, json.dumps(cfg)]
 
 
 def _base_cmd() -> list[str]:
@@ -106,49 +135,101 @@ def _env() -> dict:
             "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "TZ": "UTC"}
 
 
+PROBE = r"""import ctypes, json, os, socket, sys
+ok, why = True, []
+def leak(msg):
+    global ok
+    ok = False
+    why.append(msg)
+keep = [k["path"] for k in json.load(open("keep.json"))]
+anc = {os.path.dirname(k) for k in keep}
+for k in keep:
+    while k not in ("/", ""):
+        k = os.path.dirname(k); anc.add(k)
+if os.getpid() != 1: leak("pid")
+try:
+    socket.create_connection(("192.0.2.1", 9), timeout=1); leak("network")
+except OSError: pass
+def only_skeleton(d):
+    for e in os.listdir(d):
+        p = os.path.join(d, e)
+        if p in keep: continue
+        if p in anc and os.path.isdir(p) and not os.path.islink(p): only_skeleton(p)
+        else: leak("visible: " + p)
+for h in HIDDEN:
+    if os.path.isdir(h): only_skeleton(h)
+try:
+    open("/mnt/rv/work/x", "w"); leak("work writable")
+except OSError: pass
+targets = ["/", "/usr", "/etc", "/var", "/dev/shm/..", "/mnt", "/mnt/rv"]
+targets += [h for h in HIDDEN if h != "/tmp" and os.path.isdir(h)]
+exe_dir = os.path.dirname(os.path.realpath(sys.executable))
+if not (exe_dir == "/tmp" or exe_dir.startswith("/tmp/")):  # /tmp is the designated scratch
+    targets.append(exe_dir)
+targets += [k for k in keep if os.path.isdir(k)] + sorted(a for a in anc if not (a == "/tmp" or a.startswith("/tmp/")) and a != "/")
+for d in targets:
+    try:
+        open(os.path.join(d, ".rv-probe"), "w"); leak("writable: " + d)
+    except OSError: pass
+for k in keep:
+    if os.path.isfile(k):
+        try:
+            open(k, "ab"); leak("writable: " + k)
+        except OSError: pass
+if os.path.isdir("/dev/shm") and os.listdir("/dev/shm"): leak("/dev/shm")
+if os.path.isdir("/proc") and len([p for p in os.listdir("/proc") if p.isdigit()]) > 8: leak("host processes")
+st = dict(l.split(":", 1) for l in open("/proc/self/status") if ":" in l)
+for c in ("CapInh", "CapPrm", "CapEff", "CapBnd", "CapAmb"):
+    if c in st and int(st[c].strip(), 16): leak("capabilities: " + c)
+if st.get("NoNewPrivs", "1").strip() != "1": leak("no_new_privs")
+libc = ctypes.CDLL(None, use_errno=True)
+for p in ("/", "/mnt/rv/work", "/usr"):
+    if libc.mount(None, p.encode(), None, 0x20 | 0x1000, None) == 0: leak("remounted writable: " + p)
+for p in ("/tmp", "/home", "/proc"):
+    if os.path.ismount(p) and libc.umount2(p.encode(), 2) == 0: leak("unmounted: " + p)
+print("ISOLATED" if ok else "LEAK " + "; ".join(why))
+"""
+
+
 def probe() -> dict:
     """Establish that the backend works and actually isolates; raise otherwise."""
     if not sys.platform.startswith("linux"):
         raise IsolationUnavailable("isolated execution requires Linux user namespaces")
-    check = ("import os,socket\n"
-             "ok = os.getpid() == 1\n"
-             "try:\n socket.create_connection(('192.0.2.1', 9), timeout=1); ok = False\nexcept OSError: pass\n"
-             "for h in ('/home','/root'):\n"
-             " if os.path.isdir(h) and os.listdir(h): ok = False\n"
-             "try:\n open('/mnt/rv/work/x','w'); ok = False\nexcept OSError: pass\n"
-             "for d in ('/', '/usr', '/etc', '/var', '/dev/shm/..', os.path.dirname(os.path.realpath(__import__('sys').executable))):\n"
-             " try:\n  open(os.path.join(d, '.rv-probe'), 'w'); ok = False\n except OSError: pass\n"
-             "if os.path.isdir('/dev/shm') and os.listdir('/dev/shm'): ok = False\n"
-             "if os.path.isdir('/proc') and len([p for p in os.listdir('/proc') if p.isdigit()]) > 8: ok = False\n"
-             "print('ISOLATED' if ok else 'LEAK')\n")
     import tempfile
     with tempfile.TemporaryDirectory(prefix="rv-probe-") as td:
-        Path(td, "probe.py").write_text(check)
+        Path(td, "probe.py").write_text(f"HIDDEN = {HIDDEN!r}\n" + PROBE)
+        Path(td, "keep.json").write_text(json.dumps(exposed_interpreter_files()))
         try:
             r = run_isolated(Path(td), [interpreter(), "-I", "-B", "probe.py"], timeout=20,
                              memory_mb=512, max_output=4096, _probe=True)
         except OSError as exc:
             raise IsolationUnavailable(f"cannot start unshare: {exc}") from exc
     if r.returncode != 0 or r.stdout.strip() != b"ISOLATED":
+        detail = (r.stderr.decode("utf-8", "replace").strip() or r.stdout.decode("utf-8", "replace").strip())[:400]
         raise IsolationUnavailable(
             "user/network/mount namespaces are unavailable or do not isolate "
-            f"(rc {r.returncode}; {r.stderr.decode('utf-8', 'replace').strip()[:300]}). On Ubuntu 24.04 enable "
+            f"(rc {r.returncode}; {detail}). On Ubuntu 24.04 enable "
             "unprivileged user namespaces (sysctl kernel.apparmor_restrict_unprivileged_userns=0).")
     return describe()
 
 
 def describe() -> dict:
     return {"backend": BACKEND, "namespaces": ["user", "network", "pid", "mount"], "network": "denied",
-            "inherited_mounts": "read-only (fail closed); mount points the user cannot look up are left unreachable", "proc": "fresh procfs of the run's PID namespace",
+            "inherited_mounts": "read-only (fail closed): already read-only mounts kept, writable ones remounted "
+                                "read-only with their locked per-mount flags, every reachable mount proved by mount ID; "
+                                "mounts unreachable by path are left unreachable",
+            "privileges": "all capabilities dropped and no_new_privs set before the subject starts",
+            "interpreter_exposure": [k["path"] for k in exposed_interpreter_files()],
+            "proc": "fresh procfs of the run's PID namespace",
             "dev_shm": "private tmpfs (16 MiB)", "process_limit": "RLIMIT_NPROC: processes of this user + 256",
             "hidden": list(HIDDEN), "work": f"{WORK_MOUNT} (read-only)", "scratch": "/tmp (tmpfs, 64 MiB)",
             "environment": sorted(_env()), "residual_exposure": RESIDUAL}
 
 
 def run_isolated(workdir: Path, argv: list[str], *, timeout: int, memory_mb: int, max_output: int,
-                 _probe: bool = False) -> RunResult:
-    keep = _python_paths()
-    cmd = _base_cmd() + ["sh", "-c", _script(workdir.resolve(), argv, keep)]
+                 _probe: bool = False, _faults: dict | None = None) -> RunResult:
+    """Run argv inside the sandbox. `_faults` exists only for the registered negative controls."""
+    cmd = _command(workdir.resolve(), argv, exposed_interpreter_files(), _faults)
 
     def limits() -> None:
         os.setsid()
