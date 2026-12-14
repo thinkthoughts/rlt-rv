@@ -35,6 +35,13 @@ class ReplayPropagation(unittest.TestCase):
         code, out = self.replay()
         self.assertEqual(code, 0, out)
         self.assertIn("REPLAY PASS", out)
+        if os.environ.get("RLT_RV_RLT_ROOT"):
+            # RLT-SDK-001: with a pinned kernel supplied, the nested replay must use it, not skip it
+            self.assertNotIn("kernel steps skipped", out)
+            self.assertIn("formal artifacts and kernel-check record: IDENTICAL", out)
+            self.assertIn("RLT kernel tests run:", out)
+            if os.environ.get("RLT_RV_AUDIT_ROOT"):
+                self.assertIn("IDENTICAL to", out)
 
     def test_failing_regression_test_propagates(self):
         (self.repo / "tests" / "test_zz_injected_failure.py").write_text(

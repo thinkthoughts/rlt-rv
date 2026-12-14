@@ -70,10 +70,10 @@ ok "doctor: no failing check"
 say "3 SDK test suite against the installation"
 (cd "$T" && $OFFLINE "$VPY" -m unittest discover -s "$SDK/tests" -t "$SDK/tests" -v) > "$T/tests.log" 2>&1 \
   || { cat "$T/tests.log"; fail "SDK tests"; }
-n=$(grep -c ' \.\.\. ok$' "$T/tests.log" || true)
+n=$(sed -n 's/^Ran \([0-9]*\) tests\{0,1\} .*/\1/p' "$T/tests.log")
 s=$(grep -c ' \.\.\. skipped' "$T/tests.log" || true)
 [ "$s" -eq 0 ] || { grep skipped "$T/tests.log"; fail "SDK tests skipped ($s)"; }
-ok "SDK tests: $n passed, 0 skipped"
+ok "SDK tests: $n ran, all passed, 0 skipped"
 
 say "4 mathematical demonstrations D1-D4, D8 (offline)"
 $OFFLINE "$SDKBIN" --json demo all > "$T/demo-math.json" || { cat "$T/demo-math.json"; fail "mathematical demonstrations"; }
