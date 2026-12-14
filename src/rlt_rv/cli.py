@@ -176,6 +176,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("report", parents=[common], help="write the consolidated Markdown and JSON assessment")
     s.add_argument("--print", action="store_true", help="also print the Markdown assessment")
     s.set_defaults(func=cmd_report)
+
+    from .compare import add_parser as _compare_parser
+    _compare_parser(sub)
     return p
 
 
