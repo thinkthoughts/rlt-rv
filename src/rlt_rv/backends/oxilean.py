@@ -495,8 +495,13 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
                                         "backend": f"exit {code}"})
         return finish()
     if code not in (0, 1, 3):
-        reqs["backend_execution"] = _req(FAILED, f"unexpected exit status {code}" + (" (signal)" if code < 0 else ""),
-                                         failure_class="execution_error")
+        tail = run["stderr"].decode(errors="replace").strip()[-300:]
+        if any(x in tail for x in ("memory allocation of", "overflowed its stack", "out of memory")):
+            reqs["backend_execution"] = _req(UNRESOLVED, f"resource limit (exit {code}): {tail.splitlines()[-1] if tail else ''}"[:300],
+                                             failure_class="resource_limit")
+        else:
+            reqs["backend_execution"] = _req(FAILED, f"unexpected exit status {code}" + (" (signal)" if code < 0 else ""),
+                                             failure_class="execution_error")
         return finish()
 
     # ---- the report: well formed, complete, consistent --------------------------------

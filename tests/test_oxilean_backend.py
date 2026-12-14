@@ -286,7 +286,13 @@ class AdapterWithStub(StubCase):
 
     def test_crash_and_timeout_are_unresolved(self):
         req = self.request("simple_add.solution.ndjson")
-        self.assertEqual(self.run_with(req, None, 101, raw="")["assessment"], "UNRESOLVED")
+        rep = self.run_with(req, None, 101, raw="")
+        self.assertEqual(rep["assessment"], "UNRESOLVED")
+        self.assertEqual(rep["requirements"]["backend_execution"]["failure_class"], "execution_error")
+        self.plan.write_text(json.dumps({"stdout": "", "exit": -6 & 255, "stderr": "memory allocation of 8589934592 bytes failed\n"}))
+        rep = ox.verify(req)
+        self.assertEqual(rep["assessment"], "UNRESOLVED")
+        self.assertEqual(rep["requirements"]["backend_execution"]["failure_class"], "resource_limit")
         req["limits"] = {"wall_timeout_s": 1}
         rep = self.run_with(req, "pass.plain.json", 0, sleep=30)
         self.assertEqual(rep["assessment"], "UNRESOLVED")
