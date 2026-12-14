@@ -14,3 +14,20 @@ jobs:
       - name: Enable unprivileged user namespaces (RLT-RV-004 isolated execution)
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - run: sh scripts/replay.sh
+  sdk-acceptance:
+    # RLT-SDK-001: install from pinned sources as the runner user (no root), diagnose,
+    # demonstrate, negative controls, uninstall.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Enable unprivileged user namespaces (isolated execution)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: sh sdk/scripts/acceptance.sh
