@@ -4,6 +4,7 @@ Exit status: the RLT / RLT-RV exit for the result (audit: 0 VERIFIED, 1 NOT_VERI
 STATEMENT_MISMATCH, 2 INVALID_REQUEST or EXECUTION_ERROR, 3 IDENTITY_MISMATCH; compare: the
 RLT-RV-004 overall exit), 5 when the process gave no trustworthy response (TIMEOUT, PROCESS_ERROR,
 OUTPUT_ERROR, DIGEST_MISMATCH), 6 when RLT is missing or not the pinned identity, 64 usage errors.
+`correspond`: 0 CORRESPONDS, 1 DIFFERS, 2 REFUSED, 3 NOT_ESTABLISHED (structure only, never a verification result).
 """
 
 from __future__ import annotations
@@ -18,6 +19,14 @@ from .results import SDK_STATUSES
 
 EXIT_PROCESS = 5
 EXIT_ENVIRONMENT = 6
+
+
+class _Parser(argparse.ArgumentParser):
+    """Usage errors exit 64, as documented; argparse's default, 2, is the status of a refused request."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(64, f"{self.prog}: error: {message}\n")
 
 
 def _client(a):
@@ -59,7 +68,7 @@ def _assumptions(a):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="rlt-sdk", description="RLT SDK developer preview: prove, audit and compare "
+    ap = _Parser(prog="rlt-sdk", description="RLT SDK developer preview: prove, audit and compare "
                                  "locally with the pinned RLT executable (no AI model, no network).")
     ap.add_argument("--version", action="version", version=f"rlt-sdk {_pins.SDK_VERSION} (RLT {_pins.RLT_COMMIT})")
     ap.add_argument("--rlt-root", help="RLT checkout (default: discovered)")
@@ -97,6 +106,21 @@ def main(argv=None) -> int:
     c.add_argument("--allow-exec", action="store_true", help="authorize running subject code inside the sandbox")
     c.add_argument("--skip-rlt", action="store_true")
 
+    co = sub.add_parser("correspond", help="structural correspondence of two lean4export files (checks no proof)")
+    co.add_argument("left")
+    co.add_argument("right")
+    co.add_argument("--profile", required=True, choices=("strict", "kernel"),
+                    help="strict: every recorded field; kernel: the fields Lean's kernel uses (required, no default)")
+    co.add_argument("--target", action="append", help="compare only this declaration (repeatable; default: every constant)")
+    co.add_argument("--left-source", help="source files, compared byte for byte (both or neither)")
+    co.add_argument("--right-source")
+    co.add_argument("--left-outcomes", help="rlt-rv/declaration-outcomes/1 documents shown beside the structure (both or neither)")
+    co.add_argument("--right-outcomes")
+    co.add_argument("--out", help="write the rlt-rv/correspondence-result/1 document here")
+    vc = sub.add_parser("verify-correspondence", help="validate a saved correspondence result: schema, digest, status "
+                        "(re-reads no export, checks no proof)")
+    vc.add_argument("file")
+
     dm = sub.add_parser("demo", help="run the local demonstrations (see rlt_sdk.demos)")
     dm.add_argument("which", nargs="?", default="all")
     dm.add_argument("--allow-exec", action="store_true", help="include the comparative demonstrations (5-7)")
@@ -124,6 +148,14 @@ def main(argv=None) -> int:
     lc = lsub.add_parser("compare", help="declaration-level comparison of the available engines on one export")
     lc.add_argument("export")
     lc.add_argument("--out")
+    lc.add_argument("--nanoda-variant", choices=("pinned", "patched-candidate"), default="pinned",
+                    help="which Nanoda build may take part (default pinned; the patched candidate only when named)")
+    lr = lsub.add_parser("nanoda-regression", help="the registered indexed-projection fixture on one named Nanoda build")
+    lr.add_argument("--variant", required=True, choices=("pinned", "patched-candidate"), help="the build this is (required)")
+    lr.add_argument("--nanoda", help="its executable (default: RLT_SDK_NANODA_PERDECL or PATH)")
+    lr.add_argument("--provenance", help="its nanoda-provenance.json (default: beside the executable)")
+    lr.add_argument("--oxilean", help="oxilean-verify as reference checker (default: the available one)")
+    lr.add_argument("--out")
     lsub.add_parser("demo", help="local demonstration: independent Lean engines, no AI model")
 
     a = ap.parse_args(argv)
@@ -131,6 +163,9 @@ def main(argv=None) -> int:
         if a.cmd == "lean":
             from . import lean_cli
             return lean_cli.main(a)
+        if a.cmd in ("correspond", "verify-correspondence"):
+            from . import correspondence
+            return correspondence.main(a)
         if a.cmd == "doctor":
             from . import doctor
             a.rlt_root, a.rlt_bin = a.rlt_root, a.rlt_bin

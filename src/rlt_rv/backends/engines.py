@@ -32,6 +32,18 @@ from .. import outcomes as _spec_mod
 from . import lean_export
 from .oxilean import run_backend
 
+# What an engine's outcome is evidence of. Lean's native check reads the source; only the others
+# replay the serialized export, and they all read the same bytes (RLT-SDK-003).
+NATIVE_SOURCE = "native_source"
+EXPORT_REPLAY = "export_replay"
+TRUST_BOUNDARY = ("Engines replaying the export read the same bytes: their agreement does not establish that the export is "
+                  "faithful to its source. A native source check is a separate observation and replays no export.")
+NANODA_PATCHED = "nanoda-patched-candidate"  # engine name of the RLT-NANODA-001 candidate, never "nanoda"
+
+
+def evidence_basis(engine: str) -> str:
+    return NATIVE_SOURCE if engine == "lean" else EXPORT_REPLAY
+
 # The vocabulary, closure rule and row classes come from the RLT-RV specification
 # spec/verification-outcomes.json (rlt_rv.outcomes), loaded and verified at use; the
 # study-specific engine profiles of RLT-OXI-001 were registered in its registry/outcomes.json.
@@ -120,7 +132,8 @@ def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) ->
     return EngineRun("oxilean", "completed", f"exit {r['exit_code']}", out, res, {"version": doc.get("tool", {}).get("version")})
 
 
-def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=512 * 1024 * 1024) -> EngineRun:
+def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=512 * 1024 * 1024,
+               name: str = "nanoda") -> EngineRun:
     cfg = {"export_file_path": str(Path(export).resolve()), "unsafe_permit_all_axioms": True,
            "unpermitted_axiom_hard_error": False, "nat_extension": True, "string_extension": True,
            "num_threads": 1, "stack_size_bytes": stack_bytes, "print_success_message": False}
@@ -132,11 +145,11 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
     finally:
         os.unlink(cfg_path)
     if not r["started"]:
-        return EngineRun("nanoda", "failed", r["error"], _all(exp, cell("ERROR", None, r["error"], "execution_failure")))
+        return EngineRun(name, "failed", r["error"], _all(exp, cell("ERROR", None, r["error"], "execution_failure")))
     res = _res(r)
     err = r["stderr"].decode(errors="replace").strip()[-300:]
     if r["exit_code"] == 2 and not r["timed_out"]:
-        return EngineRun("nanoda", "refused", err, _all(exp, cell("ERROR", "refused", err, "export_incompatibility")), res)
+        return EngineRun(name, "refused", err, _all(exp, cell("ERROR", "refused", err, "export_incompatibility")), res)
     lines = {}
     for line in r["stdout"].decode(errors="replace").splitlines():
         try:
@@ -178,7 +191,7 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
                 cell("ERROR", f"exit {r['exit_code']}", err, "execution_failure")
         else:
             out[rec] = cell("NOT_RUN", None, "after the process stopped", "after_abort")
-    return EngineRun("nanoda", status, detail, out, res)
+    return EngineRun(name, status, detail, out, res)
 
 
 def lean_native_run(exp, native: dict | None) -> EngineRun:
@@ -267,8 +280,11 @@ def compare_engines(export: str, engines: dict[str, str], *, oxilean_args=(), ti
     runs = []
     if engines.get("oxilean"):
         runs.append(run_oxilean(engines["oxilean"], export, exp, args=oxilean_args, timeout_s=timeout_s, memory_mib=memory_mib))
-    if engines.get("nanoda"):
-        runs.append(run_nanoda(engines["nanoda"], export, exp, timeout_s=timeout_s, memory_mib=memory_mib))
+    if engines.get("nanoda") and engines.get(NANODA_PATCHED):
+        raise ValueError("compare the pinned Nanoda or the patched candidate, not both: they are not independent engines")
+    for name in ("nanoda", NANODA_PATCHED):
+        if engines.get(name):
+            runs.append(run_nanoda(engines[name], export, exp, timeout_s=timeout_s, memory_mib=memory_mib, name=name))
     if include_lean or lean_native is not None:
         runs.append(lean_native_run(exp, lean_native))
     closures = {r.engine: closure_outcomes(exp, r) for r in runs}
@@ -276,14 +292,44 @@ def compare_engines(export: str, engines: dict[str, str], *, oxilean_args=(), ti
     for rec, kind in exp.records:
         cells = {r.engine: r.records[rec] for r in runs}
         cls = {r.engine: closures[r.engine][rec] for r in runs}
-        rows.append({"record": rec, "kind": kind, "class": classify(cells, cls), "cells": cells, "closure": cls})
+        # `class` is the registered row class over every engine, a native source check included;
+        # `export_replay_class` is the same rule over the engines that read the export.
+        replay = [r.engine for r in runs if evidence_basis(r.engine) == EXPORT_REPLAY]
+        rows.append({"record": rec, "kind": kind, "class": classify(cells, cls),
+                     "export_replay_class": classify({e: cells[e] for e in replay}, {e: cls[e] for e in replay}),
+                     "cells": cells, "closure": cls})
     counts: dict[str, int] = {}
+    replay_counts: dict[str, int] = {}
     for row in rows:
         counts[row["class"]] = counts.get(row["class"], 0) + 1
+        replay_counts[row["export_replay_class"]] = replay_counts.get(row["export_replay_class"], 0) + 1
+    basis = lambda b: [r.engine for r in runs if evidence_basis(r.engine) == b and r.status != "not_run"]
     return {"outcome_spec": spec().identity(),
             "study_registry": {"commit": REGISTRY_COMMIT, "sha256": REGISTRY_SHA256},
             "export": {"path": export, "sha256": exp.sha256, "records": len(exp.records),
                        "lean_version": exp.lean_version, "format": exp.format_version},
-            "engines": [{"engine": r.engine, "status": r.status, "detail": r.detail, "resources": r.resources,
+            "evidence_scope": {"shared_export_sha256": exp.sha256, "export_replay": basis(EXPORT_REPLAY),
+                               "native_source": basis(NATIVE_SOURCE), "trust_boundary": TRUST_BOUNDARY},
+            "engines": [{"engine": r.engine, "evidence_basis": evidence_basis(r.engine), "status": r.status, "detail": r.detail, "resources": r.resources,
                          "identity": r.identity} for r in runs],
-            "classes": dict(sorted(counts.items())), "rows": rows}
+            "classes": dict(sorted(counts.items())), "export_replay_classes": dict(sorted(replay_counts.items())),
+            "rows": rows}
+
+
+def declaration_outcomes(comparison: dict, engine: str, *, source_sha256: str | None = None) -> dict:
+    """One engine's outcomes as an ``rlt-rv/declaration-outcomes/1`` document, with the basis that engine has.
+
+    Lean's native outcomes need the digest of the source it checked; they cannot be issued as export replay."""
+    from rlt_rv.correspondence.result import OUTCOMES_FORMAT
+    if engine not in {e["engine"] for e in comparison["engines"]}:
+        raise ValueError(f"engine {engine!r} is not part of this comparison")
+    basis = evidence_basis(engine)
+    if (basis == NATIVE_SOURCE) != (source_sha256 is not None):
+        raise ValueError("source_sha256 is required for a native source check and only for it")
+    bound = {"source_sha256": source_sha256} if basis == NATIVE_SOURCE else {"export_sha256": comparison["export"]["sha256"]}
+    out = {}
+    for row in comparison["rows"]:
+        c = row["cells"][engine]
+        out[row["record"]] = {"outcome": c["outcome"], **({"subkind": c["subkind"]} if c.get("subkind") else {})}
+    return {"format": OUTCOMES_FORMAT, "basis": basis, "engine": engine, **bound,
+            "outcome_spec": comparison["outcome_spec"], "outcomes": out}

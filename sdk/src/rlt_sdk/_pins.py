@@ -4,7 +4,7 @@ Changing a pin is a deliberate act: it requires re-running the consolidated
 acceptance (sdk/scripts/acceptance.sh) and recording the result.
 """
 
-SDK_VERSION = "0.1.0.dev1"
+SDK_VERSION = "0.1.0.dev2"
 
 # thinkthoughts/rlt, branch rlt-agent-001: the registered RLT-SDK-001 baseline.
 # Rust sources are identical to 5b89f97 (the RLT-RV-004 audit pin); 06763c7 adds
@@ -14,7 +14,11 @@ RLT_COMMIT = "06763c72114953a9b1f2251b8e7d993aae9674a6"
 RLT_TOOLCHAIN = "1.97.0"
 
 # rlt-rv distribution this SDK release is tested with (installed from the same checkout).
+# rlt-rv keeps the evidence version 0.4.0 (rlt_rv.__version__): it is written into result bindings, and the
+# committed Euler fixture and the RLT-RV-003/004 results must stay as they are. The distribution carries a
+# local version label, so a wheel of this code is never mistaken for the 0.4.0 installed before it.
 RLT_RV_VERSION = "0.4.0"
+RLT_RV_DISTRIBUTION = "0.4.0+sdk003"
 
 # Versioned interchange formats the SDK reads and writes.
 CLAIM_FORMAT = "rlt-claim/1"
@@ -22,6 +26,10 @@ AUDIT_FORMAT = "rlt-audit/1"
 EXPERIMENT_FORMAT = "rlt-rv/experiment/v1"
 SDK_RESULT_FORMAT = "rlt-sdk/result/1"
 INSTALL_FORMAT = "rlt-sdk/install/1"
+CORRESPONDENCE_FORMAT = "rlt-rv/correspondence-result/1"
+OUTCOMES_FORMAT = "rlt-rv/declaration-outcomes/1"
+NANODA_REGRESSION_FORMAT = "rlt-rv/nanoda-regression/1"
+# The optional Nanoda comparison engine's pins (commit, tree, candidate patch) live in rlt_rv.backends.nanoda.
 
 # Prover ceilings published by the rlt-claim/1 schema (discovery bounds).
 DISCOVERY_CEILINGS = {"depth": 12, "rounds": 1000, "nodes": 200000, "witnesses": 1000, "budget": 10000000}

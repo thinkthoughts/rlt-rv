@@ -202,29 +202,81 @@ def statement_digest(export, target: str) -> str:
     return read(export).statement_closure_sha256(target)[0]
 
 
-def nanoda_status(executable=None) -> BackendStatus:
+def nanoda_identity(executable=None, provenance=None):
+    """The located Nanoda harness held to its build record (rlt_rv.backends.nanoda.identify); None when absent."""
+    from rlt_rv.backends.nanoda import identify
+    exe = executable or os.environ.get("RLT_SDK_NANODA_PERDECL") or shutil.which("rlt-oxi-nanoda-perdecl")
+    return identify(exe, provenance) if exe else None
+
+
+def nanoda_status(executable=None, *, variant: str = "pinned") -> BackendStatus:
+    """Is a Nanoda comparison engine available? `variant` names the build wanted: "pinned" (the default)
+    accepts the pinned build, or one without a build record (reported as unidentified); the patched
+    candidate is available only to a caller that asks for "patched-candidate" by name. Never raises."""
     exe = executable or os.environ.get("RLT_SDK_NANODA_PERDECL") or shutil.which("rlt-oxi-nanoda-perdecl")
     if not exe:
         return BackendStatus(False, None, None, "rlt-oxi-nanoda-perdecl not found (optional comparison engine; "
                                                 "build rlt-oxi-001/harness/nanoda-perdecl, set RLT_SDK_NANODA_PERDECL)")
-    return BackendStatus(Path(exe).is_file() and os.access(exe, os.X_OK), str(Path(exe).resolve()), None,
-                         "nanoda_lib per-declaration harness (research comparison engine)")
+    exe = str(Path(exe).resolve())
+    if not (Path(exe).is_file() and os.access(exe, os.X_OK)):
+        return BackendStatus(False, exe, None, f"{exe} is not an executable file")
+    from rlt_rv.backends.nanoda import VARIANTS, NanodaIdentityError
+    if variant not in VARIANTS:
+        return BackendStatus(False, exe, None, f"unknown Nanoda variant {variant!r}")
+    try:
+        ident = nanoda_identity(exe)
+    except NanodaIdentityError as exc:
+        return BackendStatus(False, exe, None, str(exc))
+    if ident.variant != variant and not (variant == "pinned" and ident.variant == "unidentified"):
+        return BackendStatus(False, exe, ident.provenance, f"this is the {ident.variant} build of Nanoda, not the {variant} "
+                             "one; a variant is used only when it is named")
+    return BackendStatus(True, exe, ident.provenance, "nanoda_lib per-declaration harness (research comparison engine), "
+                         + (f"{ident.detail} (sha256 {ident.executable_sha256[:16]}…)" if ident.provenance else
+                            f"identity not established: {ident.detail}"))
 
 
-def compare_engines(export, *, oxilean=None, nanoda=None, oxilean_args: Iterable[str] = (), timeout_s: int = 600) -> dict:
-    """Declaration-level reconciliation of the available independent engines on one export."""
+def nanoda_regression(executable=None, *, variant: str, provenance=None, oxilean=None) -> dict:
+    """The registered indexed-projection fixture on one explicitly named Nanoda build (RLT-NANODA-001).
+
+    Returns an rlt-rv/nanoda-regression/1 document: AS_REGISTERED, UNEXPECTED or REFUSED. For "pinned" the
+    registered behaviour is an execution ERROR. An available OxiLean reads the same exports as a reference."""
+    from rlt_rv.backends.nanoda import run_regression
+    exe = executable or os.environ.get("RLT_SDK_NANODA_PERDECL") or shutil.which("rlt-oxi-nanoda-perdecl")
+    if not exe:
+        raise MissingDependency("no Nanoda build given (optional). Build one with backends/nanoda/build.sh VARIANT DIR "
+                                "from the rlt-rv checkout and pass its executable")
+    o = oxilean_status(oxilean)
+    if oxilean is not None and not o.available:
+        raise MissingDependency(f"OxiLean backend unavailable: {o.detail}")
+    return run_regression(exe, variant=variant, provenance=provenance, oxilean=o.executable if o.available else None)
+
+
+def compare_engines(export, *, oxilean=None, nanoda=None, nanoda_variant: str = "pinned",
+                    oxilean_args: Iterable[str] = (), timeout_s: int = 600) -> dict:
+    """Declaration-level reconciliation of the available independent engines on one export.
+
+    All of them read the same serialized export (`evidence_scope` in the result). The patched Nanoda
+    candidate takes part only with nanoda_variant="patched-candidate", under its own engine name."""
     from rlt_rv.backends.engines import compare_engines as _cmp
     engines = {}
     o = oxilean_status(oxilean)
     if o.available:
         engines["oxilean"] = o.executable
-    n = nanoda_status(nanoda)
+    n = nanoda_status(nanoda, variant=nanoda_variant)
+    if nanoda_variant != "pinned" and not n.available:
+        raise MissingDependency(f"Nanoda {nanoda_variant} unavailable: {n.detail}")
     if n.available:
-        engines["nanoda"] = n.executable
+        from rlt_rv.backends.nanoda import ENGINE
+        engines[ENGINE[nanoda_variant]] = n.executable
     if not engines:
         raise MissingDependency("no Lean verification engine available: " + o.detail + "; " + n.detail)
-    return _cmp(str(export), engines, oxilean_args=tuple(oxilean_args), timeout_s=timeout_s, include_lean=True)
+    doc = _cmp(str(export), engines, oxilean_args=tuple(oxilean_args), timeout_s=timeout_s, include_lean=True)
+    for e in doc["engines"]:
+        if e["engine"].startswith("nanoda"):
+            e["identity"] = nanoda_identity(n.executable).to_dict()
+    return doc
 
 
-__all__ = ["OxiLean", "LeanBackendResult", "BackendStatus", "oxilean_status", "nanoda_status", "compare_engines",
+__all__ = ["OxiLean", "LeanBackendResult", "BackendStatus", "oxilean_status", "nanoda_status", "nanoda_identity",
+           "nanoda_regression", "compare_engines",
            "statement_digest", "SDKError"]

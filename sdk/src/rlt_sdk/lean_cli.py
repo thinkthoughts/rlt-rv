@@ -1,7 +1,8 @@
 """`rlt-sdk lean ...`: the optional independent Lean-export verification commands (RLT-OXI-001).
 
 Exit status of `rlt-sdk lean verify`: 0 VERIFIED_PASS; 1 PROOF_REJECTED or NOT_ESTABLISHED;
-3 UNRESOLVED; 2 INVALID; 69 backend unavailable. `status` exits 0 whether or not the optional
+3 UNRESOLVED; 2 INVALID; 69 backend unavailable. `rlt-sdk lean nanoda-regression`: 0 the named
+build behaves as registered; 1 it does not; 2 the build is not the named variant; 69 none given. `status` exits 0 whether or not the optional
 backend is installed (it is optional).
 """
 
@@ -61,7 +62,7 @@ def _verify(a) -> int:
 def _compare(a) -> int:
     from .lean_backends import compare_engines
     try:
-        m = compare_engines(a.export)
+        m = compare_engines(a.export, nanoda_variant=a.nanoda_variant)
     except MissingDependency as exc:
         print(f"rlt-sdk: {exc}", file=sys.stderr)
         return EXIT_UNAVAILABLE
@@ -79,6 +80,10 @@ def render_matrix(m: dict) -> str:
     lines = [f"{Path(m['export']['path']).name}: {m['export']['records']} records; engines "
              + ", ".join(f"{e['engine']} ({e['status']})" for e in m["engines"]),
              "classes: " + ", ".join(f"{k} {v}" for k, v in m["classes"].items())]
+    if "evidence_scope" in m:
+        s = m["evidence_scope"]
+        lines.append(f"scope: export replay by {', '.join(s['export_replay']) or 'none'} (the same bytes, sha256 "
+                     f"{s['shared_export_sha256'][:16]}…); native source check by {', '.join(s['native_source']) or 'none'}")
     lines.append("cells: engine=OUTCOME/CLOSURE-OUTCOME (registered vocabulary; native verdicts in --json)")
     for row in m["rows"]:
         if row["class"] == "agree_pass":
@@ -86,6 +91,28 @@ def render_matrix(m: dict) -> str:
         cells = "  ".join(f"{e}={row['cells'][e]['outcome']}/{row['closure'][e]['outcome']}" for e in engines)
         lines.append(f"  {row['class']:24} {row['record']:36} {cells}")
     return "\n".join(lines)
+
+
+def _regression(a) -> int:
+    from .lean_backends import nanoda_regression
+    try:
+        d = nanoda_regression(a.nanoda, variant=a.variant, provenance=a.provenance, oxilean=a.oxilean)
+    except MissingDependency as exc:
+        print(f"rlt-sdk: {exc}", file=sys.stderr)
+        return EXIT_UNAVAILABLE
+    if a.out:
+        Path(a.out).write_text(json.dumps(d, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    if a.json:
+        print(json.dumps(d, indent=1, sort_keys=True, ensure_ascii=False))
+        return d["exit"]
+    print(f"{d['status']}  Nanoda {d['variant']}: {d['reason']}")
+    for c in d["cases"]:
+        n = c["nanoda"]
+        what = "; ".join(f"{k} {v['outcome']}" for k, v in n["not_pass"].items()) or "every record PASS"
+        ref = "reference NOT_RUN" if c["reference"] is None else f"OxiLean {c['reference']['status']}"
+        print(f"  {n['status']:<14} {c['case']:<32} {c['role']:<20} {what} ({n['pass']}/{n['records']} PASS); {ref}")
+    print(f"  scope: {d['scope']}\n  result_sha256 {d['result_sha256']}")
+    return d["exit"]
 
 
 def main(a) -> int:
@@ -99,6 +126,8 @@ def main(a) -> int:
         return 0
     if a.lean_cmd == "compare":
         return _compare(a)
+    if a.lean_cmd == "nanoda-regression":
+        return _regression(a)
     if a.lean_cmd == "demo":
         from .demos import lean_demo
         return lean_demo.main(a)

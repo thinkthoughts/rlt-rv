@@ -9,7 +9,8 @@ kernel: every verdict comes from the pinned RLT executable.
 from ._pins import CLAIM_FORMAT, AUDIT_FORMAT, RLT_COMMIT, SDK_VERSION as __version__
 from .client import RLT
 from .discovery import IdentityError, MissingDependency, SDKError
+from .correspondence import CorrespondenceResult, correspond
 from .results import AuditResult, CheckResult, CompareResult
 
-__all__ = ["RLT", "AuditResult", "CheckResult", "CompareResult", "SDKError", "MissingDependency",
+__all__ = ["RLT", "AuditResult", "CheckResult", "CompareResult", "CorrespondenceResult", "correspond", "SDKError", "MissingDependency",
            "IdentityError", "RLT_COMMIT", "CLAIM_FORMAT", "AUDIT_FORMAT", "__version__"]

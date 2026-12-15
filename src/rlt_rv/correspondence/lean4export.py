@@ -12,9 +12,16 @@ Reading (``read_export``), fail closed (:class:`ExportError`):
   ``imax``/``param``; index 0 is ``zero``), expressions ``ie`` (``bvar``, ``sort``, ``const``,
   ``app``, ``lam``, ``forallE``, ``letE``, ``natVal``, ``strVal``, ``proj``, ``mdata``), and the
   declaration records ``axiom``, ``def``, ``thm``, ``opaque``, ``quot``, ``inductive``;
-* no index is defined twice, every reference resolves (in any order), names are acyclic,
+* no index is defined twice, every reference resolves (in any order), names, levels and
   expressions are acyclic;
 * no constant name is declared twice (an ambiguous identity); unknown fields are refused.
+
+Added by RLT-SDK-003 (each was accepted, or raised an untyped exception, before): the file is
+strict UTF-8 JSON (no duplicate object key, NaN/Infinity, unpaired surrogate or runaway
+nesting); indices are integers (never booleans or floats); scalar header fields hold the
+values the exporter writes; a natural-number literal is in canonical decimal form; a
+declaration lists each universe parameter once. Every refusal is an :class:`ExportError` whose
+``code`` is stable (``CODES``). For every export both versions accept, the result is unchanged.
 
 Digests (``Digester``) are SHA-256 Merkle digests over canonical JSON of each node with its
 children replaced by their digests, so they depend on structure alone, never on indices,
@@ -38,6 +45,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 
 DECL_KINDS = ("axiom", "def", "thm", "opaque", "quot", "inductive")
@@ -65,10 +73,34 @@ REC_FIELDS = {"name", "levelParams", "type", "all", "numParams", "numIndices", "
               "isUnsafe"}
 RULE_FIELDS = {"ctor", "nfields", "rhs"}
 BINDER_INFO = {"default", "implicit", "strictImplicit", "instImplicit"}
+BOOL_FIELDS = {"isUnsafe", "isRec", "isReflexive", "k"}
+NAT_FIELDS = {"numParams", "numIndices", "numNested", "cidx", "numFields", "numMotives", "numMinors"}
+NAME_FIELDS = {"all", "ctors", "induct"}
+SAFETY = {"safe", "unsafe", "partial"}
+QUOT_KINDS = {"type", "ctor", "lift", "ind"}
+_NAT_LITERAL = re.compile(r"0|[1-9][0-9]*", re.ASCII)
+
+# Stable refusal codes (a code's meaning never changes; new codes may be added).
+CODES = {
+    "UNREADABLE_INPUT": "the file cannot be opened or read",
+    "UNSUPPORTED_FORMAT": "the file is not a lean4export 3.x file (missing header or another format version)",
+    "MALFORMED_EXPORT": "a record, field, value or reference is not what the format defines",
+    "AMBIGUOUS_IDENTITY": "two readings are possible: a duplicate key, index, constant or displayed name",
+    "TARGET_NOT_FOUND": "a requested declaration is in neither export",
+    "DUPLICATE_TARGET": "a requested declaration is listed twice",
+    "INVALID_OUTCOMES": "a declaration-outcomes document is malformed or uses an unknown vocabulary",
+    "OUTCOME_BINDING_MISMATCH": "an outcomes document belongs to another export or source than the one compared",
+}
 
 
 class ExportError(ValueError):
-    """The export cannot be read unambiguously."""
+    """The export cannot be read unambiguously. ``code`` is one of ``CODES``."""
+
+    def __init__(self, message: str, code: str = "MALFORMED_EXPORT"):
+        super().__init__(message)
+        if code not in CODES:
+            raise ValueError(f"unknown refusal code {code!r}")
+        self.code = code
 
 
 @dataclass
@@ -99,9 +131,43 @@ class Export:
     lines: int
 
 
-def _expect(cond: bool, msg: str) -> None:
+def _expect(cond: bool, msg: str, code: str = "MALFORMED_EXPORT") -> None:
     if not cond:
-        raise ExportError(msg)
+        raise ExportError(msg, code)
+
+
+def _is_index(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool) and x >= 0
+
+
+def _unique_keys(pairs) -> dict:
+    d = dict(pairs)
+    if len(d) != len(pairs):
+        raise ExportError("duplicate object key", "AMBIGUOUS_IDENTITY")
+    return d
+
+
+def _no_constant(x):
+    raise ExportError(f"{x} is not JSON")
+
+
+def _parse(raw: bytes, n: int):
+    """One NDJSON line, strictly: UTF-8, no duplicate key, no NaN/Infinity, no unpaired surrogate."""
+    try:
+        text = raw.decode("utf-8")
+        r = json.loads(text, object_pairs_hook=_unique_keys, parse_constant=_no_constant)
+    except ExportError as exc:
+        raise ExportError(f"line {n}: {exc}", exc.code) from None
+    except ValueError as exc:
+        raise ExportError(f"line {n}: not JSON ({exc})") from None
+    except RecursionError:
+        raise ExportError(f"line {n}: JSON nested too deeply") from None
+    if "\\u" in text:  # only an escape can introduce an unpaired surrogate into valid UTF-8
+        try:
+            json.dumps(r, ensure_ascii=False).encode("utf-8")
+        except UnicodeEncodeError:
+            raise ExportError(f"line {n}: unpaired surrogate in a string") from None
+    return r
 
 
 def _nat(x, what: str) -> int:
@@ -122,21 +188,20 @@ def read_export(path) -> Export:
     with open(path, "rb") as f:
         for n, raw in enumerate(f, 1):
             h.update(raw)
-            try:
-                r = json.loads(raw)
-            except ValueError as exc:
-                raise ExportError(f"line {n}: not JSON ({exc})") from None
+            r = _parse(raw, n)
             _expect(isinstance(r, dict), f"line {n}: not a JSON object")
             if n == 1:
-                _expect(set(r) == {"meta"}, "line 1: the meta header is missing")
+                _expect(set(r) == {"meta"}, "line 1: the meta header is missing", "UNSUPPORTED_FORMAT")
                 meta = r["meta"]
-                fmt = (meta.get("format") or {}).get("version") if isinstance(meta, dict) else None
-                _expect(isinstance(fmt, str) and fmt.startswith("3."), f"unsupported export format {fmt!r}")
+                fmt = meta.get("format") if isinstance(meta, dict) else None
+                fmt = fmt.get("version") if isinstance(fmt, dict) else fmt
+                _expect(isinstance(fmt, str) and fmt.startswith("3.") and isinstance(meta["format"], dict),
+                        f"unsupported export format {fmt!r}", "UNSUPPORTED_FORMAT")
                 continue
             _expect("meta" not in r, f"line {n}: a second meta header")
             if "in" in r:
                 idx = _nat(r["in"], f"line {n}")
-                _expect(idx != 0 and idx not in name_raw, f"line {n}: name index {idx} defined twice or reserved")
+                _expect(idx != 0 and idx not in name_raw, f"line {n}: name index {idx} defined twice or reserved", "AMBIGUOUS_IDENTITY")
                 rest = {k: v for k, v in r.items() if k != "in"}
                 _expect(len(rest) == 1 and next(iter(rest)) in ("str", "num"), f"line {n}: malformed name record")
                 (k, v), = rest.items()
@@ -147,7 +212,7 @@ def read_export(path) -> Export:
                 name_raw[idx] = (_nat(v["pre"], f"line {n}"), comp)
             elif "il" in r:
                 idx = _nat(r["il"], f"line {n}")
-                _expect(idx != 0 and idx not in levels, f"line {n}: level index {idx} defined twice or reserved")
+                _expect(idx != 0 and idx not in levels, f"line {n}: level index {idx} defined twice or reserved", "AMBIGUOUS_IDENTITY")
                 rest = {k: v for k, v in r.items() if k != "il"}
                 _expect(len(rest) == 1 and next(iter(rest)) in LEVEL_KINDS, f"line {n}: malformed level record")
                 (k, v), = rest.items()
@@ -159,14 +224,14 @@ def read_export(path) -> Export:
                 levels[idx] = (k, v)
             elif "ie" in r:
                 idx = _nat(r["ie"], f"line {n}")
-                _expect(idx not in exprs, f"line {n}: expression index {idx} defined twice")
+                _expect(idx not in exprs, f"line {n}: expression index {idx} defined twice", "AMBIGUOUS_IDENTITY")
                 rest = {k: v for k, v in r.items() if k != "ie"}
                 _expect(len(rest) == 1 and next(iter(rest)) in EXPR_KINDS, f"line {n}: malformed expression record")
                 (k, v), = rest.items()
                 if k in EXPR_FIELDS:
                     _expect(isinstance(v, dict) and set(v) == EXPR_FIELDS[k], f"line {n}: fields of {k}: {sorted(v) if isinstance(v, dict) else v!r}")
                 elif k in ("natVal", "strVal"):
-                    _expect(isinstance(v, str) and (k == "strVal" or v.isdigit()), f"line {n}: malformed {k}")
+                    _expect(isinstance(v, str) and (k == "strVal" or bool(_NAT_LITERAL.fullmatch(v))), f"line {n}: malformed {k}")
                 else:
                     _nat(v, f"line {n}")
                 exprs[idx] = (k, v)
@@ -175,36 +240,36 @@ def read_export(path) -> Export:
                 (k, v), = r.items()
                 _expect(isinstance(v, dict), f"line {n}: malformed {k} record")
                 decls.append((n, k, v))
-    _expect(meta is not None, "empty export")
+    _expect(meta is not None, "empty export", "UNSUPPORTED_FORMAT")
 
-    # names: resolve prefixes (acyclic: a prefix must exist; depth bounded by the table size)
-    def resolve_name(i: int, seen=()) -> tuple:
-        if i in names:
-            return names[i]
-        _expect(i in name_raw, f"undefined name index {i}")
-        _expect(i not in seen, f"cyclic name {i}")
-        pre, comp = name_raw[i]
-        val = resolve_name(pre, seen + (i,)) + (comp,)
-        names[i] = val
-        return val
-
-    for i in sorted(name_raw):
-        resolve_name(i)
+    # names: resolve prefixes iteratively (a prefix must exist; a chain that meets itself is cyclic)
+    for start in sorted(name_raw):
+        chain, on_chain, i = [], set(), start
+        while i not in names:
+            _expect(i in name_raw, f"undefined name index {i}")
+            _expect(i not in on_chain, f"cyclic name {i}")
+            chain.append(i)
+            on_chain.add(i)
+            i = name_raw[i][0]
+        for j in reversed(chain):
+            pre, comp = name_raw[j]
+            names[j] = names[pre] + (comp,)
     for i, (k, v) in levels.items():
         for c in (v if isinstance(v, tuple) else (v,)):
             if k == "param":
                 _expect(c in names and c != 0, f"level {i}: undefined name {c}")
             else:
                 _expect(c == 0 or c in levels, f"level {i}: undefined level {c}")
+    _check_acyclic(levels, _level_children, "level")
 
     def lvl(i):
-        _expect(i == 0 or i in levels, f"undefined level index {i}")
+        _expect(_is_index(i) and (i == 0 or i in levels), f"undefined level index {i!r}")
 
     def ex(i):
-        _expect(isinstance(i, int) and i in exprs, f"undefined expression index {i!r}")
+        _expect(_is_index(i) and i in exprs, f"undefined expression index {i!r}")
 
     def nm(i):
-        _expect(isinstance(i, int) and i in names and i != 0, f"undefined name index {i!r}")
+        _expect(_is_index(i) and i in names and i != 0, f"undefined name index {i!r}")
 
     for i, (k, v) in exprs.items():
         if k == "sort":
@@ -217,26 +282,30 @@ def read_export(path) -> Export:
         elif k == "app":
             ex(v["fn"]); ex(v["arg"])
         elif k in ("lam", "forallE"):
-            nm(v["name"]) if v["name"] != 0 else None
+            nm(v["name"]) if not (_is_index(v["name"]) and v["name"] == 0) else None
             ex(v["type"]); ex(v["body"])
-            _expect(v["binderInfo"] in BINDER_INFO, f"expression {i}: binder info {v['binderInfo']!r}")
+            _expect(isinstance(v["binderInfo"], str) and v["binderInfo"] in BINDER_INFO, f"expression {i}: binder info {v['binderInfo']!r}")
         elif k == "letE":
+            nm(v["name"]) if not (_is_index(v["name"]) and v["name"] == 0) else None
             ex(v["type"]); ex(v["value"]); ex(v["body"])
             _expect(isinstance(v["nondep"], bool), f"expression {i}: nondep")
         elif k == "proj":
             nm(v["typeName"]); _nat(v["idx"], f"expression {i}"); ex(v["struct"])
         elif k == "mdata":
             ex(v["expr"])
-    _check_acyclic(exprs)
+    _check_acyclic(exprs, _children, "expression")
 
     constants: dict = {}
     blocks: dict = {}
 
     def add(c: Constant) -> None:
-        _expect(c.name not in constants, f"constant {'.'.join(map(str, c.name))} declared twice (ambiguous identity)")
+        _expect(c.name not in constants, f"constant {'.'.join(map(str, c.name))} declared twice (ambiguous identity)",
+                "AMBIGUOUS_IDENTITY")
         ex(c.type)
         for p in c.level_params:
             nm(p)
+        _expect(len({names[p] for p in c.level_params}) == len(c.level_params),
+                f"constant {'.'.join(map(str, c.name))}: a universe parameter is listed twice", "AMBIGUOUS_IDENTITY")
         if c.value is not None:
             ex(c.value)
         constants[c.name] = c
@@ -244,6 +313,30 @@ def read_export(path) -> Export:
     def lps(v, where):
         _expect(isinstance(v.get("levelParams"), list), f"{where}: levelParams")
         return tuple(v["levelParams"])
+
+    def scalars(hdr: dict, where: str) -> None:
+        for f, x in hdr.items():
+            if f in BOOL_FIELDS:
+                ok = isinstance(x, bool)
+            elif f in NAT_FIELDS:
+                ok = _is_index(x)
+            elif f in ("all", "ctors"):
+                ok = isinstance(x, list)
+                for i in x if ok else ():
+                    nm(i)
+            elif f == "induct":
+                nm(x)
+                ok = True
+            elif f == "safety":
+                ok = isinstance(x, str) and x in SAFETY
+            elif f == "kind":
+                ok = isinstance(x, str) and x in QUOT_KINDS
+            elif f == "hints":
+                ok = x in ("abbrev", "opaque") if isinstance(x, str) else (
+                    isinstance(x, dict) and set(x) == {"regular"} and _is_index(x["regular"]))
+            else:
+                ok = False
+            _expect(ok, f"{where}: {f}: unexpected value {x!r}")
 
     for b, (line, k, v) in enumerate(decls):
         where = f"line {line} ({k})"
@@ -257,8 +350,10 @@ def read_export(path) -> Export:
                     _expect(isinstance(x, dict) and set(x) == fields, f"{where}: {kind} fields {sorted(x) if isinstance(x, dict) else x!r}")
                     nm(x["name"])
                     hdr = {f: x[f] for f in sorted(fields - {"name", "levelParams", "type", "rules"})}
+                    scalars(hdr, where)
                     rules = ()
                     if kind == "rec":
+                        _expect(isinstance(x["rules"], list), f"{where}: recursor rules")
                         rs = []
                         for rule in x["rules"]:
                             _expect(isinstance(rule, dict) and set(rule) == RULE_FIELDS, f"{where}: recursor rule")
@@ -274,12 +369,18 @@ def read_export(path) -> Export:
             _expect(set(v) == DECL_FIELDS[k], f"{where}: fields {sorted(v)}")
             nm(v["name"])
             hdr = {f: v[f] for f in sorted(DECL_FIELDS[k] - {"name", "levelParams", "type", "value"})}
+            scalars(hdr, where)
             add(Constant(names[v["name"]], {"def": "def", "thm": "thm", "opaque": "opaque", "axiom": "axiom",
                                            "quot": "quot"}[k], lps(v, where), v["type"], v.get("value"), hdr, (), None, line))
     return Export(meta, names, levels, exprs, constants, blocks, len(decls), h.hexdigest(), n)
 
 
-def _check_acyclic(exprs: dict) -> None:
+def _level_children(node) -> tuple:
+    k, v = node
+    return () if k == "param" else tuple(c for c in (v if isinstance(v, tuple) else (v,)) if c != 0)
+
+
+def _check_acyclic(exprs: dict, children, what: str) -> None:
     state: dict = {}
     for root in exprs:
         if root in state:
@@ -293,12 +394,12 @@ def _check_acyclic(exprs: dict) -> None:
             if state.get(i) == 2:
                 continue
             if state.get(i) == 1:
-                raise ExportError(f"cyclic expression {i}")
+                raise ExportError(f"cyclic {what} {i}")
             state[i] = 1
             stack.append((i, True))
-            for c in _children(exprs[i]):
+            for c in children(exprs[i]):
                 if state.get(c) == 1:
-                    raise ExportError(f"cyclic expression {c}")
+                    raise ExportError(f"cyclic {what} {c}")
                 if state.get(c) != 2:
                     stack.append((c, False))
 
@@ -335,27 +436,35 @@ class Digester:
     def name(self, i: int):
         return list(self.x.names[i])
 
-    def level(self, i: int, lp: tuple) -> str:
-        key = (i, lp if self.profile == "kernel" else ())
-        if key in self._lvl:
-            return self._lvl[key]
-        if i == 0:
-            d = _h(["zero"])
-        else:
-            k, v = self.x.levels[i]
-            if k == "succ":
-                d = _h(["succ", self.level(v, lp)])
-            elif k in ("max", "imax"):
-                d = _h([k, self.level(v[0], lp), self.level(v[1], lp)])
-            else:
-                nm = self.x.names[v]
-                if self.profile == "kernel":
-                    pos = [j for j, p in enumerate(lp) if self.x.names[p] == nm]
-                    d = _h(["param", pos[0]] if pos else ["param-free", list(nm)])
-                else:
-                    d = _h(["param", list(nm)])
-        self._lvl[key] = d
-        return d
+    def level(self, root: int, lp: tuple) -> str:
+        """Digest of a universe level (iterative, as `expr`)."""
+        memo = self._lvl.setdefault(lp if self.profile == "kernel" else (), {})
+        stack = [root]
+        while stack:
+            i = stack[-1]
+            if i not in memo:
+                pending = [c for c in _level_children(self.x.levels[i]) if c not in memo] if i else []
+                if 0 not in memo:
+                    memo[0] = _h(["zero"])
+                if pending:
+                    stack.extend(pending)
+                    continue
+                if i:
+                    memo[i] = self._level_node(i, lp, memo)
+            stack.pop()
+        return memo[root]
+
+    def _level_node(self, i: int, lp: tuple, memo: dict) -> str:
+        k, v = self.x.levels[i]
+        if k == "succ":
+            return _h(["succ", memo[v]])
+        if k in ("max", "imax"):
+            return _h([k, memo[v[0]], memo[v[1]]])
+        nm = self.x.names[v]
+        if self.profile == "kernel":
+            pos = [j for j, p in enumerate(lp) if self.x.names[p] == nm]
+            return _h(["param", pos[0]] if pos else ["param-free", list(nm)])
+        return _h(["param", list(nm)])
 
     def expr(self, root: int, lp: tuple) -> str:
         """Digest of an expression (iterative: deep terms do not exhaust Python's stack)."""
@@ -411,7 +520,7 @@ class Digester:
     def header(self, c: Constant) -> str:
         h = {}
         for f, val in c.header.items():
-            h[f] = self._names_field(val) if f in ("all", "ctors", "induct") else val
+            h[f] = self._names_field(val) if f in NAME_FIELDS else val
         lp = len(c.level_params) if self.profile == "kernel" else [self.name(p) for p in c.level_params]
         return _h([c.kind, list(c.name), lp, h])
 

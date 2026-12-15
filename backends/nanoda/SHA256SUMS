@@ -1,0 +1,4 @@
+cba56cdc20f66951f1c4b2c2a909704570abd208348d8d325dd6b527c4b9eeee  harness/Cargo.lock
+511fcf2e4a270d0d03eb67d7702a4c8457b3c12c4cf79c2593ee446a776f83ba  harness/Cargo.toml
+9f24b29f8e3ca22fc3ef57d029559f211f5670b30c8e6ffe387299a22dbc66b9  harness/src/main.rs
+33ab0aa5eccbb83850f1c5ca2ec5ad9f24cd08169ca0064cead37010d9249f21  patch/0001-fix-type-projections-out-of-indexed-one-constructor.patch

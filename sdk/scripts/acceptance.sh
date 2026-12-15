@@ -2,7 +2,11 @@
 # RLT-SDK-001 consolidated acceptance: one procedure for installation, diagnostics, mathematical
 # verification, comparative verification and negative controls. No AI model is involved.
 #
-#   sh sdk/scripts/acceptance.sh [--rlt-source SRC] [--wheels DIR] [--keep]
+#   sh sdk/scripts/acceptance.sh [--rlt-source SRC] [--wheels DIR] [--cargo-offline] [--no-skips] [--keep]
+#
+# The optional Lean backends take part when RLT_SDK_OXILEAN_VERIFY, RLT_SDK_NANODA_PINNED or
+# RLT_SDK_NANODA_PATCHED name them. A test that needs an absent one is skipped and counted apart from the
+# passes; any other skip fails, and --no-skips makes every skip fail.
 #
 # Runs as an ordinary user. Installs into a fresh temporary prefix (never touches ~/.local),
 # from pinned sources (SRC defaults to https://github.com/thinkthoughts/rlt). After installation
@@ -17,16 +21,21 @@
 #   7  negative controls                        (unpinned RLT refused; missing binary diagnosed;
 #                                                forged audit digest rejected; comparison refuses to
 #                                                run without authorization)
-#   8  uninstall leaves nothing behind
+#   8  structural correspondence                (RLT-SDK-003: status, refusal and altered-result exits; installed
+#                                                SDK, offline, no backend)
+#   9  uninstall leaves nothing behind
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 SDK=$(cd "$HERE/.." && pwd)
 RV=$(cd "$SDK/.." && pwd)
 INSTALL_ARGS=""
 KEEP=0
+NO_SKIPS=0
 while [ $# -gt 0 ]; do
   case $1 in
     --rlt-source|--wheels|--python) INSTALL_ARGS="$INSTALL_ARGS $1 $2"; shift 2 ;;
+    --cargo-offline) INSTALL_ARGS="$INSTALL_ARGS $1"; shift ;;
+    --no-skips) NO_SKIPS=1; shift ;;
     --keep) KEEP=1; shift ;;
     *) echo "acceptance: unknown option $1" >&2; exit 64 ;;
   esac
@@ -72,8 +81,11 @@ say "3 SDK test suite against the installation"
   || { cat "$T/tests.log"; fail "SDK tests"; }
 n=$(sed -n 's/^Ran \([0-9]*\) tests\{0,1\} .*/\1/p' "$T/tests.log")
 s=$(grep -c ' \.\.\. skipped' "$T/tests.log" || true)
-[ "$s" -eq 0 ] || { grep skipped "$T/tests.log"; fail "SDK tests skipped ($s)"; }
-ok "SDK tests: $n ran, all passed, 0 skipped"
+o=$(grep ' \.\.\. skipped' "$T/tests.log" | grep -cE "\((OxiLean|Nanoda) is optional\)" || true)
+grep ' \.\.\. skipped' "$T/tests.log" | sed 's/^/  SKIP /' || true
+[ "$s" -eq "$o" ] || fail "SDK tests skipped for another reason than an absent optional backend ($((s - o)))"
+[ "$s" -eq 0 ] || [ "$NO_SKIPS" = 0 ] || fail "SDK tests skipped ($s) with --no-skips"
+ok "SDK tests: $n ran, $((n - s)) passed, 0 failed, $s skipped (optional backend absent)"
 
 say "4 mathematical demonstrations D1-D4, D8 (offline)"
 $OFFLINE "$SDKBIN" --json demo all > "$T/demo-math.json" || { cat "$T/demo-math.json"; fail "mathematical demonstrations"; }
@@ -129,7 +141,30 @@ set -e
 [ "$c4" -ne 0 ] && grep -q "^INVALID" "$T/n4.log" || { cat "$T/n4.log"; fail "comparison ran without --allow-exec"; }
 ok "comparison without --allow-exec: INVALID, nothing executed"
 
-say "8 uninstall"
+say "8 structural correspondence (installed SDK, offline; checks no proof)"
+D="$SDK/src/rlt_sdk/demos/data/lean"
+corr() { # EXPECTED_EXIT EXPECTED_STATUS ARGS...
+  want=$1; st=$2; shift 2
+  set +e
+  $OFFLINE env -u RLT_SDK_OXILEAN_VERIFY -u RLT_SDK_NANODA_PERDECL "$SDKBIN" --json correspond "$@" > "$T/corr.json" 2> "$T/corr.err"; c=$?
+  set -e
+  [ "$c" -eq "$want" ] && { [ -z "$st" ] || grep -q "^  \"status\": \"$st\"" "$T/corr.json"; } \
+    || { cat "$T/corr.json" "$T/corr.err"; fail "correspond: exit $c, expected $want $st"; }
+}
+corr 0 CORRESPONDS "$D/simple_add.solution.ndjson" "$D/simple_add.solution.ndjson" --profile strict
+corr 1 DIFFERS "$D/simple_add.solution.ndjson" "$D/simple_add.invalid-term.ndjson" --profile kernel --target simple_add
+corr 0 CORRESPONDS "$D/simple_add.invalid-term.ndjson" "$D/simple_add.invalid-term.ndjson" --profile strict
+grep -q '"proof_replay": "NOT_RUN"' "$T/corr.json" || fail "an invalid proof's correspondence does not state that no proof was replayed"
+corr 2 REFUSED "$D/simple_add.solution.ndjson" "$RV/README.md" --profile kernel
+corr 64 "" "$D/simple_add.solution.ndjson" "$D/simple_add.solution.ndjson"
+ok "correspondence: 0 CORRESPONDS, 1 DIFFERS, 2 REFUSED, 64 without a profile; an invalid proof corresponds to itself and stays unchecked"
+"$SDKBIN" correspond "$D/simple_add.solution.ndjson" "$D/simple_add.invalid-term.ndjson" --profile strict --out "$T/corr-out.json" > /dev/null || true
+"$SDKBIN" verify-correspondence "$T/corr-out.json" > /dev/null || fail "genuine correspondence result refused"
+sed 's/"status": "DIFFERS"/"status": "CORRESPONDS"/' "$T/corr-out.json" > "$T/corr-forged.json"
+if "$SDKBIN" verify-correspondence "$T/corr-forged.json" > /dev/null 2>&1; then fail "altered correspondence result accepted"; fi
+ok "saved result validated; altered status rejected"
+
+say "9 uninstall"
 sh "$P/uninstall.sh" > "$T/uninstall.log" 2>&1 || { cat "$T/uninstall.log"; fail "uninstall"; }
 [ ! -e "$P" ] && [ ! -e "$B/rlt-sdk" ] && [ ! -e "$B/rlt-rv" ] || fail "uninstall left files behind"
 ok "uninstall removed the prefix and its links"

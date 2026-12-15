@@ -39,6 +39,14 @@ def run_checks(root=None, binary=None, *, verify_lib: bool = False) -> list[dict
         import rlt_rv
         st = "OK" if rlt_rv.__version__ == _pins.RLT_RV_VERSION else "WARN"
         add("rlt-rv", st, f"rlt-rv {rlt_rv.__version__} (tested with {_pins.RLT_RV_VERSION})")
+        try:
+            from rlt_rv.correspondence import RESULT_FORMAT, schema
+            ok = RESULT_FORMAT == _pins.CORRESPONDENCE_FORMAT and schema()["title"] == RESULT_FORMAT
+            why = f"{RESULT_FORMAT}, schema present"
+        except (ImportError, OSError, ValueError) as exc:
+            ok, why = False, f"this rlt-rv lacks it ({type(exc).__name__})"
+        add("correspondence", "OK" if ok else "FAIL", why,
+            None if ok else "install rlt-rv and rlt-sdk from the same checkout (sdk/scripts/install.sh)")
     except ImportError:
         add("rlt-rv", "FAIL", "rlt-rv is not importable", "install rlt-rv from the same checkout (sdk/scripts/install.sh)")
 
@@ -121,7 +129,9 @@ def optional_checks() -> list[dict]:
     return [{"check": "lean backend", "status": "OK",
              "detail": ("OxiLean available: " if o.available else "optional OxiLean backend not installed: ") + o.detail},
             {"check": "lean compare", "status": "OK",
-             "detail": ("Nanoda harness available" if n.available else "optional Nanoda comparison engine not installed")}]
+             "detail": ("Nanoda available: " + n.detail if n.available else
+                        "optional Nanoda comparison engine not installed" if n.executable is None else
+                        "Nanoda not used: " + n.detail)}]
 
 
 def main(args) -> int:

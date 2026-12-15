@@ -1,0 +1,905 @@
+From 609c60772d3651310d69ba4fcae2adf6a1b94dba Mon Sep 17 00:00:00 2001
+From: "RLT FRO (thinkthoughts)" <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 21:29:09 -0700
+Subject: [PATCH] fix: type projections out of indexed one-constructor
+ inductives as Lean does
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+`infer_proj` asked `get_structure(.., true)`, which also requires
+`num_indices == 0`, and unwrapped the result. A projection out of a
+one-constructor inductive family with an index (`t.1` for
+`t : Idx n`, `inductive Idx : Nat → Type | mk (v n : Nat) : Idx n`)
+is accepted by Lean's kernel but made nanoda panic with
+`called Option::unwrap() on a None value` at src/tc.rs:499
+(present since 8e02a15).
+
+Use Lean's condition (`type_checker::infer_proj`): an inductive with
+exactly one constructor, applied to all of its parameters and indices.
+Recursive and indexed types are allowed; `get_structure` keeps the
+narrower condition for structure eta and unit-like equality. The two
+remaining unwraps in `infer_proj`'s preconditions become explicit
+"Invalid projection" panics, so an ill-formed projection is rejected
+rather than reported as an internal error.
+
+Tests: two positive exports (Lean v4.37.0-rc1 accepts them) and three
+hand-written negatives (two constructors, field out of range, value not
+of an inductive type), in test_resources/ProjIndexed.
+---
+ src/tc.rs                                     |  22 +-
+ src/tests/util.rs                             |  48 ++++
+ .../ProjIndexed/IndexedProj.config.json       |   6 +
+ test_resources/ProjIndexed/IndexedProj.ndjson |  94 +++++++
+ .../ProjIndexed/IndexedProjParam.config.json  |   6 +
+ .../ProjIndexed/IndexedProjParam.ndjson       | 258 ++++++++++++++++++
+ .../N1-two-constructors.config.json           |   6 +
+ .../ProjIndexed/N1-two-constructors.ndjson    |  97 +++++++
+ .../N2-field-out-of-range.config.json         |   6 +
+ .../ProjIndexed/N2-field-out-of-range.ndjson  |  97 +++++++
+ .../N3-not-an-inductive.config.json           |   6 +
+ .../ProjIndexed/N3-not-an-inductive.ndjson    |  97 +++++++
+ test_resources/ProjIndexed/README.md          |  15 +
+ 13 files changed, 755 insertions(+), 3 deletions(-)
+ create mode 100644 test_resources/ProjIndexed/IndexedProj.config.json
+ create mode 100644 test_resources/ProjIndexed/IndexedProj.ndjson
+ create mode 100644 test_resources/ProjIndexed/IndexedProjParam.config.json
+ create mode 100644 test_resources/ProjIndexed/IndexedProjParam.ndjson
+ create mode 100644 test_resources/ProjIndexed/N1-two-constructors.config.json
+ create mode 100644 test_resources/ProjIndexed/N1-two-constructors.ndjson
+ create mode 100644 test_resources/ProjIndexed/N2-field-out-of-range.config.json
+ create mode 100644 test_resources/ProjIndexed/N2-field-out-of-range.ndjson
+ create mode 100644 test_resources/ProjIndexed/N3-not-an-inductive.config.json
+ create mode 100644 test_resources/ProjIndexed/N3-not-an-inductive.ndjson
+ create mode 100644 test_resources/ProjIndexed/README.md
+
+diff --git a/src/tc.rs b/src/tc.rs
+index bafc3f0..d1c6452 100644
+--- a/src/tc.rs
++++ b/src/tc.rs
+@@ -493,10 +493,26 @@ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+     fn infer_proj(&mut self, ty_name: NamePtr<'t>, idx: usize, structure: ExprPtr<'t>, flag: InferFlag) -> ExprPtr<'t> {
+         let structure_ty = self.infer_then_whnf(structure, flag);
+         let structure_ty_may_be_prop = self.may_be_prop(structure_ty).0;
+-        let (_, struct_ty_name, struct_ty_levels, struct_ty_args) = self.ctx.unfold_const_apps(structure_ty).unwrap();
++        let (_, struct_ty_name, struct_ty_levels, struct_ty_args) = match self.ctx.unfold_const_apps(structure_ty) {
++            Some(x) => x,
++            None => panic!("Invalid projection: the type of the projected value is not an inductive type"),
++        };
+ 
+-        let InductiveData { info: inductive_info, all_ctor_names, num_params, .. } =
+-            self.env.get_structure(&struct_ty_name, true).unwrap();
++        // As Lean's kernel (`type_checker::infer_proj`): a projection is typed for an inductive
++        // type with exactly one constructor, applied to all of its parameters and indices. The
++        // type may be recursive and may have indices; structure eta and unit-like equality
++        // (`get_structure`) are narrower and do not apply here.
++        let InductiveData { info: inductive_info, all_ctor_names, num_params, num_indices, .. } =
++            match self.env.get_inductive(&struct_ty_name) {
++                Some(ind) if ind.all_ctor_names.len() == 1 => ind,
++                _ => panic!(
++                    "Invalid projection: {:?} is not an inductive type with exactly one constructor",
++                    self.ctx.debug_print(struct_ty_name)
++                ),
++            };
++        if struct_ty_args.len() != (*num_params as usize) + (*num_indices as usize) {
++            panic!("Invalid projection: {:?} is not applied to all of its parameters and indices", self.ctx.debug_print(struct_ty_name));
++        }
+         if inductive_info.name != ty_name {
+             panic!("Invalid projection: {:?} != {:?}", self.ctx.debug_print(inductive_info.name), self.ctx.debug_print(ty_name));
+         }
+diff --git a/src/tests/util.rs b/src/tests/util.rs
+index c2a297c..230682e 100644
+--- a/src/tests/util.rs
++++ b/src/tests/util.rs
+@@ -102,6 +102,54 @@ fn check_proj_from_prop() {
+     )
+ }
+ 
++fn check_all(config: &str) {
++    test_export_file_should_panic(Some(Path::new(config)), |export| {
++        for declar in export.declars.values() {
++            export.check_declar(declar);
++        }
++    })
++}
++
++fn check_all_ok(config: &str) -> Result<(), Box<dyn Error>> {
++    // `test_export_file` propagates a missing or unreadable export, so these cannot pass vacuously.
++    test_export_file(Some(Path::new(config)), |export| {
++        assert!(export.declars.len() > 0);
++        for declar in export.declars.values() {
++            export.check_declar(declar);
++        }
++    })
++}
++
++// A projection out of a one-constructor inductive family with an index (Lean's kernel accepts it).
++#[test]
++fn check_proj_indexed() -> Result<(), Box<dyn Error>> {
++    check_all_ok("test_resources/ProjIndexed/IndexedProj.config.json")
++}
++
++// The same with a parameter, both fields projected, and a theorem using the projections.
++#[test]
++fn check_proj_indexed_param() -> Result<(), Box<dyn Error>> {
++    check_all_ok("test_resources/ProjIndexed/IndexedProjParam.config.json")
++}
++
++#[test]
++#[should_panic(expected = "Invalid projection: Nat is not an inductive type with exactly one constructor")]
++fn check_proj_two_constructors_rejected() {
++    check_all("test_resources/ProjIndexed/N1-two-constructors.config.json")
++}
++
++#[test]
++#[should_panic(expected = "Ran out of constructor telescope getting field")]
++fn check_proj_field_out_of_range_rejected() {
++    check_all("test_resources/ProjIndexed/N2-field-out-of-range.config.json")
++}
++
++#[test]
++#[should_panic(expected = "Invalid projection: the type of the projected value is not an inductive type")]
++fn check_proj_not_an_inductive_rejected() {
++    check_all("test_resources/ProjIndexed/N3-not-an-inductive.config.json")
++}
++
+ #[test]
+ fn config_invalid_json_returns_error() {
+     let error = Config::try_from(Path::new("test_resources/Config/invalid_json.json")).unwrap_err();
+diff --git a/test_resources/ProjIndexed/IndexedProj.config.json b/test_resources/ProjIndexed/IndexedProj.config.json
+new file mode 100644
+index 0000000..756bbae
+--- /dev/null
++++ b/test_resources/ProjIndexed/IndexedProj.config.json
+@@ -0,0 +1,6 @@
++{
++  "export_file_path": "test_resources/ProjIndexed/IndexedProj.ndjson",
++  "permitted_axioms": [],
++  "unpermitted_axiom_hard_error": true,
++  "print_success_message": true
++}
+diff --git a/test_resources/ProjIndexed/IndexedProj.ndjson b/test_resources/ProjIndexed/IndexedProj.ndjson
+new file mode 100644
+index 0000000..eaa0a1f
+--- /dev/null
++++ b/test_resources/ProjIndexed/IndexedProj.ndjson
+@@ -0,0 +1,94 @@
++{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
++{"in":1,"str":{"pre":0,"str":"Nat"}}
++{"il":1,"succ":0}
++{"ie":0,"sort":1}
++{"in":2,"str":{"pre":1,"str":"zero"}}
++{"in":3,"str":{"pre":1,"str":"succ"}}
++{"const":{"name":1,"us":[]},"ie":1}
++{"in":4,"str":{"pre":0,"str":"n"}}
++{"forallE":{"binderInfo":"default","body":1,"name":4,"type":1},"ie":2}
++{"in":5,"str":{"pre":1,"str":"rec"}}
++{"in":6,"str":{"pre":0,"str":"u"}}
++{"il":2,"param":6}
++{"in":7,"str":{"pre":0,"str":"motive"}}
++{"in":8,"str":{"pre":0,"str":"t"}}
++{"ie":3,"sort":2}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":1},"ie":4}
++{"in":9,"str":{"pre":0,"str":"zero"}}
++{"bvar":0,"ie":5}
++{"const":{"name":2,"us":[]},"ie":6}
++{"app":{"arg":6,"fn":5},"ie":7}
++{"in":10,"str":{"pre":0,"str":"succ"}}
++{"in":11,"str":{"pre":0,"str":"n_ih"}}
++{"bvar":2,"ie":8}
++{"app":{"arg":5,"fn":8},"ie":9}
++{"bvar":3,"ie":10}
++{"const":{"name":3,"us":[]},"ie":11}
++{"bvar":1,"ie":12}
++{"app":{"arg":12,"fn":11},"ie":13}
++{"app":{"arg":13,"fn":10},"ie":14}
++{"forallE":{"binderInfo":"default","body":14,"name":11,"type":9},"ie":15}
++{"forallE":{"binderInfo":"default","body":15,"name":4,"type":1},"ie":16}
++{"app":{"arg":5,"fn":10},"ie":17}
++{"forallE":{"binderInfo":"default","body":17,"name":8,"type":1},"ie":18}
++{"forallE":{"binderInfo":"default","body":18,"name":10,"type":16},"ie":19}
++{"forallE":{"binderInfo":"default","body":19,"name":9,"type":7},"ie":20}
++{"forallE":{"binderInfo":"implicit","body":20,"name":7,"type":4},"ie":21}
++{"ie":22,"lam":{"binderInfo":"default","body":12,"name":10,"type":16}}
++{"ie":23,"lam":{"binderInfo":"default","body":22,"name":9,"type":7}}
++{"ie":24,"lam":{"binderInfo":"default","body":23,"name":7,"type":4}}
++{"app":{"arg":5,"fn":12},"ie":25}
++{"const":{"name":5,"us":[2]},"ie":26}
++{"app":{"arg":10,"fn":26},"ie":27}
++{"app":{"arg":8,"fn":27},"ie":28}
++{"app":{"arg":12,"fn":28},"ie":29}
++{"app":{"arg":5,"fn":29},"ie":30}
++{"app":{"arg":30,"fn":25},"ie":31}
++{"ie":32,"lam":{"binderInfo":"default","body":31,"name":4,"type":1}}
++{"ie":33,"lam":{"binderInfo":"default","body":32,"name":10,"type":16}}
++{"ie":34,"lam":{"binderInfo":"default","body":33,"name":9,"type":7}}
++{"ie":35,"lam":{"binderInfo":"default","body":34,"name":7,"type":4}}
++{"inductive":{"ctors":[{"cidx":0,"induct":1,"isUnsafe":false,"levelParams":[],"name":2,"numFields":0,"numParams":0,"type":1},{"cidx":1,"induct":1,"isUnsafe":false,"levelParams":[],"name":3,"numFields":1,"numParams":0,"type":2}],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[6],"name":5,"numIndices":0,"numMinors":2,"numMotives":1,"numParams":0,"rules":[{"ctor":2,"nfields":0,"rhs":24},{"ctor":3,"nfields":1,"rhs":35}],"type":21}],"types":[{"all":[1],"ctors":[2,3],"isRec":true,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
++{"in":12,"str":{"pre":0,"str":"Idx"}}
++{"in":13,"str":{"pre":0,"str":"a"}}
++{"in":14,"str":{"pre":13,"str":"_@"}}
++{"in":15,"str":{"pre":14,"str":"_internal"}}
++{"in":16,"str":{"pre":15,"str":"_hyg"}}
++{"in":17,"num":{"i":0,"pre":16}}
++{"forallE":{"binderInfo":"default","body":0,"name":17,"type":1},"ie":36}
++{"in":18,"str":{"pre":12,"str":"mk"}}
++{"in":19,"str":{"pre":0,"str":"v"}}
++{"const":{"name":12,"us":[]},"ie":37}
++{"app":{"arg":5,"fn":37},"ie":38}
++{"forallE":{"binderInfo":"default","body":38,"name":4,"type":1},"ie":39}
++{"forallE":{"binderInfo":"default","body":39,"name":19,"type":1},"ie":40}
++{"in":20,"str":{"pre":12,"str":"rec"}}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":38},"ie":41}
++{"forallE":{"binderInfo":"default","body":41,"name":17,"type":1},"ie":42}
++{"in":21,"str":{"pre":0,"str":"mk"}}
++{"const":{"name":18,"us":[]},"ie":43}
++{"app":{"arg":12,"fn":43},"ie":44}
++{"app":{"arg":5,"fn":44},"ie":45}
++{"app":{"arg":45,"fn":9},"ie":46}
++{"forallE":{"binderInfo":"default","body":46,"name":4,"type":1},"ie":47}
++{"forallE":{"binderInfo":"default","body":47,"name":19,"type":1},"ie":48}
++{"app":{"arg":12,"fn":10},"ie":49}
++{"app":{"arg":5,"fn":49},"ie":50}
++{"forallE":{"binderInfo":"default","body":50,"name":8,"type":38},"ie":51}
++{"forallE":{"binderInfo":"implicit","body":51,"name":17,"type":1},"ie":52}
++{"forallE":{"binderInfo":"default","body":52,"name":21,"type":48},"ie":53}
++{"forallE":{"binderInfo":"implicit","body":53,"name":7,"type":42},"ie":54}
++{"app":{"arg":12,"fn":8},"ie":55}
++{"app":{"arg":5,"fn":55},"ie":56}
++{"ie":57,"lam":{"binderInfo":"default","body":56,"name":4,"type":1}}
++{"ie":58,"lam":{"binderInfo":"default","body":57,"name":19,"type":1}}
++{"ie":59,"lam":{"binderInfo":"default","body":58,"name":21,"type":48}}
++{"ie":60,"lam":{"binderInfo":"default","body":59,"name":7,"type":42}}
++{"inductive":{"ctors":[{"cidx":0,"induct":12,"isUnsafe":false,"levelParams":[],"name":18,"numFields":2,"numParams":0,"type":40}],"recs":[{"all":[12],"isUnsafe":false,"k":false,"levelParams":[6],"name":20,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":0,"rules":[{"ctor":18,"nfields":2,"rhs":60}],"type":54}],"types":[{"all":[12],"ctors":[18],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":12,"numIndices":1,"numNested":0,"numParams":0,"type":36}]}}
++{"in":22,"str":{"pre":12,"str":"get"}}
++{"forallE":{"binderInfo":"default","body":1,"name":8,"type":38},"ie":61}
++{"forallE":{"binderInfo":"implicit","body":61,"name":4,"type":1},"ie":62}
++{"ie":63,"proj":{"idx":0,"struct":5,"typeName":12}}
++{"ie":64,"lam":{"binderInfo":"default","body":63,"name":8,"type":38}}
++{"ie":65,"lam":{"binderInfo":"implicit","body":64,"name":4,"type":1}}
++{"def":{"all":[22],"hints":{"regular":1},"levelParams":[],"name":22,"safety":"safe","type":62,"value":65}}
+diff --git a/test_resources/ProjIndexed/IndexedProjParam.config.json b/test_resources/ProjIndexed/IndexedProjParam.config.json
+new file mode 100644
+index 0000000..add5c48
+--- /dev/null
++++ b/test_resources/ProjIndexed/IndexedProjParam.config.json
+@@ -0,0 +1,6 @@
++{
++  "export_file_path": "test_resources/ProjIndexed/IndexedProjParam.ndjson",
++  "permitted_axioms": [],
++  "unpermitted_axiom_hard_error": true,
++  "print_success_message": true
++}
+diff --git a/test_resources/ProjIndexed/IndexedProjParam.ndjson b/test_resources/ProjIndexed/IndexedProjParam.ndjson
+new file mode 100644
+index 0000000..8cb453e
+--- /dev/null
++++ b/test_resources/ProjIndexed/IndexedProjParam.ndjson
+@@ -0,0 +1,258 @@
++{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
++{"in":1,"str":{"pre":0,"str":"Nat"}}
++{"il":1,"succ":0}
++{"ie":0,"sort":1}
++{"in":2,"str":{"pre":1,"str":"zero"}}
++{"in":3,"str":{"pre":1,"str":"succ"}}
++{"const":{"name":1,"us":[]},"ie":1}
++{"in":4,"str":{"pre":0,"str":"n"}}
++{"forallE":{"binderInfo":"default","body":1,"name":4,"type":1},"ie":2}
++{"in":5,"str":{"pre":1,"str":"rec"}}
++{"in":6,"str":{"pre":0,"str":"u"}}
++{"il":2,"param":6}
++{"in":7,"str":{"pre":0,"str":"motive"}}
++{"in":8,"str":{"pre":0,"str":"t"}}
++{"ie":3,"sort":2}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":1},"ie":4}
++{"in":9,"str":{"pre":0,"str":"zero"}}
++{"bvar":0,"ie":5}
++{"const":{"name":2,"us":[]},"ie":6}
++{"app":{"arg":6,"fn":5},"ie":7}
++{"in":10,"str":{"pre":0,"str":"succ"}}
++{"in":11,"str":{"pre":0,"str":"n_ih"}}
++{"bvar":2,"ie":8}
++{"app":{"arg":5,"fn":8},"ie":9}
++{"bvar":3,"ie":10}
++{"const":{"name":3,"us":[]},"ie":11}
++{"bvar":1,"ie":12}
++{"app":{"arg":12,"fn":11},"ie":13}
++{"app":{"arg":13,"fn":10},"ie":14}
++{"forallE":{"binderInfo":"default","body":14,"name":11,"type":9},"ie":15}
++{"forallE":{"binderInfo":"default","body":15,"name":4,"type":1},"ie":16}
++{"app":{"arg":5,"fn":10},"ie":17}
++{"forallE":{"binderInfo":"default","body":17,"name":8,"type":1},"ie":18}
++{"forallE":{"binderInfo":"default","body":18,"name":10,"type":16},"ie":19}
++{"forallE":{"binderInfo":"default","body":19,"name":9,"type":7},"ie":20}
++{"forallE":{"binderInfo":"implicit","body":20,"name":7,"type":4},"ie":21}
++{"ie":22,"lam":{"binderInfo":"default","body":12,"name":10,"type":16}}
++{"ie":23,"lam":{"binderInfo":"default","body":22,"name":9,"type":7}}
++{"ie":24,"lam":{"binderInfo":"default","body":23,"name":7,"type":4}}
++{"app":{"arg":5,"fn":12},"ie":25}
++{"const":{"name":5,"us":[2]},"ie":26}
++{"app":{"arg":10,"fn":26},"ie":27}
++{"app":{"arg":8,"fn":27},"ie":28}
++{"app":{"arg":12,"fn":28},"ie":29}
++{"app":{"arg":5,"fn":29},"ie":30}
++{"app":{"arg":30,"fn":25},"ie":31}
++{"ie":32,"lam":{"binderInfo":"default","body":31,"name":4,"type":1}}
++{"ie":33,"lam":{"binderInfo":"default","body":32,"name":10,"type":16}}
++{"ie":34,"lam":{"binderInfo":"default","body":33,"name":9,"type":7}}
++{"ie":35,"lam":{"binderInfo":"default","body":34,"name":7,"type":4}}
++{"inductive":{"ctors":[{"cidx":0,"induct":1,"isUnsafe":false,"levelParams":[],"name":2,"numFields":0,"numParams":0,"type":1},{"cidx":1,"induct":1,"isUnsafe":false,"levelParams":[],"name":3,"numFields":1,"numParams":0,"type":2}],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[6],"name":5,"numIndices":0,"numMinors":2,"numMotives":1,"numParams":0,"rules":[{"ctor":2,"nfields":0,"rhs":24},{"ctor":3,"nfields":1,"rhs":35}],"type":21}],"types":[{"all":[1],"ctors":[2,3],"isRec":true,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
++{"in":12,"str":{"pre":0,"str":"Tagged"}}
++{"in":13,"str":{"pre":0,"str":"α"}}
++{"in":14,"str":{"pre":0,"str":"a"}}
++{"in":15,"str":{"pre":14,"str":"_@"}}
++{"in":16,"str":{"pre":15,"str":"_internal"}}
++{"in":17,"str":{"pre":16,"str":"_hyg"}}
++{"in":18,"num":{"i":0,"pre":17}}
++{"forallE":{"binderInfo":"default","body":0,"name":18,"type":1},"ie":36}
++{"forallE":{"binderInfo":"default","body":36,"name":13,"type":0},"ie":37}
++{"in":19,"str":{"pre":12,"str":"mk"}}
++{"in":20,"str":{"pre":0,"str":"val"}}
++{"in":21,"str":{"pre":0,"str":"tag"}}
++{"const":{"name":12,"us":[]},"ie":38}
++{"app":{"arg":8,"fn":38},"ie":39}
++{"app":{"arg":5,"fn":39},"ie":40}
++{"forallE":{"binderInfo":"default","body":40,"name":21,"type":1},"ie":41}
++{"forallE":{"binderInfo":"default","body":41,"name":20,"type":5},"ie":42}
++{"forallE":{"binderInfo":"implicit","body":42,"name":13,"type":0},"ie":43}
++{"in":22,"str":{"pre":12,"str":"rec"}}
++{"app":{"arg":12,"fn":38},"ie":44}
++{"app":{"arg":5,"fn":44},"ie":45}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":45},"ie":46}
++{"forallE":{"binderInfo":"default","body":46,"name":18,"type":1},"ie":47}
++{"in":23,"str":{"pre":0,"str":"mk"}}
++{"const":{"name":19,"us":[]},"ie":48}
++{"app":{"arg":10,"fn":48},"ie":49}
++{"app":{"arg":12,"fn":49},"ie":50}
++{"app":{"arg":5,"fn":50},"ie":51}
++{"app":{"arg":51,"fn":9},"ie":52}
++{"forallE":{"binderInfo":"default","body":52,"name":21,"type":1},"ie":53}
++{"forallE":{"binderInfo":"default","body":53,"name":20,"type":12},"ie":54}
++{"app":{"arg":10,"fn":38},"ie":55}
++{"app":{"arg":5,"fn":55},"ie":56}
++{"app":{"arg":12,"fn":10},"ie":57}
++{"app":{"arg":5,"fn":57},"ie":58}
++{"forallE":{"binderInfo":"default","body":58,"name":8,"type":56},"ie":59}
++{"forallE":{"binderInfo":"implicit","body":59,"name":18,"type":1},"ie":60}
++{"forallE":{"binderInfo":"default","body":60,"name":23,"type":54},"ie":61}
++{"forallE":{"binderInfo":"implicit","body":61,"name":7,"type":47},"ie":62}
++{"forallE":{"binderInfo":"implicit","body":62,"name":13,"type":0},"ie":63}
++{"app":{"arg":12,"fn":8},"ie":64}
++{"app":{"arg":5,"fn":64},"ie":65}
++{"ie":66,"lam":{"binderInfo":"default","body":65,"name":21,"type":1}}
++{"ie":67,"lam":{"binderInfo":"default","body":66,"name":20,"type":8}}
++{"ie":68,"lam":{"binderInfo":"default","body":67,"name":23,"type":54}}
++{"ie":69,"lam":{"binderInfo":"default","body":68,"name":7,"type":47}}
++{"ie":70,"lam":{"binderInfo":"default","body":69,"name":13,"type":0}}
++{"inductive":{"ctors":[{"cidx":0,"induct":12,"isUnsafe":false,"levelParams":[],"name":19,"numFields":2,"numParams":1,"type":43}],"recs":[{"all":[12],"isUnsafe":false,"k":false,"levelParams":[6],"name":22,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":1,"rules":[{"ctor":19,"nfields":2,"rhs":70}],"type":63}],"types":[{"all":[12],"ctors":[19],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":12,"numIndices":1,"numNested":0,"numParams":1,"type":37}]}}
++{"in":24,"str":{"pre":0,"str":"And"}}
++{"ie":71,"sort":0}
++{"in":25,"str":{"pre":0,"str":"b"}}
++{"forallE":{"binderInfo":"default","body":71,"name":25,"type":71},"ie":72}
++{"forallE":{"binderInfo":"default","body":72,"name":14,"type":71},"ie":73}
++{"in":26,"str":{"pre":24,"str":"intro"}}
++{"in":27,"str":{"pre":0,"str":"left"}}
++{"in":28,"str":{"pre":0,"str":"right"}}
++{"const":{"name":24,"us":[]},"ie":74}
++{"app":{"arg":10,"fn":74},"ie":75}
++{"app":{"arg":8,"fn":75},"ie":76}
++{"forallE":{"binderInfo":"default","body":76,"name":28,"type":12},"ie":77}
++{"forallE":{"binderInfo":"default","body":77,"name":27,"type":12},"ie":78}
++{"forallE":{"binderInfo":"implicit","body":78,"name":25,"type":71},"ie":79}
++{"forallE":{"binderInfo":"implicit","body":79,"name":14,"type":71},"ie":80}
++{"in":29,"str":{"pre":24,"str":"rec"}}
++{"app":{"arg":12,"fn":74},"ie":81}
++{"app":{"arg":5,"fn":81},"ie":82}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":82},"ie":83}
++{"in":30,"str":{"pre":0,"str":"intro"}}
++{"const":{"name":26,"us":[]},"ie":84}
++{"bvar":4,"ie":85}
++{"app":{"arg":85,"fn":84},"ie":86}
++{"app":{"arg":10,"fn":86},"ie":87}
++{"app":{"arg":12,"fn":87},"ie":88}
++{"app":{"arg":5,"fn":88},"ie":89}
++{"app":{"arg":89,"fn":8},"ie":90}
++{"forallE":{"binderInfo":"default","body":90,"name":28,"type":8},"ie":91}
++{"forallE":{"binderInfo":"default","body":91,"name":27,"type":8},"ie":92}
++{"forallE":{"binderInfo":"default","body":9,"name":8,"type":76},"ie":93}
++{"forallE":{"binderInfo":"default","body":93,"name":30,"type":92},"ie":94}
++{"forallE":{"binderInfo":"implicit","body":94,"name":7,"type":83},"ie":95}
++{"forallE":{"binderInfo":"implicit","body":95,"name":25,"type":71},"ie":96}
++{"forallE":{"binderInfo":"implicit","body":96,"name":14,"type":71},"ie":97}
++{"ie":98,"lam":{"binderInfo":"default","body":65,"name":28,"type":10}}
++{"ie":99,"lam":{"binderInfo":"default","body":98,"name":27,"type":10}}
++{"ie":100,"lam":{"binderInfo":"default","body":99,"name":30,"type":92}}
++{"ie":101,"lam":{"binderInfo":"default","body":100,"name":7,"type":83}}
++{"ie":102,"lam":{"binderInfo":"default","body":101,"name":25,"type":71}}
++{"ie":103,"lam":{"binderInfo":"default","body":102,"name":14,"type":71}}
++{"inductive":{"ctors":[{"cidx":0,"induct":24,"isUnsafe":false,"levelParams":[],"name":26,"numFields":2,"numParams":2,"type":80}],"recs":[{"all":[24],"isUnsafe":false,"k":false,"levelParams":[6],"name":29,"numIndices":0,"numMinors":1,"numMotives":1,"numParams":2,"rules":[{"ctor":26,"nfields":2,"rhs":103}],"type":97}],"types":[{"all":[24],"ctors":[26],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":24,"numIndices":0,"numNested":0,"numParams":2,"type":73}]}}
++{"in":31,"str":{"pre":0,"str":"Eq"}}
++{"in":32,"str":{"pre":0,"str":"u_1"}}
++{"il":3,"param":32}
++{"ie":104,"sort":3}
++{"forallE":{"binderInfo":"default","body":71,"name":18,"type":12},"ie":105}
++{"forallE":{"binderInfo":"default","body":105,"name":18,"type":5},"ie":106}
++{"forallE":{"binderInfo":"implicit","body":106,"name":13,"type":104},"ie":107}
++{"in":33,"str":{"pre":31,"str":"refl"}}
++{"const":{"name":31,"us":[3]},"ie":108}
++{"app":{"arg":12,"fn":108},"ie":109}
++{"app":{"arg":5,"fn":109},"ie":110}
++{"app":{"arg":5,"fn":110},"ie":111}
++{"forallE":{"binderInfo":"default","body":111,"name":14,"type":5},"ie":112}
++{"forallE":{"binderInfo":"implicit","body":112,"name":13,"type":104},"ie":113}
++{"in":34,"str":{"pre":31,"str":"rec"}}
++{"app":{"arg":8,"fn":108},"ie":114}
++{"app":{"arg":12,"fn":114},"ie":115}
++{"app":{"arg":5,"fn":115},"ie":116}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":116},"ie":117}
++{"forallE":{"binderInfo":"default","body":117,"name":18,"type":12},"ie":118}
++{"in":35,"str":{"pre":0,"str":"refl"}}
++{"app":{"arg":12,"fn":5},"ie":119}
++{"const":{"name":33,"us":[3]},"ie":120}
++{"app":{"arg":8,"fn":120},"ie":121}
++{"app":{"arg":12,"fn":121},"ie":122}
++{"app":{"arg":122,"fn":119},"ie":123}
++{"app":{"arg":85,"fn":108},"ie":124}
++{"app":{"arg":10,"fn":124},"ie":125}
++{"app":{"arg":5,"fn":125},"ie":126}
++{"forallE":{"binderInfo":"default","body":58,"name":8,"type":126},"ie":127}
++{"forallE":{"binderInfo":"implicit","body":127,"name":18,"type":10},"ie":128}
++{"forallE":{"binderInfo":"default","body":128,"name":35,"type":123},"ie":129}
++{"forallE":{"binderInfo":"implicit","body":129,"name":7,"type":118},"ie":130}
++{"forallE":{"binderInfo":"implicit","body":130,"name":18,"type":5},"ie":131}
++{"forallE":{"binderInfo":"implicit","body":131,"name":13,"type":104},"ie":132}
++{"ie":133,"lam":{"binderInfo":"default","body":5,"name":35,"type":123}}
++{"ie":134,"lam":{"binderInfo":"default","body":133,"name":7,"type":118}}
++{"ie":135,"lam":{"binderInfo":"default","body":134,"name":18,"type":5}}
++{"ie":136,"lam":{"binderInfo":"implicit","body":135,"name":13,"type":104}}
++{"inductive":{"ctors":[{"cidx":0,"induct":31,"isUnsafe":false,"levelParams":[32],"name":33,"numFields":0,"numParams":2,"type":113}],"recs":[{"all":[31],"isUnsafe":false,"k":true,"levelParams":[6,32],"name":34,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":2,"rules":[{"ctor":33,"nfields":0,"rhs":136}],"type":132}],"types":[{"all":[31],"ctors":[33],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[32],"name":31,"numIndices":1,"numNested":0,"numParams":2,"type":107}]}}
++{"in":36,"str":{"pre":12,"str":"val"}}
++{"forallE":{"binderInfo":"default","body":8,"name":8,"type":45},"ie":137}
++{"forallE":{"binderInfo":"implicit","body":137,"name":4,"type":1},"ie":138}
++{"forallE":{"binderInfo":"implicit","body":138,"name":13,"type":0},"ie":139}
++{"ie":140,"proj":{"idx":0,"struct":5,"typeName":12}}
++{"ie":141,"lam":{"binderInfo":"default","body":140,"name":8,"type":45}}
++{"ie":142,"lam":{"binderInfo":"implicit","body":141,"name":4,"type":1}}
++{"ie":143,"lam":{"binderInfo":"implicit","body":142,"name":13,"type":0}}
++{"def":{"all":[36],"hints":{"regular":1},"levelParams":[],"name":36,"safety":"safe","type":139,"value":143}}
++{"in":37,"str":{"pre":12,"str":"tag"}}
++{"forallE":{"binderInfo":"default","body":1,"name":8,"type":45},"ie":144}
++{"forallE":{"binderInfo":"implicit","body":144,"name":4,"type":1},"ie":145}
++{"forallE":{"binderInfo":"implicit","body":145,"name":13,"type":0},"ie":146}
++{"ie":147,"proj":{"idx":1,"struct":5,"typeName":12}}
++{"ie":148,"lam":{"binderInfo":"default","body":147,"name":8,"type":45}}
++{"ie":149,"lam":{"binderInfo":"implicit","body":148,"name":4,"type":1}}
++{"ie":150,"lam":{"binderInfo":"implicit","body":149,"name":13,"type":0}}
++{"def":{"all":[37],"hints":{"regular":1},"levelParams":[],"name":37,"safety":"safe","type":146,"value":150}}
++{"in":38,"str":{"pre":0,"str":"rfl"}}
++{"const":{"name":31,"us":[2]},"ie":151}
++{"app":{"arg":12,"fn":151},"ie":152}
++{"app":{"arg":5,"fn":152},"ie":153}
++{"app":{"arg":5,"fn":153},"ie":154}
++{"forallE":{"binderInfo":"implicit","body":154,"name":14,"type":5},"ie":155}
++{"forallE":{"binderInfo":"implicit","body":155,"name":13,"type":3},"ie":156}
++{"const":{"name":33,"us":[2]},"ie":157}
++{"app":{"arg":12,"fn":157},"ie":158}
++{"app":{"arg":5,"fn":158},"ie":159}
++{"ie":160,"lam":{"binderInfo":"implicit","body":159,"name":14,"type":5}}
++{"ie":161,"lam":{"binderInfo":"implicit","body":160,"name":13,"type":3}}
++{"def":{"all":[38],"hints":{"regular":1},"levelParams":[6],"name":38,"safety":"safe","type":156,"value":161}}
++{"in":39,"str":{"pre":12,"str":"proj_mk"}}
++{"app":{"arg":1,"fn":38},"ie":162}
++{"app":{"arg":5,"fn":162},"ie":163}
++{"const":{"name":31,"us":[1]},"ie":164}
++{"app":{"arg":1,"fn":164},"ie":165}
++{"const":{"name":36,"us":[]},"ie":166}
++{"app":{"arg":1,"fn":166},"ie":167}
++{"app":{"arg":12,"fn":167},"ie":168}
++{"app":{"arg":1,"fn":48},"ie":169}
++{"app":{"arg":8,"fn":169},"ie":170}
++{"app":{"arg":12,"fn":170},"ie":171}
++{"app":{"arg":171,"fn":168},"ie":172}
++{"app":{"arg":172,"fn":165},"ie":173}
++{"app":{"arg":8,"fn":173},"ie":174}
++{"app":{"arg":174,"fn":74},"ie":175}
++{"const":{"name":37,"us":[]},"ie":176}
++{"app":{"arg":1,"fn":176},"ie":177}
++{"app":{"arg":12,"fn":177},"ie":178}
++{"app":{"arg":171,"fn":178},"ie":179}
++{"app":{"arg":179,"fn":165},"ie":180}
++{"app":{"arg":12,"fn":180},"ie":181}
++{"app":{"arg":181,"fn":74},"ie":182}
++{"app":{"arg":5,"fn":168},"ie":183}
++{"app":{"arg":183,"fn":165},"ie":184}
++{"app":{"arg":183,"fn":184},"ie":185}
++{"app":{"arg":185,"fn":182},"ie":186}
++{"app":{"arg":186,"fn":175},"ie":187}
++{"forallE":{"binderInfo":"default","body":187,"name":8,"type":163},"ie":188}
++{"forallE":{"binderInfo":"default","body":188,"name":4,"type":1},"ie":189}
++{"forallE":{"binderInfo":"default","body":189,"name":25,"type":1},"ie":190}
++{"app":{"arg":174,"fn":84},"ie":191}
++{"app":{"arg":186,"fn":191},"ie":192}
++{"const":{"name":38,"us":[1]},"ie":193}
++{"app":{"arg":1,"fn":193},"ie":194}
++{"app":{"arg":172,"fn":194},"ie":195}
++{"app":{"arg":195,"fn":192},"ie":196}
++{"app":{"arg":181,"fn":84},"ie":197}
++{"app":{"arg":185,"fn":197},"ie":198}
++{"app":{"arg":179,"fn":194},"ie":199}
++{"app":{"arg":199,"fn":198},"ie":200}
++{"app":{"arg":183,"fn":194},"ie":201}
++{"app":{"arg":201,"fn":200},"ie":202}
++{"app":{"arg":202,"fn":196},"ie":203}
++{"ie":204,"lam":{"binderInfo":"default","body":203,"name":8,"type":163}}
++{"ie":205,"lam":{"binderInfo":"default","body":204,"name":4,"type":1}}
++{"ie":206,"lam":{"binderInfo":"default","body":205,"name":25,"type":1}}
++{"thm":{"all":[39],"levelParams":[],"name":39,"type":190,"value":206}}
+diff --git a/test_resources/ProjIndexed/N1-two-constructors.config.json b/test_resources/ProjIndexed/N1-two-constructors.config.json
+new file mode 100644
+index 0000000..6ec5445
+--- /dev/null
++++ b/test_resources/ProjIndexed/N1-two-constructors.config.json
+@@ -0,0 +1,6 @@
++{
++  "export_file_path": "test_resources/ProjIndexed/N1-two-constructors.ndjson",
++  "permitted_axioms": [],
++  "unpermitted_axiom_hard_error": true,
++  "print_success_message": true
++}
+diff --git a/test_resources/ProjIndexed/N1-two-constructors.ndjson b/test_resources/ProjIndexed/N1-two-constructors.ndjson
+new file mode 100644
+index 0000000..601eec3
+--- /dev/null
++++ b/test_resources/ProjIndexed/N1-two-constructors.ndjson
+@@ -0,0 +1,97 @@
++{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
++{"in":1,"str":{"pre":0,"str":"Nat"}}
++{"il":1,"succ":0}
++{"ie":0,"sort":1}
++{"in":2,"str":{"pre":1,"str":"zero"}}
++{"in":3,"str":{"pre":1,"str":"succ"}}
++{"const":{"name":1,"us":[]},"ie":1}
++{"in":4,"str":{"pre":0,"str":"n"}}
++{"forallE":{"binderInfo":"default","body":1,"name":4,"type":1},"ie":2}
++{"in":5,"str":{"pre":1,"str":"rec"}}
++{"in":6,"str":{"pre":0,"str":"u"}}
++{"il":2,"param":6}
++{"in":7,"str":{"pre":0,"str":"motive"}}
++{"in":8,"str":{"pre":0,"str":"t"}}
++{"ie":3,"sort":2}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":1},"ie":4}
++{"in":9,"str":{"pre":0,"str":"zero"}}
++{"bvar":0,"ie":5}
++{"const":{"name":2,"us":[]},"ie":6}
++{"app":{"arg":6,"fn":5},"ie":7}
++{"in":10,"str":{"pre":0,"str":"succ"}}
++{"in":11,"str":{"pre":0,"str":"n_ih"}}
++{"bvar":2,"ie":8}
++{"app":{"arg":5,"fn":8},"ie":9}
++{"bvar":3,"ie":10}
++{"const":{"name":3,"us":[]},"ie":11}
++{"bvar":1,"ie":12}
++{"app":{"arg":12,"fn":11},"ie":13}
++{"app":{"arg":13,"fn":10},"ie":14}
++{"forallE":{"binderInfo":"default","body":14,"name":11,"type":9},"ie":15}
++{"forallE":{"binderInfo":"default","body":15,"name":4,"type":1},"ie":16}
++{"app":{"arg":5,"fn":10},"ie":17}
++{"forallE":{"binderInfo":"default","body":17,"name":8,"type":1},"ie":18}
++{"forallE":{"binderInfo":"default","body":18,"name":10,"type":16},"ie":19}
++{"forallE":{"binderInfo":"default","body":19,"name":9,"type":7},"ie":20}
++{"forallE":{"binderInfo":"implicit","body":20,"name":7,"type":4},"ie":21}
++{"ie":22,"lam":{"binderInfo":"default","body":12,"name":10,"type":16}}
++{"ie":23,"lam":{"binderInfo":"default","body":22,"name":9,"type":7}}
++{"ie":24,"lam":{"binderInfo":"default","body":23,"name":7,"type":4}}
++{"app":{"arg":5,"fn":12},"ie":25}
++{"const":{"name":5,"us":[2]},"ie":26}
++{"app":{"arg":10,"fn":26},"ie":27}
++{"app":{"arg":8,"fn":27},"ie":28}
++{"app":{"arg":12,"fn":28},"ie":29}
++{"app":{"arg":5,"fn":29},"ie":30}
++{"app":{"arg":30,"fn":25},"ie":31}
++{"ie":32,"lam":{"binderInfo":"default","body":31,"name":4,"type":1}}
++{"ie":33,"lam":{"binderInfo":"default","body":32,"name":10,"type":16}}
++{"ie":34,"lam":{"binderInfo":"default","body":33,"name":9,"type":7}}
++{"ie":35,"lam":{"binderInfo":"default","body":34,"name":7,"type":4}}
++{"inductive":{"ctors":[{"cidx":0,"induct":1,"isUnsafe":false,"levelParams":[],"name":2,"numFields":0,"numParams":0,"type":1},{"cidx":1,"induct":1,"isUnsafe":false,"levelParams":[],"name":3,"numFields":1,"numParams":0,"type":2}],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[6],"name":5,"numIndices":0,"numMinors":2,"numMotives":1,"numParams":0,"rules":[{"ctor":2,"nfields":0,"rhs":24},{"ctor":3,"nfields":1,"rhs":35}],"type":21}],"types":[{"all":[1],"ctors":[2,3],"isRec":true,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
++{"in":12,"str":{"pre":0,"str":"Idx"}}
++{"in":13,"str":{"pre":0,"str":"a"}}
++{"in":14,"str":{"pre":13,"str":"_@"}}
++{"in":15,"str":{"pre":14,"str":"_internal"}}
++{"in":16,"str":{"pre":15,"str":"_hyg"}}
++{"in":17,"num":{"i":0,"pre":16}}
++{"forallE":{"binderInfo":"default","body":0,"name":17,"type":1},"ie":36}
++{"in":18,"str":{"pre":12,"str":"mk"}}
++{"in":19,"str":{"pre":0,"str":"v"}}
++{"const":{"name":12,"us":[]},"ie":37}
++{"app":{"arg":5,"fn":37},"ie":38}
++{"forallE":{"binderInfo":"default","body":38,"name":4,"type":1},"ie":39}
++{"forallE":{"binderInfo":"default","body":39,"name":19,"type":1},"ie":40}
++{"in":20,"str":{"pre":12,"str":"rec"}}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":38},"ie":41}
++{"forallE":{"binderInfo":"default","body":41,"name":17,"type":1},"ie":42}
++{"in":21,"str":{"pre":0,"str":"mk"}}
++{"const":{"name":18,"us":[]},"ie":43}
++{"app":{"arg":12,"fn":43},"ie":44}
++{"app":{"arg":5,"fn":44},"ie":45}
++{"app":{"arg":45,"fn":9},"ie":46}
++{"forallE":{"binderInfo":"default","body":46,"name":4,"type":1},"ie":47}
++{"forallE":{"binderInfo":"default","body":47,"name":19,"type":1},"ie":48}
++{"app":{"arg":12,"fn":10},"ie":49}
++{"app":{"arg":5,"fn":49},"ie":50}
++{"forallE":{"binderInfo":"default","body":50,"name":8,"type":38},"ie":51}
++{"forallE":{"binderInfo":"implicit","body":51,"name":17,"type":1},"ie":52}
++{"forallE":{"binderInfo":"default","body":52,"name":21,"type":48},"ie":53}
++{"forallE":{"binderInfo":"implicit","body":53,"name":7,"type":42},"ie":54}
++{"app":{"arg":12,"fn":8},"ie":55}
++{"app":{"arg":5,"fn":55},"ie":56}
++{"ie":57,"lam":{"binderInfo":"default","body":56,"name":4,"type":1}}
++{"ie":58,"lam":{"binderInfo":"default","body":57,"name":19,"type":1}}
++{"ie":59,"lam":{"binderInfo":"default","body":58,"name":21,"type":48}}
++{"ie":60,"lam":{"binderInfo":"default","body":59,"name":7,"type":42}}
++{"inductive":{"ctors":[{"cidx":0,"induct":12,"isUnsafe":false,"levelParams":[],"name":18,"numFields":2,"numParams":0,"type":40}],"recs":[{"all":[12],"isUnsafe":false,"k":false,"levelParams":[6],"name":20,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":0,"rules":[{"ctor":18,"nfields":2,"rhs":60}],"type":54}],"types":[{"all":[12],"ctors":[18],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":12,"numIndices":1,"numNested":0,"numParams":0,"type":36}]}}
++{"in":22,"str":{"pre":12,"str":"get"}}
++{"forallE":{"binderInfo":"default","body":1,"name":8,"type":38},"ie":61}
++{"forallE":{"binderInfo":"implicit","body":61,"name":4,"type":1},"ie":62}
++{"ie":63,"proj":{"idx":0,"struct":5,"typeName":12}}
++{"ie":64,"lam":{"binderInfo":"default","body":63,"name":8,"type":38}}
++{"ie":65,"lam":{"binderInfo":"implicit","body":64,"name":4,"type":1}}
++{"ie":66,"proj":{"idx":0,"struct":12,"typeName":1}}
++{"ie":67,"lam":{"binderInfo":"default","body":66,"name":8,"type":38}}
++{"ie":68,"lam":{"binderInfo":"implicit","body":67,"name":4,"type":1}}
++{"def":{"all":[22],"hints":{"regular":1},"levelParams":[],"name":22,"safety":"safe","type":62,"value":68}}
+diff --git a/test_resources/ProjIndexed/N2-field-out-of-range.config.json b/test_resources/ProjIndexed/N2-field-out-of-range.config.json
+new file mode 100644
+index 0000000..e0b4397
+--- /dev/null
++++ b/test_resources/ProjIndexed/N2-field-out-of-range.config.json
+@@ -0,0 +1,6 @@
++{
++  "export_file_path": "test_resources/ProjIndexed/N2-field-out-of-range.ndjson",
++  "permitted_axioms": [],
++  "unpermitted_axiom_hard_error": true,
++  "print_success_message": true
++}
+diff --git a/test_resources/ProjIndexed/N2-field-out-of-range.ndjson b/test_resources/ProjIndexed/N2-field-out-of-range.ndjson
+new file mode 100644
+index 0000000..0b40ead
+--- /dev/null
++++ b/test_resources/ProjIndexed/N2-field-out-of-range.ndjson
+@@ -0,0 +1,97 @@
++{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
++{"in":1,"str":{"pre":0,"str":"Nat"}}
++{"il":1,"succ":0}
++{"ie":0,"sort":1}
++{"in":2,"str":{"pre":1,"str":"zero"}}
++{"in":3,"str":{"pre":1,"str":"succ"}}
++{"const":{"name":1,"us":[]},"ie":1}
++{"in":4,"str":{"pre":0,"str":"n"}}
++{"forallE":{"binderInfo":"default","body":1,"name":4,"type":1},"ie":2}
++{"in":5,"str":{"pre":1,"str":"rec"}}
++{"in":6,"str":{"pre":0,"str":"u"}}
++{"il":2,"param":6}
++{"in":7,"str":{"pre":0,"str":"motive"}}
++{"in":8,"str":{"pre":0,"str":"t"}}
++{"ie":3,"sort":2}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":1},"ie":4}
++{"in":9,"str":{"pre":0,"str":"zero"}}
++{"bvar":0,"ie":5}
++{"const":{"name":2,"us":[]},"ie":6}
++{"app":{"arg":6,"fn":5},"ie":7}
++{"in":10,"str":{"pre":0,"str":"succ"}}
++{"in":11,"str":{"pre":0,"str":"n_ih"}}
++{"bvar":2,"ie":8}
++{"app":{"arg":5,"fn":8},"ie":9}
++{"bvar":3,"ie":10}
++{"const":{"name":3,"us":[]},"ie":11}
++{"bvar":1,"ie":12}
++{"app":{"arg":12,"fn":11},"ie":13}
++{"app":{"arg":13,"fn":10},"ie":14}
++{"forallE":{"binderInfo":"default","body":14,"name":11,"type":9},"ie":15}
++{"forallE":{"binderInfo":"default","body":15,"name":4,"type":1},"ie":16}
++{"app":{"arg":5,"fn":10},"ie":17}
++{"forallE":{"binderInfo":"default","body":17,"name":8,"type":1},"ie":18}
++{"forallE":{"binderInfo":"default","body":18,"name":10,"type":16},"ie":19}
++{"forallE":{"binderInfo":"default","body":19,"name":9,"type":7},"ie":20}
++{"forallE":{"binderInfo":"implicit","body":20,"name":7,"type":4},"ie":21}
++{"ie":22,"lam":{"binderInfo":"default","body":12,"name":10,"type":16}}
++{"ie":23,"lam":{"binderInfo":"default","body":22,"name":9,"type":7}}
++{"ie":24,"lam":{"binderInfo":"default","body":23,"name":7,"type":4}}
++{"app":{"arg":5,"fn":12},"ie":25}
++{"const":{"name":5,"us":[2]},"ie":26}
++{"app":{"arg":10,"fn":26},"ie":27}
++{"app":{"arg":8,"fn":27},"ie":28}
++{"app":{"arg":12,"fn":28},"ie":29}
++{"app":{"arg":5,"fn":29},"ie":30}
++{"app":{"arg":30,"fn":25},"ie":31}
++{"ie":32,"lam":{"binderInfo":"default","body":31,"name":4,"type":1}}
++{"ie":33,"lam":{"binderInfo":"default","body":32,"name":10,"type":16}}
++{"ie":34,"lam":{"binderInfo":"default","body":33,"name":9,"type":7}}
++{"ie":35,"lam":{"binderInfo":"default","body":34,"name":7,"type":4}}
++{"inductive":{"ctors":[{"cidx":0,"induct":1,"isUnsafe":false,"levelParams":[],"name":2,"numFields":0,"numParams":0,"type":1},{"cidx":1,"induct":1,"isUnsafe":false,"levelParams":[],"name":3,"numFields":1,"numParams":0,"type":2}],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[6],"name":5,"numIndices":0,"numMinors":2,"numMotives":1,"numParams":0,"rules":[{"ctor":2,"nfields":0,"rhs":24},{"ctor":3,"nfields":1,"rhs":35}],"type":21}],"types":[{"all":[1],"ctors":[2,3],"isRec":true,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
++{"in":12,"str":{"pre":0,"str":"Idx"}}
++{"in":13,"str":{"pre":0,"str":"a"}}
++{"in":14,"str":{"pre":13,"str":"_@"}}
++{"in":15,"str":{"pre":14,"str":"_internal"}}
++{"in":16,"str":{"pre":15,"str":"_hyg"}}
++{"in":17,"num":{"i":0,"pre":16}}
++{"forallE":{"binderInfo":"default","body":0,"name":17,"type":1},"ie":36}
++{"in":18,"str":{"pre":12,"str":"mk"}}
++{"in":19,"str":{"pre":0,"str":"v"}}
++{"const":{"name":12,"us":[]},"ie":37}
++{"app":{"arg":5,"fn":37},"ie":38}
++{"forallE":{"binderInfo":"default","body":38,"name":4,"type":1},"ie":39}
++{"forallE":{"binderInfo":"default","body":39,"name":19,"type":1},"ie":40}
++{"in":20,"str":{"pre":12,"str":"rec"}}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":38},"ie":41}
++{"forallE":{"binderInfo":"default","body":41,"name":17,"type":1},"ie":42}
++{"in":21,"str":{"pre":0,"str":"mk"}}
++{"const":{"name":18,"us":[]},"ie":43}
++{"app":{"arg":12,"fn":43},"ie":44}
++{"app":{"arg":5,"fn":44},"ie":45}
++{"app":{"arg":45,"fn":9},"ie":46}
++{"forallE":{"binderInfo":"default","body":46,"name":4,"type":1},"ie":47}
++{"forallE":{"binderInfo":"default","body":47,"name":19,"type":1},"ie":48}
++{"app":{"arg":12,"fn":10},"ie":49}
++{"app":{"arg":5,"fn":49},"ie":50}
++{"forallE":{"binderInfo":"default","body":50,"name":8,"type":38},"ie":51}
++{"forallE":{"binderInfo":"implicit","body":51,"name":17,"type":1},"ie":52}
++{"forallE":{"binderInfo":"default","body":52,"name":21,"type":48},"ie":53}
++{"forallE":{"binderInfo":"implicit","body":53,"name":7,"type":42},"ie":54}
++{"app":{"arg":12,"fn":8},"ie":55}
++{"app":{"arg":5,"fn":55},"ie":56}
++{"ie":57,"lam":{"binderInfo":"default","body":56,"name":4,"type":1}}
++{"ie":58,"lam":{"binderInfo":"default","body":57,"name":19,"type":1}}
++{"ie":59,"lam":{"binderInfo":"default","body":58,"name":21,"type":48}}
++{"ie":60,"lam":{"binderInfo":"default","body":59,"name":7,"type":42}}
++{"inductive":{"ctors":[{"cidx":0,"induct":12,"isUnsafe":false,"levelParams":[],"name":18,"numFields":2,"numParams":0,"type":40}],"recs":[{"all":[12],"isUnsafe":false,"k":false,"levelParams":[6],"name":20,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":0,"rules":[{"ctor":18,"nfields":2,"rhs":60}],"type":54}],"types":[{"all":[12],"ctors":[18],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":12,"numIndices":1,"numNested":0,"numParams":0,"type":36}]}}
++{"in":22,"str":{"pre":12,"str":"get"}}
++{"forallE":{"binderInfo":"default","body":1,"name":8,"type":38},"ie":61}
++{"forallE":{"binderInfo":"implicit","body":61,"name":4,"type":1},"ie":62}
++{"ie":63,"proj":{"idx":0,"struct":5,"typeName":12}}
++{"ie":64,"lam":{"binderInfo":"default","body":63,"name":8,"type":38}}
++{"ie":65,"lam":{"binderInfo":"implicit","body":64,"name":4,"type":1}}
++{"ie":66,"proj":{"idx":2,"struct":5,"typeName":12}}
++{"ie":67,"lam":{"binderInfo":"default","body":66,"name":8,"type":38}}
++{"ie":68,"lam":{"binderInfo":"implicit","body":67,"name":4,"type":1}}
++{"def":{"all":[22],"hints":{"regular":1},"levelParams":[],"name":22,"safety":"safe","type":62,"value":68}}
+diff --git a/test_resources/ProjIndexed/N3-not-an-inductive.config.json b/test_resources/ProjIndexed/N3-not-an-inductive.config.json
+new file mode 100644
+index 0000000..6cf6a10
+--- /dev/null
++++ b/test_resources/ProjIndexed/N3-not-an-inductive.config.json
+@@ -0,0 +1,6 @@
++{
++  "export_file_path": "test_resources/ProjIndexed/N3-not-an-inductive.ndjson",
++  "permitted_axioms": [],
++  "unpermitted_axiom_hard_error": true,
++  "print_success_message": true
++}
+diff --git a/test_resources/ProjIndexed/N3-not-an-inductive.ndjson b/test_resources/ProjIndexed/N3-not-an-inductive.ndjson
+new file mode 100644
+index 0000000..f90cc95
+--- /dev/null
++++ b/test_resources/ProjIndexed/N3-not-an-inductive.ndjson
+@@ -0,0 +1,97 @@
++{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
++{"in":1,"str":{"pre":0,"str":"Nat"}}
++{"il":1,"succ":0}
++{"ie":0,"sort":1}
++{"in":2,"str":{"pre":1,"str":"zero"}}
++{"in":3,"str":{"pre":1,"str":"succ"}}
++{"const":{"name":1,"us":[]},"ie":1}
++{"in":4,"str":{"pre":0,"str":"n"}}
++{"forallE":{"binderInfo":"default","body":1,"name":4,"type":1},"ie":2}
++{"in":5,"str":{"pre":1,"str":"rec"}}
++{"in":6,"str":{"pre":0,"str":"u"}}
++{"il":2,"param":6}
++{"in":7,"str":{"pre":0,"str":"motive"}}
++{"in":8,"str":{"pre":0,"str":"t"}}
++{"ie":3,"sort":2}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":1},"ie":4}
++{"in":9,"str":{"pre":0,"str":"zero"}}
++{"bvar":0,"ie":5}
++{"const":{"name":2,"us":[]},"ie":6}
++{"app":{"arg":6,"fn":5},"ie":7}
++{"in":10,"str":{"pre":0,"str":"succ"}}
++{"in":11,"str":{"pre":0,"str":"n_ih"}}
++{"bvar":2,"ie":8}
++{"app":{"arg":5,"fn":8},"ie":9}
++{"bvar":3,"ie":10}
++{"const":{"name":3,"us":[]},"ie":11}
++{"bvar":1,"ie":12}
++{"app":{"arg":12,"fn":11},"ie":13}
++{"app":{"arg":13,"fn":10},"ie":14}
++{"forallE":{"binderInfo":"default","body":14,"name":11,"type":9},"ie":15}
++{"forallE":{"binderInfo":"default","body":15,"name":4,"type":1},"ie":16}
++{"app":{"arg":5,"fn":10},"ie":17}
++{"forallE":{"binderInfo":"default","body":17,"name":8,"type":1},"ie":18}
++{"forallE":{"binderInfo":"default","body":18,"name":10,"type":16},"ie":19}
++{"forallE":{"binderInfo":"default","body":19,"name":9,"type":7},"ie":20}
++{"forallE":{"binderInfo":"implicit","body":20,"name":7,"type":4},"ie":21}
++{"ie":22,"lam":{"binderInfo":"default","body":12,"name":10,"type":16}}
++{"ie":23,"lam":{"binderInfo":"default","body":22,"name":9,"type":7}}
++{"ie":24,"lam":{"binderInfo":"default","body":23,"name":7,"type":4}}
++{"app":{"arg":5,"fn":12},"ie":25}
++{"const":{"name":5,"us":[2]},"ie":26}
++{"app":{"arg":10,"fn":26},"ie":27}
++{"app":{"arg":8,"fn":27},"ie":28}
++{"app":{"arg":12,"fn":28},"ie":29}
++{"app":{"arg":5,"fn":29},"ie":30}
++{"app":{"arg":30,"fn":25},"ie":31}
++{"ie":32,"lam":{"binderInfo":"default","body":31,"name":4,"type":1}}
++{"ie":33,"lam":{"binderInfo":"default","body":32,"name":10,"type":16}}
++{"ie":34,"lam":{"binderInfo":"default","body":33,"name":9,"type":7}}
++{"ie":35,"lam":{"binderInfo":"default","body":34,"name":7,"type":4}}
++{"inductive":{"ctors":[{"cidx":0,"induct":1,"isUnsafe":false,"levelParams":[],"name":2,"numFields":0,"numParams":0,"type":1},{"cidx":1,"induct":1,"isUnsafe":false,"levelParams":[],"name":3,"numFields":1,"numParams":0,"type":2}],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[6],"name":5,"numIndices":0,"numMinors":2,"numMotives":1,"numParams":0,"rules":[{"ctor":2,"nfields":0,"rhs":24},{"ctor":3,"nfields":1,"rhs":35}],"type":21}],"types":[{"all":[1],"ctors":[2,3],"isRec":true,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
++{"in":12,"str":{"pre":0,"str":"Idx"}}
++{"in":13,"str":{"pre":0,"str":"a"}}
++{"in":14,"str":{"pre":13,"str":"_@"}}
++{"in":15,"str":{"pre":14,"str":"_internal"}}
++{"in":16,"str":{"pre":15,"str":"_hyg"}}
++{"in":17,"num":{"i":0,"pre":16}}
++{"forallE":{"binderInfo":"default","body":0,"name":17,"type":1},"ie":36}
++{"in":18,"str":{"pre":12,"str":"mk"}}
++{"in":19,"str":{"pre":0,"str":"v"}}
++{"const":{"name":12,"us":[]},"ie":37}
++{"app":{"arg":5,"fn":37},"ie":38}
++{"forallE":{"binderInfo":"default","body":38,"name":4,"type":1},"ie":39}
++{"forallE":{"binderInfo":"default","body":39,"name":19,"type":1},"ie":40}
++{"in":20,"str":{"pre":12,"str":"rec"}}
++{"forallE":{"binderInfo":"default","body":3,"name":8,"type":38},"ie":41}
++{"forallE":{"binderInfo":"default","body":41,"name":17,"type":1},"ie":42}
++{"in":21,"str":{"pre":0,"str":"mk"}}
++{"const":{"name":18,"us":[]},"ie":43}
++{"app":{"arg":12,"fn":43},"ie":44}
++{"app":{"arg":5,"fn":44},"ie":45}
++{"app":{"arg":45,"fn":9},"ie":46}
++{"forallE":{"binderInfo":"default","body":46,"name":4,"type":1},"ie":47}
++{"forallE":{"binderInfo":"default","body":47,"name":19,"type":1},"ie":48}
++{"app":{"arg":12,"fn":10},"ie":49}
++{"app":{"arg":5,"fn":49},"ie":50}
++{"forallE":{"binderInfo":"default","body":50,"name":8,"type":38},"ie":51}
++{"forallE":{"binderInfo":"implicit","body":51,"name":17,"type":1},"ie":52}
++{"forallE":{"binderInfo":"default","body":52,"name":21,"type":48},"ie":53}
++{"forallE":{"binderInfo":"implicit","body":53,"name":7,"type":42},"ie":54}
++{"app":{"arg":12,"fn":8},"ie":55}
++{"app":{"arg":5,"fn":55},"ie":56}
++{"ie":57,"lam":{"binderInfo":"default","body":56,"name":4,"type":1}}
++{"ie":58,"lam":{"binderInfo":"default","body":57,"name":19,"type":1}}
++{"ie":59,"lam":{"binderInfo":"default","body":58,"name":21,"type":48}}
++{"ie":60,"lam":{"binderInfo":"default","body":59,"name":7,"type":42}}
++{"inductive":{"ctors":[{"cidx":0,"induct":12,"isUnsafe":false,"levelParams":[],"name":18,"numFields":2,"numParams":0,"type":40}],"recs":[{"all":[12],"isUnsafe":false,"k":false,"levelParams":[6],"name":20,"numIndices":1,"numMinors":1,"numMotives":1,"numParams":0,"rules":[{"ctor":18,"nfields":2,"rhs":60}],"type":54}],"types":[{"all":[12],"ctors":[18],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":12,"numIndices":1,"numNested":0,"numParams":0,"type":36}]}}
++{"in":22,"str":{"pre":12,"str":"get"}}
++{"forallE":{"binderInfo":"default","body":1,"name":8,"type":38},"ie":61}
++{"forallE":{"binderInfo":"implicit","body":61,"name":4,"type":1},"ie":62}
++{"ie":63,"proj":{"idx":0,"struct":5,"typeName":12}}
++{"ie":64,"lam":{"binderInfo":"default","body":63,"name":8,"type":38}}
++{"ie":65,"lam":{"binderInfo":"implicit","body":64,"name":4,"type":1}}
++{"ie":66,"proj":{"idx":0,"struct":1,"typeName":12}}
++{"ie":67,"lam":{"binderInfo":"default","body":66,"name":8,"type":38}}
++{"ie":68,"lam":{"binderInfo":"implicit","body":67,"name":4,"type":1}}
++{"def":{"all":[22],"hints":{"regular":1},"levelParams":[],"name":22,"safety":"safe","type":62,"value":68}}
+diff --git a/test_resources/ProjIndexed/README.md b/test_resources/ProjIndexed/README.md
+new file mode 100644
+index 0000000..a46386d
+--- /dev/null
++++ b/test_resources/ProjIndexed/README.md
+@@ -0,0 +1,15 @@
++# ProjIndexed
++
++Projections out of a one-constructor inductive family with an index. Lean's kernel types them
++(`type_checker::infer_proj`: exactly one constructor, applied to all parameters and indices).
++
++- `IndexedProj.ndjson`: `inductive Idx : Nat → Type | mk (v : Nat) (n : Nat) : Idx n` and
++  `def Idx.get {n} (t : Idx n) : Nat := t.1` (`Expr.proj Idx 0 t`). Lean v4.37.0-rc1 accepts it
++  (`lean`, `leanchecker`); exported with the bundled `leanexport` (format 3.1.0).
++- `IndexedProjParam.ndjson`: `inductive Tagged (α : Type) : Nat → Type | mk (val : α) (tag : Nat) : Tagged α tag`,
++  both projections and a theorem using them. Same toolchain.
++- `N1`–`N3` (written by hand from `IndexedProj.ndjson`; only `Idx.get`'s value changed): a projection out of a
++  two-constructor type (`Nat`), a field index out of range (2), and a projected value that is not of an
++  inductive type (`Nat : Type`). Lean's kernel rejects all three.
++
++Sources: thinkthoughts/oxilean `rlt-nanoda-001/reproducer/`.
+-- 
+2.43.0
+

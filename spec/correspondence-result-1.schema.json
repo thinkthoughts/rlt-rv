@@ -1,0 +1,659 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:correspondence-result:1",
+ "title": "rlt-rv/correspondence-result/1",
+ "description": "Structural correspondence of two lean4export files under one explicit profile. Not a verification result: see `boundaries`. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "kind",
+  "profile",
+  "status",
+  "exit",
+  "reason",
+  "inputs",
+  "scope",
+  "summary",
+  "outcomes",
+  "declarations",
+  "boundaries",
+  "error",
+  "result_sha256"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/correspondence-result/1"
+  },
+  "kind": {
+   "const": "structural_correspondence"
+  },
+  "profile": {
+   "enum": [
+    "strict",
+    "kernel"
+   ]
+  },
+  "status": {
+   "enum": [
+    "CORRESPONDS",
+    "DIFFERS",
+    "REFUSED",
+    "NOT_ESTABLISHED"
+   ]
+  },
+  "exit": {
+   "enum": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "reason": {
+   "type": "string"
+  },
+  "inputs": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "left",
+    "right",
+    "bytes",
+    "meta",
+    "source"
+   ],
+   "properties": {
+    "left": {
+     "$ref": "#/$defs/input"
+    },
+    "right": {
+     "$ref": "#/$defs/input"
+    },
+    "bytes": {
+     "enum": [
+      "IDENTICAL",
+      "DIFFERENT"
+     ]
+    },
+    "meta": {
+     "enum": [
+      "IDENTICAL",
+      "DIFFERENT"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "left",
+      "right",
+      "bytes"
+     ],
+     "properties": {
+      "left": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "right": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "bytes": {
+       "enum": [
+        "IDENTICAL",
+        "DIFFERENT",
+        "NOT_RUN"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "scope": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "selection",
+    "compared",
+    "not_compared"
+   ],
+   "properties": {
+    "selection": {
+     "enum": [
+      "all",
+      "targets"
+     ]
+    },
+    "compared": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "not_compared": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "summary": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "declaration",
+    "header",
+    "statement",
+    "body",
+    "closure",
+    "axioms"
+   ],
+   "properties": {
+    "declaration": {
+     "$ref": "#/$defs/counts"
+    },
+    "header": {
+     "$ref": "#/$defs/counts"
+    },
+    "statement": {
+     "$ref": "#/$defs/counts"
+    },
+    "body": {
+     "$ref": "#/$defs/counts"
+    },
+    "closure": {
+     "$ref": "#/$defs/counts"
+    },
+    "axioms": {
+     "$ref": "#/$defs/counts"
+    }
+   }
+  },
+  "outcomes": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "left",
+    "right",
+    "comparable",
+    "shared_export",
+    "unmatched"
+   ],
+   "properties": {
+    "left": {
+     "$ref": "#/$defs/provenance"
+    },
+    "right": {
+     "$ref": "#/$defs/provenance"
+    },
+    "comparable": {
+     "type": "boolean"
+    },
+    "shared_export": {
+     "type": "boolean"
+    },
+    "unmatched": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "left",
+      "right"
+     ],
+     "properties": {
+      "left": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "right": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "declarations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "components",
+     "kind",
+     "levels",
+     "closure",
+     "axioms",
+     "outcome"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "components": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "integer"
+       ]
+      }
+     },
+     "kind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "left",
+       "right"
+      ],
+      "properties": {
+       "left": {
+        "$ref": "#/$defs/kind"
+       },
+       "right": {
+        "$ref": "#/$defs/kind"
+       }
+      }
+     },
+     "levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "declaration",
+       "header",
+       "statement",
+       "body",
+       "closure",
+       "axioms"
+      ],
+      "properties": {
+       "declaration": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "header": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "statement": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "body": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "closure": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "axioms": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_APPLICABLE",
+         "NOT_ESTABLISHED"
+        ]
+       }
+      }
+     },
+     "closure": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "size_left",
+       "size_right",
+       "missing_left",
+       "missing_right",
+       "only_left",
+       "only_right",
+       "different",
+       "truncated"
+      ],
+      "properties": {
+       "size_left": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "size_right": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "missing_left": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "missing_right": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "only_left": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "only_right": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "different": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "truncated": {
+        "type": "boolean"
+       }
+      }
+     },
+     "axioms": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "left",
+       "right"
+      ],
+      "properties": {
+       "left": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "right": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "outcome": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "left",
+       "right",
+       "agreement"
+      ],
+      "properties": {
+       "left": {
+        "$ref": "#/$defs/outcome"
+       },
+       "right": {
+        "$ref": "#/$defs/outcome"
+       },
+       "agreement": {
+        "enum": [
+         "IDENTICAL",
+         "DIFFERENT",
+         "ABSENT",
+         "NOT_COMPARABLE"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "boundaries": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "definitional_equality",
+    "proof_replay",
+    "source_fidelity",
+    "physical_evidence"
+   ],
+   "properties": {
+    "definitional_equality": {
+     "const": "NOT_ESTABLISHED"
+    },
+    "proof_replay": {
+     "const": "NOT_RUN"
+    },
+    "source_fidelity": {
+     "const": "NOT_ESTABLISHED"
+    },
+    "physical_evidence": {
+     "const": "NOT_ASSESSED"
+    }
+   }
+  },
+  "error": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "code",
+    "side",
+    "message"
+   ],
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^[A-Z][A-Z_]*$"
+    },
+    "side": {
+     "enum": [
+      "left",
+      "right",
+      null
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "result_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ },
+ "$defs": {
+  "input": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sha256",
+    "lines",
+    "declaration_records",
+    "constants",
+    "meta"
+   ],
+   "properties": {
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "lines": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "declaration_records": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "constants": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "meta": {
+     "type": "object"
+    }
+   }
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "IDENTICAL": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "DIFFERENT": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "ABSENT": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "NOT_APPLICABLE": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "NOT_ESTABLISHED": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "kind": {
+   "enum": [
+    "axiom",
+    "def",
+    "thm",
+    "opaque",
+    "quot",
+    "induct",
+    "ctor",
+    "rec",
+    null
+   ]
+  },
+  "outcome": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "outcome"
+   ],
+   "properties": {
+    "outcome": {
+     "type": "string"
+    },
+    "subkind": {
+     "type": "string"
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "basis",
+    "engine",
+    "bound_sha256",
+    "binding",
+    "outcome_spec"
+   ],
+   "properties": {
+    "basis": {
+     "enum": [
+      "export_replay",
+      "native_source"
+     ]
+    },
+    "engine": {
+     "type": "string"
+    },
+    "bound_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "binding": {
+     "enum": [
+      "VERIFIED",
+      "STATED"
+     ]
+    },
+    "outcome_spec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "spec",
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "spec": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    }
+   }
+  }
+ }
+}

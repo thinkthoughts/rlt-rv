@@ -43,8 +43,30 @@ def _parse_name(s: str) -> tuple:
     """`a.b.1` → ('a', 'b', 1). Names whose components contain dots must be given as JSON arrays."""
     if s.startswith("["):
         v = json.loads(s)
+        if not v or not all(isinstance(c, (str, int)) and not isinstance(c, bool) for c in v):
+            raise ValueError(f"declaration name {s!r}: expected a JSON array of strings and numbers")
         return tuple(v)
-    return tuple(int(p) if p.isdigit() else p for p in s.split("."))
+    return tuple(int(p) if p.isascii() and p.isdigit() else p for p in s.split("."))
+
+
+def _shared_displays(names) -> set:
+    """Dotted names shown by more than one constant (`«A.rec»` and `A.rec` both occur in real exports)."""
+    n = collections.Counter(map(_dotted, names))
+    return {d for d, k in n.items() if k > 1}
+
+
+def _select(names: set, targets) -> list:
+    """The requested constants, in order (None: every constant). Absent or repeated requests are refused."""
+    if targets is None:
+        # the second part only separates names that differ in a component's kind (`"1"` and `1`)
+        return sorted(names, key=lambda t: (tuple(map(str, t)), tuple(isinstance(c, str) for c in t)))
+    tg = [_parse_name(t) if isinstance(t, str) else tuple(t) for t in targets]
+    unknown = [_dotted(t) for t in tg if t not in names]
+    if unknown:
+        raise ExportError(f"requested declarations absent from both exports: {unknown[:10]}", "TARGET_NOT_FOUND")
+    if len(set(tg)) != len(tg):
+        raise ExportError("a requested declaration is listed twice", "DUPLICATE_TARGET")
+    return tg
 
 
 def _sha(path) -> str:
@@ -105,6 +127,9 @@ def compare_constant(L: Side, R: Side, n: tuple, native: tuple | None = None) ->
             lv["header"] = _status(hl, hr)
         lv[f"statement_{p}"] = _status(sl, sr)
         lv[f"body_{p}"] = _status(bl, br)
+    if lv["header"] == "IDENTICAL" and L.digests(n, "strict")[0] != R.digests(n, "strict")[0]:
+        # the header level is kernel-profile; a strict-only difference here is the universe parameter names
+        row["universe_parameter_names"] = "DIFFERENT"
     (sl_, ml), (sr_, mr) = L.closure(n), R.closure(n)
     row["closure_size"] = [len(sl_), len(sr_)]
     if ml or mr:
@@ -158,16 +183,15 @@ def compare(left, right, *, targets=None, left_source=None, right_source=None, n
     xl, xr = read_export(left), read_export(right)
     L, R = Side(xl), Side(xr)
     names = set(xl.constants) | set(xr.constants)
-    if targets is None:
-        tg = sorted(names, key=lambda t: tuple(map(str, t)))
-    else:
-        tg = [_parse_name(t) if isinstance(t, str) else tuple(t) for t in targets]
-        unknown = [_dotted(t) for t in tg if t not in names]
-        if unknown:
-            raise ExportError(f"requested declarations absent from both exports: {unknown[:10]}")
-        if len(set(tg)) != len(tg):
-            raise ExportError("a requested declaration is listed twice")
+    tg = _select(names, targets)
     rows = [compare_constant(L, R, n, native) for n in tg]
+    shared = _shared_displays(names)
+    if shared:
+        for n, r in zip(tg, rows):
+            if r["name"] in shared:
+                r["name_components"] = list(n)
+                if native is not None and any(r["name"] in side for side in native):
+                    raise ExportError(f"outcomes name {r['name']}, which two constants display", "AMBIGUOUS_IDENTITY")
     summary = {k: dict(sorted(collections.Counter(r["levels"][k] for r in rows).items())) for k in LEVELS}
     files = {
         "export": {"left": {"sha256": xl.sha256, "lines": xl.lines, "declaration_records": xl.records,
@@ -184,17 +208,23 @@ def compare(left, right, *, targets=None, left_source=None, right_source=None, n
     else:
         files["source"] = "NOT_RUN"
     return {"format": FORMAT, "files": files, "targets": len(rows), "summary": summary,
-            "diagnosis": diagnose(files, summary, len(rows)), "declarations": rows}
+            "diagnosis": diagnose(files, summary, len(rows), uncompared=len(names) - len(rows),
+                                  universe_names_differ=any("universe_parameter_names" in r for r in rows)),
+            "declarations": rows}
 
 
-def diagnose(files: dict, summary: dict, n: int) -> dict:
-    """A registered, conservative reading of the summary (never a verification result)."""
+def diagnose(files: dict, summary: dict, n: int, uncompared: int = 0, universe_names_differ: bool = False) -> dict:
+    """A registered, conservative reading of the summary (never a verification result).
+
+    `uncompared`: constants outside the requested targets. A reading of the whole file's byte
+    difference needs every constant, so a partial comparison says what it covers instead."""
     all_id = lambda k: summary[k].get("IDENTICAL", 0) + summary[k].get("NOT_APPLICABLE", 0) == n
     if files["export"]["bytes"] == "IDENTICAL":
         cls = "BYTE_IDENTICAL"
     elif files["constant_sets"]["only_left"] or files["constant_sets"]["only_right"]:
         cls = "CONSTANT_SETS_DIFFER"
-    elif all(all_id(k) for k in ("declaration", "header", "statement_strict", "body_strict", "closure", "axioms")):
+    elif not universe_names_differ and all(all_id(k) for k in ("declaration", "header", "statement_strict", "body_strict",
+                                                               "closure", "axioms")):
         cls = "STRUCTURALLY_IDENTICAL_STRICT" if files["export"]["meta"] == "IDENTICAL" else "META_HEADER_ONLY"
     elif all(all_id(k) for k in ("declaration", "header", "statement_kernel", "body_kernel", "closure", "axioms")):
         cls = "KERNEL_PROFILE_IDENTICAL"
@@ -212,9 +242,31 @@ def diagnose(files: dict, summary: dict, n: int) -> dict:
                                     "binder names, binder information, mdata, nondep or universe parameter names",
         "STRUCTURAL_DIFFERENCES": "at least one compared constant differs in a kernel-relevant field",
     }[cls]
+    if uncompared and cls != "BYTE_IDENTICAL":
+        if cls in ("STRUCTURALLY_IDENTICAL_STRICT", "META_HEADER_ONLY"):
+            meaning = "every compared constant has identical strict digests"
+        meaning += (f"; {uncompared} constant(s) outside the requested declarations were not compared, so this says "
+                    "nothing about the rest of the files")
     return {"class": cls, "meaning": meaning,
             "limitation": "structural correspondence of exported terms only; not a verification result, not "
                           "definitional equality, and silent about the source the exports came from"}
+
+
+def _result_main(a) -> int:
+    import sys
+    from .result import correspond
+    targets = None
+    if a.targets:
+        targets = [l.strip() for l in Path(a.targets).read_text(encoding="utf-8").splitlines() if l.strip()]
+    doc = correspond(a.left, a.right, profile=a.profile, targets=targets, left_source=a.left_source,
+                     right_source=a.right_source, left_outcomes=a.left_outcomes, right_outcomes=a.right_outcomes)
+    text = json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    if a.out:
+        Path(a.out).write_text(text, encoding="utf-8")
+    else:
+        print(text, end="")
+    print(f"correspondence: {doc['status']} ({doc['profile']}) — {doc['reason']}", file=sys.stderr)
+    return doc["exit"]
 
 
 def main(argv=None) -> int:
@@ -229,7 +281,11 @@ def main(argv=None) -> int:
     ap.add_argument("--left-outcomes", help="JSON {declaration: outcome} (rlt-rv/verification-outcomes)")
     ap.add_argument("--right-outcomes")
     ap.add_argument("--out", help="write the report here (default: stdout)")
+    ap.add_argument("--profile", choices=PROFILES, help="write the versioned single-profile result "
+                    "(rlt-rv/correspondence-result/1; exit 0/1/2/3) instead of the research report")
     a = ap.parse_args(argv)
+    if a.profile:
+        return _result_main(a)
     try:
         targets = None
         if a.targets:
