@@ -37,7 +37,17 @@ the links that point into it).
 Development checkout instead of installing: build RLT at the pin and set
 `RLT_SDK_RLT_ROOT=/path/to/rlt`; `pip install . ./sdk` from the rlt-rv checkout.
 
-The preview source candidate includes the RV-005 sandbox correction. See [independent acceptance](../docs/RLT-RV-005-INDEPENDENT-ACCEPTANCE.md) and [limitations](../docs/RLT-RV-005.md). The pinned source is not a claim of support on other platforms. OxiLean is optional; the full Lean-inclusive research matrix remains unresolved.
+The preview source candidate includes the RV-005 sandbox correction. See [independent acceptance](../docs/RLT-RV-005-INDEPENDENT-ACCEPTANCE.md) and [limitations](../docs/RLT-RV-005.md). The pinned source is not a claim of support on other platforms. OxiLean is optional; the registered RLT-OXI-002 matrix has now independently reproduced. Native Lean source verification remains distinct from export replay.
+
+## Operational status and next development
+
+The permanent VPS installation passed 14 diagnostics, 35 demonstration checks and the optional backend demonstrations. See [installation evidence](../docs/RLT-SDK-PERMANENT-INSTALL-001.md).
+
+[RLT-OXI-002 independent acceptance](https://github.com/thinkthoughts/oxilean/blob/2f69ee8d665f44183e128ab78b00c1fc9ee50bdd/rlt-oxi-002/INDEPENDENT-ACCEPTANCE.md): 17 PASS, one optional source rebuild NOT_RUN; 10/10 official-release exports match, 11/11 historical digests reconstructed by changing only the version header, 12,024 historical outcome rows reproduced without differing cells, and 67,292 Init records verified on the reconstructed upstream selection (zero unsupported/rejected).
+
+The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) is independently exercised, but not installed in this preview. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
+
+[RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. RLT Studio is a planned consumer, not a released application.
 
 ## Python
 
