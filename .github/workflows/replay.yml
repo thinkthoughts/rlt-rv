@@ -71,6 +71,14 @@ jobs:
           git checkout --detach 201c32c46c40b1ba6addfac17a3ed7800316254c
           printf '%s  Cargo.lock\n' 7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13 | sha256sum -c -
           RUSTUP_TOOLCHAIN=1.97.0 bash rlt-oxi-001/baseline.sh "$RUNNER_TEMP/oxi-build" --skip-tests
+      - name: Put both backends on PATH, as on a host where they are installed (RLT-SDK-002-CORRECTION-001)
+        # Links, with the Nanoda build record left behind: what the procedure must isolate itself from.
+        run: |
+          mkdir -p "$RUNNER_TEMP/ambient" "$HOME/.local/bin"
+          sh backends/nanoda/build.sh pinned "$RUNNER_TEMP/ambient-nanoda"
+          cp "$RUNNER_TEMP/ambient-nanoda/rlt-oxi-nanoda-perdecl" "$RUNNER_TEMP/ambient/"
+          ln -s "$RUNNER_TEMP/ambient/rlt-oxi-nanoda-perdecl" "$RUNNER_TEMP/oxi-build/oxilean-verify" "$HOME/.local/bin/"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Consolidated acceptance
         run: RLT_SDK_OXILEAN_VERIFY="$RUNNER_TEMP/oxi-build/oxilean-verify" sh scripts/sdk002-acceptance.sh "$RUNNER_TEMP/sdk002" --build-nanoda
       - uses: actions/upload-artifact@v4

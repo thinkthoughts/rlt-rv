@@ -1,0 +1,19 @@
+Ran 256 tests in 120.790s
+
+OK (skipped=17)
+exit 0
+    OK   lean backend         OxiLean available: oxilean-verify 0.1.7 from 906967a92fe8 (sha256 ac5ed6f8d2223560…)
+    OK   lean compare         Nanoda available: nanoda_lib per-declaration harness (research comparison engine), identity not established: no nanoda-provenance.json beside the executable
+  ok  SDK tests: 105 ran, 97 passed, 0 failed, 8 skipped (optional backend absent)
+  scope: registered fixture only; every checker reads the same export bytes, so agreement says nothing about how those bytes were exported; not a claim about any other declaration or about kernel correctness
+  result_sha256 a97c24dc807c61831fc4065944f68953fa8c6118d836c882f80a63fd1baddaf7
+Ran 256 tests in 123.270s
+
+OK (skipped=13)
+exit 0
+    OK   lean backend         OxiLean available: oxilean-verify 0.1.7 from 906967a92fe8 (sha256 f6b543187edb1b40…)
+    OK   lean compare         Nanoda available: nanoda_lib per-declaration harness (research comparison engine), identity not established: no nanoda-provenance.json beside the executable
+  ok  SDK tests: 105 ran, 105 passed, 0 failed, 0 skipped
+== executions of PATH-only backends, by phase
+      3 sdk-backends-present rlt-oxi-nanoda-perdecl
+exit 0

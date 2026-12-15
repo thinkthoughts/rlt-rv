@@ -1,0 +1,686 @@
+{
+ "evidence": {
+  "computational": [],
+  "lean_export_replay": [
+   {
+    "basis": "replay of one serialized export",
+    "engines": [
+     "oxilean"
+    ],
+    "native": "VERIFIED_PASS",
+    "obligation": "OX-PASS",
+    "targets": [
+     "simple_add"
+    ]
+   },
+   {
+    "basis": "replay of one serialized export",
+    "engines": [
+     "oxilean",
+     "nanoda"
+    ],
+    "native": "COMPARED",
+    "obligation": "EN-COMPARE",
+    "targets": [
+     "simple_add"
+    ]
+   }
+  ],
+  "mathematical": [],
+  "physical": [],
+  "structural_correspondence": [
+   {
+    "obligation": "ST-SELF",
+    "profile": "strict",
+    "status": "CORRESPONDS"
+   },
+   {
+    "obligation": "ST-INVALID-SELF",
+    "profile": "strict",
+    "status": "CORRESPONDS"
+   }
+  ]
+ },
+ "format": "rlt-ws/report/1",
+ "freeze_manifest_sha256": "197c5f000ea2de49a9a42da31f7218d5401c9c2e637dc78ddead3259ec77f3e5",
+ "id": "WS-EXAMPLE-LEAN",
+ "limitations": [
+  "Digests identify bytes. They show neither authorship nor truth, and checking them replays no proof.",
+  "Roles and operator names are stated by whoever ran the workspace and are not authenticated.",
+  "Every kernel result is relative to the stated axiom set, convention and assumptions.",
+  "Whether a formal statement says what its written source says is not established here.",
+  "Comparative results cover the registered cases only, and the sandbox is meant for trusted fixtures, not hostile code."
+ ],
+ "missing_artifacts": [],
+ "obligations": [
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "CORRESPONDS",
+     "run": "run-0001",
+     "stable_sha256": "888acbb00f7da3a7b9fe828c1b5ecd46519633a9405087ef6a91f4ab9fb18fb0"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "NOT_ASSESSED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "NOT_RUN",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "NOT_ASSESSED",
+    "structural_correspondence": "CORRESPONDS"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 0,
+    "status": "COMPLETED"
+   },
+   "id": "ST-SELF",
+   "measurements": null,
+   "native": "CORRESPONDS",
+   "normalized": null,
+   "open": [
+    "definitional equality: NOT_ESTABLISHED",
+    "physical evidence: NOT_ASSESSED",
+    "proof replay: NOT_RUN",
+    "source fidelity: NOT_ESTABLISHED"
+   ],
+   "question": "Does the export correspond to itself?",
+   "registered": {
+    "fields": {
+     "compared": 38
+    },
+    "native": "CORRESPONDS"
+   },
+   "required": true,
+   "role": "claim",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "CORRESPONDS",
+     "run": "run-0001",
+     "stable_sha256": "9787e7237182658d2078191b149220374a19913a4c18b76419ec16b3d1ca6cc6"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "NOT_ASSESSED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "NOT_RUN",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "NOT_ASSESSED",
+    "structural_correspondence": "CORRESPONDS"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 0,
+    "status": "COMPLETED"
+   },
+   "id": "ST-INVALID-SELF",
+   "measurements": null,
+   "native": "CORRESPONDS",
+   "normalized": null,
+   "open": [
+    "definitional equality: NOT_ESTABLISHED",
+    "physical evidence: NOT_ASSESSED",
+    "proof replay: NOT_RUN",
+    "source fidelity: NOT_ESTABLISHED"
+   ],
+   "question": "Does an invalid proof correspond to itself? (Yes, and nothing follows about the proof.)",
+   "registered": {
+    "fields": {},
+    "native": "CORRESPONDS"
+   },
+   "required": true,
+   "role": "claim",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "DIFFERS",
+     "run": "run-0001",
+     "stable_sha256": "dbd87f59545ae1167f022c98aefe65ab87ae706fe94c4e6b868828c8ad42ec7b"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "NOT_ASSESSED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "NOT_RUN",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "NOT_ASSESSED",
+    "structural_correspondence": "DIFFERS"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 1,
+    "status": "COMPLETED"
+   },
+   "id": "ST-BODY",
+   "measurements": null,
+   "native": "DIFFERS",
+   "normalized": null,
+   "open": [
+    "definitional equality: NOT_ESTABLISHED",
+    "physical evidence: NOT_ASSESSED",
+    "proof replay: NOT_RUN",
+    "source fidelity: NOT_ESTABLISHED"
+   ],
+   "question": "Is a changed proof term seen?",
+   "registered": {
+    "fields": {
+     "different": [
+      "simple_add"
+     ]
+    },
+    "native": "DIFFERS"
+   },
+   "required": true,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "DIFFERS",
+     "run": "run-0001",
+     "stable_sha256": "1aab7fda941c39735a71df4f0d68b2427c30e9dfbeb249a75e3f78b94115e857"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "NOT_ASSESSED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "NOT_RUN",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "NOT_ASSESSED",
+    "structural_correspondence": "DIFFERS"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 1,
+    "status": "COMPLETED"
+   },
+   "id": "ST-DEPENDENCY",
+   "measurements": null,
+   "native": "DIFFERS",
+   "normalized": null,
+   "open": [
+    "definitional equality: NOT_ESTABLISHED",
+    "physical evidence: NOT_ASSESSED",
+    "proof replay: NOT_RUN",
+    "source fidelity: NOT_ESTABLISHED"
+   ],
+   "question": "Is a redefined dependency seen below an identical statement text?",
+   "registered": {
+    "fields": {},
+    "native": "DIFFERS"
+   },
+   "required": true,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "VERIFIED_PASS",
+     "run": "run-0001",
+     "stable_sha256": "0c7cba6a8b0c1fd30e3f8212973b0074d63e4c703fd98e4e7feb214cf136a02f"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "SATISFIED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "ACCEPTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "MATCH",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 0,
+    "status": "COMPLETED"
+   },
+   "id": "OX-PASS",
+   "measurements": null,
+   "native": "VERIFIED_PASS",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "closure": {
+       "outcome": "PASS"
+      },
+      "declaration": {
+       "outcome": "PASS"
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [],
+   "question": "Does the export replay, for the registered statement?",
+   "registered": {
+    "fields": {
+     "closure:simple_add": "PASS",
+     "outcome:simple_add": "PASS"
+    },
+    "native": "VERIFIED_PASS"
+   },
+   "required": false,
+   "role": "claim",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "NOT_ESTABLISHED",
+     "run": "run-0001",
+     "stable_sha256": "964688bc6a340d966daa7ae7e557ba15aa5298683217a1f3e36f7704372b7ee9"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "SATISFIED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "ACCEPTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "MISMATCH",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 3,
+    "status": "COMPLETED"
+   },
+   "id": "OX-WRONG",
+   "measurements": null,
+   "native": "NOT_ESTABLISHED",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "closure": {
+       "outcome": "PASS"
+      },
+      "declaration": {
+       "outcome": "PASS"
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [
+    "requirement:simple_add:statement_correspondence: FAILED"
+   ],
+   "question": "Is a valid proof of another statement kept apart?",
+   "registered": {
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "requirement:simple_add:statement_correspondence": "FAILED"
+    },
+    "native": "NOT_ESTABLISHED"
+   },
+   "required": false,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "NOT_ESTABLISHED",
+     "run": "run-0001",
+     "stable_sha256": "964688bc6a340d966daa7ae7e557ba15aa5298683217a1f3e36f7704372b7ee9"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "SATISFIED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "ACCEPTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "MISMATCH",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 3,
+    "status": "COMPLETED"
+   },
+   "id": "OX-REDEFINED",
+   "measurements": null,
+   "native": "NOT_ESTABLISHED",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "closure": {
+       "outcome": "PASS"
+      },
+      "declaration": {
+       "outcome": "PASS"
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [
+    "requirement:simple_add:statement_correspondence: FAILED"
+   ],
+   "question": "Is a changed dependency of the statement detected?",
+   "registered": {
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "requirement:simple_add:statement_correspondence": "FAILED"
+    },
+    "native": "NOT_ESTABLISHED"
+   },
+   "required": false,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "PROOF_REJECTED",
+     "run": "run-0001",
+     "stable_sha256": "64a87b1b49b71ecd5429d7a102dc7ba8dff1400911f7b2b55e4f5d8f2d5b94fc"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "SATISFIED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "REJECTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "MATCH",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 1,
+    "status": "COMPLETED"
+   },
+   "id": "OX-INVALID",
+   "measurements": null,
+   "native": "PROOF_REJECTED",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "closure": {
+       "outcome": "FAIL"
+      },
+      "declaration": {
+       "outcome": "FAIL"
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [
+    "requirement:simple_add:target_verified: FAILED"
+   ],
+   "question": "Is an invalid proof term rejected?",
+   "registered": {
+    "fields": {
+     "outcome:simple_add": "FAIL"
+    },
+    "native": "PROOF_REJECTED"
+   },
+   "required": false,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "NOT_ESTABLISHED",
+     "run": "run-0001",
+     "stable_sha256": "07c8e904ac4efb71a953a3c9d19ff33bc1791b31c4f17dee55fabfd3c786f7f8"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "FAILED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "ACCEPTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "MATCH",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": 3,
+    "status": "COMPLETED"
+   },
+   "id": "OX-SORRY",
+   "measurements": null,
+   "native": "NOT_ESTABLISHED",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "closure": {
+       "outcome": "PASS"
+      },
+      "declaration": {
+       "outcome": "PASS"
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [
+    "requirement:simple_add:axiom_policy: FAILED"
+   ],
+   "question": "Is an admitted proof held to the axiom policy although every declaration checks?",
+   "registered": {
+    "fields": {
+     "axioms:simple_add": [
+      "sorryAx"
+     ],
+     "outcome:simple_add": "PASS",
+     "requirement:simple_add:axiom_policy": "FAILED"
+    },
+    "native": "NOT_ESTABLISHED"
+   },
+   "required": false,
+   "role": "control",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  },
+  {
+   "attempts": [
+    {
+     "execution": "COMPLETED",
+     "native": "COMPARED",
+     "run": "run-0001",
+     "stable_sha256": "9410c19c1bfa07a67b730fc7319b5245117adc9dde47c86c7c7c69aa9992324b"
+    }
+   ],
+   "dimensions": {
+    "artifact_identity": "MATCH",
+    "axiom_policy": "NOT_ASSESSED",
+    "physical_observation": "NOT_ESTABLISHED",
+    "proof_replay": "ACCEPTED",
+    "software_comparison": "NOT_ASSESSED",
+    "source_fidelity": "NOT_ESTABLISHED",
+    "statement": "NOT_ASSESSED",
+    "structural_correspondence": "NOT_ASSESSED"
+   },
+   "executed_by": "developer",
+   "execution": {
+    "detail": null,
+    "exit": null,
+    "status": "COMPLETED"
+   },
+   "id": "EN-COMPARE",
+   "measurements": null,
+   "native": "COMPARED",
+   "normalized": {
+    "basis": "export_replay",
+    "declarations": {
+     "simple_add": {
+      "nanoda": {
+       "closure": {
+        "outcome": "PASS"
+       },
+       "declaration": {
+        "outcome": "PASS"
+       }
+      },
+      "oxilean": {
+       "closure": {
+        "outcome": "PASS"
+       },
+       "declaration": {
+        "outcome": "PASS"
+       }
+      }
+     }
+    },
+    "spec": {
+     "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+     "spec": "rlt-rv/verification-outcomes",
+     "version": "1.0.0"
+    }
+   },
+   "open": [],
+   "question": "Do two independent engines replay the export alike?",
+   "registered": {
+    "fields": {
+     "closure:nanoda:simple_add": "PASS",
+     "closure:oxilean:simple_add": "PASS",
+     "export_replay_class:simple_add": "agree_pass",
+     "outcome:nanoda:simple_add": "PASS",
+     "outcome:oxilean:simple_add": "PASS"
+    },
+    "native": "COMPARED"
+   },
+   "required": false,
+   "role": "claim",
+   "run": "run-0001",
+   "test_obligation": {
+    "reasons": [],
+    "status": "SATISFIED"
+   },
+   "workflow": "RLT-OP-003"
+  }
+ ],
+ "overall": {
+  "contradicted": [],
+  "exit": 0,
+  "meaning": "whether the registered test obligations were met; a control is met by the negative outcome registered for it, so this is not a verdict on any statement",
+  "optional_not_satisfied": [],
+  "required": 4,
+  "satisfied": 4,
+  "status": "OBLIGATIONS_SATISFIED",
+  "unresolved": []
+ },
+ "parent": null,
+ "question": "What do structure, export replay, axiom policy and statement correspondence each say about simple_add : 2 + 3 = 5?",
+ "registration_sha256": "a9be90110edbb4195f7a1c332920b539cdef0d205728e1a135301a2aec5d135b",
+ "replay": [
+  "rlt-sdk workspace inspect PACKAGE.zip --expect-manifest 197c5f000ea2de49a9a42da31f7218d5401c9c2e637dc78ddead3259ec77f3e5",
+  "rlt-sdk workspace replay PACKAGE.zip --out NEW_DIRECTORY --expect-manifest 197c5f000ea2de49a9a42da31f7218d5401c9c2e637dc78ddead3259ec77f3e5 --allow-exec"
+ ],
+ "role": "developer",
+ "title": "One Lean theorem in five situations",
+ "unresolved": []
+}

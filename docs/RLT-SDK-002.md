@@ -1,6 +1,6 @@
 # RLT-SDK-002 — Research workspaces
 
-Registration: [RLT-SDK-002-REGISTRATION.md](RLT-SDK-002-REGISTRATION.md), amended by [RLT-SDK-002-IMPLEMENTATION-BASELINE.md](RLT-SDK-002-IMPLEMENTATION-BASELINE.md). Branch `rlt-sdk-002-workspace`, from `d8463e8`. Status: implementation candidate, awaiting independent VPS acceptance. The candidate commit and developer results are in [RLT-SDK-002-EVIDENCE.md](RLT-SDK-002-EVIDENCE.md).
+Registration: [RLT-SDK-002-REGISTRATION.md](RLT-SDK-002-REGISTRATION.md), amended by [RLT-SDK-002-IMPLEMENTATION-BASELINE.md](RLT-SDK-002-IMPLEMENTATION-BASELINE.md). Branch `rlt-sdk-002-workspace`, from `d8463e8`. Status: awaiting independent VPS acceptance. Candidate `9ce83d3` ([developer evidence](RLT-SDK-002-EVIDENCE.md)) failed it on its acceptance environment; [correction 001](RLT-SDK-002-CORRECTION-001.md) gives the cause and the change, and [its evidence](RLT-SDK-002-CORRECTION-001-EVIDENCE.md) the current candidate.
 
 | Distribution | Version | Note |
 |---|---|---|

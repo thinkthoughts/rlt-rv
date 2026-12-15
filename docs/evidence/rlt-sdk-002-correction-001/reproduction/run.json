@@ -1,0 +1,51 @@
+{
+ "consent": {
+  "allow_exec": true,
+  "trusted_subjects": []
+ },
+ "executions": {
+  "EN-COMPARE": "7e6d1d2a443a98826bc1ef1405109fc6570c7be98fa8f7f819411194ddb955b7",
+  "OX-INVALID": "9a4148169e2afca53ec3c766d3fa9312db920c8fd2d2398a7140b5ae364b31e3",
+  "OX-PASS": "4861cd40cad9e9059bf59f7fa7a3e776639115eff362667b6ddb4b8acdf211f3",
+  "OX-REDEFINED": "fc16b975abfe48088ecc672f9d9273f63f96a5cf0e0f90316c8d0bb8c62e7c09",
+  "OX-SORRY": "f7dc8bbcb0af45233012bf40d6de60491cf324fb630d5dc5acce5082bcf9cf71",
+  "OX-WRONG": "3239cc4871de0bde702709d59d946a0fe418e272ff043cee6c12d28a9f49626b",
+  "ST-BODY": "7b46224523d9d341db70aee6be76ab2f2dfbcaa5e3fffc5e8c062b53629562ef",
+  "ST-DEPENDENCY": "0fd2dcd053326becd16c183aeccbce5008e780ef0c8c19c3f47892a603f66b3f",
+  "ST-INVALID-SELF": "ad4913df1b478280a6a419d34a9cef0cab9b5f5a55dde4eb08900d9ce337ecc8",
+  "ST-SELF": "b2b5fc8170b2e740fc06622e17b48e183c4dedc2621573e450da7b8969a9ee21"
+ },
+ "format": "rlt-ws/run/1",
+ "host": {
+  "finished": "2026-12-15T20:53:11Z",
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "python": "3.10.20",
+  "started": "2026-12-15T20:53:11Z"
+ },
+ "operator": null,
+ "registration_sha256": "a9be90110edbb4195f7a1c332920b539cdef0d205728e1a135301a2aec5d135b",
+ "rlt_rv": "0.4.0",
+ "role": "developer",
+ "run": "run-0001",
+ "sdk": "0.1.0.dev3",
+ "selected": [
+  "ST-SELF",
+  "ST-INVALID-SELF",
+  "ST-BODY",
+  "ST-DEPENDENCY",
+  "OX-PASS",
+  "OX-WRONG",
+  "OX-REDEFINED",
+  "OX-INVALID",
+  "OX-SORRY",
+  "EN-COMPARE"
+ ],
+ "tools": {
+  "nanoda": {
+   "status": "AVAILABLE"
+  },
+  "oxilean": {
+   "status": "AVAILABLE"
+  }
+ }
+}
