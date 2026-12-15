@@ -16,7 +16,7 @@ Prerequisites: Python ≥ 3.10 with `venv`, `git`, Rust via [rustup](https://rus
 
 ```sh
 git clone https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
-git checkout --detach a87d30e9c5ceb7bf4955def99468bbfeca50ec01  # independently accepted code + corrected CI
+git checkout --detach f4669d152f37c38148eb3c63d69d9adda66cc3c5  # independently accepted SDK-003
 sh sdk/scripts/install.sh            # ~/.local/share/rlt-sdk and ~/.local/bin/rlt-sdk
 rlt-sdk doctor
 ```
@@ -45,9 +45,9 @@ The permanent VPS installation passed 14 diagnostics, 35 demonstration checks an
 
 [RLT-OXI-002 independent acceptance](https://github.com/thinkthoughts/oxilean/blob/2f69ee8d665f44183e128ab78b00c1fc9ee50bdd/rlt-oxi-002/INDEPENDENT-ACCEPTANCE.md): 17 PASS, one optional source rebuild NOT_RUN; 10/10 official-release exports match, 11/11 historical digests reconstructed by changing only the version header, 12,024 historical outcome rows reproduced without differing cells, and 67,292 Init records verified on the reconstructed upstream selection (zero unsupported/rejected).
 
-The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) was independently exercised and is integrated in the RLT-SDK-003 release candidate, this source tree (SDK 0.1.0.dev2; see [RLT-SDK-003](../docs/RLT-SDK-003.md)). The permanent installation and the commit in "Install" above stay at the accepted baseline until the candidate is independently accepted. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
+The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) was independently exercised and is integrated in the RLT-SDK-003 release candidate, this source tree (SDK 0.1.0.dev2; see [RLT-SDK-003](../docs/RLT-SDK-003.md)). SDK-003 is now independently accepted (7/7 gates, 26/26 stages) and installed as dev2 on the research VPS. See [independent acceptance](../docs/RLT-SDK-003-INDEPENDENT-ACCEPTANCE.md) and [permanent installation](../docs/RLT-SDK-003-PERMANENT-INSTALL.md). Dev1 is preserved for rollback. The older default Nanoda executable lacks its provenance sidecar; explicitly tested pinned and patched-candidate variants remain distinct. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
 
-[RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. RLT Studio is a planned consumer, not a released application.
+[RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. The [implementation baseline amendment](../docs/RLT-SDK-002-IMPLEMENTATION-BASELINE.md) places the workspace work on accepted SDK-003 ancestry. RLT Studio is a planned consumer, not a released application.
 
 ## Python
 
