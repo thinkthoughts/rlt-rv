@@ -16,7 +16,7 @@ Prerequisites: Python ≥ 3.10 with `venv`, `git`, Rust via [rustup](https://rus
 
 ```sh
 git clone https://github.com/thinkthoughts/rlt-rv && cd rlt-rv
-git checkout rlt-sdk-001
+git checkout --detach a87d30e9c5ceb7bf4955def99468bbfeca50ec01  # independently accepted code + corrected CI
 sh sdk/scripts/install.sh            # ~/.local/share/rlt-sdk and ~/.local/bin/rlt-sdk
 rlt-sdk doctor
 ```
@@ -36,6 +36,8 @@ the links that point into it).
 
 Development checkout instead of installing: build RLT at the pin and set
 `RLT_SDK_RLT_ROOT=/path/to/rlt`; `pip install . ./sdk` from the rlt-rv checkout.
+
+The preview source candidate includes the RV-005 sandbox correction. See [independent acceptance](../docs/RLT-RV-005-INDEPENDENT-ACCEPTANCE.md) and [limitations](../docs/RLT-RV-005.md). The pinned source is not a claim of support on other platforms. OxiLean is optional; the full Lean-inclusive research matrix remains unresolved.
 
 ## Python
 
@@ -108,7 +110,7 @@ optional: nothing else needs it, and without it `rlt-sdk lean status` says so. S
 
 - Use comparative execution with **trusted local fixtures only**. The sandbox
   (user, network, PID and mount namespaces; every inherited mount read-only; no
-  network; host home and temporary directories hidden; resource limits) reduces
+  network; host home and temporary directories hidden except required interpreter paths; capabilities dropped before subject execution; resource limits) reduces
   exposure but is not hardened containment for hostile code: system directories
   stay readable, the kernel attack surface is the host's, and RLIMIT_NPROC does
   not bind when running as root.
