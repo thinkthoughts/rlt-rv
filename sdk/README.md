@@ -45,7 +45,7 @@ The permanent VPS installation passed 14 diagnostics, 35 demonstration checks an
 
 [RLT-OXI-002 independent acceptance](https://github.com/thinkthoughts/oxilean/blob/2f69ee8d665f44183e128ab78b00c1fc9ee50bdd/rlt-oxi-002/INDEPENDENT-ACCEPTANCE.md): 17 PASS, one optional source rebuild NOT_RUN; 10/10 official-release exports match, 11/11 historical digests reconstructed by changing only the version header, 12,024 historical outcome rows reproduced without differing cells, and 67,292 Init records verified on the reconstructed upstream selection (zero unsupported/rejected).
 
-The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) is independently exercised, but not installed in this preview. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
+The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) was independently exercised and is integrated in the RLT-SDK-003 release candidate, this source tree (SDK 0.1.0.dev2; see [RLT-SDK-003](../docs/RLT-SDK-003.md)). The permanent installation and the commit in "Install" above stay at the accepted baseline until the candidate is independently accepted. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
 
 [RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. RLT Studio is a planned consumer, not a released application.
 
@@ -92,12 +92,27 @@ rlt-sdk verify "30 = 2 × 3 × 5" proof.rlt
 rlt-sdk audit claim.json [--out audit.json]
 rlt-sdk verify-result audit.json
 rlt-sdk compare experiment.json --out DIR --allow-exec
+rlt-sdk correspond A.ndjson B.ndjson --profile strict|kernel [--target NAME --out RESULT.json]
+rlt-sdk verify-correspondence RESULT.json
 rlt-sdk demo [1-8|all] [--allow-exec]
 rlt-sdk --json ...                   # rlt-sdk/result/1
 ```
 
 Exit status: the RLT or RLT-RV exit of the result; 5 no trustworthy response; 6
-RLT missing or not the pinned identity; 64 usage.
+RLT missing or not the pinned identity; 64 usage. `correspond`: 0 CORRESPONDS, 1 DIFFERS,
+2 REFUSED, 3 NOT_ESTABLISHED.
+
+## Structural correspondence (RLT-SDK-003)
+
+```python
+from rlt_sdk import correspond
+r = correspond("a.ndjson", "b.ndjson", profile="kernel")   # the profile is always explicit
+r.status, r.different, r.error_code, r.boundaries
+```
+
+Compares two lean4export files level by level. The result describes exported terms only; definitional
+equality, proof replay, source fidelity and physical evidence are listed as open in every result. Needs
+no RLT executable, Lean or optional backend.
 
 ## Demonstrations
 
@@ -115,6 +130,10 @@ lean4export through OxiLean's `oxilean-verify`, held to account by RLT-RV (ident
 export, statement correspondence, dependency closure, axiom policy, resource limits). It is
 optional: nothing else needs it, and without it `rlt-sdk lean status` says so. See
 [docs/RLT-OXI-001.md](../docs/RLT-OXI-001.md).
+
+`rlt-sdk lean compare` reports which engines replayed the export and keeps a native source check apart
+from them. `rlt-sdk lean nanoda-regression --variant pinned|patched-candidate` runs the RLT-NANODA-001
+fixture on one explicitly named build; see [backends/nanoda](../backends/nanoda/README.md).
 
 ## Security boundaries (developer preview)
 

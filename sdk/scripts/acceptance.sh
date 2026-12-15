@@ -85,7 +85,7 @@ o=$(grep ' \.\.\. skipped' "$T/tests.log" | grep -cE "\((OxiLean|Nanoda) is opti
 grep ' \.\.\. skipped' "$T/tests.log" | sed 's/^/  SKIP /' || true
 [ "$s" -eq "$o" ] || fail "SDK tests skipped for another reason than an absent optional backend ($((s - o)))"
 [ "$s" -eq 0 ] || [ "$NO_SKIPS" = 0 ] || fail "SDK tests skipped ($s) with --no-skips"
-ok "SDK tests: $n ran, $((n - s)) passed, 0 failed, $s skipped (optional backend absent)"
+ok "SDK tests: $n ran, $((n - s)) passed, 0 failed, $s skipped$([ "$s" -eq 0 ] || echo " (optional backend absent)")"
 
 say "4 mathematical demonstrations D1-D4, D8 (offline)"
 $OFFLINE "$SDKBIN" --json demo all > "$T/demo-math.json" || { cat "$T/demo-math.json"; fail "mathematical demonstrations"; }

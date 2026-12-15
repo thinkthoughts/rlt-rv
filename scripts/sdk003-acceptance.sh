@@ -9,7 +9,8 @@
 #
 # Needs git, python3 >= 3.10 with venv, Rust (rustup; RLT selects 1.97.0), user namespaces, and network access to
 # github.com, crates.io and the Python package index while it builds; installed checks run without network.
-# About 3 GB in OUT_DIR. PYTHON names the interpreter; RLT_SOURCE=PATH takes RLT from a local clone with the pins.
+# About 1 GB in OUT_DIR and temporary space, 15 to 30 minutes on two cores. PYTHON names the interpreter;
+# RLT_SOURCE=PATH takes RLT from a local clone with the pins.
 #
 # Optional backends. RLT_SDK_OXILEAN_VERIFY: an installed oxilean-verify (its build-provenance.json beside it, or
 # RLT_SDK_OXILEAN_PROVENANCE). --build-nanoda builds both Nanoda variants, pinned and patched-candidate, from pinned
@@ -35,7 +36,7 @@ P3=58f1d40b3e07fb0e2681e5208da319a1f388a7ce
 P4=5b89f97a32f0628e5a810e3e47eb049352535107
 PS=06763c72114953a9b1f2251b8e7d993aae9674a6
 RV004=7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63
-usage() { sed -n '2,20p' "$0" >&2; exit 64; }
+usage() { sed -n '2,24p' "$0" >&2; exit 64; }
 [ $# -ge 1 ] || usage
 case $1 in -*) usage ;; esac
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -69,7 +70,7 @@ check() { # GATE STAGE LOG DETAIL COMMAND...
 }
 tests() { # GATE STAGE MODULES... : unittest with counts; skips are recorded by name and reason
   g=$1; n=$2; shift 2
-  PYTHONPATH=src "$PY" -m unittest -v "$@" > "$L/$n.log" 2>&1; c=$?
+  PYTHONPATH=src "$PY" -m unittest "$@" -v > "$L/$n.log" 2>&1; c=$?
   counts "$g" "$n" "$L/$n.log" $c
 }
 counts() {
@@ -119,7 +120,8 @@ rlt_sources() {
     sha256sum "$d/target/release/rlt"
   done
 }
-(rlt_sources) > "$L/rlt-sources.log" 2>&1 && step G1 rlt-kernels PASS "58f1d40 and 5b89f97 built; 06763c7 fetched" || step G1 rlt-kernels FAIL "see logs/rlt-sources.log"
+(rlt_sources) > "$L/rlt-sources.log" 2>&1; c=$?   # run on its own: `set -e` has no effect inside an && list
+[ $c -eq 0 ] && step G1 rlt-kernels PASS "58f1d40 and 5b89f97 built; 06763c7 fetched" || step G1 rlt-kernels FAIL "see logs/rlt-sources.log"
 
 # ---- G6 regression with every optional backend absent; G4 -----------------------------------------
 replay() { RLT_RV_RLT_ROOT="$OUT/rlt-58f1d40" RLT_RV_AUDIT_ROOT="$OUT/rlt-5b89f97" PYTHON="$PY" sh scripts/replay.sh; }
@@ -132,14 +134,19 @@ rv004() {
   grep -q "\"assessment_sha256\": \"$RV004\"" "$OUT/rv004/assessment.json"
 }
 check G4 rv004-digest rv004.log "assessment $RV004" rv004
-consent() { PYTHONPATH=src "$PY" -m rlt_rv compare run examples/rv004-synthetic/experiment.json --out "$OUT/rv004-noconsent" --rlt-root "$OUT/rlt-5b89f97"; [ $? -ne 0 ] && ! grep -q '"cases"' "$OUT/rv004-noconsent/assessment.json" 2>/dev/null; }
+consent() { # exit 2, INVALID, and no case in the record
+  PYTHONPATH=src "$PY" -m rlt_rv compare run examples/rv004-synthetic/experiment.json --out "$OUT/rv004-noconsent" --rlt-root "$OUT/rlt-5b89f97"
+  [ $? -eq 2 ] && grep -q '"status": "INVALID"' "$OUT/rv004-noconsent/assessment.json" && ! grep -q '"cases"' "$OUT/rv004-noconsent/assessment.json"
+}
 check G4 trusted-fixture-consent consent.log "without --allow-exec the subject is not run" consent
 
 # ---- G6 distribution and installation -------------------------------------------------------------
-dist() {
-  sh sdk/scripts/build-dist.sh "$OUT/dist" && sh sdk/scripts/build-dist.sh "$OUT/dist2" && cmp "$OUT/dist/SHA256SUMS" "$OUT/dist2/SHA256SUMS" && rm -rf "$OUT/dist2"
+dist() { # in its own environment: the system interpreter may lack pip. `wheels` is what an offline installation needs
+  "$PY" -m venv "$OUT/tools" && PYTHON="$OUT/tools/bin/python" && export PYTHON &&
+  sh sdk/scripts/build-dist.sh "$OUT/dist" && sh sdk/scripts/build-dist.sh "$OUT/dist2" && cmp "$OUT/dist/SHA256SUMS" "$OUT/dist2/SHA256SUMS" && rm -rf "$OUT/dist2" &&
+  mkdir "$OUT/wheels" && cp "$OUT"/dist/*.whl "$OUT/wheels/" && "$PYTHON" -m pip download -q --disable-pip-version-check -d "$OUT/wheels" pyyaml
 }
-PYTHON="$PY" check G6 reproducible-wheels dist.log "two builds identical; digests in dist/SHA256SUMS" dist
+check G6 reproducible-wheels dist.log "two builds identical; digests in dist/SHA256SUMS" dist
 sdkacc() { sh sdk/scripts/acceptance.sh --python "$PY" --rlt-source "$OUT/rlt.git" "$@"; }
 sdkstep() { # STAGE ARGS...
   n=$1; shift
@@ -151,8 +158,9 @@ sdkstep sdk-backends-absent
 offline() { # no network from the first step: wheels, local RLT, cached crates
   set -e
   P="$OUT/offline"; mkdir -p "$P"
-  unshare -rn sh sdk/scripts/install.sh --prefix "$P/prefix" --bin-dir "$P/bin" --python "$PY" --wheels "$OUT/dist" --rlt-source "$OUT/rlt.git" --cargo-offline
+  unshare -rn sh sdk/scripts/install.sh --prefix "$P/prefix" --bin-dir "$P/bin" --python "$PY" --wheels "$OUT/wheels" --rlt-source "$OUT/rlt.git" --cargo-offline
   grep -q "\"source_commit\": \"$HEAD\"" "$P/prefix/install.json"
+  grep -q '"generated_certificates": true' "$P/prefix/install.json"
   RLT_SDK_HOME="$P/prefix" unshare -rn "$P/bin/rlt-sdk" demo all
   RLT_SDK_HOME="$P/prefix" unshare -rn "$P/bin/rlt-sdk" correspond "$ROOT"/sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson "$ROOT"/sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson --profile strict
   touch "$P/bin/unrelated"
@@ -160,7 +168,8 @@ offline() { # no network from the first step: wheels, local RLT, cached crates
   [ ! -e "$P/prefix" ] && [ ! -e "$P/bin/rlt-sdk" ] && [ ! -e "$P/bin/rlt-rv" ] && [ -e "$P/bin/unrelated" ]
 }
 if unshare -rn true 2>/dev/null; then
-  (offline) > "$L/offline-install.log" 2>&1 && step G6 offline-install PASS "installed, demonstrated and uninstalled with no network; unrelated file kept" || step G6 offline-install FAIL "see logs/offline-install.log"
+  (offline) > "$L/offline-install.log" 2>&1; c=$?
+  [ $c -eq 0 ] && step G6 offline-install PASS "installed with generated certificates, demonstrated and uninstalled with no network; unrelated file kept" || step G6 offline-install FAIL "see logs/offline-install.log"
 else step G6 offline-install NOT_RUN "unshare -rn is unavailable on this host"; fi
 
 # ---- optional backends, each by explicit identity --------------------------------------------------

@@ -25,3 +25,10 @@ checker's native verdicts map onto these outcomes) beside it.
 | Version | SHA-256 | First registered |
 |---|---|---|
 | 1.0.0 | `dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c` | RLT-OXI-001 (thinkthoughts/oxilean `f0a3e76f`, `registry/outcomes.json`; same definitions) |
+
+## `correspondence-result-1.schema.json` — `rlt-rv/correspondence-result/1`
+
+JSON Schema (draft 2020-12) of the structural correspondence result of RLT-SDK-003, also shipped as package
+data. `rlt_rv.correspondence.check_result` validates a document against it, then its digest and its status.
+The version is immutable: a change is a new format version with its own file. Correspondence statuses are a
+separate vocabulary from the verification outcomes above.
