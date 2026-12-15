@@ -1,0 +1,118 @@
+{
+ "format": "rlt-ws/registration/1",
+ "id": "WS-EXAMPLE-COMPARISON",
+ "title": "The wheel30 correction",
+ "question": "Does the candidate commit correct the registered defect, and how far does the correction reach?",
+ "parent": null,
+ "pins": {
+  "rlt_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "outcome_spec": {
+   "version": "1.0.0",
+   "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+  }
+ },
+ "budget": {
+  "obligation_timeout_seconds": 300,
+  "max_artifact_bytes": 16777216
+ },
+ "artifacts": [
+  {
+   "id": "EXPERIMENT",
+   "role": "experiment",
+   "path": "inputs/rv004/experiment.json",
+   "sha256": "65628b397bb69f40a160e4ebbc9a75d626d438edd1d3270e3b5f403813347012",
+   "bytes": 6285,
+   "required": true
+  },
+  {
+   "id": "BUNDLE",
+   "role": "experiment-input",
+   "path": "inputs/rv004/subject.bundle",
+   "sha256": "56519125f1fffa429773752236fd60eb419fc561b3366cf86732b3cb29c551c2",
+   "bytes": 1096,
+   "required": true
+  },
+  {
+   "id": "HARNESS",
+   "role": "experiment-input",
+   "path": "inputs/rv004/run_case.py",
+   "sha256": "75e52661ba429a98999345f62075996f69f068545c7192bc2fb261673cdc1316",
+   "bytes": 1368,
+   "required": true
+  },
+  {
+   "id": "CLAIM-THIRTY",
+   "role": "experiment-input",
+   "path": "inputs/rv004/claims/thirty.json",
+   "sha256": "1176d7bb25e65c50b0de7398d5912b74cd43d3c3647b2fd1dc9f5e9310c19235",
+   "bytes": 662,
+   "required": true
+  },
+  {
+   "id": "CLAIM-UPPER",
+   "role": "experiment-input",
+   "path": "inputs/rv004/claims/upper-bound.json",
+   "sha256": "8e2b8ada19574e598bbf0f2f4a683ddd8cb9c7c82a31bc082e5ac92ecc47838a",
+   "bytes": 1760,
+   "required": true
+  },
+  {
+   "id": "CLAIM-RESIDUE",
+   "role": "experiment-input",
+   "path": "inputs/rv004/claims/residue59.json",
+   "sha256": "209c9c7b0a127ff89fdee9710ec0f65816920acbaa1f8080c913ab7cdee813cb",
+   "bytes": 626,
+   "required": true
+  }
+ ],
+ "obligations": [
+  {
+   "id": "OB-WHEEL30",
+   "workflow": "RLT-OP-004",
+   "role": "claim",
+   "required": true,
+   "question": "Is the defect reproduced and corrected on the registered cases, with every control unchanged in outcome?",
+   "spec": {
+    "experiment": "EXPERIMENT",
+    "files": [
+     "BUNDLE",
+     "HARNESS",
+     "CLAIM-THIRTY",
+     "CLAIM-UPPER",
+     "CLAIM-RESIDUE"
+    ]
+   },
+   "expect": {
+    "native": "SUPPORTED",
+    "fields": {
+     "correction:REQ-SPOKES": "DEMONSTRATED_ON_REGISTERED_CASES",
+     "control:negative": "DISCRIMINATING",
+     "assessment_sha256": "7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63",
+     "cases_regressed": [],
+     "cases_corrected": [
+      "CE-SPOKES",
+      "CE-IS-SPOKE-29",
+      "CE-IS-SPOKE-59"
+     ],
+     "unchanged_controls": [
+      "RG-IS-SPOKE-7",
+      "RG-NOT-SPOKE-25",
+      "RG-RESIDUE-59",
+      "RG-RESIDUE-NEG",
+      "EC-TIMEOUT",
+      "EC-CRASH"
+     ],
+     "controls_with_changed_observation": [
+      "NC-WRONG-ORACLE"
+     ],
+     "source_files_changed": [
+      "wheel30.py"
+     ]
+    }
+   }
+  }
+ ],
+ "limitations": [
+  "The subject is the trusted synthetic fixture of RLT-RV-004."
+ ]
+}

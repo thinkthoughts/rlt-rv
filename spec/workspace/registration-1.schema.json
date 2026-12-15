@@ -1,0 +1,627 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:registration:1",
+ "title": "rlt-ws/registration/1",
+ "description": "A research registration, written before anything is executed: the exact statements, conventions, axioms, assumptions, artifacts, controls, expectations and budget. `obligations[].spec` is validated against the $defs entry of its workflow (RLT-OP-003 by action). A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "title",
+  "question",
+  "parent",
+  "pins",
+  "budget",
+  "artifacts",
+  "obligations"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/registration/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "question": {
+   "type": "string"
+  },
+  "parent": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "registration_sha256",
+    "reason"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "registration_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "reason": {
+     "type": "string"
+    }
+   }
+  },
+  "pins": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rlt_commit",
+    "outcome_spec"
+   ],
+   "properties": {
+    "rlt_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "outcome_spec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    }
+   }
+  },
+  "budget": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "obligation_timeout_seconds",
+    "max_artifact_bytes"
+   ],
+   "properties": {
+    "obligation_timeout_seconds": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "max_artifact_bytes": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/artifact"
+   }
+  },
+  "obligations": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/obligation"
+   }
+  },
+  "physical_records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "statement"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "artifact": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    }
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "review": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "scope"
+   ],
+   "properties": {
+    "scope": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "spec-RLT-OP-001": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "written",
+    "convention",
+    "axiom_set"
+   ],
+   "properties": {
+    "written": {
+     "type": "string"
+    },
+    "convention": {
+     "type": "string"
+    },
+    "axiom_set": {
+     "type": "string"
+    },
+    "mode": {
+     "enum": [
+      "unconditional",
+      "conditional"
+     ]
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "written"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "written": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "artifact",
+      "locator"
+     ],
+     "properties": {
+      "artifact": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "locator": {
+       "type": "string"
+      }
+     }
+    },
+    "bounds": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "depth": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "rounds": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "nodes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "witnesses": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "budget": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-002": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "written",
+    "convention",
+    "axiom_set",
+    "certificate"
+   ],
+   "properties": {
+    "written": {
+     "type": "string"
+    },
+    "convention": {
+     "type": "string"
+    },
+    "axiom_set": {
+     "type": "string"
+    },
+    "certificate": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "artifact": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "obligation": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      }
+     }
+    },
+    "mode": {
+     "enum": [
+      "unconditional",
+      "conditional"
+     ]
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "written"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "written": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "artifact",
+      "locator"
+     ],
+     "properties": {
+      "artifact": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "locator": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-003-verify": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "action",
+    "export",
+    "targets",
+    "permitted_axioms"
+   ],
+   "properties": {
+    "action": {
+     "const": "verify"
+    },
+    "export": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "permitted_axioms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "challenge": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "statement_digests": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-003-compare": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "action",
+    "export",
+    "targets",
+    "engines"
+   ],
+   "properties": {
+    "action": {
+     "const": "compare"
+    },
+    "export": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "engines": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "oxilean",
+       "nanoda",
+       "nanoda-patched-candidate"
+      ]
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-003-correspond": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "action",
+    "left",
+    "right",
+    "profile"
+   ],
+   "properties": {
+    "action": {
+     "const": "correspond"
+    },
+    "left": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "right": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "profile": {
+     "enum": [
+      "strict",
+      "kernel"
+     ]
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-004": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "experiment",
+    "files"
+   ],
+   "properties": {
+    "experiment": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    }
+   }
+  },
+  "spec-RLT-OP-005": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "artifacts"
+   ],
+   "properties": {
+    "artifacts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "checksums": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "saved_results": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "artifact",
+       "kind"
+      ],
+      "properties": {
+       "artifact": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       },
+       "kind": {
+        "enum": [
+         "audit",
+         "correspondence",
+         "assessment"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "artifact": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "role",
+    "path",
+    "sha256",
+    "bytes",
+    "required"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "role": {
+     "enum": [
+      "source",
+      "certificate",
+      "lean-export",
+      "lean-challenge",
+      "experiment",
+      "experiment-input",
+      "checksum-list",
+      "saved-result",
+      "physical-record",
+      "procedure",
+      "other"
+     ]
+    },
+    "path": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "required": {
+     "type": "boolean"
+    },
+    "locator": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "obligation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "workflow",
+    "role",
+    "required",
+    "question",
+    "spec",
+    "expect"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "workflow": {
+     "enum": [
+      "RLT-OP-001",
+      "RLT-OP-002",
+      "RLT-OP-003",
+      "RLT-OP-004",
+      "RLT-OP-005"
+     ]
+    },
+    "role": {
+     "enum": [
+      "claim",
+      "control"
+     ]
+    },
+    "required": {
+     "type": "boolean"
+    },
+    "question": {
+     "type": "string"
+    },
+    "spec": {
+     "type": "object"
+    },
+    "expect": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "native"
+     ],
+     "properties": {
+      "native": {
+       "type": "string"
+      },
+      "fields": {
+       "type": "object"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

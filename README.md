@@ -32,6 +32,13 @@ declaration and gives a versioned, schema-checked result. It compares terms; che
 See `docs/RLT-SDK-003.md`, which also covers the optional Nanoda regression fixture and the acceptance procedure
 `scripts/sdk003-acceptance.sh`.
 
+## Research workspaces (RLT-SDK-002, development candidate)
+
+`rlt-sdk workspace` keeps one research question from registration to independent replay: exact statements and
+expectations first, then artifacts held to their digests, execution with explicit consent, reconciliation, an
+immutable freeze, a derived report, and a package another person can replay. See `docs/RLT-SDK-002.md`; the
+acceptance procedure is `scripts/sdk002-acceptance.sh`.
+
 ## Comparative verification (RLT-RV-004)
 
 Developer-preview scope: use trusted local fixtures only. Namespace isolation is not a hardened boundary for arbitrary hostile code; system directories remain readable (inherited mounts are read-only inside the sandbox since RLT-SDK-001; since RLT-RV-005 locked per-mount flags are preserved, the result is proved by mount ID and the subject holds no capabilities — see docs/RLT-RV-005.md). Result digests establish deterministic content identity, not authentication or complete environment identity.

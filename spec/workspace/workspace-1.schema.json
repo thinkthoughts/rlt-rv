@@ -1,0 +1,188 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:workspace:1",
+ "title": "rlt-ws/workspace/1",
+ "description": "Identity of one research workspace, made at registration and immutable: the registration, its parent, the pins, every artifact and every obligation with digests. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "title",
+  "role",
+  "registration",
+  "parent",
+  "pins",
+  "artifacts",
+  "obligations",
+  "sdk"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/workspace/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "role": {
+   "enum": [
+    "developer",
+    "reviewer"
+   ]
+  },
+  "registration": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "const": "specification/registration.json"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "parent": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "registration_sha256",
+    "reason"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "registration_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "reason": {
+     "type": "string"
+    }
+   }
+  },
+  "pins": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "rlt_commit",
+    "outcome_spec"
+   ],
+   "properties": {
+    "rlt_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "outcome_spec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "version",
+      "sha256"
+     ],
+     "properties": {
+      "version": {
+       "type": "string"
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    }
+   }
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "role",
+     "path",
+     "sha256",
+     "bytes",
+     "required"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "role": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "required": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "obligations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "workflow",
+     "required",
+     "sha256"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "workflow": {
+      "enum": [
+       "RLT-OP-001",
+       "RLT-OP-002",
+       "RLT-OP-003",
+       "RLT-OP-004",
+       "RLT-OP-005"
+      ]
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "sdk": {
+   "type": "string"
+  }
+ }
+}

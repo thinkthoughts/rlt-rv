@@ -1,0 +1,139 @@
+{
+ "format": "rlt-ws/registration/1",
+ "id": "WS-EXAMPLE-EVIDENCE",
+ "title": "A small evidence record",
+ "question": "Is the record complete and unaltered, and what stays open when it is?",
+ "parent": null,
+ "pins": {
+  "rlt_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "outcome_spec": {
+   "version": "1.0.0",
+   "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+  }
+ },
+ "budget": {
+  "obligation_timeout_seconds": 300,
+  "max_artifact_bytes": 16777216
+ },
+ "artifacts": [
+  {
+   "id": "AUDIT",
+   "role": "saved-result",
+   "path": "inputs/record/audit.json",
+   "sha256": "f6f1576ae130bfefc39c4ccc5967bb8e0d0ff04807783e5f6e88953eece0c1d9",
+   "bytes": 3966,
+   "required": true
+  },
+  {
+   "id": "AUDIT-FORGED",
+   "role": "saved-result",
+   "path": "inputs/record/audit-forged.json",
+   "sha256": "f43b89b6ee5fd9097171d33f3d4e06f5ad650359d78d6453a8466fea638b5d21",
+   "bytes": 3970,
+   "required": true
+  },
+  {
+   "id": "OBSERVATIONS",
+   "role": "physical-record",
+   "path": "inputs/record/observations.csv",
+   "sha256": "7584bbebde24818622878f8b6f30dd496b3cc0e1c40299df34c836c3e7ed7204",
+   "bytes": 23,
+   "required": true
+  },
+  {
+   "id": "SUMS",
+   "role": "checksum-list",
+   "path": "inputs/record/SHA256SUMS",
+   "sha256": "0ee3cb58fc9acf8cbeed178b93aa7eaf6e21a84d3fb76c7f6e90ce893af34ef8",
+   "bytes": 160,
+   "required": true
+  },
+  {
+   "id": "RAW-LOG",
+   "role": "physical-record",
+   "path": "inputs/record/raw.log",
+   "sha256": "985a1cdf1e2af4272d24897f4f9530a2d112390c45375d48c6650c7b382e8b3f",
+   "bytes": 46,
+   "required": false,
+   "locator": "held by the operator; not available (synthetic)"
+  }
+ ],
+ "obligations": [
+  {
+   "id": "EV-INVENTORY",
+   "workflow": "RLT-OP-005",
+   "role": "claim",
+   "required": true,
+   "question": "Are the listed artifacts present with their registered bytes, and is the saved audit internally consistent?",
+   "spec": {
+    "artifacts": [
+     "AUDIT",
+     "OBSERVATIONS"
+    ],
+    "checksums": "SUMS",
+    "saved_results": [
+     {
+      "artifact": "AUDIT",
+      "kind": "audit"
+     }
+    ]
+   },
+   "expect": {
+    "native": "INVENTORY_COMPLETE",
+    "fields": {
+     "saved_result:AUDIT": "CONSISTENT"
+    }
+   }
+  },
+  {
+   "id": "EV-MISSING",
+   "workflow": "RLT-OP-005",
+   "role": "control",
+   "required": true,
+   "question": "Is the unavailable raw log reported as missing?",
+   "spec": {
+    "artifacts": [
+     "RAW-LOG"
+    ]
+   },
+   "expect": {
+    "native": "INVENTORY_INCOMPLETE",
+    "fields": {
+     "artifact:RAW-LOG": "MISSING"
+    }
+   }
+  },
+  {
+   "id": "EV-FORGED",
+   "workflow": "RLT-OP-005",
+   "role": "control",
+   "required": true,
+   "question": "Is a saved audit with an edited status noticed?",
+   "spec": {
+    "artifacts": [
+     "AUDIT-FORGED"
+    ],
+    "saved_results": [
+     {
+      "artifact": "AUDIT-FORGED",
+      "kind": "audit"
+     }
+    ]
+   },
+   "expect": {
+    "native": "INVENTORY_ALTERED",
+    "fields": {
+     "artifact:AUDIT-FORGED": "MATCH",
+     "saved_result:AUDIT-FORGED": "INCONSISTENT"
+    }
+   }
+  }
+ ],
+ "physical_records": [
+  {
+   "id": "PH-COUNT",
+   "statement": "Thirty spokes were counted once each (synthetic).",
+   "artifact": "OBSERVATIONS"
+  }
+ ]
+}

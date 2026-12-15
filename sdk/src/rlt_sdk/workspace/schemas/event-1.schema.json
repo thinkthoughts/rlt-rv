@@ -1,0 +1,84 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:event:1",
+ "title": "rlt-ws/event/1",
+ "description": "One lifecycle transition. Events form a hash chain: `previous` is the SHA-256 of the preceding event file. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "seq",
+  "event",
+  "from",
+  "to",
+  "at",
+  "role",
+  "operator",
+  "binds",
+  "previous"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/event/1"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "event": {
+   "enum": [
+    "register",
+    "acquire",
+    "execute",
+    "reconcile",
+    "freeze",
+    "report"
+   ]
+  },
+  "from": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "to": {
+   "enum": [
+    "REGISTERED",
+    "ACQUIRED",
+    "EXECUTED",
+    "RECONCILED",
+    "FROZEN",
+    "REPORTED"
+   ]
+  },
+  "at": {
+   "type": "string"
+  },
+  "role": {
+   "enum": [
+    "developer",
+    "reviewer"
+   ]
+  },
+  "operator": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "binds": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  },
+  "previous": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}

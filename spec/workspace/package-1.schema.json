@@ -1,0 +1,127 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:package:1",
+ "title": "rlt-ws/package/1",
+ "description": "An independent replay package: a frozen workspace, its report and the reviewer scope. Earlier outcomes in it are values to compare with, never results of the review. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "freeze_manifest_sha256",
+  "registration_sha256",
+  "sdk",
+  "review_scope",
+  "expected",
+  "requires",
+  "trusted_subjects_needed",
+  "host_dependent",
+  "limitations",
+  "instructions",
+  "inherited_verdicts"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/package/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "freeze_manifest_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "registration_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "sdk": {
+   "type": "string"
+  },
+  "review_scope": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "expected": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "required",
+     "registered_native",
+     "stable_sha256"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "registered_native": {
+      "type": "string"
+     },
+     "stable_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "requires": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "trusted_subjects_needed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "obligation",
+     "sha256"
+    ],
+    "properties": {
+     "obligation": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "host_dependent": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "instructions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "inherited_verdicts": {
+   "const": "NONE"
+  }
+ }
+}

@@ -1,0 +1,1 @@
+Synthetic source. Thirty is the product of its first three primes: 30 = 2 × 3 × 5.

@@ -4,7 +4,7 @@ Changing a pin is a deliberate act: it requires re-running the consolidated
 acceptance (sdk/scripts/acceptance.sh) and recording the result.
 """
 
-SDK_VERSION = "0.1.0.dev2"
+SDK_VERSION = "0.1.0.dev3"
 
 # thinkthoughts/rlt, branch rlt-agent-001: the registered RLT-SDK-001 baseline.
 # Rust sources are identical to 5b89f97 (the RLT-RV-004 audit pin); 06763c7 adds
@@ -28,6 +28,7 @@ SDK_RESULT_FORMAT = "rlt-sdk/result/1"
 INSTALL_FORMAT = "rlt-sdk/install/1"
 CORRESPONDENCE_FORMAT = "rlt-rv/correspondence-result/1"
 OUTCOMES_FORMAT = "rlt-rv/declaration-outcomes/1"
+WORKSPACE_FORMATS = "rlt-ws/*/1"  # RLT-SDK-002, one schema per format in rlt_sdk/workspace/schemas
 NANODA_REGRESSION_FORMAT = "rlt-rv/nanoda-regression/1"
 # The optional Nanoda comparison engine's pins (commit, tree, candidate patch) live in rlt_rv.backends.nanoda.
 

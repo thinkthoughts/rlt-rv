@@ -1,0 +1,135 @@
+{
+ "claim": {
+  "id": "OB-PROVE",
+  "sha256": "7037fb73dd1257bd683f8f1f80d418e9733b633f1546cf0e5f7ad4b1c7580e98",
+  "statement_sha256": "97847922aa6f967711b16afbbfb727830ab4a82a7f24ba647aab0f01902bc09e",
+  "submitted_by": {
+   "kind": "tool",
+   "name": "rlt-sdk workspace (RLT-SDK-002)"
+  }
+ },
+ "discovery": {
+  "certificate": {
+   "path": "target/rlt-audit/97847922aa6f9677/OB-PROVE.rlt",
+   "sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f"
+  },
+  "depth_found": 0,
+  "goal_sha256": "bbae166213fbdd1dcf5b39192612375f0b8223eed84017e3771a4dbcaf7f3a03",
+  "replay": {
+   "method": "certificate re-read from disk and checked by the kernel through the `rlt check` path, separately from the search",
+   "sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f",
+   "status": "REPRODUCED",
+   "verdict": "ACCEPT"
+  },
+  "status": "PROVED"
+ },
+ "errors": [],
+ "evidence": {
+  "computational": [],
+  "mathematical": {
+   "scope": "relative to the stated axiom set and convention; axioms remain assumptions; establishes the checked statement only",
+   "status": "ESTABLISHED"
+  },
+  "physical": {
+   "applicability": "unstated",
+   "claims": [],
+   "status": "NOT_ASSESSED"
+  }
+ },
+ "exit": 0,
+ "format": "rlt-audit/1",
+ "identity": {
+  "mismatches": [],
+  "status": "CURRENT"
+ },
+ "kernel": {
+  "assumptions": [],
+  "axiom_set": {
+   "file": "spec/peano-arith.rlt",
+   "id": "PEANO-ARITH",
+   "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"
+  },
+  "axioms_used": [
+   "add_succ",
+   "add_zero",
+   "mul_succ",
+   "mul_zero"
+  ],
+  "certificate": {
+   "origin": "discovered",
+   "path": "target/rlt-audit/97847922aa6f9677/OB-PROVE.rlt",
+   "sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f"
+  },
+  "checked_goal": "30 = (2 × 3) × 5",
+  "cites": [],
+  "definitions": null,
+  "proof_id": "OB-PROVE",
+  "proved": "30 = (2 × 3) × 5",
+  "report_sha256": "d953e2c78e32e22b3d11d4096d505d214a45c8fba922eb5de07e5c9273d1e937",
+  "result_kind": "closed (one equation between numeral expressions; it establishes this statement only, not a general theorem)",
+  "rules_used": [
+   "cong",
+   "inst",
+   "refl",
+   "symm",
+   "trans"
+  ],
+  "status": "ACCEPT",
+  "steps": "234",
+  "verdict_line": "ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH",
+  "written_goal": "30 = 2 × 3 × 5"
+ },
+ "lean": {
+  "references": [],
+  "status": "NOT_REQUESTED"
+ },
+ "limits": {
+  "discovery_bounds": {
+   "budget": 20000,
+   "depth": 3,
+   "nodes": 4000,
+   "rounds": 32,
+   "witnesses": 12
+  },
+  "discovery_stats": {
+   "budget_exhausted": false,
+   "calls": 1,
+   "depth_reached": 0,
+   "max_nodes": 226,
+   "node_limit_hit": false,
+   "saturations": 1
+  },
+  "max_citation_depth": 8,
+  "max_cited_checks": 64,
+  "max_claim_bytes": 1048576,
+  "max_inline_certificate_bytes": 1048576
+ },
+ "obligations": [],
+ "replay": {
+  "method": "certificate re-read from disk and checked by the kernel through the `rlt check` path, separately from the search",
+  "sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f",
+  "status": "REPRODUCED",
+  "verdict": "ACCEPT"
+ },
+ "result_sha256": "681b863bef84598b5fb230ebe8859be662dbefa131d9649aa49bc559b5d758fb",
+ "rlt": {
+  "axiom_sets": {
+   "PEANO-ADD": "1a3f83444a06fdfbd02c9af2a5881b47137ba102a675a4e012c84be477b10a0d",
+   "PEANO-ARITH": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4",
+   "ROBINSON-Q": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c"
+  },
+  "definitions_nat_def": {
+   "file": "spec/definitions.rlt",
+   "sha256": "122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda"
+  },
+  "interface_version": "1.0.0",
+  "package_version": "0.1.0",
+  "registry_sha256": "f5cc1dc95f8471e065d9a7229032cdb32ad70c6f9a7e1b12598da77c770c633e"
+ },
+ "semantic": {
+  "proposed": null,
+  "recorded_status": "none"
+ },
+ "source": null,
+ "status": "VERIFIED"
+}

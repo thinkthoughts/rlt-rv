@@ -46,11 +46,12 @@ jobs:
       # The installed SDK suite includes explicit backend-absent tests as well as
       # live OxiLean tests. Keep the zero-skips acceptance gate unchanged.
       - run: sh sdk/scripts/acceptance.sh
-  sdk003-acceptance:
-    # RLT-SDK-003: the consolidated acceptance procedure, gates G1-G7, as the runner user. OxiLean and both
-    # Nanoda variants are supplied explicitly, so every stage runs (INCOMPLETE is a failure here).
+  sdk002-acceptance:
+    # RLT-SDK-002: the consolidated acceptance procedure, gates W01-W08, as the runner user. W08 runs the accepted
+    # scripts/sdk003-acceptance.sh unchanged (gates G1-G7). OxiLean and both Nanoda variants are supplied
+    # explicitly, so every stage runs (INCOMPLETE is a failure here).
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,15 +72,21 @@ jobs:
           printf '%s  Cargo.lock\n' 7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13 | sha256sum -c -
           RUSTUP_TOOLCHAIN=1.97.0 bash rlt-oxi-001/baseline.sh "$RUNNER_TEMP/oxi-build" --skip-tests
       - name: Consolidated acceptance
-        run: RLT_SDK_OXILEAN_VERIFY="$RUNNER_TEMP/oxi-build/oxilean-verify" sh scripts/sdk003-acceptance.sh "$RUNNER_TEMP/sdk003" --build-nanoda
+        run: RLT_SDK_OXILEAN_VERIFY="$RUNNER_TEMP/oxi-build/oxilean-verify" sh scripts/sdk002-acceptance.sh "$RUNNER_TEMP/sdk002" --build-nanoda
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sdk003-acceptance
+          name: sdk002-acceptance
           path: |
-            ${{ runner.temp }}/sdk003/*.tsv
-            ${{ runner.temp }}/sdk003/*.json
-            ${{ runner.temp }}/sdk003/*.txt
-            ${{ runner.temp }}/sdk003/SHA256SUMS
-            ${{ runner.temp }}/sdk003/logs
-            ${{ runner.temp }}/sdk003/dist
+            ${{ runner.temp }}/sdk002/*.tsv
+            ${{ runner.temp }}/sdk002/*.json
+            ${{ runner.temp }}/sdk002/*.txt
+            ${{ runner.temp }}/sdk002/SHA256SUMS
+            ${{ runner.temp }}/sdk002/logs
+            ${{ runner.temp }}/sdk002/workspaces
+            ${{ runner.temp }}/sdk002/sdk003/*.tsv
+            ${{ runner.temp }}/sdk002/sdk003/*.json
+            ${{ runner.temp }}/sdk002/sdk003/*.txt
+            ${{ runner.temp }}/sdk002/sdk003/SHA256SUMS
+            ${{ runner.temp }}/sdk002/sdk003/logs
+            ${{ runner.temp }}/sdk002/sdk003/dist

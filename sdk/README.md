@@ -47,7 +47,7 @@ The permanent VPS installation passed 14 diagnostics, 35 demonstration checks an
 
 The [correspondence candidate](https://github.com/thinkthoughts/rlt-rv/tree/8af8d0f61dc127907b08998882cd81424cafaa5b) was independently exercised and is integrated in the RLT-SDK-003 release candidate, this source tree (SDK 0.1.0.dev2; see [RLT-SDK-003](../docs/RLT-SDK-003.md)). SDK-003 is now independently accepted (7/7 gates, 26/26 stages) and installed as dev2 on the research VPS. See [independent acceptance](../docs/RLT-SDK-003-INDEPENDENT-ACCEPTANCE.md) and [permanent installation](../docs/RLT-SDK-003-PERMANENT-INSTALL.md). Dev1 is preserved for rollback. The older default Nanoda executable lacks its provenance sidecar; explicitly tested pinned and patched-candidate variants remain distinct. Original developer exports remain unavailable, the upstream asserting gate and 59,710 mutation comparisons were not reproduced, and the executable digest discrepancy remains unresolved.
 
-[RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. The [implementation baseline amendment](../docs/RLT-SDK-002-IMPLEMENTATION-BASELINE.md) places the workspace work on accepted SDK-003 ancestry. RLT Studio is a planned consumer, not a released application.
+[RLT-SDK-002 workspace registration](../docs/RLT-SDK-002-REGISTRATION.md) defines six reusable workflows and eight future acceptance gates. The [implementation baseline amendment](../docs/RLT-SDK-002-IMPLEMENTATION-BASELINE.md) places the workspace work on accepted SDK-003 ancestry; this source tree (SDK 0.1.0.dev3) holds its [implementation candidate](../docs/RLT-SDK-002.md), which awaits independent acceptance. RLT Studio is a planned consumer, not a released application.
 
 ## Python
 
@@ -113,6 +113,21 @@ r.status, r.different, r.error_code, r.boundaries
 Compares two lean4export files level by level. The result describes exported terms only; definitional
 equality, proof replay, source fidelity and physical evidence are listed as open in every result. Needs
 no RLT executable, Lean or optional backend.
+
+## Research workspaces (RLT-SDK-002, development candidate)
+
+```sh
+rlt-sdk workspace example arithmetic x                       # also: lean, comparison, evidence
+rlt-sdk workspace register x/registration.json ws            # nothing runs, nothing is fetched
+rlt-sdk workspace acquire ws --from x/materials              # registered bytes only
+rlt-sdk workspace execute ws --allow-exec                    # explicit consent
+rlt-sdk workspace reconcile ws && rlt-sdk workspace freeze ws  # keep the printed digest elsewhere
+rlt-sdk workspace report ws && rlt-sdk workspace export ws ws.zip
+rlt-sdk workspace replay ws.zip --out review --expect-manifest DIGEST --allow-exec
+```
+
+The same steps are in Python as `rlt_sdk.workspace`. Formats, statuses, limits and trust boundaries:
+[docs/RLT-SDK-002.md](../docs/RLT-SDK-002.md).
 
 ## Demonstrations
 

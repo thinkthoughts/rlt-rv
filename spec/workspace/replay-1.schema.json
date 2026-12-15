@@ -1,0 +1,312 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:replay:1",
+ "title": "rlt-ws/replay/1",
+ "description": "The reviewer's record of one independent replay. The reviewer's outcomes come only from the reviewer's own runs. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "package",
+  "scope",
+  "developer",
+  "reviewer",
+  "rows",
+  "host_differences",
+  "status",
+  "exit",
+  "boundary"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/replay/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "package": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sha256",
+    "freeze_manifest_sha256",
+    "expected_manifest_sha256"
+   ],
+   "properties": {
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "freeze_manifest_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_manifest_sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "scope": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "selected",
+    "not_selected",
+    "complete"
+   ],
+   "properties": {
+    "selected": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "not_selected": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "complete": {
+     "type": "boolean"
+    }
+   }
+  },
+  "developer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "overall"
+   ],
+   "properties": {
+    "role": {
+     "enum": [
+      "developer",
+      "reviewer"
+     ]
+    },
+    "overall": {
+     "enum": [
+      "OBLIGATIONS_SATISFIED",
+      "OBLIGATIONS_CONTRADICTED",
+      "OBLIGATIONS_UNRESOLVED"
+     ]
+    }
+   }
+  },
+  "reviewer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "operator",
+    "overall",
+    "freeze_manifest_sha256"
+   ],
+   "properties": {
+    "role": {
+     "const": "reviewer"
+    },
+    "operator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "overall": {
+     "enum": [
+      "OBLIGATIONS_SATISFIED",
+      "OBLIGATIONS_CONTRADICTED",
+      "OBLIGATIONS_UNRESOLVED"
+     ]
+    },
+    "freeze_manifest_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "required",
+     "status",
+     "reason",
+     "developer",
+     "reviewer",
+     "differences"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "status": {
+      "enum": [
+       "REPRODUCED",
+       "DIFFERS",
+       "NOT_COMPARABLE",
+       "OUT_OF_SCOPE"
+      ]
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "developer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "execution",
+       "native",
+       "test_obligation",
+       "stable_sha256"
+      ],
+      "properties": {
+       "execution": {
+        "enum": [
+         "COMPLETED",
+         "ERROR",
+         "TIMEOUT",
+         "UNAVAILABLE",
+         "NOT_RUN"
+        ]
+       },
+       "native": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "test_obligation": {
+        "enum": [
+         "SATISFIED",
+         "CONTRADICTED",
+         "UNRESOLVED"
+        ]
+       },
+       "stable_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      }
+     },
+     "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "execution",
+       "native",
+       "test_obligation",
+       "stable_sha256"
+      ],
+      "properties": {
+       "execution": {
+        "enum": [
+         "COMPLETED",
+         "ERROR",
+         "TIMEOUT",
+         "UNAVAILABLE",
+         "NOT_RUN"
+        ]
+       },
+       "native": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "test_obligation": {
+        "enum": [
+         "SATISFIED",
+         "CONTRADICTED",
+         "UNRESOLVED"
+        ]
+       },
+       "stable_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      }
+     },
+     "differences": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "developer",
+        "reviewer"
+       ],
+       "properties": {
+        "field": {
+         "type": "string"
+        },
+        "developer": {},
+        "reviewer": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "host_differences": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "field",
+     "developer",
+     "reviewer"
+    ],
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "developer": {},
+     "reviewer": {}
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "REPRODUCED",
+    "DIFFERS",
+    "INCOMPLETE"
+   ]
+  },
+  "exit": {
+   "enum": [
+    0,
+    1,
+    3
+   ]
+  },
+  "boundary": {
+   "type": "string"
+  }
+ }
+}

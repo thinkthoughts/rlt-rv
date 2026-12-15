@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:run:1",
+ "title": "rlt-ws/run/1",
+ "description": "One execution run: who ran it, the consent given for it, the tools found and the execution records it made. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "run",
+  "role",
+  "operator",
+  "registration_sha256",
+  "consent",
+  "selected",
+  "executions",
+  "sdk",
+  "rlt_rv",
+  "tools",
+  "host"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/run/1"
+  },
+  "run": {
+   "type": "string"
+  },
+  "role": {
+   "enum": [
+    "developer",
+    "reviewer"
+   ]
+  },
+  "operator": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "registration_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "consent": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "allow_exec",
+    "trusted_subjects"
+   ],
+   "properties": {
+    "allow_exec": {
+     "const": true
+    },
+    "trusted_subjects": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "selected": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "executions": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  },
+  "sdk": {
+   "type": "string"
+  },
+  "rlt_rv": {
+   "type": "string"
+  },
+  "tools": {
+   "type": "object"
+  },
+  "host": {
+   "type": "object"
+  }
+ }
+}

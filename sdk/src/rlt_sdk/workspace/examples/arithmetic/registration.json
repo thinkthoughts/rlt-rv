@@ -1,0 +1,229 @@
+{
+ "format": "rlt-ws/registration/1",
+ "id": "WS-EXAMPLE-ARITHMETIC",
+ "title": "Thirty as a product of primes",
+ "question": "Is 30 = 2 × 3 × 5 provable from PEANO-ARITH, and does its certificate replay for exactly that goal?",
+ "parent": null,
+ "pins": {
+  "rlt_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "outcome_spec": {
+   "version": "1.0.0",
+   "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+  }
+ },
+ "budget": {
+  "obligation_timeout_seconds": 300,
+  "max_artifact_bytes": 16777216
+ },
+ "artifacts": [
+  {
+   "id": "SRC-NOTE",
+   "role": "source",
+   "path": "inputs/source/note.txt",
+   "sha256": "5ca37950667a76f3e5c01ccbe09031ec527e874294f6701bc68db0e05a4a03c4",
+   "bytes": 85,
+   "required": true
+  },
+  {
+   "id": "CERT",
+   "role": "certificate",
+   "path": "proofs/thirty.rlt",
+   "sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f",
+   "bytes": 15855,
+   "required": true
+  },
+  {
+   "id": "CERT-ALTERED",
+   "role": "certificate",
+   "path": "proofs/thirty-altered.rlt",
+   "sha256": "eb90c94ba434f7e45143c97b93899f3fc0d3235b5238c94291a4077929db6474",
+   "bytes": 15855,
+   "required": true,
+   "note": "one step changed: 6 + 0 = 7"
+  }
+ ],
+ "obligations": [
+  {
+   "id": "OB-PROVE",
+   "workflow": "RLT-OP-001",
+   "role": "claim",
+   "required": true,
+   "question": "Find a proof and replay it.",
+   "spec": {
+    "written": "30 = 2 × 3 × 5",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "source": {
+     "artifact": "SRC-NOTE",
+     "locator": "second sentence"
+    }
+   },
+   "expect": {
+    "native": "VERIFIED",
+    "fields": {
+     "discovery": "PROVED",
+     "checked_goal": "30 = (2 × 3) × 5",
+     "mathematical": "ESTABLISHED",
+     "replay": "REPRODUCED"
+    }
+   }
+  },
+  {
+   "id": "OB-REPLAY",
+   "workflow": "RLT-OP-002",
+   "role": "claim",
+   "required": true,
+   "question": "Replay the certificate OB-PROVE produced.",
+   "spec": {
+    "written": "30 = 2 × 3 × 5",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "certificate": {
+     "obligation": "OB-PROVE"
+    }
+   },
+   "expect": {
+    "native": "VERIFIED",
+    "fields": {
+     "checked_goal": "30 = (2 × 3) × 5",
+     "mathematical": "ESTABLISHED",
+     "replay": "REPRODUCED"
+    }
+   }
+  },
+  {
+   "id": "OB-REPLAY-SUPPLIED",
+   "workflow": "RLT-OP-002",
+   "role": "claim",
+   "required": true,
+   "question": "Replay the registered certificate.",
+   "spec": {
+    "written": "30 = 2 × 3 × 5",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "certificate": {
+     "artifact": "CERT"
+    },
+    "source": {
+     "artifact": "SRC-NOTE",
+     "locator": "second sentence"
+    }
+   },
+   "expect": {
+    "native": "VERIFIED",
+    "fields": {
+     "certificate_sha256": "efd382024876ca49ac4d023686544030ae14d5c53a44b97c477809825f88201f",
+     "checked_goal": "30 = (2 × 3) × 5",
+     "mathematical": "ESTABLISHED",
+     "replay": "REPRODUCED"
+    }
+   }
+  },
+  {
+   "id": "CT-ALTERED",
+   "workflow": "RLT-OP-002",
+   "role": "control",
+   "required": true,
+   "question": "Is a certificate with one altered step rejected?",
+   "spec": {
+    "written": "30 = 2 × 3 × 5",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "certificate": {
+     "artifact": "CERT-ALTERED"
+    }
+   },
+   "expect": {
+    "native": "NOT_VERIFIED",
+    "fields": {
+     "kernel_verdict": "REJECT",
+     "mathematical": "NOT_ESTABLISHED"
+    }
+   }
+  },
+  {
+   "id": "CT-WRONG-GOAL",
+   "workflow": "RLT-OP-002",
+   "role": "control",
+   "required": true,
+   "question": "Is a valid proof of another written statement refused?",
+   "spec": {
+    "written": "30 = 3 × 2 × 5",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "certificate": {
+     "artifact": "CERT"
+    }
+   },
+   "expect": {
+    "native": "STATEMENT_MISMATCH",
+    "fields": {
+     "kernel_verdict": "ACCEPT",
+     "mathematical": "NOT_ESTABLISHED"
+    }
+   }
+  },
+  {
+   "id": "CT-EXHAUSTED",
+   "workflow": "RLT-OP-001",
+   "role": "control",
+   "required": true,
+   "question": "Does an exhausted search claim nothing?",
+   "spec": {
+    "written": "30 = 2 × 3 × 7",
+    "convention": "NAT-DEC",
+    "axiom_set": "PEANO-ARITH",
+    "bounds": {
+     "depth": 4
+    }
+   },
+   "expect": {
+    "native": "NOT_VERIFIED",
+    "fields": {
+     "discovery": "NOT_FOUND_WITHIN_BOUNDS",
+     "mathematical": "NOT_ESTABLISHED",
+     "open_obligations": [
+      "discovery"
+     ]
+    }
+   }
+  },
+  {
+   "id": "OB-CONDITIONAL",
+   "workflow": "RLT-OP-001",
+   "role": "claim",
+   "required": true,
+   "question": "Does 1 + x = x + 1 follow in ROBINSON-Q when commutativity is assumed?",
+   "spec": {
+    "written": "∀x. 1 + x = x + 1",
+    "convention": "NAT-LOGIC",
+    "axiom_set": "ROBINSON-Q",
+    "mode": "conditional",
+    "assumptions": [
+     {
+      "name": "comm",
+      "written": "∀x. ∀y. x + y = y + x"
+     }
+    ]
+   },
+   "expect": {
+    "native": "VERIFIED",
+    "fields": {
+     "mathematical": "ESTABLISHED_UNDER_ASSUMPTIONS",
+     "open_obligations": [
+      "assumptions"
+     ]
+    }
+   }
+  }
+ ],
+ "physical_records": [
+  {
+   "id": "PH-WHEEL",
+   "statement": "A wheel with thirty spokes was counted (synthetic statement)."
+  }
+ ],
+ "limitations": [
+  "Synthetic example: the source note was written for it."
+ ]
+}

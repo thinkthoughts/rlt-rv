@@ -5,6 +5,7 @@ STATEMENT_MISMATCH, 2 INVALID_REQUEST or EXECUTION_ERROR, 3 IDENTITY_MISMATCH; c
 RLT-RV-004 overall exit), 5 when the process gave no trustworthy response (TIMEOUT, PROCESS_ERROR,
 OUTPUT_ERROR, DIGEST_MISMATCH), 6 when RLT is missing or not the pinned identity, 64 usage errors.
 `correspond`: 0 CORRESPONDS, 1 DIFFERS, 2 REFUSED, 3 NOT_ESTABLISHED (structure only, never a verification result).
+`workspace`: 0 done, 1 contradicted or differing, 2 refused, 3 unresolved or incomplete (see rlt_sdk.workspace.cli).
 """
 
 from __future__ import annotations
@@ -158,8 +159,13 @@ def main(argv=None) -> int:
     lr.add_argument("--out")
     lsub.add_parser("demo", help="local demonstration: independent Lean engines, no AI model")
 
+    from .workspace import cli as workspace_cli
+    workspace_cli.add_parser(sub)
+
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "workspace":
+            return workspace_cli.main(a)
         if a.cmd == "lean":
             from . import lean_cli
             return lean_cli.main(a)

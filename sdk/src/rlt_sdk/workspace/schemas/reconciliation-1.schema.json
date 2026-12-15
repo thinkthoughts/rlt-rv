@@ -1,0 +1,503 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:reconciliation:1",
+ "title": "rlt-ws/reconciliation/1",
+ "description": "Registered expectations against observed outcomes: a pure function of the registration, the artifacts and the evidence, recomputed whenever it is relied on. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "registration_sha256",
+  "role",
+  "runs",
+  "artifacts",
+  "outcome_spec",
+  "obligations",
+  "evidence",
+  "interrupted_runs",
+  "overall",
+  "boundaries"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/reconciliation/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "registration_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "role": {
+   "enum": [
+    "developer",
+    "reviewer"
+   ]
+  },
+  "runs": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "path",
+     "sha256",
+     "required",
+     "status",
+     "locator"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "status": {
+      "enum": [
+       "MATCH",
+       "MISMATCH",
+       "MISSING"
+      ]
+     },
+     "locator": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "outcome_spec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "spec",
+    "version",
+    "sha256"
+   ],
+   "properties": {
+    "spec": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "obligations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "workflow",
+     "role",
+     "required",
+     "question",
+     "registered",
+     "native",
+     "normalized",
+     "execution",
+     "dimensions",
+     "stable",
+     "open",
+     "measurements",
+     "test_obligation",
+     "run",
+     "executed_by",
+     "attempts"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "workflow": {
+      "enum": [
+       "RLT-OP-001",
+       "RLT-OP-002",
+       "RLT-OP-003",
+       "RLT-OP-004",
+       "RLT-OP-005"
+      ]
+     },
+     "role": {
+      "enum": [
+       "claim",
+       "control"
+      ]
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "question": {
+      "type": "string"
+     },
+     "registered": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "native",
+       "fields"
+      ],
+      "properties": {
+       "native": {
+        "type": "string"
+       },
+       "fields": {
+        "type": "object"
+       }
+      }
+     },
+     "native": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "normalized": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "detail",
+       "exit"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "COMPLETED",
+         "ERROR",
+         "TIMEOUT",
+         "UNAVAILABLE",
+         "NOT_RUN"
+        ]
+       },
+       "detail": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "exit": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      }
+     },
+     "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "artifact_identity",
+       "proof_replay",
+       "statement",
+       "axiom_policy",
+       "structural_correspondence",
+       "software_comparison",
+       "source_fidelity",
+       "physical_observation"
+      ],
+      "properties": {
+       "artifact_identity": {
+        "enum": [
+         "MATCH",
+         "MISMATCH",
+         "MISSING",
+         "NOT_APPLICABLE"
+        ]
+       },
+       "proof_replay": {
+        "enum": [
+         "ACCEPTED",
+         "REJECTED",
+         "MALFORMED",
+         "NOT_RUN",
+         "NOT_ESTABLISHED"
+        ]
+       },
+       "statement": {
+        "enum": [
+         "MATCH",
+         "MISMATCH",
+         "NOT_ASSESSED"
+        ]
+       },
+       "axiom_policy": {
+        "enum": [
+         "SATISFIED",
+         "FAILED",
+         "NOT_ASSESSED"
+        ]
+       },
+       "structural_correspondence": {
+        "enum": [
+         "CORRESPONDS",
+         "DIFFERS",
+         "REFUSED",
+         "NOT_ESTABLISHED",
+         "NOT_ASSESSED"
+        ]
+       },
+       "software_comparison": {
+        "enum": [
+         "SUPPORTED",
+         "NOT_SUPPORTED",
+         "INCONCLUSIVE",
+         "INVALID",
+         "NOT_ASSESSED"
+        ]
+       },
+       "source_fidelity": {
+        "const": "NOT_ESTABLISHED"
+       },
+       "physical_observation": {
+        "const": "NOT_ESTABLISHED"
+       }
+      }
+     },
+     "stable": {
+      "type": "object"
+     },
+     "open": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "measurements": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "test_obligation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "reasons"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "SATISFIED",
+         "CONTRADICTED",
+         "UNRESOLVED"
+        ]
+       },
+       "reasons": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "run": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "executed_by": {
+      "enum": [
+       "developer",
+       "reviewer",
+       null
+      ]
+     },
+     "attempts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "run",
+        "execution",
+        "native",
+        "stable_sha256"
+       ],
+       "properties": {
+        "run": {
+         "type": "string"
+        },
+        "execution": {
+         "enum": [
+          "COMPLETED",
+          "ERROR",
+          "TIMEOUT",
+          "UNAVAILABLE",
+          "NOT_RUN"
+         ]
+        },
+        "native": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "stable_sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "evidence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mathematical",
+    "lean_export_replay",
+    "structural_correspondence",
+    "computational",
+    "physical"
+   ],
+   "properties": {
+    "mathematical": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "lean_export_replay": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "structural_correspondence": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "computational": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "physical": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "interrupted_runs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "overall": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "exit",
+    "required",
+    "satisfied",
+    "contradicted",
+    "unresolved",
+    "optional_not_satisfied",
+    "meaning"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "OBLIGATIONS_SATISFIED",
+      "OBLIGATIONS_CONTRADICTED",
+      "OBLIGATIONS_UNRESOLVED"
+     ]
+    },
+    "exit": {
+     "enum": [
+      0,
+      1,
+      3
+     ]
+    },
+    "required": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "satisfied": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "contradicted": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "unresolved": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "optional_not_satisfied": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "meaning": {
+     "type": "string"
+    }
+   }
+  },
+  "boundaries": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ }
+}

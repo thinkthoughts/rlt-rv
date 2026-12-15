@@ -32,3 +32,12 @@ JSON Schema (draft 2020-12) of the structural correspondence result of RLT-SDK-0
 data. `rlt_rv.correspondence.check_result` validates a document against it, then its digest and its status.
 The version is immutable: a change is a new format version with its own file. Correspondence statuses are a
 separate vocabulary from the verification outcomes above.
+
+## `workspace/*.schema.json` — `rlt-ws/<name>/1`
+
+JSON Schemas (draft 2020-12) of the research workspace formats of RLT-SDK-002: registration, workspace, procedures,
+event, run, execution, reconciliation, freeze, report, package, replay, impact. The SDK ships the same files and
+validates every document it reads or writes against them. In a registration, `obligations[].spec` is validated
+against the `$defs` entry named after its workflow (`spec-RLT-OP-003-<action>` for RLT-OP-003). Rules a schema
+cannot express (unique identities, resolvable references, expectations a workflow can produce) are in
+`rlt_sdk.workspace.validate_registration`. Published versions are immutable.

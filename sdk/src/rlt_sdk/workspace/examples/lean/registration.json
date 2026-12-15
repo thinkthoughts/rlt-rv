@@ -1,0 +1,308 @@
+{
+ "format": "rlt-ws/registration/1",
+ "id": "WS-EXAMPLE-LEAN",
+ "title": "One Lean theorem in five situations",
+ "question": "What do structure, export replay, axiom policy and statement correspondence each say about simple_add : 2 + 3 = 5?",
+ "parent": null,
+ "pins": {
+  "rlt_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "outcome_spec": {
+   "version": "1.0.0",
+   "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+  }
+ },
+ "budget": {
+  "obligation_timeout_seconds": 300,
+  "max_artifact_bytes": 16777216
+ },
+ "artifacts": [
+  {
+   "id": "SOLUTION",
+   "role": "lean-export",
+   "path": "inputs/lean/simple_add.solution.ndjson",
+   "sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be",
+   "bytes": 36629,
+   "required": true
+  },
+  {
+   "id": "INVALID",
+   "role": "lean-export",
+   "path": "inputs/lean/simple_add.invalid-term.ndjson",
+   "sha256": "602b8f1d89fd185a650c1f5689e9b252130a7ed569d224353d9fce1dc1a2ce34",
+   "bytes": 36805,
+   "required": true
+  },
+  {
+   "id": "ADMITTED",
+   "role": "lean-export",
+   "path": "inputs/lean/simple_add.admitted.ndjson",
+   "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+   "bytes": 36895,
+   "required": true
+  },
+  {
+   "id": "CHALLENGE",
+   "role": "lean-challenge",
+   "path": "inputs/lean/simple_add.challenge.ndjson",
+   "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+   "bytes": 36895,
+   "required": true
+  },
+  {
+   "id": "CHALLENGE-WRONG",
+   "role": "lean-challenge",
+   "path": "inputs/lean/simple_add.challenge-wrong.ndjson",
+   "sha256": "c92cf057c78f8b00fb6a5671b7b42168573a17ded4f869f95fded291d20597dd",
+   "bytes": 37071,
+   "required": true
+  },
+  {
+   "id": "CHALLENGE-REDEFINED",
+   "role": "lean-challenge",
+   "path": "inputs/lean/simple_add.challenge-redefined.ndjson",
+   "sha256": "c3fa59dfaf6d768692c6464c6504c53b210d303b98376e879b1da86f79ebe1ba",
+   "bytes": 37076,
+   "required": true
+  }
+ ],
+ "obligations": [
+  {
+   "id": "ST-SELF",
+   "workflow": "RLT-OP-003",
+   "role": "claim",
+   "required": true,
+   "question": "Does the export correspond to itself?",
+   "spec": {
+    "action": "correspond",
+    "left": "SOLUTION",
+    "right": "SOLUTION",
+    "profile": "strict"
+   },
+   "expect": {
+    "native": "CORRESPONDS",
+    "fields": {
+     "compared": 38
+    }
+   }
+  },
+  {
+   "id": "ST-INVALID-SELF",
+   "workflow": "RLT-OP-003",
+   "role": "claim",
+   "required": true,
+   "question": "Does an invalid proof correspond to itself? (Yes, and nothing follows about the proof.)",
+   "spec": {
+    "action": "correspond",
+    "left": "INVALID",
+    "right": "INVALID",
+    "profile": "strict"
+   },
+   "expect": {
+    "native": "CORRESPONDS"
+   }
+  },
+  {
+   "id": "ST-BODY",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": true,
+   "question": "Is a changed proof term seen?",
+   "spec": {
+    "action": "correspond",
+    "left": "SOLUTION",
+    "right": "INVALID",
+    "profile": "kernel",
+    "targets": [
+     "simple_add"
+    ]
+   },
+   "expect": {
+    "native": "DIFFERS",
+    "fields": {
+     "different": [
+      "simple_add"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ST-DEPENDENCY",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": true,
+   "question": "Is a redefined dependency seen below an identical statement text?",
+   "spec": {
+    "action": "correspond",
+    "left": "CHALLENGE",
+    "right": "CHALLENGE-REDEFINED",
+    "profile": "kernel"
+   },
+   "expect": {
+    "native": "DIFFERS"
+   }
+  },
+  {
+   "id": "OX-PASS",
+   "workflow": "RLT-OP-003",
+   "role": "claim",
+   "required": false,
+   "question": "Does the export replay, for the registered statement?",
+   "spec": {
+    "action": "verify",
+    "export": "SOLUTION",
+    "challenge": "CHALLENGE",
+    "targets": [
+     "simple_add"
+    ],
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "expect": {
+    "native": "VERIFIED_PASS",
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "closure:simple_add": "PASS"
+    }
+   }
+  },
+  {
+   "id": "OX-WRONG",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": false,
+   "question": "Is a valid proof of another statement kept apart?",
+   "spec": {
+    "action": "verify",
+    "export": "SOLUTION",
+    "challenge": "CHALLENGE-WRONG",
+    "targets": [
+     "simple_add"
+    ],
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "expect": {
+    "native": "NOT_ESTABLISHED",
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "requirement:simple_add:statement_correspondence": "FAILED"
+    }
+   }
+  },
+  {
+   "id": "OX-REDEFINED",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": false,
+   "question": "Is a changed dependency of the statement detected?",
+   "spec": {
+    "action": "verify",
+    "export": "SOLUTION",
+    "challenge": "CHALLENGE-REDEFINED",
+    "targets": [
+     "simple_add"
+    ],
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "expect": {
+    "native": "NOT_ESTABLISHED",
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "requirement:simple_add:statement_correspondence": "FAILED"
+    }
+   }
+  },
+  {
+   "id": "OX-INVALID",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": false,
+   "question": "Is an invalid proof term rejected?",
+   "spec": {
+    "action": "verify",
+    "export": "INVALID",
+    "challenge": "CHALLENGE",
+    "targets": [
+     "simple_add"
+    ],
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "expect": {
+    "native": "PROOF_REJECTED",
+    "fields": {
+     "outcome:simple_add": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "OX-SORRY",
+   "workflow": "RLT-OP-003",
+   "role": "control",
+   "required": false,
+   "question": "Is an admitted proof held to the axiom policy although every declaration checks?",
+   "spec": {
+    "action": "verify",
+    "export": "ADMITTED",
+    "challenge": "CHALLENGE",
+    "targets": [
+     "simple_add"
+    ],
+    "permitted_axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "expect": {
+    "native": "NOT_ESTABLISHED",
+    "fields": {
+     "outcome:simple_add": "PASS",
+     "axioms:simple_add": [
+      "sorryAx"
+     ],
+     "requirement:simple_add:axiom_policy": "FAILED"
+    }
+   }
+  },
+  {
+   "id": "EN-COMPARE",
+   "workflow": "RLT-OP-003",
+   "role": "claim",
+   "required": false,
+   "question": "Do two independent engines replay the export alike?",
+   "spec": {
+    "action": "compare",
+    "export": "SOLUTION",
+    "targets": [
+     "simple_add"
+    ],
+    "engines": [
+     "oxilean",
+     "nanoda"
+    ]
+   },
+   "expect": {
+    "native": "COMPARED",
+    "fields": {
+     "outcome:oxilean:simple_add": "PASS",
+     "outcome:nanoda:simple_add": "PASS",
+     "export_replay_class:simple_add": "agree_pass"
+    }
+   }
+  }
+ ]
+}

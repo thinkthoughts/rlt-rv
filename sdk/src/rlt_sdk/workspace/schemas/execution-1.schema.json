@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:execution:1",
+ "title": "rlt-ws/execution/1",
+ "description": "One attempt at one obligation. `native` repeats the status the underlying tool reported, or null when no tool reported one; `host` varies between machines and is never compared. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "obligation",
+  "workflow",
+  "run",
+  "role",
+  "bindings",
+  "execution",
+  "native",
+  "stable_sha256",
+  "files",
+  "host"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/execution/1"
+  },
+  "obligation": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "workflow": {
+   "enum": [
+    "RLT-OP-001",
+    "RLT-OP-002",
+    "RLT-OP-003",
+    "RLT-OP-004",
+    "RLT-OP-005"
+   ]
+  },
+  "run": {
+   "type": "string"
+  },
+  "role": {
+   "enum": [
+    "developer",
+    "reviewer"
+   ]
+  },
+  "bindings": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "registration_sha256",
+    "obligation_sha256",
+    "inputs"
+   ],
+   "properties": {
+    "registration_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "obligation_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ref",
+       "sha256",
+       "status"
+      ],
+      "properties": {
+       "ref": {
+        "type": "string"
+       },
+       "sha256": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "status": {
+        "enum": [
+         "MATCH",
+         "MISMATCH",
+         "MISSING"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "execution": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "detail",
+    "exit"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "COMPLETED",
+      "ERROR",
+      "TIMEOUT",
+      "UNAVAILABLE",
+      "NOT_RUN"
+     ]
+    },
+    "detail": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "exit": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "native": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "stable_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "sha256",
+     "bytes"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "host": {
+   "type": "object"
+  }
+ }
+}
