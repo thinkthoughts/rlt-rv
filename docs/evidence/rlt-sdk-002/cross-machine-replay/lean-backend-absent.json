@@ -1,0 +1,252 @@
+{
+ "boundary": "REPRODUCED means that the reviewer's own run gave the same stable fields. It repeats a contradicted or negative outcome as readily as a positive one, and shares the toolchain's and the registration's assumptions",
+ "developer": {
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "developer"
+ },
+ "exit": 0,
+ "format": "rlt-ws/replay/1",
+ "host_differences": [
+  {
+   "developer": "UNAVAILABLE",
+   "field": "nanoda.status",
+   "reviewer": "AVAILABLE"
+  },
+  {
+   "developer": "UNAVAILABLE",
+   "field": "oxilean.status",
+   "reviewer": "AVAILABLE"
+  },
+  {
+   "developer": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "field": "platform",
+   "reviewer": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  {
+   "developer": "3.10.22",
+   "field": "python",
+   "reviewer": "3.13.18"
+  }
+ ],
+ "id": "WS-EXAMPLE-LEAN",
+ "package": {
+  "expected_manifest_sha256": "c20cd4c291458831e33275c8f3048fb56a8ec56b0949ba65183270499c2ff619",
+  "freeze_manifest_sha256": "c20cd4c291458831e33275c8f3048fb56a8ec56b0949ba65183270499c2ff619",
+  "sha256": "dbd3297abb34ab53ba6e88d9bed7c77ea6d35e58b9272e176047f73bd25d7217"
+ },
+ "reviewer": {
+  "freeze_manifest_sha256": "1ffa42109a49feca9b7f72ea357c2f81aa602597db904e0b3e07f0a8cefd9e69",
+  "operator": "cloud workspace, replaying the GitHub Actions package",
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "reviewer"
+ },
+ "rows": [
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "CORRESPONDS",
+    "stable_sha256": "888acbb00f7da3a7b9fe828c1b5ecd46519633a9405087ef6a91f4ab9fb18fb0",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "ST-SELF",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "CORRESPONDS",
+    "stable_sha256": "888acbb00f7da3a7b9fe828c1b5ecd46519633a9405087ef6a91f4ab9fb18fb0",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "CORRESPONDS",
+    "stable_sha256": "9787e7237182658d2078191b149220374a19913a4c18b76419ec16b3d1ca6cc6",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "ST-INVALID-SELF",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "CORRESPONDS",
+    "stable_sha256": "9787e7237182658d2078191b149220374a19913a4c18b76419ec16b3d1ca6cc6",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "DIFFERS",
+    "stable_sha256": "dbd87f59545ae1167f022c98aefe65ab87ae706fe94c4e6b868828c8ad42ec7b",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "ST-BODY",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "DIFFERS",
+    "stable_sha256": "dbd87f59545ae1167f022c98aefe65ab87ae706fe94c4e6b868828c8ad42ec7b",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "DIFFERS",
+    "stable_sha256": "1aab7fda941c39735a71df4f0d68b2427c30e9dfbeb249a75e3f78b94115e857",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "ST-DEPENDENCY",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "DIFFERS",
+    "stable_sha256": "1aab7fda941c39735a71df4f0d68b2427c30e9dfbeb249a75e3f78b94115e857",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "OX-PASS",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: OxiLean backend unavailable: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED_PASS",
+    "stable_sha256": "0c7cba6a8b0c1fd30e3f8212973b0074d63e4c703fd98e4e7feb214cf136a02f",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "OX-WRONG",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: OxiLean backend unavailable: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "NOT_ESTABLISHED",
+    "stable_sha256": "964688bc6a340d966daa7ae7e557ba15aa5298683217a1f3e36f7704372b7ee9",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "OX-REDEFINED",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: OxiLean backend unavailable: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "NOT_ESTABLISHED",
+    "stable_sha256": "964688bc6a340d966daa7ae7e557ba15aa5298683217a1f3e36f7704372b7ee9",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "OX-INVALID",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: OxiLean backend unavailable: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "PROOF_REJECTED",
+    "stable_sha256": "64a87b1b49b71ecd5429d7a102dc7ba8dff1400911f7b2b55e4f5d8f2d5b94fc",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "OX-SORRY",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: OxiLean backend unavailable: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "NOT_ESTABLISHED",
+    "stable_sha256": "07c8e904ac4efb71a953a3c9d19ff33bc1791b31c4f17dee55fabfd3c786f7f8",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  },
+  {
+   "developer": {
+    "execution": "UNAVAILABLE",
+    "native": null,
+    "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f",
+    "test_obligation": "UNRESOLVED"
+   },
+   "differences": [],
+   "id": "EN-COMPARE",
+   "reason": "no definite developer outcome: execution UNAVAILABLE: oxilean: oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY; nanoda: rlt-oxi-nanoda-perdecl not found (optional comparison engine; build rlt-oxi-001/harness/nanoda-perdecl, set RLT_SDK_NANODA_PERDECL)",
+   "required": false,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "COMPARED",
+    "stable_sha256": "9410c19c1bfa07a67b730fc7319b5245117adc9dde47c86c7c7c69aa9992324b",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "NOT_COMPARABLE"
+  }
+ ],
+ "scope": {
+  "complete": true,
+  "not_selected": [],
+  "selected": [
+   "ST-SELF",
+   "ST-INVALID-SELF",
+   "ST-BODY",
+   "ST-DEPENDENCY",
+   "OX-PASS",
+   "OX-WRONG",
+   "OX-REDEFINED",
+   "OX-INVALID",
+   "OX-SORRY",
+   "EN-COMPARE"
+  ]
+ },
+ "status": "REPRODUCED"
+}

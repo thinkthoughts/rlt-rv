@@ -1,0 +1,187 @@
+{
+ "boundary": "REPRODUCED means that the reviewer's own run gave the same stable fields. It repeats a contradicted or negative outcome as readily as a positive one, and shares the toolchain's and the registration's assumptions",
+ "developer": {
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "developer"
+ },
+ "exit": 0,
+ "format": "rlt-ws/replay/1",
+ "host_differences": [
+  {
+   "developer": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "field": "platform",
+   "reviewer": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  {
+   "developer": "3.10.22",
+   "field": "python",
+   "reviewer": "3.13.18"
+  },
+  {
+   "developer": "d9c68f139a998426982ff61feb6099034eac37252bc64fd28fcd14dd4a450a16",
+   "field": "rlt.binary_sha256",
+   "reviewer": "e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e"
+  }
+ ],
+ "id": "WS-EXAMPLE-ARITHMETIC",
+ "package": {
+  "expected_manifest_sha256": "8ccc43b412985989d315c9b9d30462f0d57856f7b794a67680b5955a938c9a4d",
+  "freeze_manifest_sha256": "8ccc43b412985989d315c9b9d30462f0d57856f7b794a67680b5955a938c9a4d",
+  "sha256": "6fc8120eb896b20b1319e9083d297116d80522ddcdafcc9acd3c2e05c3af5f01"
+ },
+ "reviewer": {
+  "freeze_manifest_sha256": "4434433889de6ed1fc8aff800993436681edaf3ef957f7944f37bff83eeb0976",
+  "operator": "cloud workspace, replaying the GitHub Actions package",
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "reviewer"
+ },
+ "rows": [
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "7aa13e1b650974c2d326f494a5504325fff9f0b95e8562e7ea5e94dac5c26e20",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "OB-PROVE",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "7aa13e1b650974c2d326f494a5504325fff9f0b95e8562e7ea5e94dac5c26e20",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "70164f92d79674d8c0797a1788c6d26d11213115a4f3fb5f7918774c4272c480",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "OB-REPLAY",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "70164f92d79674d8c0797a1788c6d26d11213115a4f3fb5f7918774c4272c480",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "924e5d5299c5ee6190e6dde98af8d08db95820f0d95922eb4be6f6befe1f5adc",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "OB-REPLAY-SUPPLIED",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "924e5d5299c5ee6190e6dde98af8d08db95820f0d95922eb4be6f6befe1f5adc",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "NOT_VERIFIED",
+    "stable_sha256": "5d4dd9f51261820c5da414b19d7230e4a9452432fc03eb06bdc83b37871cb439",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "CT-ALTERED",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "NOT_VERIFIED",
+    "stable_sha256": "5d4dd9f51261820c5da414b19d7230e4a9452432fc03eb06bdc83b37871cb439",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "STATEMENT_MISMATCH",
+    "stable_sha256": "ebbb4258988528ff22e2f6de5892e7dff251d6920f32a54f074661afcddb1d9c",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "CT-WRONG-GOAL",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "STATEMENT_MISMATCH",
+    "stable_sha256": "ebbb4258988528ff22e2f6de5892e7dff251d6920f32a54f074661afcddb1d9c",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "NOT_VERIFIED",
+    "stable_sha256": "37f3c6679bc153f64a59d40a94c77f6c10f35c88bca3443a2a778e2e87dcdd71",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "CT-EXHAUSTED",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "NOT_VERIFIED",
+    "stable_sha256": "37f3c6679bc153f64a59d40a94c77f6c10f35c88bca3443a2a778e2e87dcdd71",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "ac2b5cbaa0996eb87494cb54170d4c8ac71c30ea84a47f25f33bb07d154cbf83",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "OB-CONDITIONAL",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "VERIFIED",
+    "stable_sha256": "ac2b5cbaa0996eb87494cb54170d4c8ac71c30ea84a47f25f33bb07d154cbf83",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  }
+ ],
+ "scope": {
+  "complete": true,
+  "not_selected": [],
+  "selected": [
+   "OB-PROVE",
+   "OB-REPLAY",
+   "OB-REPLAY-SUPPLIED",
+   "CT-ALTERED",
+   "CT-WRONG-GOAL",
+   "CT-EXHAUSTED",
+   "OB-CONDITIONAL"
+  ]
+ },
+ "status": "REPRODUCED"
+}

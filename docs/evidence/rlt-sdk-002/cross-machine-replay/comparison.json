@@ -1,0 +1,67 @@
+{
+ "boundary": "REPRODUCED means that the reviewer's own run gave the same stable fields. It repeats a contradicted or negative outcome as readily as a positive one, and shares the toolchain's and the registration's assumptions",
+ "developer": {
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "developer"
+ },
+ "exit": 0,
+ "format": "rlt-ws/replay/1",
+ "host_differences": [
+  {
+   "developer": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "field": "platform",
+   "reviewer": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  {
+   "developer": "3.10.22",
+   "field": "python",
+   "reviewer": "3.13.18"
+  },
+  {
+   "developer": "d9c68f139a998426982ff61feb6099034eac37252bc64fd28fcd14dd4a450a16",
+   "field": "rlt.binary_sha256",
+   "reviewer": "e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e"
+  }
+ ],
+ "id": "WS-EXAMPLE-COMPARISON",
+ "package": {
+  "expected_manifest_sha256": "9a94a3155dd5a649bc09d06cd2e1567c25c51a1c7d836a4d1dda22fb9eb23e13",
+  "freeze_manifest_sha256": "9a94a3155dd5a649bc09d06cd2e1567c25c51a1c7d836a4d1dda22fb9eb23e13",
+  "sha256": "cae56a090cabcfe62dbd12a69bc9453e21df8ece5cd22a6f0155f8f91ecf836e"
+ },
+ "reviewer": {
+  "freeze_manifest_sha256": "650aa97a45250d768efc75d06ca511d3d3d98322b500ceaf9865a9891e0dea4f",
+  "operator": "cloud workspace, replaying the GitHub Actions package",
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "reviewer"
+ },
+ "rows": [
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "SUPPORTED",
+    "stable_sha256": "799509879d76a6ab9ba673469c7e60085c40249f4107d7da85be82250627a133",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "OB-WHEEL30",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "SUPPORTED",
+    "stable_sha256": "799509879d76a6ab9ba673469c7e60085c40249f4107d7da85be82250627a133",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  }
+ ],
+ "scope": {
+  "complete": true,
+  "not_selected": [],
+  "selected": [
+   "OB-WHEEL30"
+  ]
+ },
+ "status": "REPRODUCED"
+}

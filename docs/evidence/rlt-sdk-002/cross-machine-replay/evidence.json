@@ -1,0 +1,102 @@
+{
+ "boundary": "REPRODUCED means that the reviewer's own run gave the same stable fields. It repeats a contradicted or negative outcome as readily as a positive one, and shares the toolchain's and the registration's assumptions",
+ "developer": {
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "developer"
+ },
+ "exit": 0,
+ "format": "rlt-ws/replay/1",
+ "host_differences": [
+  {
+   "developer": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "field": "platform",
+   "reviewer": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  {
+   "developer": "3.10.22",
+   "field": "python",
+   "reviewer": "3.13.18"
+  }
+ ],
+ "id": "WS-EXAMPLE-EVIDENCE",
+ "package": {
+  "expected_manifest_sha256": "56f710d308203f005a09b7b6673b5aa452b917ceed231198eb84ffc292f3a112",
+  "freeze_manifest_sha256": "56f710d308203f005a09b7b6673b5aa452b917ceed231198eb84ffc292f3a112",
+  "sha256": "6192e13754bc5d4f0c6b7c72d5e8f3ffaac165670493466d7b6c8c4baf75cd68"
+ },
+ "reviewer": {
+  "freeze_manifest_sha256": "edac0f2fa69a6a96299b8edd912690eb1da99c8c01bfa01127016a703f36eef3",
+  "operator": "cloud workspace, replaying the GitHub Actions package",
+  "overall": "OBLIGATIONS_SATISFIED",
+  "role": "reviewer"
+ },
+ "rows": [
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_COMPLETE",
+    "stable_sha256": "99c58af077cee19d912df0342343e8675073784fca2419f0259d6d9a297cb44d",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "EV-INVENTORY",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_COMPLETE",
+    "stable_sha256": "99c58af077cee19d912df0342343e8675073784fca2419f0259d6d9a297cb44d",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_INCOMPLETE",
+    "stable_sha256": "31b6b25850a2e24b50b3cec9b10ecfd3f4ec2403b41c19b0b6b641f111546946",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "EV-MISSING",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_INCOMPLETE",
+    "stable_sha256": "31b6b25850a2e24b50b3cec9b10ecfd3f4ec2403b41c19b0b6b641f111546946",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  },
+  {
+   "developer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_ALTERED",
+    "stable_sha256": "1271a2debbf8df8a95178c1ee72394642e64cad9828b24088bbedeb48836430a",
+    "test_obligation": "SATISFIED"
+   },
+   "differences": [],
+   "id": "EV-FORGED",
+   "reason": null,
+   "required": true,
+   "reviewer": {
+    "execution": "COMPLETED",
+    "native": "INVENTORY_ALTERED",
+    "stable_sha256": "1271a2debbf8df8a95178c1ee72394642e64cad9828b24088bbedeb48836430a",
+    "test_obligation": "SATISFIED"
+   },
+   "status": "REPRODUCED"
+  }
+ ],
+ "scope": {
+  "complete": true,
+  "not_selected": [],
+  "selected": [
+   "EV-INVENTORY",
+   "EV-MISSING",
+   "EV-FORGED"
+  ]
+ },
+ "status": "REPRODUCED"
+}
