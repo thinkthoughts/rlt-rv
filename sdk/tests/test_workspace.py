@@ -188,7 +188,11 @@ class Registration(Case):
             self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][3]["expect"].update(native=s))
         self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][0]["expect"]["fields"].update(seconds=1))
         self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][4]["expect"]["fields"].update({"bogus:simple_add": "PASS"}), "lean")
-        self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][9]["expect"]["fields"].pop("outcome:nanoda:simple_add"), "lean")
+        for f in ("outcome:nanoda:simple_add", "closure:oxilean:simple_add"):
+            self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][9]["expect"]["fields"].pop(f), "lean")
+            for v in ("ERROR", "NOT_RUN", "TIMEOUT", None, "FAIL"):
+                self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][9]["expect"]["fields"].update({f: v}), "lean")
+            self.bad("INVALID_EXPECTATION", lambda r: (r["obligations"][9].update(role="control"), r["obligations"][9]["expect"]["fields"].update({f: "NOT_RUN"})), "lean")
         self.bad("INVALID_EXPECTATION", lambda r: r["obligations"][0]["expect"].update(native="INCONCLUSIVE"), "comparison")
         self.bad("NO_OBLIGATION", lambda r: [o.update(required=False) for o in r["obligations"]])
 
@@ -286,6 +290,14 @@ class Lifecycle(Case):
         self.assertEqual([len(o["attempts"]) for o in d["obligations"]], [1, 1, 1])
         ws.freeze()
         self.assertEqual(ws.verify()["state"], "FROZEN")
+
+    def test_a_run_interrupted_after_a_good_one_is_reported(self):
+        ws = self.make(upto="execute")
+        with mock.patch.object(ops, "stable_digest", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                ws.execute(allow_exec=True)
+        self.assertEqual(ws.reconcile()["interrupted_runs"], ["interrupted-0001"])
+        ws.freeze()
 
     def test_unattempted_and_partial_runs_are_explicit(self):
         ws = self.make(upto="acquire")
@@ -464,9 +476,9 @@ class Frozen(Case):
                     Workspace(ws.root).verify()
                 self.assertIn(cm.exception.code, (code, "MALFORMED_JSON") if rel == "freeze/manifest.json" else (code,))
                 self.rewrite(p, good)
-        for rel in ("inputs/new.txt", "freeze/new.txt", "evidence/run-0001/new.txt", "new.txt"):
+        for rel in ("inputs/new.txt", "freeze/new.txt", "evidence/run-0001/new.txt", "new.txt", "reports/new.txt"):
             (ws.root / rel).write_text("x")
-            self.refused("UNEXPECTED_FILE", Workspace(ws.root).verify)
+            self.refused("REPORT_ALTERED" if rel.startswith("reports") else "UNEXPECTED_FILE", Workspace(ws.root).verify)
             (ws.root / rel).unlink()
         (ws.root / "inputs/record/SHA256SUMS").rename(self.dir / "aside")
         self.refused("FROZEN_FILE_MISSING", Workspace(ws.root).verify)
@@ -580,6 +592,11 @@ class Packages(Case):
         self.package(change=change)
         d = replay(self.dir / "p.zip", self.dir / "review", allow_exec=True)
         self.assertEqual((d["status"], d["exit"], d["reviewer"]["overall"]), ("REPRODUCED", 1, "OBLIGATIONS_CONTRADICTED"))
+
+    def test_a_contradiction_outranks_an_incomplete_scope(self):
+        self.package(change=lambda r: r["obligations"][0]["expect"]["fields"].update({"saved_result:AUDIT": "INCONSISTENT"}))
+        d = replay(self.dir / "p.zip", self.dir / "review", allow_exec=True, only=["EV-INVENTORY"])
+        self.assertEqual((d["status"], d["exit"], d["reviewer"]["overall"]), ("INCOMPLETE", 1, "OBLIGATIONS_CONTRADICTED"))
 
     def test_narrow_scope_is_incomplete(self):
         self.package()
@@ -811,6 +828,15 @@ class Arithmetic(Case):
         ws.execute(allow_exec=True, only=["OB-PROVE", "OB-REPLAY"])
         self.assertEqual(ws.reconcile()["obligations"][1]["test_obligation"]["status"], "SATISFIED")
 
+    def test_a_replay_of_another_certificate_is_stale(self):
+        """OB-REPLAY must concern the certificate OB-PROVE has, not whichever one it was once given."""
+        ws = self.make("arithmetic", upto="acquire")
+        with mock.patch.object(Workspace, "_certificate", return_value=ex.material("arithmetic", "proofs/thirty-altered.rlt")):
+            ws.execute(allow_exec=True, only=["OB-PROVE", "OB-REPLAY"])
+        row = ws.reconcile()["obligations"][1]
+        self.assertEqual((row["native"], row["test_obligation"]["status"]), ("NOT_VERIFIED", "UNRESOLVED"))
+        self.assertIn("stale: obligation:OB-PROVE", row["test_obligation"]["reasons"][0])
+
     def test_unparsable_statement_is_an_error_not_a_rejection(self):
         def change(r):
             r["obligations"] = r["obligations"][:1]
@@ -834,6 +860,19 @@ class Lean(Case):
             for k in OPTIONAL:
                 os.environ.pop(k, None)
             return self.make("lean", upto="report")
+
+    @unittest.skipUnless(OXI, "RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)")
+    def test_a_target_the_export_lacks_is_no_outcome(self):
+        with mock.patch.dict(os.environ, {"PATH": "/usr/bin:/bin"}):
+            os.environ.pop("RLT_SDK_NANODA_PERDECL", None)
+
+            def change(r):
+                o = r["obligations"] = [{**r["obligations"][9], "required": True}]
+                o[0]["spec"].update(targets=["no_such"], engines=["oxilean"])
+                o[0]["expect"]["fields"] = {"outcome:oxilean:no_such": "PASS", "closure:oxilean:no_such": "PASS"}
+            o = self.make("lean", change=change).compute()["obligations"][0]
+        self.assertEqual((o["test_obligation"]["status"], o["open"]), ("CONTRADICTED", ["no_such: not a record of the export"]))
+        self.assertEqual(o["normalized"]["declarations"]["no_such"]["oxilean"]["declaration"], {"outcome": "ERROR", "subkind": "missing_evidence"})
 
     def test_absent_backend_is_explicit(self):
         d = self.run_without_backend().compute()
@@ -876,10 +915,20 @@ class Lean(Case):
         en = by["EN-COMPARE"]
         if nanoda:
             self.assertEqual((en["test_obligation"]["status"], en["stable"]["export_replay_class:simple_add"]), ("SATISFIED", "agree_pass"))
-        else:  # one engine alone is no consensus
-            self.assertEqual((en["execution"]["status"], en["test_obligation"]["status"], en["stable"]["outcome:nanoda:simple_add"], en["stable"]["outcome:oxilean:simple_add"]),
-                             ("UNAVAILABLE", "UNRESOLVED", "NOT_RUN", "PASS"))
-            self.assertNotEqual(en["stable"]["export_replay_class:simple_add"], "agree_pass")
+
+    @unittest.skipUnless(OXI, "RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)")
+    def test_one_engine_is_no_consensus(self):
+        with mock.patch.dict(os.environ, {"PATH": "/usr/bin:/bin"}):
+            os.environ.pop("RLT_SDK_NANODA_PERDECL", None)
+
+            def change(r):
+                r["obligations"] = [{**r["obligations"][9], "required": True}]
+            d = self.make("lean", change=change).compute()
+        en = d["obligations"][0]
+        self.assertEqual((en["execution"]["status"], en["test_obligation"]["status"], en["stable"]["outcome:oxilean:simple_add"], en["stable"]["outcome:nanoda:simple_add"]),
+                         ("UNAVAILABLE", "UNRESOLVED", "PASS", "NOT_RUN"))
+        self.assertNotEqual(en["stable"]["export_replay_class:simple_add"], "agree_pass")
+        self.assertEqual((d["overall"]["status"], d["evidence"]["lean_export_replay"]), ("OBLIGATIONS_UNRESOLVED", []))
 
 
 # ------------------------------------------------------------------ W04

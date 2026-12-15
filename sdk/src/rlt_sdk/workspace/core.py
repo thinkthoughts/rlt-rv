@@ -99,14 +99,14 @@ class Workspace:
         tmp = Path(tempfile.mkdtemp(prefix=".partial-ws-", dir=dest.parent))
         try:
             publish(tmp / REGISTRATION, data)
-            doc = pretty(cls._identity(reg, data, role, _pins.SDK_VERSION))
+            doc = pretty(model.conform(cls._identity(reg, data, role, _pins.SDK_VERSION), "workspace"))
             publish(tmp / "workspace.json", doc)
             procs = []
             for o in reg["obligations"]:
                 interface, needs, consent, boundary = ops.PROCEDURES[model.kind(o)]
                 procs.append({"obligation": o["id"], "workflow": o["workflow"], "interface": interface, "requires": needs,
                               "consent": ["execution"] + consent, "boundary": boundary})
-            p = pretty({"format": "rlt-ws/procedures/1", "sdk": _pins.SDK_VERSION, "rlt_rv": _rv(), "procedures": procs})
+            p = pretty(model.conform({"format": "rlt-ws/procedures/1", "sdk": _pins.SDK_VERSION, "rlt_rv": _rv(), "procedures": procs}, "procedures"))
             publish(tmp / "checks" / "procedures.json", p)
             cls._write_event(tmp, [], "register", role, operator, {"workspace.json": sha256(doc), REGISTRATION: sha256(data),
                                                                     "checks/procedures.json": sha256(p)})
@@ -611,6 +611,7 @@ class Workspace:
             self._evidence()
             if self.state == "RECONCILED":
                 self.reconciliation()
+        model.conform(load(self.root, "checks/procedures.json")[0], "procedures")
         states = self.artifact_states()
         altered = [i for i, s in states.items() if s["status"] == "MISMATCH"]
         if altered:

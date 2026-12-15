@@ -114,7 +114,8 @@ reg("lean", "One Lean theorem in five situations", "What do structure, export re
         "NOT_ESTABLISHED", False, fields={f"outcome__{T}": "PASS", f"axioms__{T}": ["sorryAx"], R + "axiom_policy": "FAILED"}),
      ob("EN-COMPARE", "003", "claim", "Do two independent engines replay the export alike?",
         {"action": "compare", "export": "SOLUTION", "targets": [T], "engines": ["oxilean", "nanoda"]}, "COMPARED", False,
-        fields={f"outcome__oxilean__{T}": "PASS", f"outcome__nanoda__{T}": "PASS", f"export_replay_class__{T}": "agree_pass"})])
+        fields={f"outcome__oxilean__{T}": "PASS", f"outcome__nanoda__{T}": "PASS", f"closure__oxilean__{T}": "PASS",
+                f"closure__nanoda__{T}": "PASS", f"export_replay_class__{T}": "agree_pass"})])
 
 # ---- comparison: the RLT-RV-004 subject, with the reach of its correction measured -----------------
 exp = json.loads(examples.material("comparison", "inputs/rv004/experiment.json"))

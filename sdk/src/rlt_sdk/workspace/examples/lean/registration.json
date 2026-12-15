@@ -300,6 +300,8 @@
     "fields": {
      "outcome:oxilean:simple_add": "PASS",
      "outcome:nanoda:simple_add": "PASS",
+     "closure:oxilean:simple_add": "PASS",
+     "closure:nanoda:simple_add": "PASS",
      "export_replay_class:simple_add": "agree_pass"
     }
    }

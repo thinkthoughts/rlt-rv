@@ -59,13 +59,13 @@ An **obligation** has a workflow, a question, a `spec`, a `required` flag, a rol
 | RLT-OP-001 | statement, convention, axiom set, assumptions, bounds | `RLT.audit` with discovery | `VERIFIED` |
 | RLT-OP-002 | statement and a certificate: an artifact or an earlier RLT-OP-001 obligation | `RLT.audit` with the certificate | `VERIFIED` |
 | RLT-OP-003 `verify` | export, targets, challenge or statement digests, axiom policy | `OxiLean.verify` | `VERIFIED_PASS` |
-| RLT-OP-003 `compare` | export, targets, engines | `compare_engines` | `COMPARED`, plus each engine's outcome in `fields` |
+| RLT-OP-003 `compare` | export, targets, engines | `compare_engines` | `COMPARED`, with `PASS` registered for each engine |
 | RLT-OP-003 `correspond` | two exports, profile, targets | `rlt_sdk.correspond` | `CORRESPONDS` |
 | RLT-OP-004 | experiment and its files | `RLT.compare` (RLT-RV-004) | `SUPPORTED` |
 | RLT-OP-005 | artifacts, checksum list, saved results | workspace inventory, recorded digests | `INVENTORY_COMPLETE` |
 | RLT-OP-006 | (acts on a frozen workspace) | `export`, `inspect`, `replay` | `REPRODUCED` |
 
-`COMPARED` says that the comparison was produced. It is an execution statement, so registration requires the outcome of every engine on every target as fields.
+`COMPARED` says that the comparison was produced. It is an execution statement, so registration requires the declaration and closure outcome of every engine on every target as fields: `PASS` for a claim; `PASS`, `FAIL` or `UNSUPPORTED` for a control.
 
 ## What is kept apart
 

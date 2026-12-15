@@ -234,6 +234,10 @@ def _obligation(o: dict, artifacts: set, proved_before: set) -> None:
         _refuse(f not in names and f.split(":", 1)[0] not in (prefixes if ":" in f else ()), "INVALID_EXPECTATION",
                 f"{at}.expect.fields: {f!r} is not a stable field of {k}")
     if k == "RLT-OP-003-compare":
-        need = {f"outcome:{g}:{t}" for g in s["engines"] for t in s["targets"]}
-        _refuse(need - set(e.get("fields", {})), "INVALID_EXPECTATION",
-                f"{at}.expect.fields: a comparison registers the outcome of every engine on every target")
+        seen = e.get("fields", {})
+        allowed = ("PASS",) if o["role"] == "claim" else ("PASS", "FAIL", "UNSUPPORTED")
+        for f in (f"{c}:{g}:{t}" for c in ("outcome", "closure") for g in s["engines"] for t in s["targets"]):
+            _refuse(f not in seen, "INVALID_EXPECTATION", f"{at}.expect.fields: a comparison registers the declaration and closure "
+                    f"outcome of every engine on every target; {f} is missing")
+            _refuse(seen[f] not in allowed, "INVALID_EXPECTATION", f"{at}.expect.fields: {f} may be {' or '.join(allowed)} for a {o['role']}; "
+                    "an error, a timeout or a check that did not run is never an expected result")
