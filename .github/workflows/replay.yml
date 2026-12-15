@@ -30,4 +30,19 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Enable unprivileged user namespaces (isolated execution)
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Build registered optional OxiLean verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.97.0 --profile minimal
+          export RUSTUP_TOOLCHAIN=1.97.0
+          git clone --quiet --branch rlt-oxi-001 https://github.com/thinkthoughts/oxilean.git "$RUNNER_TEMP/oxilean"
+          cd "$RUNNER_TEMP/oxilean"
+          git checkout --detach 201c32c46c40b1ba6addfac17a3ed7800316254c
+          printf '%s  Cargo.lock\n' 7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13 | sha256sum -c -
+          bash rlt-oxi-001/baseline.sh "$RUNNER_TEMP/oxi-build" --skip-tests
+          echo "RLT_SDK_OXILEAN_VERIFY=$RUNNER_TEMP/oxi-build/oxilean-verify" >> "$GITHUB_ENV"
+          echo "RLT_SDK_OXILEAN_PROVENANCE=$RUNNER_TEMP/oxi-build/build-provenance.json" >> "$GITHUB_ENV"
+      # The installed SDK suite includes explicit backend-absent tests as well as
+      # live OxiLean tests. Keep the zero-skips acceptance gate unchanged.
       - run: sh sdk/scripts/acceptance.sh
