@@ -1,0 +1,12 @@
+stage	test	reason
+regression-backends-absent	test_patched_candidate_build (tests.test_nanoda_regression.Live)	'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'
+regression-backends-absent	test_pinned_build (tests.test_nanoda_regression.Live)	'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'
+regression-backends-absent	The stub fixtures are genuine: the live binary reproduces them (timings aside).	'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+regression-backends-absent	test_registered_cases (tests.test_oxilean_backend.LiveOxiLean)	'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+regression-backends-absent	test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure)	'RLT_RV_EXTRA_PYTHONS not set'
+sdk-backends-absent	test_candidate_behaviour (test_correspondence.NanodaPatched)	'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'
+sdk-backends-absent	test_execution_error_reproduced (test_correspondence.NanodaPinned)	'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'
+sdk-backends-absent	test_demo (test_lean_backends.WithOxiLean)	'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+sdk-backends-absent	test_python_api (test_lean_backends.WithOxiLean)	'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+sdk-backends-absent	test_verify_exit_codes (test_lean_backends.WithOxiLean)	'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+regression-backends-present	test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure)	'RLT_RV_EXTRA_PYTHONS not set'

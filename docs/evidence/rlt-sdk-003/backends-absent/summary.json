@@ -1,0 +1,211 @@
+{
+ "format": "rlt-sdk-003/acceptance/1",
+ "candidate": "f4669d152f37c38148eb3c63d69d9adda66cc3c5",
+ "result": "INCOMPLETE",
+ "gates": {
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "INCOMPLETE",
+  "G6": "INCOMPLETE",
+  "G7": "PASS"
+ },
+ "stages": [
+  {
+   "gate": "G6",
+   "stage": "non-root",
+   "status": "PASS",
+   "detail": "uid 30033"
+  },
+  {
+   "gate": "G1",
+   "stage": "clean-checkout",
+   "status": "PASS",
+   "detail": "no modified or untracked file"
+  },
+  {
+   "gate": "G1",
+   "stage": "candidate",
+   "status": "PASS",
+   "detail": "f4669d152f37c38148eb3c63d69d9adda66cc3c5"
+  },
+  {
+   "gate": "G1",
+   "stage": "ancestry",
+   "status": "PASS",
+   "detail": "descends from baseline a87d30e, correspondence 8af8d0f, registration 1a93c6b"
+  },
+  {
+   "gate": "G1",
+   "stage": "unchanged-since-baseline",
+   "status": "PASS",
+   "detail": "evidence, kernels' drivers, specification, sandbox, adapters: byte-identical to a87d30e"
+  },
+  {
+   "gate": "G1",
+   "stage": "registrations-kept",
+   "status": "PASS",
+   "detail": "SDK-002, SDK-003 and installation records as at 1a93c6b"
+  },
+  {
+   "gate": "G1",
+   "stage": "pins-and-references",
+   "status": "PASS",
+   "detail": "4 ran, 4 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "G2",
+   "stage": "correspondence-controls",
+   "status": "PASS",
+   "detail": "48 ran, 48 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "G3",
+   "stage": "outcomes-and-scope",
+   "status": "PASS",
+   "detail": "21 ran, 21 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "G5",
+   "stage": "nanoda-identity-controls",
+   "status": "PASS",
+   "detail": "10 ran, 10 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "G1",
+   "stage": "rlt-kernels",
+   "status": "PASS",
+   "detail": "58f1d40 and 5b89f97 built; 06763c7 fetched"
+  },
+  {
+   "gate": "G6",
+   "stage": "kernel-replay",
+   "status": "PASS",
+   "detail": "scripts/replay.sh: both kernels, formal artifacts, semantics workspace, Euler workspace, RV-004"
+  },
+  {
+   "gate": "G6",
+   "stage": "regression-backends-absent",
+   "status": "PASS",
+   "detail": "262 ran, 257 passed, 0 failed, 5 skipped"
+  },
+  {
+   "gate": "G4",
+   "stage": "rv004-digest",
+   "status": "PASS",
+   "detail": "assessment 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63"
+  },
+  {
+   "gate": "G4",
+   "stage": "trusted-fixture-consent",
+   "status": "PASS",
+   "detail": "without --allow-exec the subject is not run"
+  },
+  {
+   "gate": "G6",
+   "stage": "reproducible-wheels",
+   "status": "PASS",
+   "detail": "two builds identical; digests in dist/SHA256SUMS"
+  },
+  {
+   "gate": "G6",
+   "stage": "sdk-backends-absent",
+   "status": "PASS",
+   "detail": "SDK tests: 34 ran, 29 passed, 0 failed, 5 skipped (optional backend absent); PASS (15 checks)"
+  },
+  {
+   "gate": "G6",
+   "stage": "offline-install",
+   "status": "PASS",
+   "detail": "installed with generated certificates, demonstrated and uninstalled with no network; unrelated file kept"
+  },
+  {
+   "gate": "G5",
+   "stage": "nanoda-pinned",
+   "status": "NOT_RUN",
+   "detail": "no pinned build given (--build-nanoda, or RLT_SDK_NANODA_PINNED / RLT_SDK_NANODA_PATCHED)"
+  },
+  {
+   "gate": "G5",
+   "stage": "nanoda-patched-candidate",
+   "status": "NOT_RUN",
+   "detail": "no patched-candidate build given (--build-nanoda, or RLT_SDK_NANODA_PINNED / RLT_SDK_NANODA_PATCHED)"
+  },
+  {
+   "gate": "G5",
+   "stage": "nanoda-never-interchanged",
+   "status": "NOT_RUN",
+   "detail": "needs both builds"
+  },
+  {
+   "gate": "G6",
+   "stage": "regression-backends-present",
+   "status": "NOT_RUN",
+   "detail": "needs OxiLean and both Nanoda builds"
+  },
+  {
+   "gate": "G6",
+   "stage": "sdk-backends-present",
+   "status": "NOT_RUN",
+   "detail": "needs OxiLean and both Nanoda builds"
+  }
+ ],
+ "skipped_tests": [
+  {
+   "stage": "regression-backends-absent",
+   "test": "test_patched_candidate_build (tests.test_nanoda_regression.Live)",
+   "reason": "'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "regression-backends-absent",
+   "test": "test_pinned_build (tests.test_nanoda_regression.Live)",
+   "reason": "'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "regression-backends-absent",
+   "test": "The stub fixtures are genuine: the live binary reproduces them (timings aside).",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "regression-backends-absent",
+   "test": "test_registered_cases (tests.test_oxilean_backend.LiveOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "regression-backends-absent",
+   "test": "test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure)",
+   "reason": "'RLT_RV_EXTRA_PYTHONS not set'"
+  },
+  {
+   "stage": "sdk-backends-absent",
+   "test": "test_candidate_behaviour (test_correspondence.NanodaPatched)",
+   "reason": "'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk-backends-absent",
+   "test": "test_execution_error_reproduced (test_correspondence.NanodaPinned)",
+   "reason": "'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk-backends-absent",
+   "test": "test_demo (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk-backends-absent",
+   "test": "test_python_api (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk-backends-absent",
+   "test": "test_verify_exit_codes (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  }
+ ],
+ "counts": {
+  "PASS": 18,
+  "FAIL": 0,
+  "NOT_RUN": 5
+ }
+}

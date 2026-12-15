@@ -1,0 +1,289 @@
+{
+ "backend": {
+  "executable_sha256": "49091e5c4886b621ba58d479b1287a1db16c679b246dbe92f47e8bcd8954b634",
+  "harness_sha256": "9f24b29f8e3ca22fc3ef57d029559f211f5670b30c8e6ffe387299a22dbc66b9",
+  "nanoda_commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "nanoda_tree": "cf94c44954e71bc4085c49337491d23f49513b08",
+  "patch_sha256": null,
+  "toolchain": "1.97.0",
+  "variant": "pinned"
+ },
+ "cases": [
+  {
+   "case": "ProjRecIndexed",
+   "export_sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b",
+   "nanoda": {
+    "not_pass": {
+     "ProjRecIndexed.Tagged.tag": {
+      "diagnostic": "ProjRecIndexed.Tagged.tag: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     },
+     "ProjRecIndexed.Tagged.val": {
+      "diagnostic": "ProjRecIndexed.Tagged.val: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 20,
+    "records": 22,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {},
+    "pass": 22,
+    "records": 22,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "positive"
+  },
+  {
+   "case": "IndexedProj",
+   "export_sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085",
+   "nanoda": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {},
+    "pass": 3,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "positive"
+  },
+  {
+   "case": "IndexedProjParam",
+   "export_sha256": "65d7f6623f9595274394d501a808f91fe990284cae583073e764a94bbe47fde6",
+   "nanoda": {
+    "not_pass": {
+     "Tagged.tag": {
+      "diagnostic": "Tagged.tag: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     },
+     "Tagged.val": {
+      "diagnostic": "Tagged.val: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 6,
+    "records": 8,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {},
+    "pass": 8,
+    "records": 8,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "positive"
+  },
+  {
+   "case": "IndexedProj-control",
+   "export_sha256": "7d0e881b6fea41199f9d771c519fbd2006fdfc6ecaf264f4110ed93ee52b9f08",
+   "nanoda": {
+    "not_pass": {},
+    "pass": 3,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {},
+    "pass": 3,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "non-indexed control"
+  },
+  {
+   "case": "IndexedProj-N1-two-constructors",
+   "export_sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+   "nanoda": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Other(\"invalid projection: Nat has 2 constructors; a projection reads an inductive type with exactly one\")",
+      "expected": {
+       "outcome": "FAIL",
+       "subkind": null
+      },
+      "outcome": "FAIL",
+      "subkind": null
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "negative"
+  },
+  {
+   "case": "IndexedProj-N2-field-out-of-range",
+   "export_sha256": "99c1b4963ceba55e121ec97521eb22b19dd8d2e27df1ce3d6bedf26e8d1f04f1",
+   "nanoda": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:499",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Other(\"field index 2 out of range for Idx (has 2 fields)\")",
+      "expected": {
+       "outcome": "FAIL",
+       "subkind": null
+      },
+      "outcome": "FAIL",
+      "subkind": null
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "negative"
+  },
+  {
+   "case": "IndexedProj-N3-not-an-inductive",
+   "export_sha256": "b7e861ba35a08a2c6fa9246f547dce1047fb29534986c8027673397eff7a8f4b",
+   "nanoda": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at src/tc.rs:496",
+      "expected": {
+       "outcome": "ERROR",
+       "subkind": "execution_failure"
+      },
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "reference": {
+    "not_pass": {
+     "Idx.get": {
+      "diagnostic": "Other(\"invalid projection: expected an element of Idx, but the operand has type Type 1\")",
+      "expected": {
+       "outcome": "FAIL",
+       "subkind": null
+      },
+      "outcome": "FAIL",
+      "subkind": null
+     }
+    },
+    "pass": 2,
+    "records": 3,
+    "run": "completed",
+    "status": "AS_REGISTERED",
+    "unexpected": []
+   },
+   "role": "negative"
+  }
+ ],
+ "exit": 0,
+ "format": "rlt-rv/nanoda-regression/1",
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "reason": "the upstream execution error is reproduced (ERROR: no verdict about the proofs)",
+ "reference": {
+  "engine": "oxilean",
+  "executable_sha256": "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0"
+ },
+ "result_sha256": "a97c24dc807c61831fc4065944f68953fa8c6118d836c882f80a63fd1baddaf7",
+ "scope": "registered fixture only; every checker reads the same export bytes, so agreement says nothing about how those bytes were exported; not a claim about any other declaration or about kernel correctness",
+ "status": "AS_REGISTERED",
+ "study": {
+  "commit": "52f275cbf2c05634c4ad37b04c281a1ceff53681",
+  "record": "rlt-nanoda-001/INDEPENDENT-ACCEPTANCE.md",
+  "repository": "https://github.com/thinkthoughts/oxilean"
+ },
+ "variant": "pinned"
+}

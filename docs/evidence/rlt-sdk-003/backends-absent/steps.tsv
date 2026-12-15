@@ -1,0 +1,24 @@
+gate	stage	status	detail
+G6	non-root	PASS	uid 30033
+G1	clean-checkout	PASS	no modified or untracked file
+G1	candidate	PASS	f4669d152f37c38148eb3c63d69d9adda66cc3c5
+G1	ancestry	PASS	descends from baseline a87d30e, correspondence 8af8d0f, registration 1a93c6b
+G1	unchanged-since-baseline	PASS	evidence, kernels' drivers, specification, sandbox, adapters: byte-identical to a87d30e
+G1	registrations-kept	PASS	SDK-002, SDK-003 and installation records as at 1a93c6b
+G1	pins-and-references	PASS	4 ran, 4 passed, 0 failed, 0 skipped
+G2	correspondence-controls	PASS	48 ran, 48 passed, 0 failed, 0 skipped
+G3	outcomes-and-scope	PASS	21 ran, 21 passed, 0 failed, 0 skipped
+G5	nanoda-identity-controls	PASS	10 ran, 10 passed, 0 failed, 0 skipped
+G1	rlt-kernels	PASS	58f1d40 and 5b89f97 built; 06763c7 fetched
+G6	kernel-replay	PASS	scripts/replay.sh: both kernels, formal artifacts, semantics workspace, Euler workspace, RV-004
+G6	regression-backends-absent	PASS	262 ran, 257 passed, 0 failed, 5 skipped
+G4	rv004-digest	PASS	assessment 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63
+G4	trusted-fixture-consent	PASS	without --allow-exec the subject is not run
+G6	reproducible-wheels	PASS	two builds identical; digests in dist/SHA256SUMS
+G6	sdk-backends-absent	PASS	SDK tests: 34 ran, 29 passed, 0 failed, 5 skipped (optional backend absent); PASS (15 checks)
+G6	offline-install	PASS	installed with generated certificates, demonstrated and uninstalled with no network; unrelated file kept
+G5	nanoda-pinned	NOT_RUN	no pinned build given (--build-nanoda, or RLT_SDK_NANODA_PINNED / RLT_SDK_NANODA_PATCHED)
+G5	nanoda-patched-candidate	NOT_RUN	no patched-candidate build given (--build-nanoda, or RLT_SDK_NANODA_PINNED / RLT_SDK_NANODA_PATCHED)
+G5	nanoda-never-interchanged	NOT_RUN	needs both builds
+G6	regression-backends-present	NOT_RUN	needs OxiLean and both Nanoda builds
+G6	sdk-backends-present	NOT_RUN	needs OxiLean and both Nanoda builds

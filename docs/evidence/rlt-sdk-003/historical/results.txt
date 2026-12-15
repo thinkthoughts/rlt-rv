@@ -1,0 +1,25 @@
+  Generated strict exit 0
+  Generated kernel exit 0
+  M2Generated strict exit 0
+  M2Generated kernel exit 0
+  M3aGenerated strict exit 0
+  M3aGenerated kernel exit 0
+  M3dGenerated strict exit 0
+  M3dGenerated kernel exit 0
+  ProverDefinitions strict exit 0
+  ProverDefinitions kernel exit 0
+  RLT001 strict exit 0
+  RLT001 kernel exit 0
+  RLT005Direct strict exit 0
+  RLT005Direct kernel exit 0
+  RLT005Readings strict exit 0
+  RLT005Readings kernel exit 0
+  RLT006BGP212 strict exit 0
+  RLT006BGP212 kernel exit 0
+  RLT007S3 strict exit 0
+  RLT007S3 kernel exit 0
+OXI-002 C reports byte-identical to evidence: 10/10
+OXI-002 D matrix (12024 rows) byte-identical
+NANODA-001 patched corpus matrix byte-identical
+3500 corpus rows; pinned vs patched differ in 3 [('U-ProjRecIndexed', 'ProjRecIndexed.Tagged.tag'), ('U-ProjRecIndexed', 'ProjRecIndexed.Tagged.val'), ('U-ProjRecIndexed', 'ProjRecIndexed.proj_mk')]
+rows also in the RLT-OXI-001 matrix: 3500 differing: 0
