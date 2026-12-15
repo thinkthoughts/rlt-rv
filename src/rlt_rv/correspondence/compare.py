@@ -194,9 +194,8 @@ def diagnose(files: dict, summary: dict, n: int) -> dict:
         cls = "BYTE_IDENTICAL"
     elif files["constant_sets"]["only_left"] or files["constant_sets"]["only_right"]:
         cls = "CONSTANT_SETS_DIFFER"
-    elif all(all_id(k) for k in ("declaration", "header", "statement_strict", "body_strict", "closure", "axioms")) \
-            and files["export"]["meta"] == "IDENTICAL":
-        cls = "STRUCTURALLY_IDENTICAL_STRICT"
+    elif all(all_id(k) for k in ("declaration", "header", "statement_strict", "body_strict", "closure", "axioms")):
+        cls = "STRUCTURALLY_IDENTICAL_STRICT" if files["export"]["meta"] == "IDENTICAL" else "META_HEADER_ONLY"
     elif all(all_id(k) for k in ("declaration", "header", "statement_kernel", "body_kernel", "closure", "axioms")):
         cls = "KERNEL_PROFILE_IDENTICAL"
     else:
@@ -207,6 +206,8 @@ def diagnose(files: dict, summary: dict, n: int) -> dict:
         "STRUCTURALLY_IDENTICAL_STRICT": "every compared constant has identical strict digests (every recorded field) and "
                                          "the headers agree: the byte difference lies in index numbering, record order "
                                          "or sharing only",
+        "META_HEADER_ONLY": "every compared constant has identical strict digests; the export headers (meta: "
+                            "exporter, format or Lean version and githash) differ",
         "KERNEL_PROFILE_IDENTICAL": "every compared constant is identical under the kernel profile; some differ in "
                                     "binder names, binder information, mdata, nondep or universe parameter names",
         "STRUCTURAL_DIFFERENCES": "at least one compared constant differs in a kernel-relevant field",

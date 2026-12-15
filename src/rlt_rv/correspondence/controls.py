@@ -237,6 +237,19 @@ def add_axiom_use(lines: list[dict], dotted: str) -> list[dict]:
     return lines
 
 
+def set_meta(lines: list[dict], path: str, value: str) -> list[dict]:
+    """Set one field of the meta header, e.g. ``lean.version`` (the exporter's Lean version string)."""
+    lines = copy.deepcopy(lines)
+    d = lines[0]["meta"]
+    *head, last = path.split(".")
+    for k in head:
+        d = d[k]
+    if last not in d:
+        raise KeyError(path)
+    d[last] = value
+    return lines
+
+
 def remove_decl(lines: list[dict], dotted: str) -> list[dict]:
     lines = copy.deepcopy(lines)
     i, _, _ = find_decl(lines, dotted)
@@ -245,7 +258,8 @@ def remove_decl(lines: list[dict], dotted: str) -> list[dict]:
 
 
 CONTROLS = {"renumber": renumber, "unshare": unshare, "rename_binder": rename_binder, "wrap_mdata": wrap_mdata,
-            "swap_field": swap_field, "add_axiom_use": add_axiom_use, "remove_decl": remove_decl}
+            "swap_field": swap_field, "add_axiom_use": add_axiom_use, "remove_decl": remove_decl,
+            "set_meta": set_meta}
 
 
 def main(argv=None) -> int:

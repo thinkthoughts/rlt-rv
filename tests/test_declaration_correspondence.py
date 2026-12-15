@@ -87,6 +87,16 @@ class TestInvisibleControls(Base):
         self.assert_structurally_identical(self.cmp(C.renumber(C.unshare(self.lines, 200), 7)))
 
 
+class TestMetaHeader(Base):
+    def test_meta_version_only(self):
+        # the RLT-OXI-002 cross-environment difference: the exporter's Lean version string in the header
+        d = self.cmp(C.set_meta(self.lines, "lean.version", "4.37.0"))
+        self.assertEqual(d["files"]["export"]["meta"], "DIFFERENT")
+        self.assertEqual(d["diagnosis"]["class"], "META_HEADER_ONLY")
+        d = self.cmp(C.renumber(C.set_meta(self.lines, "lean.version", "4.37.0"), 5))
+        self.assertEqual(d["diagnosis"]["class"], "META_HEADER_ONLY")
+
+
 class TestDetectedControls(Base):
     def test_binder_name_strict_only(self):
         d = self.cmp(C.rename_binder(self.lines))

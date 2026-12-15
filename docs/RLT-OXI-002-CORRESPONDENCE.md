@@ -7,7 +7,7 @@ The package `rlt_rv.correspondence` compares two lean4export NDJSON files declar
 ```sh
 python -m rlt_rv.correspondence LEFT.ndjson RIGHT.ndjson [--targets NAMES.txt] \
     [--left-source A.lean --right-source B.lean] [--left-outcomes A.json --right-outcomes B.json] [--out REPORT.json]
-python -m rlt_rv.correspondence.controls (renumber|unshare|rename_binder|wrap_mdata|swap_field|add_axiom_use|remove_decl) IN OUT [ARGS]
+python -m rlt_rv.correspondence.controls (renumber|unshare|rename_binder|wrap_mdata|swap_field|add_axiom_use|remove_decl|set_meta) IN OUT [ARGS]
 ```
 
 Exit 0 means a report was written; the findings are data. Exit 2 means the input was refused. The report format is `rlt-rv/declaration-correspondence/1`.
@@ -57,11 +57,11 @@ Limitations:
 
 Closure edges are the constants that a member's type, value or recursor rules use, plus every member of the same inductive record.
 
-The diagnosis is conservative: `BYTE_IDENTICAL`, `CONSTANT_SETS_DIFFER`, `STRUCTURALLY_IDENTICAL_STRICT` (the byte difference is confined to numbering, order and sharing), `KERNEL_PROFILE_IDENTICAL` or `STRUCTURAL_DIFFERENCES`.
+The diagnosis is conservative: `BYTE_IDENTICAL`, `CONSTANT_SETS_DIFFER`, `STRUCTURALLY_IDENTICAL_STRICT` (the byte difference is confined to numbering, order and sharing), `META_HEADER_ONLY` (every constant strictly identical; only the `meta` header differs), `KERNEL_PROFILE_IDENTICAL` or `STRUCTURAL_DIFFERENCES`.
 
 ## Tests
 
-`tests/test_declaration_correspondence.py` has 20 tests on a real export: `RLT001.ndjson`, documented in `tests/data/correspondence/README.md`. They fall into four groups.
+`tests/test_declaration_correspondence.py` has 21 tests on a real export: `RLT001.ndjson`, documented in `tests/data/correspondence/README.md`. They fall into four groups.
 
 **Controls invisible at every structural level.** Bytes are asserted to differ in each:
 
@@ -77,7 +77,8 @@ The diagnosis is conservative: `BYTE_IDENTICAL`, `CONSTANT_SETS_DIFFER`, `STRUCT
 - changed dependency: the dependent's own statement and body stay identical while its closure is DIFFERENT;
 - added axiom: axioms, body and closure DIFFERENT, constant sets differ;
 - removed dependency: the closure is NOT_ESTABLISHED;
-- universe alpha-renaming: `kernel` only.
+- universe alpha-renaming: `kernel` only;
+- header-only change (`set_meta lean.version`): `META_HEADER_ONLY`, also after renumbering.
 
 **Refusals:** 14 malformed variants, a request for absent declarations, duplicate targets, CLI exit 2 and unknown outcomes.
 
