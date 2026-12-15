@@ -1,0 +1,10 @@
+rlt-rv 2fb24b8c2b3150ac612f8886c04bb2c77f4a9919
+tree ee3d845524f7c1284df44801c56aebe80a3d75ce
+user rltacc uid 30033
+Linux 6.18.44-fc-v1782 x86_64
+"Ubuntu 24.04.5 LTS"
+Python 3.10.20
+git version 2.43.0
+rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo 1.97.0 (c980f4866 2026-06-30)
+backends discoverable on this host's PATH: /home/rltacc/opt/oxi-build/oxilean-verify /home/rltacc/ambient/rlt-oxi-nanoda-perdecl 

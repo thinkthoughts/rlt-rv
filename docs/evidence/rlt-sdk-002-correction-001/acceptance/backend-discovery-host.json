@@ -1,0 +1,31 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "host PATH as given, variables unset",
+ "expected": null,
+ "as_expected": null,
+ "problems": [],
+ "path": [
+  "/home/rltacc/.local/bin",
+  "/home/rltacc/.cargo/bin",
+  "/usr/local/bin",
+  "/usr/bin",
+  "/bin"
+ ],
+ "variables": {},
+ "backends": {
+  "oxilean": {
+   "on_path": "/home/rltacc/.local/bin/oxilean-verify",
+   "available": true,
+   "executable": "/home/rltacc/opt/oxi-build/oxilean-verify",
+   "executable_sha256": "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0",
+   "detail": "oxilean-verify 0.1.7 from 906967a92fe8 (sha256 f6b543187edb1b40\u2026)"
+  },
+  "nanoda": {
+   "on_path": "/home/rltacc/.local/bin/rlt-oxi-nanoda-perdecl",
+   "available": true,
+   "executable": "/home/rltacc/ambient/rlt-oxi-nanoda-perdecl",
+   "executable_sha256": "49091e5c4886b621ba58d479b1287a1db16c679b246dbe92f47e8bcd8954b634",
+   "detail": "nanoda_lib per-declaration harness (research comparison engine), identity not established: no nanoda-provenance.json beside the executable"
+  }
+ }
+}

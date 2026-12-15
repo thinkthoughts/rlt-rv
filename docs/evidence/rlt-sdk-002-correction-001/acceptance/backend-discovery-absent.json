@@ -1,0 +1,31 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "before the nested SDK-003 procedure",
+ "expected": "absent",
+ "as_expected": true,
+ "problems": [],
+ "path": [
+  "/home/rltacc/acc-c1/path/1",
+  "/home/rltacc/.cargo/bin",
+  "/usr/local/bin",
+  "/usr/bin",
+  "/bin"
+ ],
+ "variables": {},
+ "backends": {
+  "oxilean": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY"
+  },
+  "nanoda": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "rlt-oxi-nanoda-perdecl not found (optional comparison engine; build rlt-oxi-001/harness/nanoda-perdecl, set RLT_SDK_NANODA_PERDECL)"
+  }
+ }
+}

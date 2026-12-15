@@ -1,0 +1,45 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "before the nested SDK-003 procedure",
+ "expected": "absent",
+ "as_expected": true,
+ "problems": [],
+ "path": [
+  "/home/runner/work/_temp/sdk002/path/1",
+  "/opt/hostedtoolcache/Python/3.10.22/x64/bin",
+  "/opt/hostedtoolcache/Python/3.10.22/x64",
+  "/snap/bin",
+  "/home/runner/work/_temp/sdk002/path/2",
+  "/opt/pipx_bin",
+  "/home/runner/.cargo/bin",
+  "/home/runner/.config/composer/vendor/bin",
+  "/usr/local/.ghcup/bin",
+  "/home/runner/.dotnet/tools",
+  "/usr/local/sbin",
+  "/usr/local/bin",
+  "/usr/sbin",
+  "/usr/bin",
+  "/sbin",
+  "/bin",
+  "/usr/games",
+  "/usr/local/games",
+  "/snap/bin"
+ ],
+ "variables": {},
+ "backends": {
+  "oxilean": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY"
+  },
+  "nanoda": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "rlt-oxi-nanoda-perdecl not found (optional comparison engine; build rlt-oxi-001/harness/nanoda-perdecl, set RLT_SDK_NANODA_PERDECL)"
+  }
+ }
+}

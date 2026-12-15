@@ -1,0 +1,45 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "host PATH as given, variables unset",
+ "expected": null,
+ "as_expected": null,
+ "problems": [],
+ "path": [
+  "/home/runner/.local/bin",
+  "/opt/hostedtoolcache/Python/3.10.22/x64/bin",
+  "/opt/hostedtoolcache/Python/3.10.22/x64",
+  "/snap/bin",
+  "/home/runner/.local/bin",
+  "/opt/pipx_bin",
+  "/home/runner/.cargo/bin",
+  "/home/runner/.config/composer/vendor/bin",
+  "/usr/local/.ghcup/bin",
+  "/home/runner/.dotnet/tools",
+  "/usr/local/sbin",
+  "/usr/local/bin",
+  "/usr/sbin",
+  "/usr/bin",
+  "/sbin",
+  "/bin",
+  "/usr/games",
+  "/usr/local/games",
+  "/snap/bin"
+ ],
+ "variables": {},
+ "backends": {
+  "oxilean": {
+   "on_path": "/home/runner/.local/bin/oxilean-verify",
+   "available": true,
+   "executable": "/home/runner/work/_temp/oxi-build/oxilean-verify",
+   "executable_sha256": "aafdbb4c7b027adf31b0877c2d85585398e28fb93f51f725df87dfdbe52ed51a",
+   "detail": "oxilean-verify 0.1.7 from 906967a92fe8 (sha256 aafdbb4c7b027adf\u2026)"
+  },
+  "nanoda": {
+   "on_path": "/home/runner/.local/bin/rlt-oxi-nanoda-perdecl",
+   "available": true,
+   "executable": "/home/runner/work/_temp/ambient/rlt-oxi-nanoda-perdecl",
+   "executable_sha256": "488e58c30bd09963130a6aaab821a6ae749b5ee740a6681e6fddc44b636abcab",
+   "detail": "nanoda_lib per-declaration harness (research comparison engine), identity not established: no nanoda-provenance.json beside the executable"
+  }
+ }
+}

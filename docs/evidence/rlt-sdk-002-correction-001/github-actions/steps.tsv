@@ -1,0 +1,37 @@
+gate	stage	status	detail
+W03	backend-absence-established	PASS	SDK discovery finds neither backend with variables unset; on the host's PATH: /home/runner/work/_temp/oxi-build/oxilean-verify /home/runner/work/_temp/ambient/rlt-oxi-nanoda-perdecl 
+W08	ancestry	PASS	descends from accepted f4669d1, amendment b7e8110, d8463e8 and failure record 7e6be9f
+W08	accepted-code-unchanged	PASS	RLT-RV, SDK interfaces, tests, procedures and records as accepted; SDK source, W01-W07 controls and failure records as at 7e6be9f
+W08	sdk003-acceptance	PASS	RLT-SDK-003 ACCEPTANCE: PASS (2fb24b8c2b3150ac612f8886c04bb2c77f4a9919)
+W08	sdk003-absence-evidence	PASS	the installed SDK of the nested backend-absent stage reported neither backend
+W07	installations	PASS	two separate installations from the wheels of this commit
+W07	network-removed	PASS	every workspace command below runs in a namespace with no network
+W03	installed-backend-absence	PASS	neither installation discovers a backend, before the absent phase
+W01	registration-controls	PASS	9 ran, 9 passed, 0 failed, 0 skipped
+W02	arithmetic-controls	PASS	6 ran, 6 passed, 0 failed, 0 skipped
+W03	lean-controls-backend-absent	PASS	5 ran, 2 passed, 0 failed, 3 skipped
+W03	backend-isolation-controls	PASS	10 ran, 10 passed, 0 failed, 0 skipped
+W04	comparison-controls	PASS	3 ran, 3 passed, 0 failed, 0 skipped
+W05	integrity-controls	PASS	18 ran, 18 passed, 0 failed, 0 skipped
+W06	package-controls	PASS	12 ran, 12 passed, 0 failed, 0 skipped
+W07	lifecycle-and-consent	PASS	18 ran, 18 passed, 0 failed, 0 skipped
+W02	arithmetic-workspace	PASS	30 = 2 × 3 × 5 proved, replayed separately; altered proof and wrong goal rejected; request, certificate, result kept
+W06	arithmetic-replay	PASS	reproduced by the reviewer installation
+W03	lean-workspace-backend-absent	PASS	structure established; every absent-backend obligation explicit and unresolved
+W03	lean-absence-is-explicit	PASS	six optional obligations listed as not satisfied, none as passed
+W06	lean-replay	PASS	reproduced by the reviewer installation; absent-backend rows are not comparable, and optional
+W03	lean-absence-in-evidence	PASS	no optional obligation ran, in the developer's or the reviewer's runs: tools, status and files
+W05	evidence-workspace	PASS	missing artifact and forged saved result reported; digest checks replay no proof; physical record not established
+W06	evidence-replay	PASS	reproduced by the reviewer installation
+W04	subject-not-run-unless-named	PASS	with --allow-exec alone the subject is not run and the obligation stays unresolved
+W04	comparison-workspace	PASS	RV004 comparison through a workspace, subject named by digest
+W04	rv004-digest-and-blast-radius	PASS	assessment 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63; 1 file +1 -1; 3 cases corrected, 0 regressed; 6 controls unchanged, 1 negative control with a changed observation
+W06	comparison-replay	PASS	reproduced by the reviewer installation, with the reviewer's own trust
+W05	frozen-record-controls	PASS	altered and removed frozen files, further execution and a foreign manifest digest refused
+W03	installed-backends-identified	PASS	both installations discover exactly the named OxiLean and Nanoda executables
+W03	lean-workspace-backends-present	PASS	pass, wrong statement, changed dependency, invalid proof, sorryAx and engine comparison: native and normalized outcomes as registered
+W06	lean-replay-backends-present	PASS	reproduced by the reviewer installation
+W03	lean-identities-in-evidence	PASS	every optional obligation ran on exactly those executables, by SHA-256
+W03	lean-controls-backend-present	PASS	5 ran, 5 passed, 0 failed, 0 skipped
+W03	path-only-exposure-reproduced	PASS	1 ran, 1 passed, 0 failed, 0 skipped
+W07	uninstall	PASS	both installations removed; the workspaces stay
