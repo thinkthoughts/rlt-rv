@@ -363,17 +363,18 @@ class Views(BrowserCase):
         pkg = self.get("/api/packages")["packages"][0]["id"]
         routes = ["workspaces", "workspaces/all", "workspaces/all/runs", "workspaces/all/artifacts", "workspaces/all/files", "workspaces/all/history", "workspaces/all/amend", "workspaces/lean", "prove", "prove/proof-0001",
                   "audit", "audit/claim", "audit/saved", "compare", "compare/structure-0001", "evidence", "evidence/workspace/all", f"evidence/package/{pkg}", "readings", "system"]
-        for width, scheme in ((1280, "light"), (1280, "dark"), (390, "light"), (320, "dark")):
-            p = self.open(width, 800, scheme)
+        for width, scheme, text in ((1280, "light", 100), (1280, "dark", 100), (390, "light", 100), (320, "dark", 100), (390, "dark", 150)):
+            p = self.open(width, 800, scheme)  # `text`: a reader's larger type, in per cent; also stands for wider fonts
+            p.evaluate("t => { document.documentElement.style.fontSize = `${t}%`; }", text)
             for r in routes:
-                with self.subTest(r, width=width, scheme=scheme):
+                with self.subTest(r, width=width, scheme=scheme, text=text):
                     self.go(r)
                     p.evaluate("document.querySelectorAll('details').forEach((d) => { d.open = true; })")
                     self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
                     self.assertEqual(p.evaluate(CONTRAST), [])
                     self.assertEqual(p.evaluate(NAMES), [])
                     self.assertEqual(p.locator("h1").count(), 1)
-            if SHOTS and width == 390:
+            if SHOTS and width == 390 and text == 100:
                 for r, n in (("workspaces/all", "13-phone-workspace"), ("prove/proof-0001", "14-phone-proof")):
                     self.go(r)
                     self.shot(n)

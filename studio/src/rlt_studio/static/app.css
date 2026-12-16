@@ -60,7 +60,7 @@ main:focus { outline: none; }
 .kernel { font-size: .85rem; color: var(--soft); }
 .menu { display: none; }
 main { padding: 2.2rem clamp(1rem, 3.5vw, 3.2rem) 6rem; max-width: 78rem; min-width: 0; }
-.stack { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; min-width: 0; }
 .stack > *, .row > *, .two > * { min-width: 0; }
 .wide { gap: 2rem; }
 .tight { gap: .5rem; }
@@ -81,10 +81,10 @@ button.link { border: 0; background: none; min-height: 0; padding: 0; color: var
 label, legend { font-weight: 600; }
 legend { padding: 0; margin-bottom: .4rem; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.field { display: grid; gap: .3rem; align-content: start; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; align-content: start; }
 .hint { font-size: .875rem; color: var(--soft); font-weight: 400; }
 input:not([type=checkbox], [type=radio], [type=file]), select, textarea { font: inherit; width: 100%; min-height: 2.6rem; padding: .45rem .65rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--strong); border-radius: 3px; }
-input[type=file] { font: inherit; font-size: .9rem; max-width: 100%; color: var(--soft); }
+input[type=file] { font: inherit; font-size: .9rem; width: 100%; min-width: 0; color: var(--soft); }
 textarea { min-height: 7rem; resize: vertical; line-height: 1.45; }
 textarea.code, .code { font-family: var(--bytes); font-size: .84rem; }
 input.written, textarea.written { font-family: var(--maths); font-size: 1.45rem; }
@@ -168,7 +168,7 @@ pre { margin: 0; font-family: var(--bytes); font-size: .82rem; line-height: 1.5;
 /* consent */
 dialog { border: 1px solid var(--strong); border-radius: 5px; padding: 0; width: min(46rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); background: var(--sheet); color: var(--ink); }
 dialog::backdrop { background: var(--shade); }
-dialog form { display: grid; gap: 1.2rem; padding: 1.5rem 1.6rem 0; }
+dialog form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.5rem 1.6rem 0; }
 dialog .ends { position: sticky; bottom: 0; background: var(--sheet); border-top: 1px solid var(--rule); padding: 1rem 0 1.2rem; display: flex; gap: .7rem; flex-wrap: wrap; }
 .consent { border: 2px solid var(--strong); border-radius: 4px; padding: .5rem 1rem; }
 .consent:has(input:checked) { border-color: var(--act); background: var(--act-soft); }

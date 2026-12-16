@@ -109,7 +109,7 @@ Records are `rlt-studio/record/1`: added, never replaced, with the request, the 
 | S03 | arithmetic, evidence, Lean and contradicted studies; replay in a separate directory; explicit noncomparable obligations |
 | S04 | no checker, PATH only, one, both; refused identities; native and normalized disagreement |
 | S05 | consent, subject trust, reviewer consent; adversarial requests, paths, links and archives |
-| S06 | readings, registers, every view at three widths, light and dark: overflow, contrast, control names, keyboard |
+| S06 | readings, registers, every view at three widths and with enlarged text, light and dark: overflow, contrast, control names, keyboard |
 | S07 | ancestry, byte-identical accepted files, the SDK-002 procedure with its nested SDK-003 gates |
 | S08 | candidate, storage, screenshots, blast radius, uninstall, unchanged permanent installations |
 
