@@ -27,6 +27,7 @@ function svg(paths, filled) {
 const MARK = {
   conv: () => svg("M6 2H2.5v12H6M10 2h3.5v12H10"), expr: () => svg(["M3 13h10", "M4 9.5 10.5 3l2 2L6 11.500H4z"]),
   math: () => svg("M2.500 2.500h11v11h-11z", true), phys: () => svg("M8 2 14.500 13.500H1.500z"),
+  mathopen: () => svg("M2.500 2.500h11v11h-11z"),
   comp: () => svg(["M2.500 2.500h11v11h-11z", "M2.500 8h11M8 2.500v11"]), struct: () => svg(["M2 5h12", "M2 11h12"]),
 };
 export const mark = (k) => MARK[k]();
@@ -84,7 +85,7 @@ export const size = (n) => (n < 1024 ? `${n} bytes` : n < 1 << 20 ? `${(n / 1024
 const blank = (t) => h("span", { class: "blank" }, t);
 export function registers(r, { compact } = {}) {
   const c = r.convention || {}, rel = r.relationship || {}, ph = r.physical || {};
-  const line = (k, name, ...body) => [h("dt", {}, h("span", { class: `k-${k}`, "aria-hidden": "true" }, mark(k)), name), h("dd", { "data-register": k }, ...body)];
+  const line = (k, name, ...body) => [h("dt", {}, h("span", { class: `k-${k}`, "aria-hidden": "true" }, mark(k === "math" && !rel.goal ? "mathopen" : k)), name), h("dd", { "data-register": k }, ...body)];
   return h("dl", { class: `registers${compact ? " compact" : ""}` },
     line("conv", "Convention", c.id ? [h("span", {}, c.id, c.axiom_set ? `, axioms ${c.axiom_set}` : "", c.mode === "conditional" ? ", conditional" : ""),
       (c.assumptions || []).map((a) => h("span", { class: "small" }, `assuming ${a.name}: `, formula(a.written)))] : blank("none stated")),

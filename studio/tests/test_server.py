@@ -51,6 +51,15 @@ class Process(StudioCase):  # S01
         self.assertNotEqual(self.key, before)
         self.assertEqual(self.get("/api/workspace/kept")["status"]["state"], "ACQUIRED")
 
+    def test_stop_under_a_parent_that_collects_no_children(self):
+        """As in a container whose first process never waits: the ended server stays in the process table."""
+        code = ("import ctypes, subprocess, sys\n"
+                "assert ctypes.CDLL(None).prctl(36, 1, 0, 0, 0) == 0  # PR_SET_CHILD_SUBREAPER\n"
+                "run = lambda *a: subprocess.run([sys.executable, '-m', 'rlt_studio', '--root', sys.argv[1], *a], timeout=100).returncode\n"
+                "print(run('start', '--detach', '--port', '0'), run('stop'), run('status'), run('start', '--detach', '--port', '0'), run('stop'))")
+        cp = subprocess.run([PY, "-c", code, str(self.dir / "uncollected")], capture_output=True, text=True, env=self.env)
+        self.assertEqual(cp.stdout.strip().splitlines()[-1], "0 0 1 0 0", cp.stdout + cp.stderr)
+
     def test_unsafe_roots_are_refused(self):
         other = self.dir / "others"
         other.mkdir(exist_ok=True)

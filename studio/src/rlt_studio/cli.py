@@ -20,9 +20,12 @@ from .store import Store, StudioError, default_root, now
 
 
 def _birth(pid: int) -> str | None:
-    """The kernel's start time of a process: with the pid it names one process, also after the pid is reused."""
+    """The kernel's start time of a live process: with the pid it names one process, also after the pid is reused.
+
+    A process that ended and was not collected by its parent (a container's first process may never do so) is not live."""
     try:
-        return Path("/proc", str(pid), "stat").read_text().rsplit(")", 1)[1].split()[19]
+        stat = Path("/proc", str(pid), "stat").read_text().rsplit(")", 1)[1].split()
+        return None if stat[0] in "ZX" else stat[19]
     except (OSError, IndexError):
         return None
 
