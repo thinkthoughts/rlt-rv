@@ -1,0 +1,5 @@
+Compared with the registration commit d432ab1b250b84db3f0033a0c0691091ea18a1a0
+ 36 files changed, 5063 insertions(+)
+outside Studio's own files: 0 change(s)
+product code: 24 files, 2992 lines
+tests: 7 files, 1536 lines

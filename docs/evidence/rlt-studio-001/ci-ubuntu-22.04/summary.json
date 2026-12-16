@@ -1,0 +1,213 @@
+{
+ "format": "rlt-studio-001/acceptance/1",
+ "candidate": "241163b5f8a4fb061cb9563ab1cac1ae757a6087",
+ "result": "PASS",
+ "gates": {
+  "S01": "PASS",
+  "S02": "PASS",
+  "S03": "PASS",
+  "S04": "PASS",
+  "S05": "PASS",
+  "S06": "PASS",
+  "S07": "PASS",
+  "S08": "PASS"
+ },
+ "stages": [
+  {
+   "gate": "S08",
+   "stage": "candidate",
+   "status": "PASS",
+   "detail": "clean checkout of 241163b5f8a4fb061cb9563ab1cac1ae757a6087"
+  },
+  {
+   "gate": "S08",
+   "stage": "storage-preflight",
+   "status": "PASS",
+   "detail": "87380 MiB free, 6144 MiB wanted"
+  },
+  {
+   "gate": "S07",
+   "stage": "ancestry",
+   "status": "PASS",
+   "detail": "descends from candidate 2fb24b8, acceptance 39de61b, installation 9556eed and registration d432ab1"
+  },
+  {
+   "gate": "S07",
+   "stage": "accepted-files-unchanged",
+   "status": "PASS",
+   "detail": "every file of d432ab1 is byte-identical: SDK, RLT-RV, schemas, pins, outcome specification, records, earlier CI"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk002-procedure",
+   "status": "PASS",
+   "detail": "PASS {'PASS': 36, 'FAIL': 0, 'NOT_RUN': 0} nested {'G1': 'PASS', 'G2': 'PASS', 'G3': 'PASS', 'G4': 'PASS', 'G5': 'PASS', 'G6': 'PASS', 'G7': 'PASS'}"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk002-record",
+   "status": "PASS",
+   "detail": "every file of the SDK-002 record matches its SHA256SUMS"
+  },
+  {
+   "gate": "S01",
+   "stage": "wheels",
+   "status": "PASS",
+   "detail": "rlt-studio built from this commit, beside the accepted rlt-sdk and rlt-rv"
+  },
+  {
+   "gate": "S01",
+   "stage": "clean-install",
+   "status": "PASS",
+   "detail": "SDK by its accepted installer, Studio from its wheel with no package index: three distributions and nothing else"
+  },
+  {
+   "gate": "S01",
+   "stage": "network-removed",
+   "status": "PASS",
+   "detail": "every Studio check below runs with only a private loopback interface"
+  },
+  {
+   "gate": "S01",
+   "stage": "start-and-stop",
+   "status": "PASS",
+   "detail": "the installed command starts, answers on loopback and stops"
+  },
+  {
+   "gate": "S01",
+   "stage": "server-process",
+   "status": "PASS",
+   "detail": "9 ran, 0 skipped"
+  },
+  {
+   "gate": "S02",
+   "stage": "proof-cases",
+   "status": "PASS",
+   "detail": "8 ran, 0 skipped"
+  },
+  {
+   "gate": "S03",
+   "stage": "workspace-cycle",
+   "status": "PASS",
+   "detail": "9 ran, 0 skipped"
+  },
+  {
+   "gate": "S04",
+   "stage": "backend-controls",
+   "status": "PASS",
+   "detail": "13 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "requests-paths-archives",
+   "status": "PASS",
+   "detail": "11 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "consent",
+   "status": "PASS",
+   "detail": "5 ran, 0 skipped"
+  },
+  {
+   "gate": "S06",
+   "stage": "reading-records",
+   "status": "PASS",
+   "detail": "3 ran, 0 skipped"
+  },
+  {
+   "gate": "S08",
+   "stage": "browser-ready",
+   "status": "PASS",
+   "detail": "browser ready: 153.0.8010.12"
+  },
+  {
+   "gate": "S02",
+   "stage": "browser-proofs",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S03",
+   "stage": "browser-study",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S04",
+   "stage": "browser-checkers",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "browser-subject-trust",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S06",
+   "stage": "browser-views",
+   "status": "PASS",
+   "detail": "7 ran, 0 skipped"
+  },
+  {
+   "gate": "S08",
+   "stage": "screenshots",
+   "status": "PASS",
+   "detail": "screenshots of the views, taken by these runs"
+  },
+  {
+   "gate": "S08",
+   "stage": "uninstall",
+   "status": "PASS",
+   "detail": "the temporary installation is removed by the accepted uninstaller, Studio with it"
+  },
+  {
+   "gate": "S08",
+   "stage": "no-process-left",
+   "status": "PASS",
+   "detail": "no Studio process is left"
+  },
+  {
+   "gate": "S08",
+   "stage": "permanent-installations",
+   "status": "PASS",
+   "detail": "0 installed files and links below ~/.local unchanged: names, sizes, times, targets"
+  }
+ ],
+ "skipped_tests": [],
+ "sdk002": {
+  "candidate": "241163b5f8a4fb061cb9563ab1cac1ae757a6087",
+  "result": "PASS",
+  "gates": {
+   "W01": "PASS",
+   "W02": "PASS",
+   "W03": "PASS",
+   "W04": "PASS",
+   "W05": "PASS",
+   "W06": "PASS",
+   "W07": "PASS",
+   "W08": "PASS"
+  },
+  "sdk003_gates": {
+   "G1": "PASS",
+   "G2": "PASS",
+   "G3": "PASS",
+   "G4": "PASS",
+   "G5": "PASS",
+   "G6": "PASS",
+   "G7": "PASS"
+  },
+  "counts": {
+   "PASS": 36,
+   "FAIL": 0,
+   "NOT_RUN": 0
+  }
+ },
+ "counts": {
+  "PASS": 27,
+  "FAIL": 0,
+  "NOT_RUN": 0
+ }
+}

@@ -1,0 +1,2 @@
+before: 87380 MiB free at /home/researcher/acceptance; 6144 MiB wanted
+after: 86620 MiB free; OUT_DIR holds 654 MiB

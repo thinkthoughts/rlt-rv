@@ -1,0 +1,28 @@
+gate	stage	status	detail
+S08	candidate	PASS	clean checkout of 241163b5f8a4fb061cb9563ab1cac1ae757a6087
+S08	storage-preflight	PASS	58681 MiB free, 6144 MiB wanted
+S07	ancestry	PASS	descends from candidate 2fb24b8, acceptance 39de61b, installation 9556eed and registration d432ab1
+S07	accepted-files-unchanged	PASS	every file of d432ab1 is byte-identical: SDK, RLT-RV, schemas, pins, outcome specification, records, earlier CI
+S07	sdk002-procedure	PASS	PASS {'PASS': 36, 'FAIL': 0, 'NOT_RUN': 0} nested {'G1': 'PASS', 'G2': 'PASS', 'G3': 'PASS', 'G4': 'PASS', 'G5': 'PASS', 'G6': 'PASS', 'G7': 'PASS'}
+S07	sdk002-record	PASS	every file of the SDK-002 record matches its SHA256SUMS
+S01	wheels	PASS	rlt-studio built from this commit, beside the accepted rlt-sdk and rlt-rv
+S01	clean-install	PASS	SDK by its accepted installer, Studio from its wheel with no package index: three distributions and nothing else
+S01	network-removed	PASS	every Studio check below runs with only a private loopback interface
+S01	start-and-stop	PASS	the installed command starts, answers on loopback and stops
+S01	server-process	PASS	9 ran, 0 skipped
+S02	proof-cases	PASS	8 ran, 0 skipped
+S03	workspace-cycle	PASS	9 ran, 0 skipped
+S04	backend-controls	PASS	13 ran, 0 skipped
+S05	requests-paths-archives	PASS	11 ran, 0 skipped
+S05	consent	PASS	5 ran, 0 skipped
+S06	reading-records	PASS	3 ran, 0 skipped
+S08	browser-ready	PASS	browser ready: 153.0.8010.12
+S02	browser-proofs	PASS	1 ran, 0 skipped
+S03	browser-study	PASS	1 ran, 0 skipped
+S04	browser-checkers	PASS	1 ran, 0 skipped
+S05	browser-subject-trust	PASS	1 ran, 0 skipped
+S06	browser-views	PASS	7 ran, 0 skipped
+S08	screenshots	PASS	screenshots of the views, taken by these runs
+S08	uninstall	PASS	the temporary installation is removed by the accepted uninstaller, Studio with it
+S08	no-process-left	PASS	no Studio process is left
+S08	permanent-installations	PASS	2 installed files and links below ~/.local unchanged: names, sizes, times, targets

@@ -1,6 +1,6 @@
 # RLT-STUDIO-001 — Local-first research interface
 
-Registration: [RLT-STUDIO-001-REGISTRATION.md](RLT-STUDIO-001-REGISTRATION.md). Branch `rlt-studio-001`, from `d432ab1`. Launch instructions: [studio/README.md](../studio/README.md). Status: development candidate, awaiting independent VPS acceptance.
+Registration: [RLT-STUDIO-001-REGISTRATION.md](RLT-STUDIO-001-REGISTRATION.md). Branch `rlt-studio-001`, from `d432ab1`. Launch instructions: [studio/README.md](../studio/README.md). Status: development candidate `241163b`, awaiting independent VPS acceptance ([developer evidence](RLT-STUDIO-001-EVIDENCE.md)).
 
 | Distribution | Version | Note |
 |---|---|---|

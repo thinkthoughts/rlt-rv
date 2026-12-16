@@ -1,0 +1,2 @@
+before: 58681 MiB free at /home/studio/full; 6144 MiB wanted
+after: 58325 MiB free; OUT_DIR holds 352 MiB

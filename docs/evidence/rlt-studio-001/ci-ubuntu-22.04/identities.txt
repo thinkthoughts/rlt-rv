@@ -1,0 +1,9 @@
+rlt-rv 241163b5f8a4fb061cb9563ab1cac1ae757a6087
+tree 0249baa238f50579e89fb7200118ad5f7a6f8b71
+user researcher uid 1000
+Linux 7.0.0-1020-azure x86_64
+"Ubuntu 22.04.5 LTS"
+Python 3.10.12
+git version 2.34.1
+rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo 1.97.0 (c980f4866 2026-06-30)

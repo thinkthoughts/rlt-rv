@@ -1,0 +1,346 @@
+{
+ "format": "rlt-sdk-002/acceptance/1",
+ "candidate": "241163b5f8a4fb061cb9563ab1cac1ae757a6087",
+ "result": "PASS",
+ "gates": {
+  "W01": "PASS",
+  "W02": "PASS",
+  "W03": "PASS",
+  "W04": "PASS",
+  "W05": "PASS",
+  "W06": "PASS",
+  "W07": "PASS",
+  "W08": "PASS"
+ },
+ "sdk003_gates": {
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS",
+  "G6": "PASS",
+  "G7": "PASS"
+ },
+ "stages": [
+  {
+   "gate": "W03",
+   "stage": "backend-absence-established",
+   "status": "PASS",
+   "detail": "SDK discovery finds neither backend with variables unset; on the host's PATH: none"
+  },
+  {
+   "gate": "W08",
+   "stage": "ancestry",
+   "status": "PASS",
+   "detail": "descends from accepted f4669d1, amendment b7e8110, d8463e8 and failure record 7e6be9f"
+  },
+  {
+   "gate": "W08",
+   "stage": "accepted-code-unchanged",
+   "status": "PASS",
+   "detail": "RLT-RV, SDK interfaces, tests, procedures and records as accepted; SDK source, W01-W07 controls and failure records as at 7e6be9f"
+  },
+  {
+   "gate": "W08",
+   "stage": "sdk003-acceptance",
+   "status": "PASS",
+   "detail": "RLT-SDK-003 ACCEPTANCE: PASS (241163b5f8a4fb061cb9563ab1cac1ae757a6087)"
+  },
+  {
+   "gate": "W08",
+   "stage": "sdk003-absence-evidence",
+   "status": "PASS",
+   "detail": "the installed SDK of the nested backend-absent stage reported neither backend"
+  },
+  {
+   "gate": "W07",
+   "stage": "installations",
+   "status": "PASS",
+   "detail": "two separate installations from the wheels of this commit"
+  },
+  {
+   "gate": "W07",
+   "stage": "network-removed",
+   "status": "PASS",
+   "detail": "every workspace command below runs in a namespace with no network"
+  },
+  {
+   "gate": "W03",
+   "stage": "installed-backend-absence",
+   "status": "PASS",
+   "detail": "neither installation discovers a backend, before the absent phase"
+  },
+  {
+   "gate": "W01",
+   "stage": "registration-controls",
+   "status": "PASS",
+   "detail": "9 ran, 9 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W02",
+   "stage": "arithmetic-controls",
+   "status": "PASS",
+   "detail": "6 ran, 6 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-controls-backend-absent",
+   "status": "PASS",
+   "detail": "5 ran, 2 passed, 0 failed, 3 skipped"
+  },
+  {
+   "gate": "W03",
+   "stage": "backend-isolation-controls",
+   "status": "PASS",
+   "detail": "10 ran, 10 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W04",
+   "stage": "comparison-controls",
+   "status": "PASS",
+   "detail": "3 ran, 3 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W05",
+   "stage": "integrity-controls",
+   "status": "PASS",
+   "detail": "18 ran, 18 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W06",
+   "stage": "package-controls",
+   "status": "PASS",
+   "detail": "12 ran, 12 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W07",
+   "stage": "lifecycle-and-consent",
+   "status": "PASS",
+   "detail": "18 ran, 18 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W02",
+   "stage": "arithmetic-workspace",
+   "status": "PASS",
+   "detail": "30 = 2 \u00d7 3 \u00d7 5 proved, replayed separately; altered proof and wrong goal rejected; request, certificate, result kept"
+  },
+  {
+   "gate": "W06",
+   "stage": "arithmetic-replay",
+   "status": "PASS",
+   "detail": "reproduced by the reviewer installation"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-workspace-backend-absent",
+   "status": "PASS",
+   "detail": "structure established; every absent-backend obligation explicit and unresolved"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-absence-is-explicit",
+   "status": "PASS",
+   "detail": "six optional obligations listed as not satisfied, none as passed"
+  },
+  {
+   "gate": "W06",
+   "stage": "lean-replay",
+   "status": "PASS",
+   "detail": "reproduced by the reviewer installation; absent-backend rows are not comparable, and optional"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-absence-in-evidence",
+   "status": "PASS",
+   "detail": "no optional obligation ran, in the developer's or the reviewer's runs: tools, status and files"
+  },
+  {
+   "gate": "W05",
+   "stage": "evidence-workspace",
+   "status": "PASS",
+   "detail": "missing artifact and forged saved result reported; digest checks replay no proof; physical record not established"
+  },
+  {
+   "gate": "W06",
+   "stage": "evidence-replay",
+   "status": "PASS",
+   "detail": "reproduced by the reviewer installation"
+  },
+  {
+   "gate": "W04",
+   "stage": "subject-not-run-unless-named",
+   "status": "PASS",
+   "detail": "with --allow-exec alone the subject is not run and the obligation stays unresolved"
+  },
+  {
+   "gate": "W04",
+   "stage": "comparison-workspace",
+   "status": "PASS",
+   "detail": "RV004 comparison through a workspace, subject named by digest"
+  },
+  {
+   "gate": "W04",
+   "stage": "rv004-digest-and-blast-radius",
+   "status": "PASS",
+   "detail": "assessment 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63; 1 file +1 -1; 3 cases corrected, 0 regressed; 6 controls unchanged, 1 negative control with a changed observation"
+  },
+  {
+   "gate": "W06",
+   "stage": "comparison-replay",
+   "status": "PASS",
+   "detail": "reproduced by the reviewer installation, with the reviewer's own trust"
+  },
+  {
+   "gate": "W05",
+   "stage": "frozen-record-controls",
+   "status": "PASS",
+   "detail": "altered and removed frozen files, further execution and a foreign manifest digest refused"
+  },
+  {
+   "gate": "W03",
+   "stage": "installed-backends-identified",
+   "status": "PASS",
+   "detail": "both installations discover exactly the named OxiLean and Nanoda executables"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-workspace-backends-present",
+   "status": "PASS",
+   "detail": "pass, wrong statement, changed dependency, invalid proof, sorryAx and engine comparison: native and normalized outcomes as registered"
+  },
+  {
+   "gate": "W06",
+   "stage": "lean-replay-backends-present",
+   "status": "PASS",
+   "detail": "reproduced by the reviewer installation"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-identities-in-evidence",
+   "status": "PASS",
+   "detail": "every optional obligation ran on exactly those executables, by SHA-256"
+  },
+  {
+   "gate": "W03",
+   "stage": "lean-controls-backend-present",
+   "status": "PASS",
+   "detail": "5 ran, 5 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W03",
+   "stage": "path-only-exposure-reproduced",
+   "status": "PASS",
+   "detail": "1 ran, 1 passed, 0 failed, 0 skipped"
+  },
+  {
+   "gate": "W07",
+   "stage": "uninstall",
+   "status": "PASS",
+   "detail": "both installations removed; the workspaces stay"
+  }
+ ],
+ "skipped_tests": [
+  {
+   "stage": "sdk003:regression-backends-absent",
+   "test": "test_patched_candidate_build (tests.test_nanoda_regression.Live)",
+   "reason": "'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk003:regression-backends-absent",
+   "test": "test_pinned_build (tests.test_nanoda_regression.Live)",
+   "reason": "'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk003:regression-backends-absent",
+   "test": "The stub fixtures are genuine: the live binary reproduces them (timings aside).",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:regression-backends-absent",
+   "test": "test_registered_cases (tests.test_oxilean_backend.LiveOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:regression-backends-absent",
+   "test": "test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure)",
+   "reason": "'RLT_RV_EXTRA_PYTHONS not set'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "Independent failure 001: both backends reachable through PATH alone, as links, every variable unset.",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY and RLT_SDK_NANODA_PINNED not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_candidate_behaviour (test_correspondence.NanodaPatched)",
+   "reason": "'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_execution_error_reproduced (test_correspondence.NanodaPinned)",
+   "reason": "'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_demo (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_python_api (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_verify_exit_codes (test_lean_backends.WithOxiLean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_a_target_the_export_lacks_is_no_outcome (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_one_engine_is_no_consensus (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:sdk-backends-absent",
+   "test": "test_w03_registered_controls (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "sdk003:regression-backends-present",
+   "test": "test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure)",
+   "reason": "'RLT_RV_EXTRA_PYTHONS not set'"
+  },
+  {
+   "stage": "lean-controls-backend-absent",
+   "test": "test_a_target_the_export_lacks_is_no_outcome (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "lean-controls-backend-absent",
+   "test": "test_one_engine_is_no_consensus (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  },
+  {
+   "stage": "lean-controls-backend-absent",
+   "test": "test_w03_registered_controls (test_workspace.Lean)",
+   "reason": "'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'"
+  }
+ ],
+ "counts": {
+  "PASS": 36,
+  "FAIL": 0,
+  "NOT_RUN": 0
+ },
+ "manifests": {
+  "arithmetic": "3253a48c3e9e472daea33363c7cd8fb36a3a091ca295a0448204c7e34ac69af4",
+  "comparison": "899ee0e266950df0c9b227b25455c6bb2f3811c73188354e176281488f5f408d",
+  "evidence": "746784bfe6fdeaf5b6ab70b389bbc4fe05518bd0bc07790893306c9d383e6cbb",
+  "lean": "dde892fa776a7abd2f1a37a538e1cce10d4e13e383d48be24146c83ba6e41ffb",
+  "lean-backend-absent": "2912db0763141228aa9af673cb7f8635372e5676ec95f9cd690a1bc82b083136"
+ }
+}
