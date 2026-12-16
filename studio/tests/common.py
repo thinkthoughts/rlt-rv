@@ -140,7 +140,8 @@ class StudioCase(unittest.TestCase):
 
     def make(self, example, name=None, upto="export", backends=None, trust=()):
         name = name or example
-        self.post("/api/workspaces", {"name": name, "example": example})
+        # the name as operator: two studies of one second would otherwise be the same bytes, and the same package
+        self.post("/api/workspaces", {"name": name, "example": example, "operator": name})
         steps = ["register", "acquire", "execute", "reconcile", "freeze", "report", "export"]
         for s in steps[1:steps.index(upto) + 1]:
             if s == "execute":
