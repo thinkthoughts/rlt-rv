@@ -172,7 +172,7 @@ base,key=sys.argv[1].split("/#key=")
 assert b"RLT Studio" in u.urlopen(base+"/").read()
 import json; d=json.load(u.urlopen(u.Request(base+"/api/system",headers={"X-Studio-Key":key}))); assert d["kernel"]["status"]=="PINNED", d["kernel"]; print(d["kernel"]["commit"], d["kernel"]["binary_sha256"])' "$U"
   "$STUDIO" --root "$R" stop; ! "$STUDIO" --root "$R" status
-  [ -z "$(ls "$R/workspaces" "$R/records")" ]
+  [ -z "$(find "$R/workspaces" "$R/records" -mindepth 1)" ]
 }
 cat > "$OUT/cycle.sh" <<SH
 set -e
