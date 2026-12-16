@@ -1,0 +1,83 @@
+name: studio
+on: [push, pull_request]
+# RLT-STUDIO-001. The earlier workflow (replay.yml) is unchanged and runs beside this one.
+jobs:
+  studio:
+    # Every Studio gate on a hosted runner; the preservation replay is the job below.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - name: Enable unprivileged user namespaces (isolated execution)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Build the registered OxiLean verifier
+        run: |
+          set -eu
+          rustup toolchain install 1.97.0 --profile minimal
+          git clone --quiet --branch rlt-oxi-001 https://github.com/thinkthoughts/oxilean.git "$RUNNER_TEMP/oxilean"
+          cd "$RUNNER_TEMP/oxilean"
+          git checkout --quiet --detach 201c32c46c40b1ba6addfac17a3ed7800316254c
+          RUSTUP_TOOLCHAIN=1.97.0 bash rlt-oxi-001/baseline.sh "$RUNNER_TEMP/oxi-build" --skip-tests
+      - name: Studio gates (INCOMPLETE is expected here, for exactly one stage)
+        run: |
+          code=0
+          RLT_SDK_OXILEAN_VERIFY="$RUNNER_TEMP/oxi-build/oxilean-verify" sh scripts/studio001-acceptance.sh "$RUNNER_TEMP/studio" --skip-sdk002 || code=$?
+          [ "$code" = 3 ]
+          [ "$(awk -F'\t' '$3 == "NOT_RUN" {print $2}' "$RUNNER_TEMP/studio/steps.tsv")" = sdk002-procedure ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/studio/*.*
+            ${{ runner.temp }}/studio/logs
+            ${{ runner.temp }}/studio/screenshots
+            ${{ runner.temp }}/studio/wheels
+  consolidated:
+    # The whole independent procedure as an ordinary user of a bare Ubuntu 22.04 with Python 3.10, like the VPS: no
+    # browser libraries and no pip for the system interpreter. It includes scripts/sdk002-acceptance.sh, unchanged.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container:
+      image: ubuntu:22.04
+      options: --privileged
+    steps:
+      - name: What such a server has
+        run: |
+          apt-get update -q
+          apt-get install -qy --no-install-recommends git python3 python3-venv curl ca-certificates build-essential pkg-config procps zip unzip xz-utils sudo
+          useradd -m -s /bin/bash researcher
+          sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Check out, as the ordinary user
+        run: |
+          cat > /home/researcher/run.sh <<'SH'
+          set -eu
+          cd ~
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.97.0
+          . ~/.cargo/env
+          git clone --quiet --branch rlt-oxi-001 https://github.com/thinkthoughts/oxilean.git oxilean
+          (cd oxilean && git checkout --quiet --detach 201c32c46c40b1ba6addfac17a3ed7800316254c && bash rlt-oxi-001/baseline.sh ~/oxi-build --skip-tests)
+          git clone --quiet https://github.com/${GITHUB_REPOSITORY} source && cd source
+          git fetch --quiet origin "$1" && git checkout --quiet --detach "$1"
+          RLT_SDK_OXILEAN_VERIFY=~/oxi-build/oxilean-verify sh scripts/studio001-acceptance.sh ~/acceptance --candidate "$1"
+          SH
+          chown researcher /home/researcher/run.sh
+      - name: The consolidated acceptance procedure
+        run: sudo -u researcher -H env GITHUB_REPOSITORY="$GITHUB_REPOSITORY" bash /home/researcher/run.sh "${{ github.event.pull_request.head.sha || github.sha }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-consolidated
+          path: |
+            /home/researcher/acceptance/*.*
+            /home/researcher/acceptance/logs
+            /home/researcher/acceptance/screenshots
+            /home/researcher/acceptance/wheels
+            /home/researcher/acceptance/sdk002/*.*
