@@ -9,7 +9,7 @@ Established 2026-12-18. This is the canonical intake and prioritization queue fo
 | RV-DEV-003 | Evidence and digest correspondence | High | Intake | Every PASS references contained, digest-verified evidence; missing or altered artifacts rejected |
 | RV-DEV-004 | Subprocess failure propagation | High | Intake | Valid-looking output with nonzero exit, timeout or partial execution cannot pass |
 | RV-DEV-005 | Reproducible dependency locking | Medium | Intake | Versioned dependency identities, hashed locks where feasible, documented environment differences |
-| RV-DEV-006 | Versioned semantic evidence comparison | High | Intake | Separate integrity, byte identity and semantic equivalence; strict typed comparators and negative fixtures; unknown differences fail closed |
+| RV-DEV-006 | Versioned semantic evidence comparison | High | Intake | Separate integrity, byte identity and semantic equivalence; independently registered versioned policies, strict typed comparators and negative fixtures; unknown differences fail closed; preserve prior policy verdicts and execution observations |
 | RV-DEV-007 | Manifest and filesystem containment | High | Intake | Reject duplicate entries, traversal, symlink escapes and mismatched hashes |
 | RV-DEV-008 | Machine-readable author reconciliation | Medium | Intake | Explicit scoped author readings, assumptions, disagreements and provenance without upgrading proof verdicts |
 | RV-DEV-009 | Independent kernel backend interoperability | High | Intake | Pinned backend identity, reproducible runs and per-backend verdicts including unsupported and timeout |
