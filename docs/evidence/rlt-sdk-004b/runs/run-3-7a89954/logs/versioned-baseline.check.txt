@@ -1,0 +1,9 @@
+ok    /home/claude/t3/out/versioned-baseline.json: probe IDs unique
+ok    versioned probe set ['P-003/004B-1', 'P-006/004B-1', 'P-017/004B-1'] == registered ['P-003/004B-1', 'P-006/004B-1', 'P-017/004B-1']
+ok    P-006/004B-1 maps to P-006
+ok    P-006/004B-1: UNSUPPORTED_OPTION == UNSUPPORTED_OPTION
+ok    P-017/004B-1 maps to P-017
+ok    P-017/004B-1: UNSUPPORTED_OPTION == UNSUPPORTED_OPTION
+ok    P-003/004B-1 maps to P-003
+ok    P-003/004B-1: DEFECT_REPRODUCED == DEFECT_REPRODUCED
+versioned: PASSED (AS_REGISTERED)

@@ -1,0 +1,5 @@
+== RLT-SDK-004B acceptance of 7a8995458ecfb1ea82395f7957c80b82ac7b8659 into /home/claude/pc2/out-PC-12
+B0-IDENTITY                  FAIL  FAIL  working tree clean (['M src/rlt_rv/cli.py']) 
+ok    no unregistered stage ([])
+overall FAIL (exit 1); failed ['B0-IDENTITY']; open []; missing ['B0-INVENTORIES', 'B0-KERNELS', 'B0-BASELINE-INSTALL', 'B0-BASELINE-PROBES', 'B0-BASELINE-CONTROLS', 'B6-07-CHANGED-FILES', 'B6-04-UNCHANGED', 'B7-05-WHEELS', 'B7-05-OFFLINE-INSTALL', 'B7-06-CLI', 'B1-B5-CANDIDATE-CONTROLS', 'B6-01-ORIGINAL-PROBES', 'B6-02-VERSIONED-PROBES', 'B6-03-REPLAY', 'B6-05-FORMAT1-WORKSPACES', 'B6-06-LEGACY-CLI', 'B6-08-INTERFACES', 'B7-01-RLTRV-SUITE', 'B7-02-SDK-SUITE', 'B7-03-STUDIO-SUITES', 'B7-07-BACKENDS-ABSENT', 'B7-08-BACKENDS-PRESENT', 'B7-04-BROWSER']
+records: /home/claude/pc2/out-PC-12/stages.tsv, /home/claude/pc2/out-PC-12/summary.json, /home/claude/pc2/out-PC-12/identities.json, /home/claude/pc2/out-PC-12/SHA256SUMS

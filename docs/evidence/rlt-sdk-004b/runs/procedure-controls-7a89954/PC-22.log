@@ -1,0 +1,3 @@
+FAIL  stage B6-03-REPLAY says PASS but its record has failures
+ok    no unregistered stage ([])
+overall FAIL (exit 1); failed ['B6-03-REPLAY']; open []; missing []

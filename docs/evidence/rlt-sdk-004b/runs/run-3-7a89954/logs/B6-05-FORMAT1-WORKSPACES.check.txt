@@ -1,0 +1,5 @@
+ok    status RECOMPUTE_IDENTICAL
+ok    all four example workspaces
+ok    every workspace verifies and recomputes byte-for-byte
+ok    made by the baseline SDK (0.1.0.dev3)
+workspaces: PASSED (RECOMPUTE_IDENTICAL)

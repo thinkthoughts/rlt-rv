@@ -1,0 +1,7 @@
+none                         -    PASS      unmutated copy: exit 0; failing []
+m1-duplicates-allowed        B1   DETECTED  failing [B1-01 B1-03 B1-06]
+m2-pin-unchecked             B2   DETECTED  failing [B2-01 B2-04 B2-05 B2-07]
+m3-signal-is-failure         B3   DETECTED  failing [B3-01 B3-02 B3-03]
+m4-recorded-verdict-trusted  B4   DETECTED  failing [B4-07]
+m5-exit-ignored              B5   DETECTED  failing [B5-08 B5-09]
+mutation controls: every mutant detected

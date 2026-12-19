@@ -1,0 +1,3 @@
+ok    every changed file is registered (80 changed; unregistered [])
+ok    every registered file changed ([])
+changed-files: PASSED (MATCHES_REGISTERED)

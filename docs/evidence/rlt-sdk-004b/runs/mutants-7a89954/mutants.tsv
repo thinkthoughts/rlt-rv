@@ -1,0 +1,7 @@
+mutant	gate	controls	result	detail
+none	-	B1-01 B2-04 B3-01 B4-07 B5-08	PASS	unmutated copy: exit 0; failing []
+m1-duplicates-allowed	B1	B1-01 B1-03 B1-06	DETECTED	failing [B1-01 B1-03 B1-06]
+m2-pin-unchecked	B2	B2-01 B2-04 B2-05 B2-07	DETECTED	failing [B2-01 B2-04 B2-05 B2-07]
+m3-signal-is-failure	B3	B3-01 B3-02 B3-03	DETECTED	failing [B3-01 B3-02 B3-03]
+m4-recorded-verdict-trusted	B4	B4-07	DETECTED	failing [B4-07]
+m5-exit-ignored	B5	B5-08 B5-09	DETECTED	failing [B5-08 B5-09]

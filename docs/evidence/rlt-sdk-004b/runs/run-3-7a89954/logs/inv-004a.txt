@@ -1,0 +1,3 @@
+ok    docs/evidence/rlt-sdk-004a/SHA256SUMS digest 2f5474d88c4ff0af… == pinned 2f5474d88c4ff0af…
+ok    18 of 18 inventory entries verified; 18 covered files
+inventory: PASSED (0 failure(s))

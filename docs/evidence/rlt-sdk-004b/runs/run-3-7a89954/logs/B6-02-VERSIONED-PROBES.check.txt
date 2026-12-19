@@ -1,0 +1,9 @@
+ok    /home/claude/t3/out/versioned-candidate.json: probe IDs unique
+ok    versioned probe set ['P-003/004B-1', 'P-006/004B-1', 'P-017/004B-1'] == registered ['P-003/004B-1', 'P-006/004B-1', 'P-017/004B-1']
+ok    P-006/004B-1 maps to P-006
+ok    P-006/004B-1: HANDLED == HANDLED
+ok    P-017/004B-1 maps to P-017
+ok    P-017/004B-1: HANDLED == HANDLED
+ok    P-003/004B-1 maps to P-003
+ok    P-003/004B-1: HANDLED == HANDLED
+versioned: PASSED (AS_REGISTERED)

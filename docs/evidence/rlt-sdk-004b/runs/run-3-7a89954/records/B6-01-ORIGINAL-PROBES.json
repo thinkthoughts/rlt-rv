@@ -1,0 +1,62 @@
+{
+ "changed_from_004a": {
+  "P-001": [
+   "DEFECT_REPRODUCED",
+   "HANDLED"
+  ],
+  "P-003": [
+   "DEFECT_REPRODUCED",
+   "PROBE_ERROR"
+  ],
+  "P-004": [
+   "DEFECT_REPRODUCED",
+   "HANDLED"
+  ],
+  "P-015": [
+   "DEFECT_REPRODUCED",
+   "HANDLED"
+  ],
+  "P-019": [
+   "DEFECT_REPRODUCED",
+   "HANDLED"
+  ]
+ },
+ "check": "probes",
+ "classes": {
+  "P-001": "HANDLED",
+  "P-002": "HANDLED",
+  "P-003": "PROBE_ERROR",
+  "P-004": "HANDLED",
+  "P-005": "HANDLED",
+  "P-006": "DEFECT_REPRODUCED",
+  "P-007": "HANDLED",
+  "P-008": "BOUNDARY",
+  "P-009": "HANDLED",
+  "P-010": "BOUNDARY",
+  "P-011": "BOUNDARY",
+  "P-012": "HANDLED",
+  "P-013": "HANDLED",
+  "P-014": "HANDLED",
+  "P-015": "HANDLED",
+  "P-016": "HANDLED",
+  "P-017": "DEFECT_REPRODUCED",
+  "P-018": "DEFECT_REPRODUCED",
+  "P-019": "HANDLED",
+  "P-020": "HANDLED",
+  "P-021": "DEFECT_REPRODUCED",
+  "P-022": "DEFECT_REPRODUCED",
+  "P-023": "DEFECT_REPRODUCED",
+  "P-024": "HANDLED",
+  "P-025": "HANDLED",
+  "P-026": "BOUNDARY",
+  "P-027": "HANDLED",
+  "P-028": "BOUNDARY",
+  "P-029": "HANDLED",
+  "P-030": "HANDLED",
+  "P-031": "HANDLED",
+  "P-032": "BOUNDARY",
+  "P-033": "DEFECT_REPRODUCED"
+ },
+ "failures": [],
+ "status": "REGISTERED_CHANGES_ONLY"
+}

@@ -1,0 +1,25 @@
+stage	status	record	detail
+B0-IDENTITY	PASS	records/B0-IDENTITY.json	identity: PASSED (PASS)
+B0-INVENTORIES	PASS	-	004A 18/18 (pinned) and addendum inventories verified
+B0-KERNELS	PASS	-	rlt, rv, audit: pinned commits, clean trees, digests recorded (records/kernel-*.json)
+B0-BASELINE-INSTALL	PASS	records/baseline-installed.json	rlt-rv 0.4.0+sdk003, rlt-sdk 0.1.0.dev3, rlt-studio 0.1.0.dev1 from c3034f0aee2d4fd2fa506dfbd8fed335ee3a81f8
+B0-BASELINE-PROBES	PASS	records/B0-BASELINE-PROBES.json	probes: PASSED (004A_CLASSES)
+B0-BASELINE-CONTROLS	PASS	records/B0-BASELINE-CONTROLS.json	controls: PASSED (PASS)
+B6-07-CHANGED-FILES	PASS	records/B6-07-CHANGED-FILES.json	changed-files: PASSED (MATCHES_REGISTERED)
+B6-04-UNCHANGED	PASS	records/B6-04-UNCHANGED.json	unchanged: PASSED (UNCHANGED)
+B7-05-WHEELS	PASS	records/B7-05-WHEELS.json	wheels: PASSED (PASS)
+B7-05-OFFLINE-INSTALL	PASS	records/candidate-installed.json	fresh venv, --no-index from the built wheels, pip check clean, files equal the checkout
+B7-06-CLI	PASS	-	rlt-rv 0.4.0 (distribution 0.4.0+sdk004b), rlt-sdk 0.1.0.dev4, rlt-studio 0.1.0.dev2 run from the offline install
+B1-B5-CANDIDATE-CONTROLS	PASS	records/B1-B5-CANDIDATE-CONTROLS.json	controls: PASSED (PASS)
+B6-01-ORIGINAL-PROBES	PASS	records/B6-01-ORIGINAL-PROBES.json	probes: PASSED (REGISTERED_CHANGES_ONLY)
+B6-02-VERSIONED-PROBES	PASS	records/B6-02-VERSIONED-PROBES.json	versioned: PASSED (AS_REGISTERED)
+B6-03-REPLAY	PASS	records/B6-03-REPLAY.json	replay: PASSED (PASS)
+B6-05-FORMAT1-WORKSPACES	PASS	records/B6-05-FORMAT1-WORKSPACES.json	workspaces: PASSED (RECOMPUTE_IDENTICAL)
+B6-06-LEGACY-CLI	PASS	records/B6-06-LEGACY-CLI.json	legacy: PASSED (IDENTICAL)
+B6-08-INTERFACES	PASS	records/B6-08-INTERFACES.json	interfaces: PASSED (SUPERSET)
+B7-01-RLTRV-SUITE	PASS	records/suite-rltrv-absent.json	suite: PASSED (PASS)
+B7-02-SDK-SUITE	PASS	records/suite-sdk-absent.json	suite: PASSED (PASS)
+B7-03-STUDIO-SUITES	PASS	records/suite-studio-absent.json	suite: PASSED (PASS)
+B7-07-BACKENDS-ABSENT	PASS	records/discovery-absent.json	SDK discovery reports both optional backends absent; suites ran without them
+B7-08-BACKENDS-PRESENT	PASS	-	identities proven by discovery; RLT-RV 278, SDK 120, Studio 58 tests with no backend or kernel skip
+B7-04-BROWSER	PASS	records/B7-04-BROWSER.json	suite: PASSED (PASS)

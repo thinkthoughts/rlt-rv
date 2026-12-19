@@ -1,0 +1,2 @@
+ok    59 of 59 inventory entries verified; 59 covered files
+inventory: PASSED (0 failure(s))

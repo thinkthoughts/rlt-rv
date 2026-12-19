@@ -1,0 +1,2 @@
+ok    legacy CLI records identical (exit codes, normalised stdout and report digests)
+legacy: PASSED (IDENTICAL)

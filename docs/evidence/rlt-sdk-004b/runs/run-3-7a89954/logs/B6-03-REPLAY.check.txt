@@ -1,0 +1,7 @@
+ok    replay.sh exit 0 == 0
+ok    REPLAY PASS with kernel steps (not the skipped variant)
+ok    replay output contains 'formal artifacts and kernel-check record: IDENTICAL'
+ok    replay output contains 'committed workspace: IDENTICAL'
+ok    replay output contains 'rebuild: IDENTICAL'
+ok    replay output contains '7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e30'
+replay: PASSED (PASS)

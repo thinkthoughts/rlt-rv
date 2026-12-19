@@ -1,0 +1,43 @@
+{
+ "added": {
+  "rlt-rv reconcile": [
+   "--expect-checks",
+   "--expect-requirements",
+   "--verdict-exit"
+  ],
+  "rlt-rv report": [
+   "--verdict-exit"
+  ],
+  "rlt_rv.cli": [
+   "VERDICT_HELP",
+   "bind_roster",
+   "load_reconciliation",
+   "verdict_exit"
+  ],
+  "rlt_rv.compare": [
+   "strict_loads_json"
+  ],
+  "rlt_rv.engines.builtin": [
+   "strict_loads_json"
+  ],
+  "rlt_rv.reconcile": [
+   "BINDING_MEANING",
+   "BINDING_SCOPE",
+   "HEX64_RE",
+   "RvError",
+   "bind_roster"
+  ],
+  "rlt_rv.report": [
+   "VERDICT_EXIT",
+   "load_reconciliation",
+   "verdict_exit"
+  ],
+  "rlt_rv.workspace": [
+   "field",
+   "sha256_file"
+  ]
+ },
+ "check": "interfaces",
+ "failures": [],
+ "status": "SUPERSET"
+}

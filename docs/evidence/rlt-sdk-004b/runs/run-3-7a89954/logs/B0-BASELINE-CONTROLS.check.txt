@@ -1,0 +1,73 @@
+ok    results are for the baseline
+ok    results name the registered roster's digest
+ok    harness and roster agree on control IDs ([])
+ok    every registered control recorded exactly once (68 of 68)
+ok    B1-01: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-02: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-03: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-04: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-05: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-06: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-07: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-08: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-09: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-10: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-11: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-12: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B1-13: token ACCEPTED_NONFINITE == registered ACCEPTED_NONFINITE
+ok    B1-14: token REFUSED_EXIT2:INVALID_JSON == registered REFUSED_EXIT2:INVALID_JSON
+ok    B1-15: token ACCEPTED == registered ACCEPTED
+ok    B1-16: not applicable
+ok    B1-17: not applicable
+ok    B1-18: token ACCEPTED_LAST_WINS == registered ACCEPTED_LAST_WINS
+ok    B2-01: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-02: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-03: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-04: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-05: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-06: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-07: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-08: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-09: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-10: not applicable
+ok    B2-11: token USAGE_ERROR == registered USAGE_ERROR
+ok    B2-12: not applicable
+ok    B2-13: not applicable
+ok    B3-01: token FAIL;overall=FAIL == registered FAIL;overall=FAIL
+ok    B3-02: token FAIL;overall=FAIL == registered FAIL;overall=FAIL
+ok    B3-03: token FAIL;overall=FAIL == registered FAIL;overall=FAIL
+ok    B3-04: token FAIL;overall=FAIL == registered FAIL;overall=FAIL
+ok    B3-05: token BLOCKED;overall=INCOMPLETE == registered BLOCKED;overall=INCOMPLETE
+ok    B3-06: token BLOCKED;overall=INCOMPLETE == registered BLOCKED;overall=INCOMPLETE
+ok    B3-07: token FAIL;overall=FAIL == registered FAIL;overall=FAIL
+ok    B3-08: token FAIL;overall=INCOMPLETE == registered FAIL;overall=INCOMPLETE
+ok    B3-09: token FAIL == registered FAIL
+ok    B3-10: token FAIL == registered FAIL
+ok    B3-11: not applicable
+ok    B4-01: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-02: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-03: token 0/0/0 == registered 0/0/0
+ok    B4-04: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-05: token 1 == registered 1
+ok    B4-06: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-07: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-08: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-09: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-10: token USAGE_ERROR == registered USAGE_ERROR
+ok    B4-11: token USAGE_ERROR == registered USAGE_ERROR
+ok    B5-01: token ACCEPT == registered ACCEPT
+ok    B5-02: token REJECT == registered REJECT
+ok    B5-03: token MALFORMED == registered MALFORMED
+ok    B5-04: token ACCEPT == registered ACCEPT
+ok    B5-05: token ACCEPT == registered ACCEPT
+ok    B5-06: token ACCEPT == registered ACCEPT
+ok    B5-07: token ACCEPT == registered ACCEPT
+ok    B5-08: token REJECT == registered REJECT
+ok    B5-09: token ACCEPT == registered ACCEPT
+ok    B5-10: token ACCEPT == registered ACCEPT
+ok    B5-11: token ACCEPT == registered ACCEPT
+ok    B5-12: token PROCESS_ERROR == registered PROCESS_ERROR
+ok    B5-13: token TIMEOUT == registered TIMEOUT
+ok    B5-14: token EXPLORATORY == registered EXPLORATORY
+ok    B5-15: not applicable
+controls: PASSED (PASS)

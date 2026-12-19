@@ -1,0 +1,20 @@
+rlt-rv 0.4.0
+rlt-sdk 0.1.0.dev4 (RLT 06763c72114953a9b1f2251b8e7d993aae9674a6)
+usage: rlt-studio [-h] [--version] [--root ROOT]
+                  {start,stop,status,url,backend} ...
+
+A local research interface over the RLT SDK. It listens on 127.0.0.1 only.
+
+positional arguments:
+  {start,stop,status,url,backend}
+    start               serve until interrupted
+    stop                stop the server of this root, and what it is running
+    status              is a server running for this root?
+    url                 print the address, with this session's key
+    backend             optional Lean checkers of this root
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --root ROOT           where research data is kept (default:
+                        $RLT_STUDIO_ROOT, else ~/.local/share/rlt-studio)

@@ -1,0 +1,10 @@
+{
+ "check": "versioned",
+ "classes": {
+  "P-003/004B-1": "DEFECT_REPRODUCED",
+  "P-006/004B-1": "UNSUPPORTED_OPTION",
+  "P-017/004B-1": "UNSUPPORTED_OPTION"
+ },
+ "failures": [],
+ "status": "AS_REGISTERED"
+}

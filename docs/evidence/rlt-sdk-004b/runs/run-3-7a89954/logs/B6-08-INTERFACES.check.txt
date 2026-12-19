@@ -1,0 +1,310 @@
+ok    rlt_rv imports
+ok    rlt_rv: no public name removed ([])
+ok    rlt_rv.adapters imports
+ok    rlt_rv.adapters: no public name removed ([])
+ok    rlt_rv.adapters.Adapter: fields keep their order and gain only trailing ones (['name', 'description', 'format', 'compliance_globs', 'evidence_roots', 'checksum_globs', 'evidence_separator', 'aliases', 'null_refs', 'positional', 'columns'] -> ['name', 'description', 'format', 'compliance_globs', 'evidence_roots', 'checksum_globs', 'evidence_separator', 'aliases', 'null_refs', 'positional', 'columns'])
+ok    rlt_rv.adapters.Adapter.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.checksum_lists: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.detect_adapter: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.find_compliance: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.load_adapter: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.map_columns: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.parse_compliance: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.requirements_from_table: parameters keep their order and gain only trailing ones
+ok    rlt_rv.adapters.split_refs: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli imports
+ok    rlt_rv.cli: no public name removed ([])
+ok    rlt_rv.cli.build_parser: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.cmd_import: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.cmd_init: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.cmd_reconcile: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.cmd_report: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.cmd_validate: parameters keep their order and gain only trailing ones
+ok    rlt_rv.cli.main: parameters keep their order and gain only trailing ones
+ok    rlt_rv.compare imports
+ok    rlt_rv.compare: no public name removed ([])
+ok    rlt_rv.compare.add_parser: parameters keep their order and gain only trailing ones
+ok    rlt_rv.compare.cmd_compare: parameters keep their order and gain only trailing ones
+ok    rlt_rv.compare.execute: parameters keep their order and gain only trailing ones
+ok    rlt_rv.correspondence imports
+ok    rlt_rv.correspondence: no public name removed ([])
+ok    rlt_rv.engines imports
+ok    rlt_rv.engines: no public name removed ([])
+ok    rlt_rv.engines.Context: fields keep their order and gain only trailing ones (['workspace', 'assets', 'allow_exec', 'asset_hashes', 'default_timeout'] -> ['workspace', 'assets', 'allow_exec', 'asset_hashes', 'default_timeout'])
+ok    rlt_rv.engines.Result: fields keep their order and gain only trailing ones (['status', 'detail', 'log', 'evidence'] -> ['status', 'detail', 'log', 'evidence'])
+ok    rlt_rv.engines.Engine.check_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.Engine.run: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.available: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.check_environment: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.check_inputs: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.check_kind: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.engine_kinds: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.get_engine: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.register: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.spec_errors: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin imports
+ok    rlt_rv.engines.builtin: no public name removed ([])
+ok    rlt_rv.engines.builtin.CommandEngine.check_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.CommandEngine.run: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.LeanEngine.check_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.LeanEngine.inputs: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.LeanEngine.run: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.RltEngine.check_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.RltEngine.environment: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.RltEngine.inputs: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.RltEngine.run: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.Sha256Engine.check_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.Sha256Engine.inputs: parameters keep their order and gain only trailing ones
+ok    rlt_rv.engines.builtin.Sha256Engine.run: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes imports
+ok    rlt_rv.outcomes: no public name removed ([])
+ok    rlt_rv.outcomes.OutcomeSpec: fields keep their order and gain only trailing ones (['version', 'sha256', 'doc'] -> ['version', 'sha256', 'doc'])
+ok    rlt_rv.outcomes.OutcomeSpec.check_outcome: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.OutcomeSpec.check_row_class: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.OutcomeSpec.identity: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.OutcomeSpec.is_disagreement: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.OutcomeSpec.kind_of: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.OutcomeSpec.subkinds: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.for_evidence: parameters keep their order and gain only trailing ones
+ok    rlt_rv.outcomes.load_spec: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile imports
+ok    rlt_rv.reconcile: no public name removed ([])
+ok    rlt_rv.reconcile.claim_views: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile.corresponds: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile.reconcile: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile.record_digest: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile.run_independent: parameters keep their order and gain only trailing ones
+ok    rlt_rv.reconcile.write_matrix: parameters keep their order and gain only trailing ones
+ok    rlt_rv.report imports
+ok    rlt_rv.report: no public name removed ([])
+ok    rlt_rv.report.build_assessment: parameters keep their order and gain only trailing ones
+ok    rlt_rv.report.render_markdown: parameters keep their order and gain only trailing ones
+ok    rlt_rv.report.write_reports: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics imports
+ok    rlt_rv.semantics: no public name removed ([])
+ok    rlt_rv.semantics.And: fields keep their order and gain only trailing ones (['args'] -> ['args'])
+ok    rlt_rv.semantics.Eq: fields keep their order and gain only trailing ones (['var', 'value'] -> ['var', 'value'])
+ok    rlt_rv.semantics.Flag: fields keep their order and gain only trailing ones (['var'] -> ['var'])
+ok    rlt_rv.semantics.Not: fields keep their order and gain only trailing ones (['arg'] -> ['arg'])
+ok    rlt_rv.semantics.Or: fields keep their order and gain only trailing ones (['args'] -> ['args'])
+ok    rlt_rv.semantics.Profile: fields keep their order and gain only trailing ones (['any', 'pass_', 'fail', 'blocked', 'not_run', 'not_applicable', 'invalid', 'defective'] -> ['any', 'pass_', 'fail', 'blocked', 'not_run', 'not_applicable', 'invalid', 'defective'])
+ok    rlt_rv.semantics.ReqFacts: fields keep their order and gain only trailing ones (['id', 'mandatory', 'verdict', 'has_required_check', 'stale', 'fresh'] -> ['id', 'mandatory', 'verdict', 'has_required_check', 'stale', 'fresh'])
+ok    rlt_rv.semantics.Row: fields keep their order and gain only trailing ones (['id', 'when', 'guard', 'outcome'] -> ['id', 'when', 'guard', 'outcome'])
+ok    rlt_rv.semantics.Table: fields keep their order and gain only trailing ones (['name', 'inputs', 'outcomes', 'rows'] -> ['name', 'inputs', 'outcomes', 'rows'])
+ok    rlt_rv.semantics.TrueE: fields keep their order and gain only trailing ones ([] -> [])
+ok    rlt_rv.semantics.AND: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.OR: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.Profile.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.Row.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.Table.domain: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.Table.evaluate: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.aggregate: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.decide: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.effective_independent: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.gate_failures: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.holds: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.overall: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.profile: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.render_tables: parameters keep their order and gain only trailing ones
+ok    rlt_rv.semantics.show: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util imports
+ok    rlt_rv.util: no public name removed ([])
+ok    rlt_rv.util.atomic_write_text: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.canonical_json: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.check_id: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.dump_json: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.load_json: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.resolve_within: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.safe_relpath: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.sha256_bytes: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.sha256_file: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.sorted_unique: parameters keep their order and gain only trailing ones
+ok    rlt_rv.util.walk_files: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace imports
+ok    rlt_rv.workspace: no public name removed ([])
+ok    rlt_rv.workspace.Workspace: fields keep their order and gain only trailing ones (['root', 'config'] -> ['root', 'config', 'pinned'])
+ok    rlt_rv.workspace.Workspace.checks: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace.Workspace.rel: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace.Workspace.requirements: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace.Workspace.reviewers: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace.Workspace.submission: parameters keep their order and gain only trailing ones
+ok    rlt_rv.workspace.Workspace.submission_dir: parameters keep their order and gain only trailing ones
+ok    rlt_sdk imports
+ok    rlt_sdk: no public name removed ([])
+ok    rlt_sdk.client imports
+ok    rlt_sdk.client: no public name removed ([])
+ok    rlt_sdk.client.RLT.audit: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.axiom_sets: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.check: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.claim: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.compare: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.conventions: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.prove: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.verify: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.client.RLT.verify_result: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends imports
+ok    rlt_sdk.lean_backends: no public name removed ([])
+ok    rlt_sdk.lean_backends.BackendStatus: fields keep their order and gain only trailing ones (['available', 'executable', 'provenance', 'detail'] -> ['available', 'executable', 'provenance', 'detail'])
+ok    rlt_sdk.lean_backends.LeanBackendResult: fields keep their order and gain only trailing ones (['report'] -> ['report'])
+ok    rlt_sdk.lean_backends.BackendStatus.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.LeanBackendResult.summary: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.LeanBackendResult.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.OxiLean.backend_block: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.OxiLean.request: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.OxiLean.run: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.OxiLean.verify: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.compare_engines: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.nanoda_identity: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.nanoda_regression: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.nanoda_status: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.oxilean_status: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.lean_backends.statement_digest: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.results imports
+ok    rlt_sdk.results: no public name removed ([])
+ok    rlt_sdk.results.AuditResult: fields keep their order and gain only trailing ones (['status', 'exit', 'claim', 'document', 'environment', 'result_sha256', 'digest_verified', 'detail', 'stderr', 'seconds', 'identity'] -> ['status', 'exit', 'claim', 'document', 'environment', 'result_sha256', 'digest_verified', 'detail', 'stderr', 'seconds', 'identity'])
+ok    rlt_sdk.results.CheckResult: fields keep their order and gain only trailing ones (['file', 'verdict', 'exit', 'report', 'stderr'] -> ['file', 'verdict', 'exit', 'report', 'stderr', 'detail'])
+ok    rlt_sdk.results.CompareResult: fields keep their order and gain only trailing ones (['status', 'exit', 'assessment', 'digest_verified', 'out'] -> ['status', 'exit', 'assessment', 'digest_verified', 'out'])
+ok    rlt_sdk.results.AuditResult.summary: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.results.AuditResult.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.results.CompareResult.summary: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.results.CompareResult.to_dict: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace imports
+ok    rlt_sdk.workspace: no public name removed ([])
+ok    rlt_sdk.workspace.core imports
+ok    rlt_sdk.workspace.core: no public name removed ([])
+ok    rlt_sdk.workspace.core.Workspace.acquire: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.artifact_states: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.compute: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.execute: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.freeze: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.reconcile: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.reconciliation: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.report: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.status: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.Workspace.verify: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.extract: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.core.read_registration: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package imports
+ok    rlt_sdk.workspace.package: no public name removed ([])
+ok    rlt_sdk.workspace.package.export: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package.impact: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package.inspect: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package.open_package: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package.package_document: parameters keep their order and gain only trailing ones
+ok    rlt_sdk.workspace.package.replay: parameters keep their order and gain only trailing ones
+ok    rlt_studio imports
+ok    rlt_studio: no public name removed ([])
+ok    rlt-rv: no option removed ([])
+ok    rlt-rv compare: subcommand kept
+ok    rlt-rv compare: no option removed ([])
+ok    rlt-rv compare replay: subcommand kept
+ok    rlt-rv compare replay: no option removed ([])
+ok    rlt-rv compare run: subcommand kept
+ok    rlt-rv compare run: no option removed ([])
+ok    rlt-rv compare validate: subcommand kept
+ok    rlt-rv compare validate: no option removed ([])
+ok    rlt-rv compare verify: subcommand kept
+ok    rlt-rv compare verify: no option removed ([])
+ok    rlt-rv import: subcommand kept
+ok    rlt-rv import: no option removed ([])
+ok    rlt-rv import checks: subcommand kept
+ok    rlt-rv import checks: no option removed ([])
+ok    rlt-rv import requirements: subcommand kept
+ok    rlt-rv import requirements: no option removed ([])
+ok    rlt-rv import submission: subcommand kept
+ok    rlt-rv import submission: no option removed ([])
+ok    rlt-rv init: subcommand kept
+ok    rlt-rv init: no option removed ([])
+ok    rlt-rv reconcile: subcommand kept
+ok    rlt-rv reconcile: no option removed ([])
+ok    rlt-rv report: subcommand kept
+ok    rlt-rv report: no option removed ([])
+ok    rlt-rv validate: subcommand kept
+ok    rlt-rv validate: no option removed ([])
+ok    rlt-sdk: no option removed ([])
+ok    rlt-sdk audit: subcommand kept
+ok    rlt-sdk audit: no option removed ([])
+ok    rlt-sdk compare: subcommand kept
+ok    rlt-sdk compare: no option removed ([])
+ok    rlt-sdk correspond: subcommand kept
+ok    rlt-sdk correspond: no option removed ([])
+ok    rlt-sdk correspond kernel: subcommand kept
+ok    rlt-sdk correspond kernel: no option removed ([])
+ok    rlt-sdk correspond strict: subcommand kept
+ok    rlt-sdk correspond strict: no option removed ([])
+ok    rlt-sdk demo: subcommand kept
+ok    rlt-sdk demo: no option removed ([])
+ok    rlt-sdk doctor: subcommand kept
+ok    rlt-sdk doctor: no option removed ([])
+ok    rlt-sdk info: subcommand kept
+ok    rlt-sdk info: no option removed ([])
+ok    rlt-sdk lean: subcommand kept
+ok    rlt-sdk lean: no option removed ([])
+ok    rlt-sdk lean compare: subcommand kept
+ok    rlt-sdk lean compare: no option removed ([])
+ok    rlt-sdk lean demo: subcommand kept
+ok    rlt-sdk lean demo: no option removed ([])
+ok    rlt-sdk lean digest: subcommand kept
+ok    rlt-sdk lean digest: no option removed ([])
+ok    rlt-sdk lean nanoda-regression: subcommand kept
+ok    rlt-sdk lean nanoda-regression: no option removed ([])
+ok    rlt-sdk lean status: subcommand kept
+ok    rlt-sdk lean status: no option removed ([])
+ok    rlt-sdk lean verify: subcommand kept
+ok    rlt-sdk lean verify: no option removed ([])
+ok    rlt-sdk prove: subcommand kept
+ok    rlt-sdk prove: no option removed ([])
+ok    rlt-sdk verify: subcommand kept
+ok    rlt-sdk verify: no option removed ([])
+ok    rlt-sdk verify-correspondence: subcommand kept
+ok    rlt-sdk verify-correspondence: no option removed ([])
+ok    rlt-sdk verify-result: subcommand kept
+ok    rlt-sdk verify-result: no option removed ([])
+ok    rlt-sdk workspace: subcommand kept
+ok    rlt-sdk workspace: no option removed ([])
+ok    rlt-sdk workspace acquire: subcommand kept
+ok    rlt-sdk workspace acquire: no option removed ([])
+ok    rlt-sdk workspace example: subcommand kept
+ok    rlt-sdk workspace example: no option removed ([])
+ok    rlt-sdk workspace execute: subcommand kept
+ok    rlt-sdk workspace execute: no option removed ([])
+ok    rlt-sdk workspace export: subcommand kept
+ok    rlt-sdk workspace export: no option removed ([])
+ok    rlt-sdk workspace freeze: subcommand kept
+ok    rlt-sdk workspace freeze: no option removed ([])
+ok    rlt-sdk workspace impact: subcommand kept
+ok    rlt-sdk workspace impact: no option removed ([])
+ok    rlt-sdk workspace inspect: subcommand kept
+ok    rlt-sdk workspace inspect: no option removed ([])
+ok    rlt-sdk workspace reconcile: subcommand kept
+ok    rlt-sdk workspace reconcile: no option removed ([])
+ok    rlt-sdk workspace register: subcommand kept
+ok    rlt-sdk workspace register: no option removed ([])
+ok    rlt-sdk workspace replay: subcommand kept
+ok    rlt-sdk workspace replay: no option removed ([])
+ok    rlt-sdk workspace report: subcommand kept
+ok    rlt-sdk workspace report: no option removed ([])
+ok    rlt-sdk workspace status: subcommand kept
+ok    rlt-sdk workspace status: no option removed ([])
+ok    rlt-sdk workspace validate: subcommand kept
+ok    rlt-sdk workspace validate: no option removed ([])
+ok    rlt-sdk workspace verify: subcommand kept
+ok    rlt-sdk workspace verify: no option removed ([])
+ok    rlt-studio: no option removed ([])
+ok    rlt-studio backend: subcommand kept
+ok    rlt-studio backend: no option removed ([])
+ok    rlt-studio backend list: subcommand kept
+ok    rlt-studio backend list: no option removed ([])
+ok    rlt-studio backend register: subcommand kept
+ok    rlt-studio backend register: no option removed ([])
+ok    rlt-studio backend remove: subcommand kept
+ok    rlt-studio backend remove: no option removed ([])
+ok    rlt-studio start: subcommand kept
+ok    rlt-studio start: no option removed ([])
+ok    rlt-studio status: subcommand kept
+ok    rlt-studio status: no option removed ([])
+ok    rlt-studio stop: subcommand kept
+ok    rlt-studio stop: no option removed ([])
+ok    rlt-studio url: subcommand kept
+ok    rlt-studio url: no option removed ([])
+interfaces: PASSED (SUPERSET)

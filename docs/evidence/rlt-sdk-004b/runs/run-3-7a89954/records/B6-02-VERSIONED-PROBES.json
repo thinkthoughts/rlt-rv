@@ -1,0 +1,10 @@
+{
+ "check": "versioned",
+ "classes": {
+  "P-003/004B-1": "HANDLED",
+  "P-006/004B-1": "HANDLED",
+  "P-017/004B-1": "HANDLED"
+ },
+ "failures": [],
+ "status": "AS_REGISTERED"
+}
