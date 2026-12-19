@@ -134,7 +134,7 @@ mk unavail; sed -i 's/^B7-04-BROWSER\tPASS/B7-04-BROWSER\tUNAVAILABLE/' "$S/unav
 expect PC-18 3 "summarizer: an UNAVAILABLE stage gives INCOMPLETE" -- $SUM "$S/unavail.tsv" --record "$S/unavail.json"
 mk missing; sed -i '/^B6-03-REPLAY/d' "$S/missing.tsv"
 expect PC-19 3 "summarizer: a missing stage gives INCOMPLETE" -- $SUM "$S/missing.tsv" --record "$S/missing.json"
-mk dup; grep '^B0-IDENTITY' "$S/dup.tsv" >> "$S/dup.tsv"
+mk dup; grep '^B0-IDENTITY' "$S/dup.tsv" > "$S/dup.row"; cat "$S/dup.row" >> "$S/dup.tsv"
 expect PC-20 1 "summarizer: a stage recorded twice" -- $SUM "$S/dup.tsv" --record "$S/dup.json"
 mk extra; printf 'B9-INVENTED\tPASS\t-\tx\n' >> "$S/extra.tsv"
 expect PC-21 1 "summarizer: an unregistered stage" -- $SUM "$S/extra.tsv" --record "$S/extra.json"
