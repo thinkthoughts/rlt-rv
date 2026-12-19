@@ -7,8 +7,13 @@ defaults, which B2 and B4 leave unchanged: P-006 and P-017 therefore stay DEFECT
 These versioned probes repeat the same scenarios with the new opt-in options. On the baseline the options do
 not exist, so the probes record UNSUPPORTED_OPTION.
 
+    P-003/004B-1  -> P-003  checks registry naming one requirement twice (failing, then passing) [amendment 002]:
+                            the original probe reads the registry unconditionally and cannot observe a refused import
     P-006/004B-1  -> P-006  roster replaced after INCOMPLETE; reconcile under an independently supplied roster pin
     P-017/004B-1  -> P-017  VERIFIED / FAIL / INCOMPLETE workspaces under reconcile and report --verdict-exit
+
+Expected: P-003/004B-1 DEFECT_REPRODUCED on the baseline, HANDLED on the candidate; the other two UNSUPPORTED_OPTION
+on the baseline, HANDLED on the candidate.
 """
 
 from __future__ import annotations
@@ -49,6 +54,28 @@ def unsupported(r):
     return r["exit"] == 2 and "unrecognized arguments" in r["stderr"]
 
 
+def p003(tmp):
+    ws = tmp / "ws"
+    rv("init", ws)
+    (tmp / "r.json").write_text(json.dumps({"requirements": [{"id": "R-1", "mandatory": True}]}))
+    rv("-w", ws, "import", "requirements", tmp / "r.json")
+    (tmp / "c.json").write_text('{"schema":"rlt-rv/checks/v1","assets":[],"checks":{"R-1":[{"engine":"command","argv":["{python}","-c","raise SystemExit(1)"]}],'
+                                '"R-1":[{"engine":"command","argv":["{python}","-c","print(1)"]}]}}')
+    imp = rv("-w", ws, "import", "checks", tmp / "c.json")
+    registry = ws / "requirements" / "checks.json"
+    if imp["exit"] == 2 and "JSON_DUPLICATE_KEY" in imp["stderr"] and not registry.exists():
+        return "HANDLED", {"import": imp, "registry_written": False}
+    sub = tmp / "sub"
+    (sub / "evidence").mkdir(parents=True)
+    (sub / "evidence" / "e.txt").write_text("x\n")
+    (sub / "compliance.json").write_text(json.dumps({"claims": [{"requirement": "R-1", "status": "PASS", "evidence": "evidence/e.txt"}]}))
+    rv("-w", ws, "import", "submission", sub, "--reviewer", "rev-a")
+    rv("-w", ws, "reconcile", "--allow-exec")
+    overall = json.loads((ws / "reports" / "reconciliation.json").read_text())["overall"]["status"]
+    kept = len(json.loads(registry.read_text())["checks"]["R-1"]) if registry.exists() else None
+    return ("DEFECT_REPRODUCED" if imp["exit"] == 0 and overall == "VERIFIED" else "OTHER"), {"import": imp, "checks_kept": kept, "overall": overall}
+
+
 def p006(tmp):
     reqs = [{"id": "R-1", "mandatory": True}, {"id": "R-2", "mandatory": True}]
     ws = ws_with(tmp, reqs, {"R-1": [{"engine": "command", "argv": PASS}]}, [("R-1", "PASS")])
@@ -80,7 +107,7 @@ def p017(tmp):
     return ("HANDLED" if ok else "DEFECT_REPRODUCED"), out
 
 
-PROBES = [("P-006/004B-1", "P-006", "RV-DEV-002", p006), ("P-017/004B-1", "P-017", "RV-DEV-010", p017)]
+PROBES = [("P-003/004B-1", "P-003", "RV-DEV-001", p003), ("P-006/004B-1", "P-006", "RV-DEV-002", p006), ("P-017/004B-1", "P-017", "RV-DEV-010", p017)]
 
 
 def main():

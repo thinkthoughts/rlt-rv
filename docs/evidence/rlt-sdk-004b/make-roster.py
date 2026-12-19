@@ -128,7 +128,14 @@ roster["amendments"] = [{"id": "AMENDMENT-001", "recorded": "2026-12-18, during 
             "declaration -> outcome map, so a declaration named twice resolved last-wins and could mask a FAIL. This is the "
             "B1 defect class; the reader is made strict and a control is added.",
   "added_controls": ["B1-18"], "added_files": ["src/rlt_rv/correspondence/compare.py"],
-  "original_roster_commit": "6977ece1d7bcce6aa2ceed1f3ced6611eaaf8749"}]
+  "original_roster_commit": "6977ece1d7bcce6aa2ceed1f3ced6611eaaf8749"},
+ {"id": "AMENDMENT-002", "recorded": "2026-12-18, after the first full developer run of candidate 366813b; that run's stage B6-01 FAIL is kept as evidence (runs/run-1-366813b)",
+  "reason": "The unchanged 004A probe P-003 reads requirements/checks.json unconditionally after 'import checks'. On the candidate the duplicate-key "
+            "registry is refused (exit 2, JSON_DUPLICATE_KEY) and no registry is written, so the original probe raises FileNotFoundError and records "
+            "PROBE_ERROR; it cannot report HANDLED as the supplement predicted. The original probe stays untouched. Its candidate class is registered "
+            "as PROBE_ERROR with that exact signature only, and the versioned probe P-003/004B-1 classifies the same scenario on both targets.",
+  "probe_expectations": {"P-003": {"candidate_class": "PROBE_ERROR", "signature": ["FileNotFoundError", "requirements/checks.json", "p003"]}},
+  "added_versioned_probes": {"P-003/004B-1": {"maps_to": "P-003", "baseline": "DEFECT_REPRODUCED", "candidate": "HANDLED"}}}]
 ids = [x["id"] for x in C]; assert len(ids) == len(set(ids))
 json.dump(roster, open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","w"), indent=1, ensure_ascii=False)
 open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","a").write("\n")

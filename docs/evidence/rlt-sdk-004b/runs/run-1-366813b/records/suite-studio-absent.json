@@ -1,0 +1,10 @@
+{
+ "check": "suite",
+ "failures": [],
+ "ran": 52,
+ "skips": {
+  "both Nanoda builds are needed": 1,
+  "no oxilean given (RLT_STUDIO_TEST_*)": 1
+ },
+ "status": "PASS"
+}

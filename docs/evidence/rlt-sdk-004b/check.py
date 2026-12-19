@@ -234,12 +234,27 @@ def _probe_doc(p):
     return d, {x["id"]: x for x in d["probes"]}
 
 
+def _probe_amendments(roster_path):
+    """Candidate probe expectations registered by roster amendments (AMENDMENT-002: P-003)."""
+    out = {}
+    for am in strict(roster_path).get("amendments", []):
+        for pid, e in am.get("probe_expectations", {}).items():
+            out[pid] = dict(e, amendment=am["id"])
+    return out
+
+
 def c_probes(a):
     new, n = _probe_doc(a.new)
     rec, r = _probe_doc(a.recorded)
     expect(set(n) == set(r) and len(n) == 33, f"probe ID set equals the 33 recorded (missing {sorted(set(r) - set(n))}, extra {sorted(set(n) - set(r))})")
-    expect(not [i for i, x in n.items() if x["outcome"] in ("PROBE_ERROR", "SKIPPED")], "no probe error or skip")
-    want = {i: (REGISTERED_PROBE_CHANGES.get(i, x["outcome"]) if a.target == "candidate" else x["outcome"]) for i, x in r.items()}
+    amended = _probe_amendments(a.roster) if a.target == "candidate" else {}
+    changes = dict(REGISTERED_PROBE_CHANGES, **{i: e["candidate_class"] for i, e in amended.items()})
+    for i, e in amended.items():  # a registered probe error must carry exactly its registered signature
+        tb = str((n.get(i) or {}).get("observed", {}).get("traceback", ""))
+        expect(all(sig in tb for sig in e["signature"]), f"{i}: {e['candidate_class']} carries the signature registered by {e['amendment']} {e['signature']}")
+    unexpected = [i for i, x in n.items() if x["outcome"] in ("PROBE_ERROR", "SKIPPED") and i not in amended]
+    expect(not unexpected, f"no probe error or skip beyond the registered ones ({unexpected})")
+    want = {i: (changes.get(i, x["outcome"]) if a.target == "candidate" else x["outcome"]) for i, x in r.items()}
     diff = sorted((i, want[i], n[i]["outcome"]) for i in set(n) & set(r) if n[i]["outcome"] != want[i])
     expect(not diff, f"classes as registered for the {a.target} (unexpected: {diff})")
     REC["classes"] = {i: n[i]["outcome"] for i in sorted(n)}
@@ -249,12 +264,17 @@ def c_probes(a):
 
 def c_versioned(a):
     d, n = _probe_doc(a.new)
-    want = "HANDLED" if a.target == "candidate" else "UNSUPPORTED_OPTION"
-    expect(set(n) == {"P-006/004B-1", "P-017/004B-1"}, f"versioned probe set ({sorted(n)})")
-    expect(n.get("P-006/004B-1", {}).get("maps_to") == "P-006" and n.get("P-017/004B-1", {}).get("maps_to") == "P-017", "explicit mapping")
-    for i, x in n.items():
-        expect(x["outcome"] == want, f"{i}: {x['outcome']} == {want}")
-    REC["status"] = want if not F else "UNEXPECTED"
+    reg = {"P-006/004B-1": {"maps_to": "P-006", "baseline": "UNSUPPORTED_OPTION", "candidate": "HANDLED"},
+           "P-017/004B-1": {"maps_to": "P-017", "baseline": "UNSUPPORTED_OPTION", "candidate": "HANDLED"}}
+    for am in strict(a.roster).get("amendments", []):
+        reg.update(am.get("added_versioned_probes", {}))
+    expect(set(n) == set(reg), f"versioned probe set {sorted(n)} == registered {sorted(reg)}")
+    for i, e in reg.items():
+        x = n.get(i, {})
+        expect(x.get("maps_to") == e["maps_to"], f"{i} maps to {e['maps_to']}")
+        expect(x.get("outcome") == e[a.target], f"{i}: {x.get('outcome')} == {e[a.target]}")
+    REC["classes"] = {i: x["outcome"] for i, x in n.items()}
+    REC["status"] = "AS_REGISTERED" if not F else "UNEXPECTED"
 
 
 def c_controls(a):
@@ -395,7 +415,9 @@ def main(argv=None):
     s = sp.add_parser("installed"); s.add_argument("python"); s.add_argument("root"); s.add_argument("--expect-dist", nargs=3)
     s = sp.add_parser("suite"); s.add_argument("log"); s.add_argument("exit", type=int); s.add_argument("ran", type=int); s.add_argument("--forbid-skip", nargs="*")
     s = sp.add_parser("probes"); s.add_argument("new"); s.add_argument("recorded"); s.add_argument("--target", choices=("baseline", "candidate"), required=True)
+    s.add_argument("--roster", required=True)
     s = sp.add_parser("versioned"); s.add_argument("new"); s.add_argument("--target", choices=("baseline", "candidate"), required=True)
+    s.add_argument("--roster", required=True)
     s = sp.add_parser("controls"); s.add_argument("results"); s.add_argument("roster"); s.add_argument("--target", choices=("baseline", "candidate"), required=True)
     s = sp.add_parser("legacy"); s.add_argument("a"); s.add_argument("b")
     s = sp.add_parser("interfaces"); s.add_argument("a"); s.add_argument("b")

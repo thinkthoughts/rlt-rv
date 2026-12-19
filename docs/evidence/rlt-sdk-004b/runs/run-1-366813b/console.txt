@@ -1,0 +1,28 @@
+== RLT-SDK-004B acceptance of 366813bbc1ad88f9cb587088cf5828e95d4e7c8e into /home/claude/t1/out
+B0-IDENTITY                  PASS  identity: PASSED (PASS)
+B0-INVENTORIES               PASS  004A 18/18 (pinned) and addendum inventories verified
+B0-KERNELS                   PASS  rlt, rv, audit: pinned commits, clean trees, digests recorded (records/kernel-*.json)
+B0-BASELINE-INSTALL          PASS  rlt-rv 0.4.0+sdk003, rlt-sdk 0.1.0.dev3, rlt-studio 0.1.0.dev1 from c3034f0aee2d4fd2fa506dfbd8fed335ee3a81f8
+B0-BASELINE-PROBES           PASS  probes: PASSED (004A_CLASSES)
+B0-BASELINE-CONTROLS         PASS  controls: PASSED (PASS)
+B6-07-CHANGED-FILES          PASS  changed-files: PASSED (MATCHES_REGISTERED)
+B6-04-UNCHANGED              PASS  unchanged: PASSED (UNCHANGED)
+B7-05-WHEELS                 PASS  wheels: PASSED (PASS)
+B7-05-OFFLINE-INSTALL        PASS  fresh venv, --no-index from the built wheels, pip check clean, files equal the checkout
+B7-06-CLI                    PASS  rlt-rv 0.4.0 (distribution 0.4.0+sdk004b), rlt-sdk 0.1.0.dev4, rlt-studio 0.1.0.dev2 run from the offline install
+B1-B5-CANDIDATE-CONTROLS     PASS  controls: PASSED (PASS)
+B6-01-ORIGINAL-PROBES        FAIL  FAIL  no probe error or skip FAIL  classes as registered for the candidate (unexpected: [('P-003', 'HANDLED', 'PROBE_ERROR')]) 
+B6-02-VERSIONED-PROBES       PASS  versioned: PASSED (HANDLED)
+B6-03-REPLAY                 PASS  replay: PASSED (PASS)
+B6-05-FORMAT1-WORKSPACES     PASS  workspaces: PASSED (RECOMPUTE_IDENTICAL)
+B6-06-LEGACY-CLI             PASS  legacy: PASSED (IDENTICAL)
+B6-08-INTERFACES             PASS  interfaces: PASSED (SUPERSET)
+B7-01-RLTRV-SUITE            PASS  suite: PASSED (PASS)
+B7-02-SDK-SUITE              PASS  suite: PASSED (PASS)
+B7-03-STUDIO-SUITES          PASS  suite: PASSED (PASS)
+B7-07-BACKENDS-ABSENT        PASS  SDK discovery reports both optional backends absent; suites ran without them
+B7-08-BACKENDS-PRESENT       PASS  identities proven by discovery; RLT-RV 278, SDK 120, Studio 58 tests with no backend or kernel skip
+B7-04-BROWSER                PASS  suite: PASSED (PASS)
+ok    no unregistered stage ([])
+overall FAIL (exit 1); failed ['B6-01-ORIGINAL-PROBES']; open []; missing []
+records: /home/claude/t1/out/stages.tsv, /home/claude/t1/out/summary.json, /home/claude/t1/out/identities.json, /home/claude/t1/out/SHA256SUMS

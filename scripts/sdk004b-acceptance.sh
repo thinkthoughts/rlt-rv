@@ -119,7 +119,7 @@ fi
 if want B0-BASELINE-PROBES; then
   if [ "$baseline_ok" = 1 ] && [ "$kernels_ok" = 1 ]; then
     (cd /tmp && "$BPY" -I "$ROOT/docs/evidence/rlt-sdk-004a/probes/probes.py" --out "$OUT/probes-baseline.json" --rlt-root "$K/rlt") > "$L/probes-baseline.txt" 2>&1 || true
-    stage B0-BASELINE-PROBES probes "$OUT/probes-baseline.json" "$ROOT/docs/evidence/rlt-sdk-004a/results/probe-results.json" --target baseline
+    stage B0-BASELINE-PROBES probes "$OUT/probes-baseline.json" "$ROOT/docs/evidence/rlt-sdk-004a/results/probe-results.json" --target baseline --roster "$ROSTER"
   else failed B0-BASELINE-PROBES "prerequisite failed (baseline installation or kernels)"; fi
 fi
 if want B0-BASELINE-CONTROLS; then
@@ -144,9 +144,12 @@ build_wheels() { # OUT_DIR: rlt-rv and rlt-sdk with the accepted build-dist.sh, 
   SOURCE_DATE_EPOCH=$epoch PYTHONHASHSEED=0 "$PY" -m pip wheel -q --no-deps -w "$d/studio" "$w/studio" >> "$d.log" 2>&1 || return 1
   rm -rf "$w"; mkdir -p "$d/all"; cp "$d"/rv-sdk/*.whl "$d"/studio/*.whl "$d/all/"
 }
-if want B7-05-WHEELS || want B7-05-OFFLINE-INSTALL || want B7-06-CLI || want B1-B5-CANDIDATE-CONTROLS || want B6-01-ORIGINAL-PROBES \
-   || want B6-02-VERSIONED-PROBES || want B6-05-FORMAT1-WORKSPACES || want B6-06-LEGACY-CLI || want B6-08-INTERFACES || want B7-01-RLTRV-SUITE \
-   || want B7-02-SDK-SUITE || want B7-03-STUDIO-SUITES || want B7-07-BACKENDS-ABSENT || want B7-08-BACKENDS-PRESENT || want B7-04-BROWSER; then
+needw=0
+if want B7-05-WHEELS || want B7-05-OFFLINE-INSTALL || want B7-06-CLI; then needw=1
+elif [ -z "${RLT_004B_CANDIDATE_PYTHON:-}" ] && { want B1-B5-CANDIDATE-CONTROLS || want B6-01-ORIGINAL-PROBES || want B6-02-VERSIONED-PROBES \
+   || want B6-05-FORMAT1-WORKSPACES || want B6-06-LEGACY-CLI || want B6-08-INTERFACES || want B7-01-RLTRV-SUITE || want B7-02-SDK-SUITE \
+   || want B7-03-STUDIO-SUITES || want B7-07-BACKENDS-ABSENT || want B7-08-BACKENDS-PRESENT || want B7-04-BROWSER; }; then needw=1; fi
+if [ "$needw" = 1 ]; then
   if build_wheels "$OUT/wheels-1" && build_wheels "$OUT/wheels-2"; then
     want B7-05-WHEELS && stage B7-05-WHEELS wheels "$OUT/wheels-1/all" "$OUT/wheels-2/all"
     if "$PY" -m venv "$OUT/candidate-venv" && "$CPY" -m pip install -q --no-index --find-links "$OUT/wheels-1/all" rlt-studio > "$L/candidate-pip.txt" 2>&1 \
@@ -183,14 +186,14 @@ fi
 if want B6-01-ORIGINAL-PROBES; then
   if ready; then
     (cd /tmp && "$CPY" -I "$ROOT/docs/evidence/rlt-sdk-004a/probes/probes.py" --out "$OUT/probes-candidate.json" --rlt-root "$K/rlt") > "$L/probes-candidate.txt" 2>&1 || true
-    stage B6-01-ORIGINAL-PROBES probes "$OUT/probes-candidate.json" "$ROOT/docs/evidence/rlt-sdk-004a/results/probe-results.json" --target candidate
+    stage B6-01-ORIGINAL-PROBES probes "$OUT/probes-candidate.json" "$ROOT/docs/evidence/rlt-sdk-004a/results/probe-results.json" --target candidate --roster "$ROSTER"
   else failed B6-01-ORIGINAL-PROBES "prerequisite failed (candidate or kernels)"; fi
 fi
 if want B6-02-VERSIONED-PROBES; then
   if [ "$cand_ok" = 1 ] && [ "$baseline_ok" = 1 ]; then
     (cd /tmp && "$BPY" -I "$E/probes-004b.py" --out "$OUT/versioned-baseline.json"; "$CPY" -I "$E/probes-004b.py" --out "$OUT/versioned-candidate.json") > "$L/versioned.txt" 2>&1 || true
-    if chk versioned "$OUT/versioned-baseline.json" --target baseline --record "$R/versioned-baseline.json" > "$L/versioned-baseline.check.txt" 2>&1; then
-      stage B6-02-VERSIONED-PROBES versioned "$OUT/versioned-candidate.json" --target candidate
+    if chk versioned "$OUT/versioned-baseline.json" --target baseline --roster "$ROSTER" --record "$R/versioned-baseline.json" > "$L/versioned-baseline.check.txt" 2>&1; then
+      stage B6-02-VERSIONED-PROBES versioned "$OUT/versioned-candidate.json" --target candidate --roster "$ROSTER"
     else failed B6-02-VERSIONED-PROBES "baseline versioned probes (logs/versioned-baseline.check.txt)"; fi
   else failed B6-02-VERSIONED-PROBES "prerequisite failed (candidate or baseline)"; fi
 fi

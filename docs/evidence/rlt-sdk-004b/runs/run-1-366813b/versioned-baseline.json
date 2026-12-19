@@ -1,0 +1,46 @@
+{
+ "format": "rlt-sdk-004b/versioned-probes/1",
+ "probes": [
+  {
+   "id": "P-006/004B-1",
+   "maps_to": "P-006",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/tmpx8pm3a_e/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb",
+     "--expect-checks",
+     "cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686"
+    ],
+    "exit": 2,
+    "stderr": "usage: rlt-rv [-h] [--version] [-w WORKSPACE]\n              {init,import,validate,reconcile,report,compare} ...\nrlt-rv: error: unrecognized arguments: --expect-requirements 018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb --expect-checks cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686\n",
+    "stdout": ""
+   },
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "id": "P-017/004B-1",
+   "maps_to": "P-017",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/tmps4pn9roe/verified/ws",
+     "reconcile",
+     "--allow-exec",
+     "--verdict-exit"
+    ],
+    "exit": 2,
+    "stderr": "usage: rlt-rv [-h] [--version] [-w WORKSPACE]\n              {init,import,validate,reconcile,report,compare} ...\nrlt-rv: error: unrecognized arguments: --verdict-exit\n",
+    "stdout": ""
+   },
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-010"
+  }
+ ]
+}

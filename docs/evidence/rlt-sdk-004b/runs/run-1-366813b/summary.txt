@@ -1,0 +1,2 @@
+ok    no unregistered stage ([])
+overall FAIL (exit 1); failed ['B6-01-ORIGINAL-PROBES']; open []; missing []

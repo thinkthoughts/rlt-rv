@@ -1,0 +1,50 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "present",
+ "expected": "present",
+ "as_expected": true,
+ "problems": [],
+ "path": [
+  "/root/.claude/rm-guard/7d781eabbd077ad1401b279eeba74cb0/refuse",
+  "/root/.claude/rm-guard/87d89a027cdab1df5e8c3312cb1de45a",
+  "/home/claude/.npm-global/bin",
+  "/nix/var/nix/profiles/default/bin",
+  "/root/.local/bin",
+  "/root/.cargo/bin",
+  "/usr/local/go/bin",
+  "/opt/node22/bin",
+  "/opt/maven/bin",
+  "/opt/gradle/bin",
+  "/opt/rbenv/bin",
+  "/root/.bun/bin",
+  "/usr/local/sbin",
+  "/usr/local/bin",
+  "/usr/sbin",
+  "/usr/bin",
+  "/sbin",
+  "/bin"
+ ],
+ "variables": {
+  "RLT_SDK_OXILEAN_VERIFY": "/home/claude/backends/oxi-build/oxilean-verify",
+  "RLT_SDK_OXILEAN_PROVENANCE": "/home/claude/backends/oxi-build/build-provenance.json",
+  "RLT_SDK_NANODA_PERDECL": "/home/claude/backends/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+  "RLT_SDK_NANODA_PINNED": "/home/claude/backends/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+  "RLT_SDK_NANODA_PATCHED": "/home/claude/backends/nanoda-patched/rlt-oxi-nanoda-perdecl"
+ },
+ "backends": {
+  "oxilean": {
+   "on_path": null,
+   "available": true,
+   "executable": "/home/claude/backends/oxi-build/oxilean-verify",
+   "executable_sha256": "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0",
+   "detail": "oxilean-verify 0.1.7 from 906967a92fe8 (sha256 f6b543187edb1b40\u2026)"
+  },
+  "nanoda": {
+   "on_path": null,
+   "available": true,
+   "executable": "/home/claude/backends/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+   "executable_sha256": "49091e5c4886b621ba58d479b1287a1db16c679b246dbe92f47e8bcd8954b634",
+   "detail": "nanoda_lib per-declaration harness (research comparison engine), pinned build of nanoda_lib 7aa17cf (sha256 49091e5c4886b621\u2026)"
+  }
+ }
+}
