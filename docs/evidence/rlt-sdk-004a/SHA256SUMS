@@ -1,0 +1,20 @@
+# RLT-SDK-004A audit deliverables. Check from the repository root: sha256sum -c docs/evidence/rlt-sdk-004a/SHA256SUMS
+# Digests identify these bytes only; they authenticate no operator and make no run independent.
+fb3f33a8fd8e71437ce5e6963c4ff00fab4f656b9f489c68b2333874a6cc0e98  docs/RLT-SDK-004A-AUDIT.md
+081c122fe3658a2e70eed6e91731a61fff1a03cc4978b3c0fb447105881bfefb  docs/RLT-SDK-004A-REMEDIATION-PLAN.md
+e5918f6d105f5f82eb93bb8750c54db5ead7bf03a19532271e67be717d78b147  docs/RLT-SDK-004A-SEMANTIC-POLICY-PROPOSAL.md
+2c3a45b54a023716c51d2fc4aaba3c4585845996755d014820fce94d389221b4  docs/evidence/rlt-sdk-004a/baseline/baseline-rltrv-kernel.txt
+d0a468f02042c5a35c41cdaa7fd9c40b9621b54f10c2e639e91d30e4f0fa674c  docs/evidence/rlt-sdk-004a/baseline/baseline-rltrv.txt
+e351ff1b86ffc9c272ffc79e8261ebd3da638bd572aaf99f349f967af9b7f5a5  docs/evidence/rlt-sdk-004a/baseline/baseline-sdk-kernel.txt
+120498e690be7e6331c04bda44537e732a9fd7449b082796be82aded19cd1d47  docs/evidence/rlt-sdk-004a/baseline/baseline-sdk.txt
+8ba21534571c3f48f97de5c58a2440eadeb4ab21d8053b0b64c0d99ea449a714  docs/evidence/rlt-sdk-004a/baseline/baseline-studio-kernel.txt
+018369bce8ffe5bc8d5924039837d42f7941b882dacf9927c63940ae061a69a5  docs/evidence/rlt-sdk-004a/baseline/baseline-studio.txt
+3d61617150bd1c926d1b6eca8a4c112f95440143649d72ebac28508266ed1237  docs/evidence/rlt-sdk-004a/environment.json
+601a99927af873939cc64c12d4c4a2a0d939a941ee92737e05b4139f608ff34e  docs/evidence/rlt-sdk-004a/matrix.json
+e0aa1b81409a391515f6a624179236f351ac077e352efe79d8b8ccd6516abca9  docs/evidence/rlt-sdk-004a/probes/probes.py
+53c83a48ffda638be383f645b22aa398232cf455d48faf2526d0bc0036c7d604  docs/evidence/rlt-sdk-004a/reproduce.sh
+f9aa2a342419a070238f5e6e55ddefc8c8e96d427d861ecf0558084f4b3824f7  docs/evidence/rlt-sdk-004a/results/probe-results-py313-no-kernel.json
+56e6b40d850fea9130cbe5fab83a07cbf41f388a9ee10ab8f8cc27dc905bea9c  docs/evidence/rlt-sdk-004a/results/probe-results-py313-no-kernel.log
+021b1de182a304b010d09b3371dd4737b02873df633535b7cf66226e250f9c76  docs/evidence/rlt-sdk-004a/results/probe-results.json
+1d245c13a85a7d276aef748a5bcb9fe6bf9b505e82e86b409db6bb3eff603353  docs/evidence/rlt-sdk-004a/results/probe-results.log
+9d660d02d42593d3c57d5498a2359ae17167cd546436e817f76da449ffd8f77e  docs/evidence/rlt-sdk-004a/results/reproduce-check.log

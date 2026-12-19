@@ -1,0 +1,188 @@
+test_a_variable_defeats_absence_even_on_a_clean_path (test_backend_isolation.Discovery) ... ok
+test_every_occurrence_on_path_is_hidden (test_backend_isolation.Discovery) ... ok
+test_isolation_hides_both_names_and_nothing_else (test_backend_isolation.Discovery) ... ok
+test_mixed_availability (test_backend_isolation.Discovery) ... ok
+test_path_alone_is_enough_for_discovery (test_backend_isolation.Discovery)
+The accepted SDK behaviour the failed candidate overlooked: variables unset, backends in use. ... ok
+test_presence_means_the_named_executables (test_backend_isolation.Discovery) ... ok
+test_relative_entries_are_dropped_and_a_clean_path_is_kept (test_backend_isolation.Discovery) ... ok
+test_absent_workspace (test_backend_isolation.Evidence) ... ok
+test_an_empty_workspace_shows_nothing (test_backend_isolation.Evidence) ... ok
+test_one_backend_on_path_is_neither_absence_nor_agreement (test_backend_isolation.Evidence) ... ok
+test_the_failure_and_its_correction (test_backend_isolation.RealBackends)
+Independent failure 001: both backends reachable through PATH alone, as links, every variable unset. ... skipped 'RLT_SDK_OXILEAN_VERIFY and RLT_SDK_NANODA_PINNED not set (OxiLean is optional)'
+test_never_a_verification_result (test_correspondence.Api)
+An invalid proof corresponds to itself; nothing in the result reads as verified. ... ok
+test_positive_and_negative_controls (test_correspondence.Api) ... ok
+test_refusal_is_a_result (test_correspondence.Api) ... ok
+test_exit_status_and_documents (test_correspondence.CommandLine) ... ok
+test_usage_errors_exit_64 (test_correspondence.CommandLine) ... ok
+test_unavailable_not_failed (test_correspondence.NanodaAbsent) ... ok
+test_candidate_behaviour (test_correspondence.NanodaPatched) ... skipped 'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'
+test_execution_error_reproduced (test_correspondence.NanodaPinned) ... skipped 'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'
+test_the_patched_candidate_is_never_picked_up (test_correspondence.NanodaSelection) ... ok
+test_demo (test_lean_backends.WithOxiLean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_python_api (test_lean_backends.WithOxiLean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_verify_exit_codes (test_lean_backends.WithOxiLean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_bad_provenance_is_not_available (test_lean_backends.WithoutOxiLean) ... ok
+test_digest_needs_no_backend (test_lean_backends.WithoutOxiLean) ... ok
+test_import_is_lazy (test_lean_backends.WithoutOxiLean) ... ok
+test_pins_unchanged (test_lean_backends.WithoutOxiLean) ... ok
+test_status_reports_optional (test_lean_backends.WithoutOxiLean) ... ok
+test_verify_without_backend_is_unavailable (test_lean_backends.WithoutOxiLean) ... ok
+test_audit_file_and_result_verification (test_sdk.Integration) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_design_target (test_sdk.Integration) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_doctor (test_sdk.Integration) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_mathematical_demonstrations (test_sdk.Integration) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_claim_is_explicit (test_sdk.Unit) ... ok
+test_cli_exit_codes (test_sdk.Unit) ... {
+  "audit": {
+    "errors": [],
+    "evidence": {
+      "mathematical": {
+        "status": "ESTABLISHED"
+      }
+    },
+    "exit": 1,
+    "format": "rlt-audit/1",
+    "obligations": [],
+    "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+    "status": "NOT_VERIFIED"
+  },
+  "axiom_set": {
+    "id": "PEANO-ARITH",
+    "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"
+  },
+  "checked_goal": null,
+  "detail": null,
+  "digest_verified": true,
+  "discovery": null,
+  "evidence": {
+    "mathematical": {
+      "status": "ESTABLISHED"
+    }
+  },
+  "exit": 1,
+  "format": "rlt-sdk/result/1",
+  "identity": {
+    "binary": "/tmp/tmp66vukeun/tmphwb42zwr/rlt/target/release/rlt",
+    "binary_sha256": "632a7d4e0bcf061195b466e79b1068348c16b5bb17c958560268d3b70079609d",
+    "commit": null,
+    "commit_source": "unknown",
+    "manifest_binary_sha256": null,
+    "pinned_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+    "problems": [
+      "RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6",
+      "cannot determine whether RLT tracked files are unmodified (no git metadata)"
+    ],
+    "root": "/tmp/tmp66vukeun/tmphwb42zwr/rlt",
+    "status": "UNPINNED",
+    "tracked_files_clean": null
+  },
+  "kind": "audit",
+  "obligations": [],
+  "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+  "statement": {
+    "convention": "NAT-DEC",
+    "mode": "unconditional",
+    "written": "1 = 2"
+  },
+  "status": "NOT_VERIFIED",
+  "verified": false
+}
+rlt-sdk: RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6; cannot determine whether RLT tracked files are unmodified (no git metadata) (pass strict=False to run anyway; results then carry identity status UNPINNED)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+rlt-sdk: /tmp/tmp66vukeun/nowhere is not an RLT checkout (no kernel/ or spec/axioms.yaml)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+ok
+test_crash_and_garbage (test_sdk.Unit) ... ok
+test_exit_disagreement_detected (test_sdk.Unit) ... ok
+test_forged_digest_detected (test_sdk.Unit) ... ok
+test_inline_certificate_pin (test_sdk.Unit) ... ok
+test_missing_executable_message (test_sdk.Unit) ... ok
+test_missing_installation_message (test_sdk.Unit) ... ok
+test_not_a_checkout (test_sdk.Unit) ... ok
+test_strict_refuses_unpinned (test_sdk.Unit) ... ok
+test_timeout_kills_process_group (test_sdk.Unit) ... ok
+test_verified_response_passes_through (test_sdk.Unit) ... ok
+test_amendment_keeps_the_parent_and_measures_its_reach (test_workspace.Amendments) ... ok
+test_parent_must_be_the_one_named (test_workspace.Amendments) ... ok
+test_a_replay_of_another_certificate_is_stale (test_workspace.Arithmetic)
+OB-REPLAY must concern the certificate OB-PROVE has, not whichever one it was once given. ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_examples_regenerate (test_workspace.Arithmetic) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_missing_dependency (test_workspace.Arithmetic) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_unparsable_statement_is_an_error_not_a_rejection (test_workspace.Arithmetic) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_w02 (test_workspace.Arithmetic) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_wrong_expectations_are_contradicted (test_workspace.Arithmetic) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_subject_runs_only_when_named (test_workspace.Comparison) ... ok
+test_unregistered_input_is_not_used (test_workspace.Comparison) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_w04 (test_workspace.Comparison) ... skipped 'no pinned RLT available (RLT is not installed for this user. Install it with sdk/scripts/install.sh from the rlt-rv checkout, or point the SDK at a built RLT checkout: RLT(root=PATH) or RLT_SDK_RLT_ROOT=PATH. Run `rlt-sdk doctor` for a full diagnosis.)'
+test_freeze_survives_an_interruption (test_workspace.Frozen) ... ok
+test_frozen_content_cannot_change (test_workspace.Frozen) ... ok
+test_report_text_is_inert (test_workspace.Frozen) ... ok
+test_the_external_digest_detects_a_rewritten_workspace (test_workspace.Frozen) ... ok
+test_unrecorded_files_block_the_freeze (test_workspace.Frozen) ... ok
+test_unresolved_work_is_frozen_as_it_is (test_workspace.Frozen) ... ok
+test_a_consistently_forged_execution_record_is_recomputed (test_workspace.Integrity)
+Digests repaired all the way up: the verdict still has to follow from the native document. ... ok
+test_altered_evidence (test_workspace.Integrity) ... ok
+test_altered_registration_chain_and_result (test_workspace.Integrity) ... ok
+test_attempts_that_disagree_stay_unresolved (test_workspace.Integrity) ... ok
+test_changed_and_removed_artifacts_make_results_stale (test_workspace.Integrity) ... ok
+test_evidence_example (test_workspace.Integrity) ... ok
+test_links_inside_a_workspace (test_workspace.Integrity) ... ok
+test_malformed_native_documents_are_refused (test_workspace.Integrity) ... ok
+test_new_run_supersedes_the_reconciliation (test_workspace.Integrity) ... ok
+test_capture_is_per_thread_and_undone (test_workspace.Interfaces) ... ok
+test_cli_round_trip_without_network_kernel_or_backend (test_workspace.Interfaces)
+W07: the tool-free example from registration to independent replay, in a namespace with no network. ... ok
+test_format_texts_are_pinned (test_workspace.Interfaces)
+A frozen workspace is recomputed byte for byte: these texts change only with a new format version. ... ok
+test_import_stays_lazy (test_workspace.Interfaces) ... ok
+test_json_output_and_refusals (test_workspace.Interfaces) ... ok
+test_long_raw_output_is_bounded_and_said_so (test_workspace.Interfaces) ... ok
+test_strict_parser (test_workspace.Interfaces) ... ok
+test_a_target_the_export_lacks_is_no_outcome (test_workspace.Lean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_absent_backend_is_explicit (test_workspace.Lean) ... ok
+test_one_engine_is_no_consensus (test_workspace.Lean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_required_backend_leaves_the_workspace_unresolved (test_workspace.Lean) ... ok
+test_w03_registered_controls (test_workspace.Lean) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_a_run_interrupted_after_a_good_one_is_reported (test_workspace.Lifecycle) ... ok
+test_acquire_accepts_only_registered_bytes (test_workspace.Lifecycle) ... ok
+test_acquire_refuses_links_and_special_files (test_workspace.Lifecycle) ... ok
+test_another_pin_is_not_executed (test_workspace.Lifecycle) ... ok
+test_interrupted_run_is_kept_and_carries_no_result (test_workspace.Lifecycle) ... ok
+test_no_execution_without_consent (test_workspace.Lifecycle) ... ok
+test_one_writer (test_workspace.Lifecycle) ... ok
+test_register_never_overwrites (test_workspace.Lifecycle) ... ok
+test_registration_executes_and_fetches_nothing (test_workspace.Lifecycle) ... ok
+test_transitions (test_workspace.Lifecycle) ... ok
+test_unattempted_and_partial_runs_are_explicit (test_workspace.Lifecycle) ... ok
+test_a_contradiction_outranks_an_incomplete_scope (test_workspace.Packages) ... ok
+test_a_reproduced_negative_stays_negative (test_workspace.Packages) ... ok
+test_acquire_from_an_archive (test_workspace.Packages) ... ok
+test_altered_packages (test_workspace.Packages) ... ok
+test_hostile_archives (test_workspace.Packages) ... ok
+test_narrow_scope_is_incomplete (test_workspace.Packages) ... ok
+test_replay_needs_its_own_consent_and_place (test_workspace.Packages) ... ok
+test_reviewer_supplies_an_artifact_the_developer_lacked (test_workspace.Packages) ... ok
+test_round_trip_and_independent_replay (test_workspace.Packages) ... ok
+test_the_reviewer_inherits_no_verdict (test_workspace.Packages)
+The reviewer's tool disagrees with the developer's record: the replay must say so. ... ok
+test_failures_are_not_verdicts (test_workspace.ProcessFailures) ... ok
+test_forged_and_edited_audits (test_workspace.ProcessFailures) ... ok
+test_missing_kernel_is_explicit (test_workspace.ProcessFailures) ... ok
+test_examples_are_valid_and_consistent_with_their_materials (test_workspace.Registration) ... ok
+test_expectations_cannot_hide_a_missing_or_negative_result (test_workspace.Registration) ... ok
+test_malformed_json (test_workspace.Registration) ... ok
+test_minimal_workspace (test_workspace.Registration) ... ok
+test_missing_and_duplicate_identifiers (test_workspace.Registration) ... ok
+test_path_escapes (test_workspace.Registration) ... ok
+test_references (test_workspace.Registration) ... ok
+test_schemas_are_published_once (test_workspace.Registration) ... ok
+test_unknown_fields_and_types (test_workspace.Registration) ... ok
+
+----------------------------------------------------------------------
+Ran 116 tests in 14.336s
+
+OK (skipped=21)

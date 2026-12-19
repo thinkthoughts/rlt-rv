@@ -1,0 +1,410 @@
+{
+ "format": "rlt-sdk-004a/requirements-matrix/1",
+ "registration": "docs/RLT-SDK-004A-REGISTRATION.md @ d699da748088a0f058a14ae51e098e3468f5d955",
+ "baseline": {
+  "accepted_studio_record": "e3d413b0bd4d4abbc72105933d422541c6f5386c",
+  "studio_candidate": "241163b5f8a4fb061cb9563ab1cac1ae757a6087",
+  "sdk002_correction_candidate": "2fb24b8c2b3150ac612f8886c04bb2c77f4a9919",
+  "sdk_kernel_pin": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "planning_commit": "b26006df9042d522865cfb66520b86c1ea921316",
+  "backlog_blob": "e18e128e963101d49186604bda6068f53a2a4c88",
+  "roadmap_blob": "75e43d8c61a7be8c66416fd5b6a1774e270d393d"
+ },
+ "verdict_vocabulary": [
+  "COVERED",
+  "PARTIAL",
+  "CONFIRMED_GAP",
+  "NOT_ASSESSED"
+ ],
+ "note": "Audit classifications, not checker verdicts. Code paths are at the accepted baseline (identical at the audit branch head). Probe results: results/probe-results.json.",
+ "requirements": [
+  {
+   "id": "RV-DEV-001",
+   "title": "Duplicate claim and verdict rejection across adapters",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Duplicate IDs cannot mask failure; order-independent negative fixtures",
+   "verdict": "CONFIRMED_GAP",
+   "code": [
+    "src/rlt_rv/util.py:63 load_json (json.load, no duplicate-key check)",
+    "src/rlt_rv/adapters.py _parse_json_compliance",
+    "src/rlt_rv/requirements.py:58 load_requirements_source; :101 load_checks_source",
+    "src/rlt_rv/reconcile.py:145 claim_views (duplicate claims -> INVALID)",
+    "src/rlt_rv/validate.py:66 validate_submission (DUPLICATE_CLAIM)",
+    "src/rlt_rv/compare/registry.py:50,63 _no_dupes / strict_loads (RLT-RV-004 only)",
+    "sdk/src/rlt_sdk/workspace/_io.py:63 parse (strict)",
+    "sdk/src/rlt_sdk/workspace/model.py _unique"
+   ],
+   "tests": [
+    "tests/test_verification.py test_duplicate_claims_never_promote",
+    "tests/test_archive.py test_zip_duplicate_and_case",
+    "sdk/tests/test_workspace.py test_missing_and_duplicate_identifiers, test_malformed_json, test_strict_parser"
+   ],
+   "probes": [
+    "P-001",
+    "P-002",
+    "P-003",
+    "P-004",
+    "P-005"
+   ],
+   "rationale": "Duplicate claims inside one submission are order-independent and block VERIFIED (P-002); the SDK refuses duplicate keys and identifiers (P-005). RLT-RV's own JSON readers keep the last of duplicated keys: a checks registry naming one requirement twice drops a failing check and reaches overall VERIFIED (P-003), a reviewer claim with two statuses records the last (P-001), and a requirement's mandatory flag can be overridden in place (P-004).",
+   "gaps": [
+    "Use strict JSON (no duplicate keys, bounded depth) for every RLT-RV registry and submission reader, with stable refusal codes",
+    "Order-independent negative fixtures for duplicate keys in compliance, requirements, checks, adapter and cached-results files"
+   ]
+  },
+  {
+   "id": "RV-DEV-002",
+   "title": "Independently registered acceptance rosters",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Missing, extra and self-declared requirements cannot yield full acceptance",
+   "verdict": "CONFIRMED_GAP",
+   "code": [
+    "src/rlt_rv/requirements.py:87 merge_requirements (--replace)",
+    "src/rlt_rv/cli.py _import_requirements",
+    "src/rlt_rv/reconcile.py:215 reconcile (inputs.requirements_sha256 recorded only)",
+    "src/rlt_rv/semantics.py:305 gate_failures G1/G3/G5",
+    "sdk/src/rlt_sdk/workspace/package.py:129 replay (adopts the developer registration)",
+    "sdk/src/rlt_sdk/workspace/model.py:137 validate_registration"
+   ],
+   "tests": [
+    "tests/test_verification.py test_missing_mandatory_check_prevents_verified",
+    "tests/test_semantics.py test_missing_mandatory_check_blocks_verified",
+    "sdk/tests/test_workspace.py test_narrow_scope_is_incomplete, test_the_reviewer_inherits_no_verdict"
+   ],
+   "probes": [
+    "P-006",
+    "P-007",
+    "P-008"
+   ],
+   "rationale": "Claims for unregistered or substituted IDs block VERIFIED through G5 (P-007), and a missing check blocks through G3. The roster itself is mutable workspace state: replacing it after an INCOMPLETE run to drop an unchecked mandatory requirement gives VERIFIED, with only a changed requirements digest and no comparison against an independently registered roster (P-006). An SDK replay runs the developer's registration, including which obligations are required; the reviewer has no means to bind the replay to an independently registered roster (P-008).",
+   "gaps": [
+    "An expected-roster pin (requirements and checks digests) supplied at reconcile time, recorded and enforced",
+    "A replay option binding the reviewer's acceptance to an independently registered roster or registration digest",
+    "Negative fixtures: missing, extra, duplicate, substituted and demoted requirements"
+   ]
+  },
+  {
+   "id": "RV-DEV-003",
+   "title": "Evidence and digest correspondence",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Every PASS references contained, digest-verified evidence; missing or altered artifacts rejected",
+   "verdict": "PARTIAL",
+   "code": [
+    "src/rlt_rv/integrity.py:38 check_list, :65 coverage",
+    "src/rlt_rv/validate.py:66 validate_submission (manifest, tree_sha256, archive copy)",
+    "src/rlt_rv/validate.py:134 evidence_problems",
+    "src/rlt_rv/reconcile.py:60 record_digest, :88 run_independent (cached/authenticated=false)",
+    "sdk/src/rlt_sdk/workspace/core.py:329 _evidence, :367 _read_attempt, :589 verify(expect_manifest)",
+    "sdk/src/rlt_sdk/workspace/ops.py:455 _inventory (saved_results: CONSISTENT, proof_replay NOT_RUN)"
+   ],
+   "tests": [
+    "tests/test_end_to_end.py test_workspace_tamper_detected",
+    "tests/test_verification.py test_altered_cache_record_is_stale, test_unchanged_inputs_reuse_as_cached_not_fresh",
+    "sdk/tests/test_workspace.py test_altered_evidence, test_a_consistently_forged_execution_record_is_recomputed, test_the_external_digest_detects_a_rewritten_workspace, test_forged_and_edited_audits"
+   ],
+   "probes": [
+    "P-009",
+    "P-010",
+    "P-011",
+    "P-012"
+   ],
+   "rationale": "Altered evidence, altered cache records and forged saved results are detected or labelled (P-009, P-012); the SDK can check a frozen workspace against an externally held manifest digest. In RLT-RV, the post-import pin lives inside the editable workspace: a consistently rewritten import record passes validation (P-010) because nothing compares it with a digest held elsewhere. A rehashed cached PASS cannot reach overall VERIFIED (G8) but its requirement row still reads VERIFIED_PASS (P-011).",
+   "gaps": [
+    "An external expected tree/archive digest re-checked at reconcile (RLT-RV), analogous to the SDK's expect_manifest",
+    "Requirement rows resting on unauthenticated cached records carry a distinct label",
+    "State in reports that internal digests establish consistency only, never authenticity"
+   ]
+  },
+  {
+   "id": "RV-DEV-004",
+   "title": "Subprocess failure propagation",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Valid-looking output with nonzero exit, timeout or partial execution cannot pass",
+   "verdict": "PARTIAL",
+   "code": [
+    "src/rlt_rv/engines/builtin.py:34 _run, :76 CommandEngine, LeanEngine, RltEngine (exactly one parsed report)",
+    "sdk/src/rlt_sdk/_process.py run (process group, timeout)",
+    "sdk/src/rlt_sdk/client.py:154 audit (digest + exit agreement), :221 check (exit status only)",
+    "src/rlt_rv/backends/oxilean.py (exit must match report)"
+   ],
+   "tests": [
+    "tests/test_verification.py test_timeout_blocks",
+    "tests/test_compare.py test_timeout_and_output_cap",
+    "tests/test_oxilean_backend.py test_exit_status_must_match_report, test_crash_and_timeout_are_unresolved",
+    "sdk/tests/test_sdk.py test_exit_disagreement_detected, test_timeout_kills_process_group, test_crash_and_garbage, test_cli_exit_codes"
+   ],
+   "probes": [
+    "P-013",
+    "P-014",
+    "P-016",
+    "P-019",
+    "P-020"
+   ],
+   "rationale": "Positive output with nonzero exit, timeouts, missing executables, kills, garbage and truncated output never pass on the RLT-RV engine path or the SDK audit path (P-013, P-014, P-016, P-020). The public SDK method RLT.check maps exit status 0 to ACCEPT without reading the report: an executable that exits 0 with no output is ACCEPT (P-019). An executable given explicitly is identified by the checkout's commit; its own digest is recorded and never compared (P-020 identity note, see RV-DEV-005/009).",
+   "gaps": [
+    "RLT.check requires exactly one well-formed report agreeing with the exit status (as RltEngine does)",
+    "Regression tests on the public check API with empty, truncated and contradictory reports"
+   ]
+  },
+  {
+   "id": "RV-DEV-005",
+   "title": "Reproducible dependency locking",
+   "priority": "Medium",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Versioned dependency identities, hashed locks where feasible, documented environment differences",
+   "verdict": "PARTIAL",
+   "code": [
+    "pyproject.toml, sdk/pyproject.toml, studio/pyproject.toml (no runtime dependencies; build backend setuptools>=61 unpinned)",
+    "sdk/src/rlt_sdk/_pins.py (RLT commit, toolchain, OxiLean commit/lock/toolchain)",
+    "sdk/scripts/install.sh (cargo build --locked; --wheels/--cargo-offline)",
+    "sdk/scripts/build-dist.sh (SOURCE_DATE_EPOCH wheels)",
+    "sdk/src/rlt_sdk/discovery.py:124 identify (binary digest recorded)",
+    "backends/nanoda/SHA256SUMS",
+    ".github/workflows/*.yml (actions by tag, ubuntu-latest)",
+    "studio/tests/browser-setup.sh (playwright==1.63.0, unhashed)"
+   ],
+   "tests": [
+    "docs/evidence/rlt-sdk-003/WHEELS.sha256 (historical)",
+    "docs/evidence/rlt-sdk-002/cross-machine-replay/*.json host_differences (historical)"
+   ],
+   "probes": [
+    "P-029"
+   ],
+   "rationale": "Source pins are explicit (RLT commit and toolchain, Cargo --locked, OxiLean commit, lockfile digest and toolchain, outcome spec digest), and offline installation from wheels is supported. Builds here at 06763c7 and 5b89f97 produced the same RLT executable (e66a75a1...), equal to the SDK-002 cross-machine reviewer's and different from that run's developer host (d9c68f13...): executable identity varies by host, and the SDK records it without comparing it to a reference. The Python build backend, CI actions, runner image and test browser are version- or tag-pinned at most, with no hashed lock; there is no single dependency inventory. Wheel reproducibility was not re-executed in this audit.",
+   "gaps": [
+    "One machine-readable dependency inventory (sources, toolchains, build backends, CI actions, test-only tools) with digests where feasible",
+    "Hashed build-backend lock for wheel builds; CI actions pinned by commit",
+    "Report executable digests against a registered reference per platform, distinguishing reproduced builds from matching labels"
+   ]
+  },
+  {
+   "id": "RV-DEV-006",
+   "title": "Versioned semantic evidence comparison",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Separate integrity, byte identity and semantic equivalence; independently registered versioned policies, strict typed comparators and negative fixtures; unknown differences fail closed; preserve prior policy verdicts and execution observations",
+   "verdict": "CONFIRMED_GAP",
+   "code": [
+    "sdk/src/rlt_sdk/workspace/package.py:114 _fields (Python equality, '(absent)' sentinel), :25 _stable",
+    "sdk/src/rlt_sdk/workspace/core.py:401 _reconcile_one (top-level type check only)",
+    "sdk/src/rlt_sdk/workspace/ops.py stable_digest",
+    "sdk/src/rlt_sdk/workspace/package.py impact()",
+    "src/rlt_rv/compare/registry.py strict_loads"
+   ],
+   "tests": [
+    "sdk/tests/test_workspace.py test_wrong_expectations_are_contradicted, test_attempts_that_disagree_stay_unresolved, test_a_reproduced_negative_stays_negative"
+   ],
+   "probes": [
+    "P-021",
+    "P-022",
+    "P-023",
+    "P-024"
+   ],
+   "rationale": "Integrity precedes comparison (strict parse, recorded digests) and top-level registered fields are compared with exact type (P-024). There is no registered, versioned comparison policy: replay treats true and 1 as equal and reports REPRODUCED beside differing stable digests (P-021), uses an in-band text sentinel for missing fields (P-022), and reconciliation accepts a nested false for an observed 0 (P-023). Byte identity (stable_sha256) and semantic equality are both computed but never reconciled with each other.",
+   "gaps": [
+    "Independently registered, versioned, digest-pinned comparison policies with strict typed comparators at every depth",
+    "Per-field disagreement records, explicit coverage and fail-closed unknown fields",
+    "Prior verdicts and raw observations preserved under their original policy identity; see docs/RLT-SDK-004A-SEMANTIC-POLICY-PROPOSAL.md"
+   ]
+  },
+  {
+   "id": "RV-DEV-007",
+   "title": "Manifest and filesystem containment",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Reject duplicate entries, traversal, symlink escapes and mismatched hashes",
+   "verdict": "COVERED",
+   "code": [
+    "src/rlt_rv/archive.py:52 _Writer, :173 extract (relative paths, no links or specials, duplicates and case collisions, size, member count, zip ratio)",
+    "src/rlt_rv/util.py safe_relpath, resolve_within, walk_files",
+    "src/rlt_rv/integrity.py:38 check_list (mismatch, missing, unsafe)",
+    "sdk/src/rlt_sdk/workspace/_io.py regular, inventory, read_bounded",
+    "sdk/src/rlt_sdk/workspace/core.py:641 extract"
+   ],
+   "tests": [
+    "tests/test_archive.py (traversal, symlink, duplicate and case, tar links, directory symlink)",
+    "sdk/tests/test_workspace.py test_hostile_archives, test_altered_packages, test_path_escapes, test_unrecorded_files_block_the_freeze, test_links_inside_a_workspace"
+   ],
+   "probes": [
+    "P-025",
+    "P-026",
+    "P-027"
+   ],
+   "rationale": "Every hostile archive in P-025 is refused with nothing left behind; conflicting, missing and traversal checksum entries are errors (P-026); unrecorded files and symlinks in SDK packages are refused (P-027). Observations outside the target's wording: RLT-RV accepts submission files that no checksum list covers and reports cited unlisted evidence at info severity (P-026); tar members have no compression-ratio check (total bytes stay bounded at 8 GiB).",
+   "gaps": [
+    "(observation) decide whether cited evidence outside every checksum list warrants a warning; feeds RV-DEV-003"
+   ]
+  },
+  {
+   "id": "RV-DEV-008",
+   "title": "Machine-readable author reconciliation",
+   "priority": "Medium",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Explicit scoped author readings, assumptions, disagreements and provenance without upgrading proof verdicts",
+   "verdict": "PARTIAL",
+   "code": [
+    "src/rlt_rv/semantics.py DECISION (claims never produce VERIFIED_*)",
+    "studio/src/rlt_studio/service.py:454 add_reading, reading (proof_status NONE), _linked",
+    "sdk/src/rlt_sdk/workspace/package.py package_document (inherited_verdicts NONE)",
+    "sdk/src/rlt_sdk/workspace/model.py BOUNDARIES"
+   ],
+   "tests": [
+    "tests/test_semantics.py, tests/test_correspondence.py (decision tables, kernel-checked theorems)",
+    "sdk/tests/test_workspace.py test_the_reviewer_inherits_no_verdict",
+    "studio/tests/test_workflows.py (readings)"
+   ],
+   "probes": [],
+   "rationale": "The non-upgrade property holds by construction and is kernel-checked for RLT-RV's tables: claims and readings never produce an established verdict, and a reading's proof_status is NONE even when linked to a proof. Author readings are free text with an unsigned operator string; there is no machine-readable schema for scoped readings, assumptions, disagreements or signed provenance. Assessed by static inspection only.",
+   "gaps": [
+    "A versioned reading/reconciliation format: scope, assumptions, stated disagreements, provenance (signed or explicitly unsigned), linked results",
+    "Tests that a reading with any content leaves every checker verdict unchanged"
+   ]
+  },
+  {
+   "id": "RV-DEV-009",
+   "title": "Independent kernel backend interoperability",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Pinned backend identity, reproducible runs and per-backend verdicts including unsupported and timeout",
+   "verdict": "PARTIAL",
+   "code": [
+    "sdk/src/rlt_sdk/lean_backends.py:115 oxilean_status (self-attested provenance + executable digest)",
+    "sdk/src/rlt_sdk/_pins.py OXILEAN_REFERENCE_EXECUTABLE_SHA256 (unused)",
+    "src/rlt_rv/backends/engines.py, nanoda.py:81 identify, oxilean.py",
+    "src/rlt_rv/outcomes.py (PASS/FAIL/UNSUPPORTED/TIMEOUT/ERROR/NOT_RUN per engine)",
+    "scripts/backend_discovery.py, sdk/tests/test_backend_isolation.py"
+   ],
+   "tests": [
+    "tests/test_oxilean_backend.py (exit/report agreement, provenance, crash and timeout)",
+    "tests/test_nanoda_regression.py",
+    "sdk/tests/test_backend_isolation.py (ambient PATH)",
+    "sdk/tests/test_lean_backends.py test_bad_provenance_is_not_available",
+    "docs/evidence/rlt-sdk-002-correction-001/ (historical, both backends present and absent)"
+   ],
+   "probes": [
+    "P-028"
+   ],
+   "rationale": "Per-engine native and normalized outcomes, unsupported/timeout/not-run cells, PATH isolation and provenance agreement are implemented and tested, with historical acceptance evidence. Backend identity rests on a self-attested provenance file: any executable whose provenance names the pinned commit, lockfile and toolchain plus its own digest is accepted, and the registered reference executable digest is never compared or reported (P-028). Live OxiLean and Nanoda runs were not re-executed in this audit (tests skipped, not passed).",
+   "gaps": [
+    "Report each backend executable against its registered reference digest (REFERENCE_MATCH / DIFFERENT_BUILD) without blocking local builds",
+    "Re-execute the live backend suites in an environment that has them (SDK-004D)"
+   ]
+  },
+  {
+   "id": "RV-DEV-010",
+   "title": "Consistent FAIL/INCONCLUSIVE propagation",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Registered exit/verdict mapping and end-to-end regression coverage for missing prerequisites and failures",
+   "verdict": "CONFIRMED_GAP",
+   "code": [
+    "src/rlt_rv/cli.py:113 cmd_reconcile, :128 cmd_report (exit 0 for every overall verdict; --strict covers validation errors only)",
+    "src/rlt_rv/engines/builtin.py CommandEngine/LeanEngine (negative return code -> FAIL)",
+    "sdk/src/rlt_sdk/workspace/core.py:401 _reconcile_one (latest definite attempt)",
+    "sdk/src/rlt_sdk/cli.py (0/1/3/5/64)",
+    "sdk/src/rlt_sdk/workspace/package.py replay (exit)",
+    "studio/src/rlt_studio/service.py:179 _summary (recorded overall)"
+   ],
+   "tests": [
+    "sdk/tests/test_sdk.py test_cli_exit_codes",
+    "sdk/tests/test_workspace.py test_failures_are_not_verdicts, test_interrupted_run_is_kept_and_carries_no_result, test_a_reproduced_negative_stays_negative, test_a_contradiction_outranks_an_incomplete_scope",
+    "sdk/tests/test_correspondence.py test_exit_status_and_documents, test_unavailable_not_failed"
+   ],
+   "probes": [
+    "P-015",
+    "P-017",
+    "P-018"
+   ],
+   "rationale": "The SDK, workspace and replay paths map statuses to registered exits and keep unavailable tools apart from failures. Three gaps reproduce: the rlt-rv CLI exits 0 for VERIFIED, FAIL and INCOMPLETE alike (P-017); a check process killed by a signal is an established FAIL and can decide overall FAIL (P-015); and an SDK workspace whose latest attempt ended in ERROR or TIMEOUT stays SATISFIED with exit 0 and no reason, the failed attempt visible only in the attempts list (P-018).",
+   "gaps": [
+    "A registered verdict-to-exit mapping for rlt-rv reconcile/report (opt-in or default by decision)",
+    "Signal-terminated checks classified as interrupted (BLOCKED), never FAIL",
+    "Current-attempt status surfaced beside the retained definite observation (format decision)",
+    "End-to-end regression over subprocess, adapter, reconciliation, replay, CLI and Studio consumer"
+   ]
+  },
+  {
+   "id": "RV-DEV-011",
+   "title": "Source-to-formal-statement correspondence",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Pinned source anchors, statement identities, correspondence scope and explicit unresolved mappings",
+   "verdict": "CONFIRMED_GAP",
+   "code": [
+    "sdk/src/rlt_sdk/workspace/model.py:121 artifact_refs (RLT-OP-001 reads no artifact; source anchor unbound)",
+    "sdk/src/rlt_sdk/workspace/core.py:445 _classes (source_fidelity NOT_ESTABLISHED)",
+    "spec/workspace/registration-1.schema.json spec-RLT-OP-001.source {artifact, locator}",
+    "src/rlt_rv/correspondence/ (structural correspondence, bounded scope)",
+    "src/rlt_rv/engines/builtin.py RltEngine (registered statement identity)"
+   ],
+   "tests": [
+    "tests/test_correspondence_result.py test_native_source_is_not_comparable_with_export_replay, test_boundaries_are_in_every_document",
+    "sdk/tests/test_correspondence.py test_never_a_verification_result",
+    "sdk/tests/test_workspace.py test_a_replay_of_another_certificate_is_stale"
+   ],
+   "probes": [
+    "P-032",
+    "P-033"
+   ],
+   "rationale": "Statement identity is bound (checked goal, statement digest) and source fidelity is labelled NOT_ESTABLISHED throughout; structural correspondence is bounded to exported terms. A source anchor's locator is free text that is never resolved and no unresolved-mapping record exists (P-032); the anchor's artifact is not bound into the obligation, so with the registered source MISSING the obligation is SATISFIED and the mathematical evidence cites the anchor without its status (P-033).",
+   "gaps": [
+    "Bind each source anchor's artifact identity into the obligation's recorded inputs and report it on the evidence row",
+    "An explicit per-anchor mapping record: RESOLVED / UNRESOLVED with scope, kept apart from proof status"
+   ]
+  },
+  {
+   "id": "RV-DEV-012",
+   "title": "Explicit verification scope and coverage",
+   "priority": "High",
+   "status_at_planning": "Intake",
+   "acceptance_target": "Separate claimed and independently verified requirements; incomplete coverage cannot yield full verification",
+   "verdict": "PARTIAL",
+   "code": [
+    "src/rlt_rv/semantics.py:305 gate_failures, :319 overall (G1-G8, reason with denominators)",
+    "src/rlt_rv/reconcile.py (coverage n/m per requirement, counts)",
+    "sdk/src/rlt_sdk/workspace/core.py:377 compute (required, satisfied, optional_not_satisfied)",
+    "sdk/src/rlt_sdk/workspace/package.py replay (scope.complete, OUT_OF_SCOPE)"
+   ],
+   "tests": [
+    "tests/test_verification.py test_positive_path_reaches_verified, test_missing_mandatory_check_prevents_verified",
+    "sdk/tests/test_workspace.py test_narrow_scope_is_incomplete, test_unattempted_and_partial_runs_are_explicit"
+   ],
+   "probes": [
+    "P-030",
+    "P-031",
+    "P-008",
+    "P-033"
+   ],
+   "rationale": "Claimed and independently established outcomes are separate, a claimed-only requirement blocks VERIFIED with the requirement named (P-031), and a narrowed replay is INCOMPLETE with explicit scope (P-030). Coverage stays incomplete where the roster can change (RV-DEV-002), where the developer can demote an obligation to optional (P-008), and where a required artifact is MISSING while the overall reads satisfied (P-033).",
+   "gaps": [
+    "Required artifacts that are MISSING or MISMATCHED reflected in the overall coverage statement",
+    "Denominators against an independently registered roster (depends on RV-DEV-002)"
+   ]
+  }
+ ],
+ "summary": {
+  "COVERED": [
+   "RV-DEV-007"
+  ],
+  "PARTIAL": [
+   "RV-DEV-003",
+   "RV-DEV-004",
+   "RV-DEV-005",
+   "RV-DEV-008",
+   "RV-DEV-009",
+   "RV-DEV-012"
+  ],
+  "CONFIRMED_GAP": [
+   "RV-DEV-001",
+   "RV-DEV-002",
+   "RV-DEV-006",
+   "RV-DEV-010",
+   "RV-DEV-011"
+  ],
+  "NOT_ASSESSED": []
+ }
+}
