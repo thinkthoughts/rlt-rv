@@ -1,0 +1,6 @@
+# RLT-SDK-004A addendum 001 inventory. Check from the repository root: sha256sum -c docs/evidence/rlt-sdk-004a/addendum-001/SHA256SUMS
+# Digests identify these bytes only; they authenticate no operator and make no run independent.
+a2d9af35aec5ceecf7b646601e719b309a741153d757af0f908d18dac7e22cc2  docs/RLT-SDK-004A-SEMANTIC-POLICY-AMENDMENT-001.md
+7f486d596cd8af4a95937a8d465e64814dc2d69b61d64cdccc2126fecb11fe6f  docs/evidence/rlt-sdk-004a/addendum-001/negative-controls.sh
+5a0464a3bee9d1080547f178103e3e8159e2fa9db8b3dec7ddf67a4c08554205  docs/evidence/rlt-sdk-004a/addendum-001/reproduce-hardened.sh
+7d6fd780adb4745d0e90970a5ac84fa9fd997d0bf6e7a7e9b8e408c1f3488fca  docs/evidence/rlt-sdk-004a/addendum-001/verify.py
