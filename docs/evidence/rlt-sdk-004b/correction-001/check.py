@@ -629,7 +629,10 @@ def c_finalize(a):
     expect(not sorted(set(listed) - present), f"every sealed file is present (absent {sorted(set(listed) - present)[:5]})")
     altered = sorted(f for f in set(listed) & present if sha_file(out / f) != listed[f])
     expect(not altered, f"sealed digests match ({altered[:5]})")
-    required = {"stages.tsv", "summary.json", "identities.json"} | {f"records/{s}.json" for s in again.get("stages", {})}
+    # identities.json exists once B8-IDENTITIES ran; a run without that stage is INCOMPLETE through the summary
+    required = {"stages.tsv", "summary.json"} | {f"records/{s}.json" for s in again.get("stages", {})}
+    if "B8-IDENTITIES" in again.get("stages", {}):
+        required.add("identities.json")
     expect(required <= set(listed), f"stage table, summary, identities and every stage record sealed (missing {sorted(required - set(listed))[:5]})")
     seal_ok = not F
     final = rec.get("exit") if seal_ok and rec.get("exit") in (0, 1, 3) else 1
@@ -677,37 +680,44 @@ HEADER = "stage\tstatus\trecord\tdetail"
 STATUSES = ("PASS", "FAIL", "UNAVAILABLE")
 
 
+def need(cond, msg):
+    """Like expect, but silent when the condition holds (the summarizer checks many rows)."""
+    if not cond:
+        bad(msg)
+    return cond
+
+
 def _summarize(stages_path: Path, partial: bool) -> dict:
     """Pure summary of a stage table; failures go to F. Never trusts a row without an established record."""
     out = stages_path.parent.resolve()
     lines = stages_path.read_text(encoding="utf-8").split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    expect(bool(lines) and lines[0] == HEADER, f"stage table header is exactly {HEADER!r}")
+    need(bool(lines) and lines[0] == HEADER, f"stage table header is exactly {HEADER!r}")
     seen: dict = {}
     for n, line in enumerate(lines[1:], 2):
         f = line.split("\t")
-        if not expect(len(f) == 4 and all(x == x.strip() and x for x in f[:3]), f"stages.tsv:{n}: four non-empty fields"):
+        if not need(len(f) == 4 and all(x == x.strip() and x for x in f[:3]), f"stages.tsv:{n}: four non-empty fields"):
             continue
         sid, status, record, _detail = f
-        if not expect(sid in STAGE_CHECKS, f"stages.tsv:{n}: registered stage ({sid})"):
+        if not need(sid in STAGE_CHECKS, f"stages.tsv:{n}: registered stage ({sid})"):
             continue
-        if not expect(sid not in seen, f"stages.tsv:{n}: {sid} recorded once"):
+        if not need(sid not in seen, f"stages.tsv:{n}: {sid} recorded once"):
             seen[sid] = "FAIL"
             continue
-        if not expect(status in STATUSES, f"stages.tsv:{n}: {sid} status {status!r} in {STATUSES}"):
+        if not need(status in STATUSES, f"stages.tsv:{n}: {sid} status {status!r} in {STATUSES}"):
             seen[sid] = "FAIL"
             continue
-        if status == "UNAVAILABLE" and not expect(sid in OPTIONAL, f"{sid}: UNAVAILABLE only for {OPTIONAL}"):
+        if status == "UNAVAILABLE" and not need(sid in OPTIONAL, f"{sid}: UNAVAILABLE only for {OPTIONAL}"):
             seen[sid] = "FAIL"
             continue
         if status == "PASS":
             check, passing = STAGE_CHECKS[sid]
             established = False
             p = (out / record).resolve() if record != "-" else None
-            if not expect(p is not None, f"{sid}: PASS names a record"):
+            if not need(p is not None, f"{sid}: PASS names a record"):
                 pass
-            elif not expect(out in p.parents and p.is_file() and not (out / record).is_symlink(), f"{sid}: record {record} is a file inside the run"):
+            elif not need(out in p.parents and p.is_file() and not (out / record).is_symlink(), f"{sid}: record {record} is a file inside the run"):
                 pass
             else:
                 try:
@@ -717,10 +727,10 @@ def _summarize(stages_path: Path, partial: bool) -> dict:
                     r = None
                 if r is not None:
                     established = all([
-                        expect(r.get("stage") == sid, f"{sid}: record names stage {r.get('stage')}"),
-                        expect(r.get("check") == check, f"{sid}: record of check {r.get('check')} == {check}"),
-                        expect(r.get("failures") == [], f"{sid}: record has no failures"),
-                        expect(r.get("status") in passing, f"{sid}: record status {r.get('status')} in {passing}"),
+                        need(r.get("stage") == sid, f"{sid}: record names stage {r.get('stage')}"),
+                        need(r.get("check") == check, f"{sid}: record of check {r.get('check')} == {check}"),
+                        need(r.get("failures") == [], f"{sid}: record has no failures"),
+                        need(r.get("status") in passing, f"{sid}: record status {r.get('status')} in {passing}"),
                     ])
             status = "PASS" if established else "FAIL"
         seen[sid] = status
