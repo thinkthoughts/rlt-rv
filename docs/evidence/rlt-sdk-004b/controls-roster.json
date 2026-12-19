@@ -1,0 +1,903 @@
+{
+ "format": "rlt-sdk-004b/control-roster/1",
+ "registration": "docs/RLT-SDK-004B-REGISTRATION.md @ c3034f0aee2d4fd2fa506dfbd8fed335ee3a81f8",
+ "base": "4705bbb67bbe92341be993a9a07c7737b48a4874",
+ "outcome_tokens": "each control reduces its observations to one token; a control passes only when the token equals the registered expectation for the target",
+ "unavailable_rule": "PASS_OR_UNAVAILABLE stages that cannot run are recorded UNAVAILABLE and make the procedure INCOMPLETE (exit 3), never PASS",
+ "controls": [
+  {
+   "id": "B1-01",
+   "gate": "B1",
+   "kind": "control",
+   "description": "requirements.json source: mandatory true then false (duplicate key); rlt-rv import requirements",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-02",
+   "gate": "B1",
+   "kind": "control",
+   "description": "requirements.json source: mandatory false then true (reverse order)",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-03",
+   "gate": "B1",
+   "kind": "control",
+   "description": "checks.json naming one requirement twice: failing check then passing check; import checks",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-04",
+   "gate": "B1",
+   "kind": "control",
+   "description": "checks.json naming one requirement twice: passing check then failing check (reverse order)",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-05",
+   "gate": "B1",
+   "kind": "control",
+   "description": "checks.json with a duplicated key nested inside one check definition (argv twice)",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-06",
+   "gate": "B1",
+   "kind": "control",
+   "description": "compliance.json claim with status FAIL then PASS",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-07",
+   "gate": "B1",
+   "kind": "control",
+   "description": "compliance.json claim with status PASS then FAIL (reverse order)",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-08",
+   "gate": "B1",
+   "kind": "control",
+   "description": "compliance.json with the top-level 'claims' list given twice",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-09",
+   "gate": "B1",
+   "kind": "control",
+   "description": "custom adapter JSON with a duplicated key; import submission --adapter FILE",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-10",
+   "gate": "B1",
+   "kind": "control",
+   "description": "workspace independent/results.json given a duplicated key; reconcile --cached",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-11",
+   "gate": "B1",
+   "kind": "control",
+   "description": "workspace-held requirements registry edited to carry a duplicated key; reconcile",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-12",
+   "gate": "B1",
+   "kind": "control",
+   "description": "reports/reconciliation.json given a duplicated key; report",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
+   "id": "B1-13",
+   "gate": "B1",
+   "kind": "control",
+   "description": "requirements source with NaN, Infinity or 1e999",
+   "expected": {
+    "baseline": "ACCEPTED_NONFINITE",
+    "candidate": "REFUSED_EXIT2:JSON_NONFINITE"
+   }
+  },
+  {
+   "id": "B1-14",
+   "gate": "B1",
+   "kind": "control",
+   "description": "truncated (malformed) requirements source",
+   "expected": {
+    "baseline": "REFUSED_EXIT2:INVALID_JSON",
+    "candidate": "REFUSED_EXIT2:INVALID_JSON"
+   }
+  },
+  {
+   "id": "B1-15",
+   "gate": "B1",
+   "kind": "control",
+   "description": "legitimate finite non-integer number where the contract admits one (check timeout 30.0) is accepted",
+   "expected": {
+    "baseline": "ACCEPTED",
+    "candidate": "ACCEPTED"
+   }
+  },
+  {
+   "id": "B1-16",
+   "gate": "B1",
+   "kind": "control",
+   "description": "every committed JSON/NDJSON file under examples/, tests/data/, spec/, formal/ and package data parses under the strict reader",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "ALL_PARSE"
+   }
+  },
+  {
+   "id": "B1-17",
+   "gate": "B1",
+   "kind": "control",
+   "description": "reader inventory: every registered ingress reader uses the strict reader; documented exceptions only",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "INVENTORY_MATCHES"
+   }
+  },
+  {
+   "id": "B2-01",
+   "gate": "B2",
+   "kind": "control",
+   "description": "P-006 scenario: roster replaced after INCOMPLETE; reconcile with --expect-requirements of the original roster",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-02",
+   "gate": "B2",
+   "kind": "control",
+   "description": "both pins correct: reconcile proceeds and records roster_binding BOUND with expected and observed digests",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "BOUND"
+   }
+  },
+  {
+   "id": "B2-03",
+   "gate": "B2",
+   "kind": "control",
+   "description": "malformed pins (short, non-hex, uppercase hex) refused",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B2-04",
+   "gate": "B2",
+   "kind": "control",
+   "description": "pinned roster, then a requirement removed (missing entry)",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-05",
+   "gate": "B2",
+   "kind": "control",
+   "description": "pinned roster, then a requirement added (extra entry)",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-06",
+   "gate": "B2",
+   "kind": "control",
+   "description": "pin matches a roster whose bytes carry a duplicated requirement id",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-07",
+   "gate": "B2",
+   "kind": "control",
+   "description": "checks changed under --expect-checks",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-08",
+   "gate": "B2",
+   "kind": "control",
+   "description": "--expect-checks given while no checks registry exists",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B2-09",
+   "gate": "B2",
+   "kind": "control",
+   "description": "only --expect-requirements while checks exist: proceeds, recorded PARTIAL, printed as not roster-bound",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "PARTIAL"
+   }
+  },
+  {
+   "id": "B2-10",
+   "gate": "B2",
+   "kind": "control",
+   "description": "no pins: reconciliation.json and assessment bytes identical to the baseline's for the same workspace",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "BYTES_IDENTICAL_TO_BASELINE"
+   }
+  },
+  {
+   "id": "B2-11",
+   "gate": "B2",
+   "kind": "control",
+   "description": "--cached with a substituted roster under pin: refused before cached results are read; results.json unchanged",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2_BEFORE_EXECUTION"
+   }
+  },
+  {
+   "id": "B2-12",
+   "gate": "B2",
+   "kind": "control",
+   "description": "bytes interpreted are the bytes pinned: registry file rewritten after the pin check, during reconciliation",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "SNAPSHOT_USED"
+   }
+  },
+  {
+   "id": "B2-13",
+   "gate": "B2",
+   "kind": "control",
+   "description": "report of a pinned reconciliation states the binding; unpinned report carries none",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "BINDING_REPORTED"
+   }
+  },
+  {
+   "id": "B3-01",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check SIGKILLs itself after printing a positive line; reviewer claims FAIL",
+   "expected": {
+    "baseline": "FAIL;overall=FAIL",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-02",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check terminated by SIGTERM after a positive line",
+   "expected": {
+    "baseline": "FAIL;overall=FAIL",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-03",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check terminated by SIGSEGV after a positive line",
+   "expected": {
+    "baseline": "FAIL;overall=FAIL",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-04",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check exits 1 normally (genuine negative)",
+   "expected": {
+    "baseline": "FAIL;overall=FAIL",
+    "candidate": "FAIL;overall=FAIL"
+   }
+  },
+  {
+   "id": "B3-05",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check exceeds its timeout",
+   "expected": {
+    "baseline": "BLOCKED;overall=INCOMPLETE",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-06",
+   "gate": "B3",
+   "kind": "control",
+   "description": "command check executable missing (start failure)",
+   "expected": {
+    "baseline": "BLOCKED;overall=INCOMPLETE",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-07",
+   "gate": "B3",
+   "kind": "control",
+   "description": "one requirement with a genuine FAIL and an interrupted check (A1: FAIL dominates)",
+   "expected": {
+    "baseline": "FAIL;overall=FAIL",
+    "candidate": "FAIL;overall=FAIL"
+   }
+  },
+  {
+   "id": "B3-08",
+   "gate": "B3",
+   "kind": "control",
+   "description": "two requirements: one PASS, one interrupted; incomplete coverage",
+   "expected": {
+    "baseline": "FAIL;overall=INCOMPLETE",
+    "candidate": "BLOCKED;overall=INCOMPLETE"
+   }
+  },
+  {
+   "id": "B3-09",
+   "gate": "B3",
+   "kind": "control",
+   "description": "lean check whose lake stand-in SIGKILLs itself after output",
+   "expected": {
+    "baseline": "FAIL",
+    "candidate": "BLOCKED"
+   }
+  },
+  {
+   "id": "B3-10",
+   "gate": "B3",
+   "kind": "control",
+   "description": "lean check whose lake stand-in exits 1 normally",
+   "expected": {
+    "baseline": "FAIL",
+    "candidate": "FAIL"
+   }
+  },
+  {
+   "id": "B3-11",
+   "gate": "B3",
+   "kind": "control",
+   "description": "raw process outcome kept: exit -9 and SIGKILL in the run's evidence and log",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "RAW_KEPT"
+   }
+  },
+  {
+   "id": "B4-01",
+   "gate": "B4",
+   "kind": "control",
+   "description": "reconcile --verdict-exit for VERIFIED / FAIL / INCOMPLETE workspaces",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "0/1/3"
+   }
+  },
+  {
+   "id": "B4-02",
+   "gate": "B4",
+   "kind": "control",
+   "description": "report --verdict-exit for the same three workspaces",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "0/1/3"
+   }
+  },
+  {
+   "id": "B4-03",
+   "gate": "B4",
+   "kind": "control",
+   "description": "legacy reconcile and report without the option",
+   "expected": {
+    "baseline": "0/0/0",
+    "candidate": "0/0/0"
+   }
+  },
+  {
+   "id": "B4-04",
+   "gate": "B4",
+   "kind": "control",
+   "description": "--strict together with --verdict-exit on a workspace with validation errors",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "NONZERO_VERDICT_CODE"
+   }
+  },
+  {
+   "id": "B4-05",
+   "gate": "B4",
+   "kind": "control",
+   "description": "--strict alone on a workspace with validation errors (legacy)",
+   "expected": {
+    "baseline": "1",
+    "candidate": "1"
+   }
+  },
+  {
+   "id": "B4-06",
+   "gate": "B4",
+   "kind": "control",
+   "description": "report --verdict-exit on a reconciliation whose overall status is unknown",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B4-07",
+   "gate": "B4",
+   "kind": "control",
+   "description": "report --verdict-exit on a reconciliation whose overall status disagrees with its own rows and gates",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B4-08",
+   "gate": "B4",
+   "kind": "control",
+   "description": "report --verdict-exit without a reconciliation, and with malformed JSON",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B4-09",
+   "gate": "B4",
+   "kind": "control",
+   "description": "reconcile --cached and --no-checks with --verdict-exit (cached G8, stale G7)",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "3/3"
+   }
+  },
+  {
+   "id": "B4-10",
+   "gate": "B4",
+   "kind": "control",
+   "description": "reconcile and report exit codes agree on the same reconciliation",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "AGREE"
+   }
+  },
+  {
+   "id": "B4-11",
+   "gate": "B4",
+   "kind": "control",
+   "description": "refusal under --verdict-exit (malformed roster pin) exits 2",
+   "expected": {
+    "baseline": "USAGE_ERROR",
+    "candidate": "REFUSED_EXIT2"
+   }
+  },
+  {
+   "id": "B5-01",
+   "gate": "B5",
+   "kind": "control",
+   "description": "pinned real kernel: valid certificate",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "ACCEPT"
+   }
+  },
+  {
+   "id": "B5-02",
+   "gate": "B5",
+   "kind": "control",
+   "description": "pinned real kernel: altered certificate (mathematical rejection)",
+   "expected": {
+    "baseline": "REJECT",
+    "candidate": "REJECT"
+   }
+  },
+  {
+   "id": "B5-03",
+   "gate": "B5",
+   "kind": "control",
+   "description": "pinned real kernel: unreadable proof file",
+   "expected": {
+    "baseline": "MALFORMED",
+    "candidate": "MALFORMED"
+   }
+  },
+  {
+   "id": "B5-04",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, empty output",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-05",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, report truncated before the verdict",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-06",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, two complete ACCEPT reports",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-07",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, one report with two verdict lines",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-08",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: ACCEPT report with exit 1",
+   "expected": {
+    "baseline": "REJECT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-09",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: REJECT report with exit 0",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-10",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, ACCEPT report for another file",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-11",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exit 0, unrecognised verdict word",
+   "expected": {
+    "baseline": "ACCEPT",
+    "candidate": "OUTPUT_ERROR"
+   }
+  },
+  {
+   "id": "B5-12",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: genuine ACCEPT report, then killed by a signal",
+   "expected": {
+    "baseline": "PROCESS_ERROR",
+    "candidate": "PROCESS_ERROR"
+   }
+  },
+  {
+   "id": "B5-13",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: exceeds the timeout",
+   "expected": {
+    "baseline": "TIMEOUT",
+    "candidate": "TIMEOUT"
+   }
+  },
+  {
+   "id": "B5-14",
+   "gate": "B5",
+   "kind": "control",
+   "description": "stand-in: consistent EXPLORATORY report with exit 4",
+   "expected": {
+    "baseline": "EXPLORATORY",
+    "candidate": "EXPLORATORY"
+   }
+  },
+  {
+   "id": "B5-15",
+   "gate": "B5",
+   "kind": "control",
+   "description": "native report and stderr are kept on every outcome; OUTPUT_ERROR carries a diagnostic",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "KEPT"
+   }
+  },
+  {
+   "id": "B6-01",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "original 33 audit probes: candidate classes equal the 004A classes except P-001, P-003, P-004, P-015, P-019 (DEFECT_REPRODUCED to HANDLED)",
+   "expected": {
+    "baseline": "004A_CLASSES",
+    "candidate": "REGISTERED_CHANGES_ONLY"
+   }
+  },
+  {
+   "id": "B6-02",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "candidate-specific probes P-006/004B-1 (roster pin) and P-017/004B-1 (verdict exit), mapped to P-006 and P-017",
+   "expected": {
+    "baseline": "UNSUPPORTED_OPTION",
+    "candidate": "HANDLED"
+   }
+  },
+  {
+   "id": "B6-03",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "scripts/replay.sh with pinned kernels: formal artifacts and kernel check, rlt-semantics VERIFIED, Euler fixture byte-identical and deterministic, RV004 assessment digest 7afbdb9f…",
+   "expected": {
+    "baseline": "PASS",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B6-04",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "verification-outcomes 1.0.0 digest, formal/, spec/, examples/, decision-table document, workspace schemas and SDK formats unchanged",
+   "expected": {
+    "baseline": "UNCHANGED",
+    "candidate": "UNCHANGED"
+   }
+  },
+  {
+   "id": "B6-05",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "format-1 workspaces created, frozen and packaged by the baseline verify, recompute and inspect byte-for-byte under the candidate",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "RECOMPUTE_IDENTICAL"
+   }
+  },
+  {
+   "id": "B6-06",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "legacy no-option CLI on synthetic VERIFIED/FAIL/INCOMPLETE workspaces: identical exit codes and report bytes baseline vs candidate",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "IDENTICAL"
+   }
+  },
+  {
+   "id": "B6-07",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "changed-file inventory base..candidate equals the registered list",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "MATCHES_REGISTERED"
+   }
+  },
+  {
+   "id": "B6-08",
+   "gate": "B6-PRESERVE",
+   "kind": "control",
+   "description": "public SDK and RLT-RV interfaces: names unchanged; CheckResult fields a superset",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "SUPERSET"
+   }
+  },
+  {
+   "id": "B7-01",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "RLT-RV suite with pinned kernels",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-02",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "SDK suite with pinned kernel",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-03",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "Studio server, workflow and backend suites",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-04",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "Studio browser suite (Playwright)",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS_OR_UNAVAILABLE"
+   }
+  },
+  {
+   "id": "B7-05",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "wheels built twice byte-identically; clean offline install (--no-index) into a fresh venv; pip check",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-06",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "actual CLIs from the offline install: versions are the candidate labels; rlt-rv, rlt-sdk, rlt-studio run",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-07",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "backends absent: discovery proves absence, optional suites skip with stated reasons",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS"
+   }
+  },
+  {
+   "id": "B7-08",
+   "gate": "B7-INTEGRATION",
+   "kind": "control",
+   "description": "backends named-present (OxiLean, Nanoda pinned and patched): identities proven, optional suites run with no skip",
+   "expected": {
+    "baseline": "N/A",
+    "candidate": "PASS_OR_UNAVAILABLE"
+   }
+  }
+ ],
+ "registered_changes": {
+  "B1": [
+   "src/rlt_rv/strictjson.py (new)",
+   "src/rlt_rv/util.py",
+   "src/rlt_rv/adapters.py",
+   "src/rlt_rv/compare/__init__.py",
+   "src/rlt_rv/compare/rltbridge.py",
+   "src/rlt_rv/outcome_report.py",
+   "src/rlt_rv/engines/builtin.py",
+   "src/rlt_rv/backends/oxilean.py",
+   "src/rlt_rv/backends/nanoda.py",
+   "src/rlt_rv/backends/engines.py",
+   "src/rlt_rv/backends/lean_export.py"
+  ],
+  "B2": [
+   "src/rlt_rv/cli.py",
+   "src/rlt_rv/reconcile.py",
+   "src/rlt_rv/workspace.py",
+   "src/rlt_rv/report.py"
+  ],
+  "B3": [
+   "src/rlt_rv/engines/builtin.py"
+  ],
+  "B4": [
+   "src/rlt_rv/cli.py",
+   "src/rlt_rv/report.py"
+  ],
+  "B5": [
+   "sdk/src/rlt_sdk/client.py",
+   "sdk/src/rlt_sdk/results.py"
+  ],
+  "tests": [
+   "tests/test_sdk004b.py (new)",
+   "sdk/tests/test_sdk004b.py (new)"
+  ],
+  "release_labels": [
+   "pyproject.toml (rlt-rv 0.4.0+sdk004b; rlt_rv.__version__ stays 0.4.0, the evidence version)",
+   "sdk/pyproject.toml (rlt-sdk 0.1.0.dev4; depends on rlt-rv==0.4.0+sdk004b)",
+   "sdk/src/rlt_sdk/_pins.py (SDK_VERSION, RLT_RV_DISTRIBUTION)",
+   "studio/pyproject.toml (rlt-studio 0.1.0.dev2; depends on rlt-sdk==0.1.0.dev4)",
+   "studio/src/rlt_studio/__init__.py (__version__)",
+   "studio/tests/test_server.py (the one assertion naming the dependency pin)"
+  ],
+  "procedure_and_records": [
+   "scripts/sdk004b-acceptance.sh (new)",
+   "docs/RLT-SDK-004B-*.md (new)",
+   "docs/evidence/rlt-sdk-004b/** (new)"
+  ],
+  "unchanged_by_registration": [
+   "formal/",
+   "spec/",
+   "examples/",
+   "docs/DECISION_TABLE.md",
+   "src/rlt_rv/semantics.py",
+   "sdk/src/rlt_sdk/workspace/",
+   "studio/src/rlt_studio/ (except __init__.__version__)",
+   "studio/src/rlt_studio/static/",
+   ".github/workflows/",
+   "scripts/ (existing files)",
+   "sdk/scripts/",
+   "backends/",
+   "all docs and evidence of earlier milestones"
+  ]
+ }
+}
