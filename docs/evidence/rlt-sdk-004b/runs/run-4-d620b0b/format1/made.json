@@ -1,0 +1,45 @@
+{
+ "sdk": "0.1.0.dev3",
+ "workspaces": [
+  {
+   "freeze_manifest_sha256": "d9b97e6316a932bd45bbb05daaeb12ef7fbf778070167629c433bfdcafc0609a",
+   "name": "arithmetic",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4/format1/packages/arithmetic.zip",
+   "package_sha256": "699f9466ec8cc22596e0b59f3719598cede1415aa2bd320d8f9d2f6c0002385f",
+   "path": "/home/claude/run4/format1/ws/arithmetic",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "ac4c8c9e10dd8b29c3459b9bacfc090f20c974dca8075ff64eaa64a5a585fb74"
+  },
+  {
+   "freeze_manifest_sha256": "e4f54ae83d72b7e7a0a1495d61bc0d07f61d4cc2dab161cc777862f4c0a08465",
+   "name": "evidence",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4/format1/packages/evidence.zip",
+   "package_sha256": "bdd0c1ee321b7a27a77fb9660e02a78e56e4bca4cacc9fdd7b0ddb638d1cf89e",
+   "path": "/home/claude/run4/format1/ws/evidence",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "f2818da0b413590c7b645fd67008b1082447eac958e0fe7980a358cac38838ea"
+  },
+  {
+   "freeze_manifest_sha256": "7e82e3b9da76083f2f7a8cc4994684b0f539878a7c9f9720de1e2402ff992e41",
+   "name": "lean",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4/format1/packages/lean.zip",
+   "package_sha256": "362d4acd2b08b5da1b1e7f83af4c57abcdfd180d1155a936fb5c76fe819514ad",
+   "path": "/home/claude/run4/format1/ws/lean",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "fe5c096c6400a23867cc75253b310419b0f50fa1d553b7e38312b51f41c96763"
+  },
+  {
+   "freeze_manifest_sha256": "776caf140236040d5dc644045cca763543f2dce6a20d240c8620e3ab5ace5f71",
+   "name": "comparison",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4/format1/packages/comparison.zip",
+   "package_sha256": "2e0c4bd41fc350c5e5537a074b2ae7821cdcc5c6affabce40f56949feda7d741",
+   "path": "/home/claude/run4/format1/ws/comparison",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "de9a27f02bf09a29ffde4668c495e8d32b88beab2a9e7a6d78c78969f330c13a"
+  }
+ ]
+}

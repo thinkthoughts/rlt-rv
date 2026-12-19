@@ -1,0 +1,2 @@
+FAIL  stages.tsv:16: four non-empty fields
+overall FAIL (exit 1); failed []; open []; missing ['B6-03-REPLAY']

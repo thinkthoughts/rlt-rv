@@ -1,0 +1,8 @@
+ok    check workspaces establishes stage B6-05-FORMAT1-WORKSPACES
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0, 0] in [0]
+ok    status RECOMPUTE_IDENTICAL
+ok    all four example workspaces
+ok    every workspace verifies and recomputes byte-for-byte
+ok    made by the baseline SDK (0.1.0.dev3)
+workspaces: PASSED (RECOMPUTE_IDENTICAL)

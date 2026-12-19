@@ -1,0 +1,10 @@
+{
+ "check": "workspaces",
+ "failures": [],
+ "producer_exit": [
+  0,
+  0
+ ],
+ "stage": "B6-05-FORMAT1-WORKSPACES",
+ "status": "RECOMPUTE_IDENTICAL"
+}

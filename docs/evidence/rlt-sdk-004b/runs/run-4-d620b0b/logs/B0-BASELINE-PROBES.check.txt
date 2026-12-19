@@ -1,0 +1,12 @@
+ok    check probes establishes stage B0-BASELINE-PROBES
+ok    /home/claude/run4/probes-baseline.json: probe IDs unique
+ok    /home/claude/rlt-rv/docs/evidence/rlt-sdk-004a/results/probe-results.json: probe IDs unique
+ok    new run: every probe record complete ([])
+ok    new run: outcomes in the vocabulary ([])
+ok    new run: summary {'BOUNDARY': 6, 'DEFECT_REPRODUCED': 12, 'HANDLED': 15, 'PROBE_ERROR': 0, 'SKIPPED': 0} equals the records {'HANDLED': 15, 'DEFECT_REPRODUCED': 12, 'BOUNDARY': 6, 'SKIPPED': 0, 'PROBE_ERROR': 0}
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    probe ID set equals the 33 recorded (missing [], extra [])
+ok    no probe error or skip beyond the registered ones ([])
+ok    classes as registered for the baseline (unexpected: [])
+probes: PASSED (004A_CLASSES)

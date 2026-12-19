@@ -1,0 +1,25 @@
+id	description	expected	observed	result
+PC-00	no output directory (usage)	2	2	PASS
+PC-01	non-empty output directory refused	2	2	PASS
+PC-02	clean partial run is INCOMPLETE, never PASS	3	3	PASS
+PC-03	roster gains a control outside any recorded amendment	1	1	PASS
+PC-04	a registered expectation edited after registration	1	1	PASS
+PC-05	control results missing a registered control (harness/roster mismatch)	1	1	PASS
+PC-06	a registered control fails	1	1	PASS
+PC-07	a test suite exits nonzero	1	1	PASS
+PC-08	a test suite runs zero tests and prints OK	1	1	PASS
+PC-09	an original audit probe changes class beyond the registered changes	1	1	PASS
+PC-10	a registered-unchanged file altered	1	1	PASS
+PC-11	an unregistered file changed	1	1	PASS
+PC-12	uncommitted change in the candidate checkout	1	1	PASS
+PC-13	004A audit evidence altered	1	1	PASS
+PC-14	reused kernel at the wrong commit	1	1	PASS
+PC-15	independently supplied executable digest differs	1	1	PASS
+PC-16	independently supplied executable digests match (partial run)	3	3	PASS
+PC-17	summarizer: every registered stage PASS gives PASS	0	0	PASS
+PC-18	summarizer: an UNAVAILABLE stage gives INCOMPLETE	3	3	PASS
+PC-19	summarizer: a missing stage gives INCOMPLETE	3	3	PASS
+PC-20	summarizer: a stage recorded twice	1	1	PASS
+PC-21	summarizer: an unregistered stage	1	1	PASS
+PC-22	summarizer: a PASS label whose record holds failures	1	1	PASS
+PC-23	summarizer: a partial run cannot PASS	3	3	PASS

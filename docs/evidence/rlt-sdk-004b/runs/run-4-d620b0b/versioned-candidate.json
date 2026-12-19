@@ -1,0 +1,76 @@
+{
+ "format": "rlt-sdk-004b/versioned-probes/1",
+ "probes": [
+  {
+   "id": "P-003/004B-1",
+   "maps_to": "P-003",
+   "observed": {
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/tmpktjvbi6x/ws",
+      "import",
+      "checks",
+      "/tmp/tmpktjvbi6x/c.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/tmpktjvbi6x/c.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'R-1': line 1 column 1 (char 0))\n",
+     "stdout": ""
+    },
+    "registry_written": false
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "id": "P-006/004B-1",
+   "maps_to": "P-006",
+   "observed": {
+    "before": "INCOMPLETE",
+    "pinned_reconcile_after_replacement": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/tmpm_qms4ui/ws",
+      "reconcile",
+      "--allow-exec",
+      "--expect-requirements",
+      "018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb",
+      "--expect-checks",
+      "cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/requirements.json has SHA-256 9f5c600dbbe4552829297fd17cf184b7664921f5bc32492ab9ffda424133a612; the independently supplied pin is 018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb\n",
+     "stdout": ""
+    },
+    "recorded_after": "INCOMPLETE"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "id": "P-017/004B-1",
+   "maps_to": "P-017",
+   "observed": {
+    "fail": {
+     "overall": "FAIL",
+     "reconcile": 1,
+     "report": 1
+    },
+    "incomplete": {
+     "overall": "INCOMPLETE",
+     "reconcile": 3,
+     "report": 3
+    },
+    "verified": {
+     "overall": "VERIFIED",
+     "reconcile": 0,
+     "report": 0
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-010"
+  }
+ ]
+}

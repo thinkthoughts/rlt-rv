@@ -1,0 +1,16 @@
+{
+ "check": "identity",
+ "failures": [],
+ "head": "d620b0badf15be5f614a8456dcaad881ba2bc4e8",
+ "roster": {
+  "amendments": [
+   "AMENDMENT-001",
+   "AMENDMENT-002"
+  ],
+  "controls": 84,
+  "original": 83
+ },
+ "stage": "B0-IDENTITY",
+ "status": "PASS",
+ "tree": "5c03de1ab89e5ef4b817aacd3bbec3e5f7fc1f91"
+}

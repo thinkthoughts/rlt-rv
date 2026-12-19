@@ -1,0 +1,12 @@
+ok    check installed establishes stage B0-BASELINE-INSTALL
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0, 0, 0, 0, 0] in [0]
+ok    /home/claude/run4/baseline-venv/bin/python imports the three packages ()
+ok    distribution versions {'rlt-rv': '0.4.0+sdk003', 'rlt-sdk': '0.1.0.dev3', 'rlt-studio': '0.1.0.dev1'} == {'rlt-rv': '0.4.0+sdk003', 'rlt-sdk': '0.1.0.dev3', 'rlt-studio': '0.1.0.dev1'}
+ok    rlt_rv imported from an installation, not the checkout
+ok    rlt_rv: installed files equal the checkout (differ [], missing [], extra [])
+ok    rlt_sdk imported from an installation, not the checkout
+ok    rlt_sdk: installed files equal the checkout (differ [], missing [], extra [])
+ok    rlt_studio imported from an installation, not the checkout
+ok    rlt_studio: installed files equal the checkout (differ [], missing [], extra [])
+installed: PASSED (PASS)

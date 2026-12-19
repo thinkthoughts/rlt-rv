@@ -1,0 +1,2 @@
+FAIL  B6-04-UNCHANGED: record status CHANGED in ('UNCHANGED',)
+overall FAIL (exit 1); failed ['B6-04-UNCHANGED']; open []; missing []

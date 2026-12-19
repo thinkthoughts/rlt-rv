@@ -1,0 +1,7 @@
+ok    check suite establishes stage B7-02-SDK-SUITE
+ok    exit 0 == 0
+ok    ran ['120'] == exactly one 'Ran 120'
+ok    final status ['OK (skipped=9)']
+ok    no FAIL/ERROR entries
+ok    no skip matching /pinned RLT|RLT_RV_RLT_ROOT|RLT_RV_AUDIT_ROOT|RLT is not installed/ ([])
+suite: PASSED (PASS)

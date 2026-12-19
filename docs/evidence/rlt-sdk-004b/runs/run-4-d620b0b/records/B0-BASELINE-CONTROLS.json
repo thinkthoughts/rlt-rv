@@ -1,0 +1,16 @@
+{
+ "check": "controls",
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "stage": "B0-BASELINE-CONTROLS",
+ "status": "PASS",
+ "summary": {
+  "ERROR": 0,
+  "FAIL": 0,
+  "NOT_APPLICABLE": 7,
+  "PASS": 61,
+  "UNAVAILABLE": 0
+ }
+}

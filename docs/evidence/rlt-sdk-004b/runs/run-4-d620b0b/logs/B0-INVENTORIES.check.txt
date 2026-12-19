@@ -1,0 +1,6 @@
+ok    check inventories establishes stage B0-INVENTORIES
+ok    004a inventory verifies (exit 0; ['inventory: PASSED (0 failure(s))'])
+ok    addendum inventory verifies (exit 0; ['inventory: PASSED (0 failure(s))'])
+ok    previous 004B evidence inventory digest 69929d9426e36afe… == pinned 69929d9426e36afe…
+ok    previous 004B evidence: 184 of 184 listed files unchanged
+inventories: PASSED (PASS)

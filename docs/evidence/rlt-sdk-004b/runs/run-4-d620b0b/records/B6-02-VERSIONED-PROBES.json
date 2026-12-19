@@ -1,0 +1,14 @@
+{
+ "check": "versioned",
+ "classes": {
+  "P-003/004B-1": "HANDLED",
+  "P-006/004B-1": "HANDLED",
+  "P-017/004B-1": "HANDLED"
+ },
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "stage": "B6-02-VERSIONED-PROBES",
+ "status": "AS_REGISTERED"
+}

@@ -1,0 +1,14 @@
+ok    check identity establishes stage B0-IDENTITY
+ok    4705bbb67bbe is an ancestor of HEAD
+ok    c3034f0aee2d is an ancestor of HEAD
+ok    6977ece1d7bc is an ancestor of HEAD
+ok    dac176e58169 is an ancestor of HEAD
+ok    e3d413b0bd4d is an ancestor of HEAD
+ok    241163b5f8a4 is an ancestor of HEAD
+ok    2fb24b8c2b31 is an ancestor of HEAD
+ok    registration unchanged since its commit
+ok    registration supplement unchanged except for appended amendments
+ok    every originally registered control and expectation unchanged
+ok    controls added only by recorded amendments (['B1-18'] vs ['B1-18'])
+ok    working tree clean ([])
+identity: PASSED (PASS)

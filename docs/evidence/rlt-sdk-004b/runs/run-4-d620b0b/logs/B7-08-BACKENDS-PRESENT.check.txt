@@ -1,0 +1,8 @@
+ok    check present establishes stage B7-08-BACKENDS-PRESENT
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    discovery proves presence ([])
+ok    suite-rltrv-present.json: suite PASS
+ok    suite-sdk-present.json: suite PASS
+ok    suite-studio-present.json: suite PASS
+present: PASSED (PASS)

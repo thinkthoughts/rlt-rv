@@ -1,0 +1,2 @@
+FAIL  stages.tsv:16: B6-03-REPLAY status 'PASSED' in ('PASS', 'FAIL', 'UNAVAILABLE')
+overall FAIL (exit 1); failed ['B6-03-REPLAY']; open []; missing []

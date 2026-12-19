@@ -1,0 +1,4 @@
+ok    check changed-files establishes stage B6-07-CHANGED-FILES
+ok    every changed file is registered (216 changed; unregistered [])
+ok    every registered file changed ([])
+changed-files: PASSED (MATCHES_REGISTERED)

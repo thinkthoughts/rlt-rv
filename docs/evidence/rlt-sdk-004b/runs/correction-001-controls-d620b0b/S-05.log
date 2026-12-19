@@ -1,0 +1,2 @@
+FAIL  B7-06-CLI: record records/B7-06-CLI.json is a file inside the run
+overall FAIL (exit 1); failed ['B7-06-CLI']; open []; missing []

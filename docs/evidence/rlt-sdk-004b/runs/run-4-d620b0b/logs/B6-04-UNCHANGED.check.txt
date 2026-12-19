@@ -1,0 +1,10 @@
+ok    check unchanged establishes stage B6-04-UNCHANGED
+ok    registered-unchanged trees untouched ([])
+ok    no earlier document or evidence modified or removed ([])
+ok    no existing script modified ([])
+ok    Studio source unchanged except its version ([])
+ok    studio/__init__.py: only __version__ changed
+ok    verification-outcomes 1.0.0 digest
+ok    packaged outcome spec digest
+ok    RV004 expected assessment digest
+unchanged: PASSED (UNCHANGED)

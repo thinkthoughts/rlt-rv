@@ -1,0 +1,16 @@
+{
+ "check": "discovery",
+ "discovery": {
+  "as_expected": true,
+  "expected": "absent",
+  "format": "rlt-sdk-002/backend-discovery/1",
+  "phase": "absent",
+  "problems": []
+ },
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "stage": "B7-07-BACKENDS-ABSENT",
+ "status": "PASS"
+}

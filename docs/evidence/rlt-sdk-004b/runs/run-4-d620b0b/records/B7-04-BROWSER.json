@@ -1,0 +1,8 @@
+{
+ "check": "suite",
+ "failures": [],
+ "ran": 11,
+ "skips": {},
+ "stage": "B7-04-BROWSER",
+ "status": "PASS"
+}

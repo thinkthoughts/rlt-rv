@@ -1,0 +1,7 @@
+ok    summary.json equals the summary recomputed from stages.tsv (PASS vs PASS)
+ok    SHA256SUMS present
+ok    every sealable file is sealed (unlisted [])
+ok    every sealed file is present (absent [])
+ok    sealed digests match ([])
+ok    stage table, summary, identities and every stage record sealed (missing [])
+final PASS (exit 0); seal VERIFIED

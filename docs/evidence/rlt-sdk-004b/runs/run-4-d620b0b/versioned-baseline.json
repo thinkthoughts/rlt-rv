@@ -1,0 +1,69 @@
+{
+ "format": "rlt-sdk-004b/versioned-probes/1",
+ "probes": [
+  {
+   "id": "P-003/004B-1",
+   "maps_to": "P-003",
+   "observed": {
+    "checks_kept": 1,
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/tmpwj4yu70f/ws",
+      "import",
+      "checks",
+      "/tmp/tmpwj4yu70f/c.json"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "registered 1 independent check(s) for 1 requirement(s); 0 asset(s)\n"
+    },
+    "overall": "VERIFIED"
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "id": "P-006/004B-1",
+   "maps_to": "P-006",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/tmpwc9kp50z/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb",
+     "--expect-checks",
+     "cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686"
+    ],
+    "exit": 2,
+    "stderr": "usage: rlt-rv [-h] [--version] [-w WORKSPACE]\n              {init,import,validate,reconcile,report,compare} ...\nrlt-rv: error: unrecognized arguments: --expect-requirements 018ce64ce4a933272ccbe3fe78e7c552e0ac0f4e277658e1be73065d0b3dadeb --expect-checks cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686\n",
+    "stdout": ""
+   },
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "id": "P-017/004B-1",
+   "maps_to": "P-017",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/tmpl9soo0d6/verified/ws",
+     "reconcile",
+     "--allow-exec",
+     "--verdict-exit"
+    ],
+    "exit": 2,
+    "stderr": "usage: rlt-rv [-h] [--version] [-w WORKSPACE]\n              {init,import,validate,reconcile,report,compare} ...\nrlt-rv: error: unrecognized arguments: --verdict-exit\n",
+    "stdout": ""
+   },
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-010"
+  }
+ ]
+}

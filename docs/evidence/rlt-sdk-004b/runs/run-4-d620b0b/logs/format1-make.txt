@@ -1,0 +1,1 @@
+[["arithmetic", "OBLIGATIONS_SATISFIED"], ["evidence", "OBLIGATIONS_SATISFIED"], ["lean", "OBLIGATIONS_SATISFIED"], ["comparison", "OBLIGATIONS_SATISFIED"]]

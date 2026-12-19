@@ -1,0 +1,10 @@
+{
+ "check": "legacy",
+ "failures": [],
+ "producer_exit": [
+  0,
+  0
+ ],
+ "stage": "B6-06-LEGACY-CLI",
+ "status": "IDENTICAL"
+}
