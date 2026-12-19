@@ -1,0 +1,7 @@
+FAIL  python3 cannot import the packages: cent call last):
+  File "<string>", line 1, in <module>
+    import json, rlt_rv, rlt_sdk, rlt_studio, os; print(json.dumps({m.__name__: os.path.dirname(m.__file__) for m in (rlt_rv, rlt_sdk, rlt_studio)}))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'rlt_rv'
+installed: FAILED (1 failure(s))
+reproduce: FAILED at installed

@@ -1,0 +1,7 @@
+== suites (expected: RLT-RV 262, SDK 116, Studio 52 tests run)
+ok    /home/claude/nc/run-NC-04/logs/suite-rltrv.txt: exit status 0 == 0
+FAIL  /home/claude/nc/run-NC-04/logs/suite-rltrv.txt: ran ['261'] == exactly one 'Ran 262'
+ok    /home/claude/nc/run-NC-04/logs/suite-rltrv.txt: final status ['OK']
+ok    /home/claude/nc/run-NC-04/logs/suite-rltrv.txt: 0 FAIL/ERROR entries
+suite: FAILED (1 failure(s))
+reproduce: FAILED at suite-rltrv

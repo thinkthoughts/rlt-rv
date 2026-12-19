@@ -1,0 +1,4 @@
+ok    audit: HEAD 5b89f97a32f0628e5a810e3e47eb049352535107 == pinned 5b89f97a32f0
+ok    audit: tracked files clean ([])
+ok    audit: executable sha256 e66a75a121cfd62a… == recorded
+kernel: PASSED (0 failure(s))

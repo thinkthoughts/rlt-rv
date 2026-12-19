@@ -1,0 +1,4 @@
+ok    rv: HEAD 58f1d40b3e07fb0e2681e5208da319a1f388a7ce == pinned 58f1d40b3e07
+ok    rv: tracked files clean ([])
+ok    rv: executable sha256 da49aee185bba74f… == recorded
+kernel: PASSED (0 failure(s))

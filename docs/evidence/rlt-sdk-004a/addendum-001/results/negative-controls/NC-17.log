@@ -1,0 +1,7 @@
+== identity: ancestry, planning records, accepted files
+ok    changes since the accepted record limited to audit paths (25 changed; outside: [])
+ok    registration unchanged since d699da748088
+ok    original audit findings and evidence unchanged since dac176e58169 (changed: [])
+FAIL  working tree clean (status: ['M sdk/src/rlt_sdk/workspace/core.py'])
+accepted-files: FAILED (1 failure(s))
+reproduce: FAILED at accepted-files

@@ -1,0 +1,5 @@
+ok    /home/claude/pos/run/logs/suite-sdk.txt: exit status 0 == 0
+ok    /home/claude/pos/run/logs/suite-sdk.txt: ran ['116'] == exactly one 'Ran 116'
+ok    /home/claude/pos/run/logs/suite-sdk.txt: final status ['OK (skipped=9)']
+ok    /home/claude/pos/run/logs/suite-sdk.txt: 0 FAIL/ERROR entries
+suite: PASSED (0 failure(s))

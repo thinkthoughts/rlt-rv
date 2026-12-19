@@ -1,0 +1,5 @@
+ok    /home/claude/pos/run/logs/suite-rltrv.txt: exit status 0 == 0
+ok    /home/claude/pos/run/logs/suite-rltrv.txt: ran ['262'] == exactly one 'Ran 262'
+ok    /home/claude/pos/run/logs/suite-rltrv.txt: final status ['OK (skipped=12)']
+ok    /home/claude/pos/run/logs/suite-rltrv.txt: 0 FAIL/ERROR entries
+suite: PASSED (0 failure(s))

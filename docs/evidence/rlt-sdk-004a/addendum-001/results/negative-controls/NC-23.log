@@ -1,0 +1,6 @@
+== inventory: original audit (pinned) and this addendum
+ok    docs/evidence/rlt-sdk-004a/SHA256SUMS digest 2f5474d88c4ff0af… == pinned 2f5474d88c4ff0af…
+FAIL  listed but absent or out of scope: docs/evidence/rlt-sdk-004a/probes/probes.py
+FAIL  17 of 18 inventory entries verified; 17 covered files
+inventory: FAILED (2 failure(s))
+reproduce: FAILED at inventory-original

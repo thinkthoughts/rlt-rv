@@ -1,0 +1,11 @@
+ok    e3d413b0bd4d is an ancestor of HEAD
+ok    241163b5f8a4 is an ancestor of HEAD
+ok    2fb24b8c2b31 is an ancestor of HEAD
+ok    d699da748088 is an ancestor of HEAD
+ok    dac176e58169 is an ancestor of HEAD
+ok    2fb24b8c2b31 is an ancestor of 241163b5f8a4
+ok    241163b5f8a4 is an ancestor of e3d413b0bd4d
+ok    e3d413b0bd4d is an ancestor of d699da748088
+ok    planning BACKLOG.md blob e18e128e963101d49186604bda6068f53a2a4c88 == e18e128e9631
+ok    planning ROADMAP.md blob 75e43d8c61a7be8c66416fd5b6a1774e270d393d == 75e43d8c61a7
+ancestry: PASSED (0 failure(s))

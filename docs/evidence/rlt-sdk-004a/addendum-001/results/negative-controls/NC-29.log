@@ -1,0 +1,4 @@
+== kernels
+FAIL  /home/claude/nc/run-29/kernel/rlt: not a git checkout
+kernel: FAILED (1 failure(s))
+reproduce: FAILED at kernel-rlt

@@ -1,0 +1,5 @@
+== inventory: original audit (pinned) and this addendum
+FAIL  docs/evidence/rlt-sdk-004a/SHA256SUMS digest 82a5d773f91576d4… == pinned 2f5474d88c4ff0af…
+ok    18 of 18 inventory entries verified; 18 covered files
+inventory: FAILED (1 failure(s))
+reproduce: FAILED at inventory-original

@@ -1,0 +1,4 @@
+ok    rlt_rv: installed files match the checkout (differ [], missing [], extra [])
+ok    rlt_sdk: installed files match the checkout (differ [], missing [], extra [])
+ok    rlt_studio: installed files match the checkout (differ [], missing [], extra [])
+installed: PASSED (0 failure(s))

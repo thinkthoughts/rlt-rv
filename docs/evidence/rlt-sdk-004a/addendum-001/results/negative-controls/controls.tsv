@@ -1,0 +1,34 @@
+id	description	expected	observed	result
+NC-00	no work directory given (usage)	2	2	PASS
+NC-01	unknown stage name	2	2	PASS
+PC-01	clean partial run (identity inventory kernels install) is reported as partial	3	3	PASS
+NC-02	suite exits nonzero	1	1	PASS
+NC-03	suite runs zero tests and prints OK	1	1	PASS
+NC-04	suite runs fewer tests than registered	1	1	PASS
+NC-05	suite reports FAILED with exit 0	1	1	PASS
+NC-06	probe harness reports a probe error (exit 1)	1	1	PASS
+NC-07	probe harness exits 0 and writes no results	1	1	PASS
+NC-08	one outcome differs from the recorded run	1	1	PASS
+NC-09	a probe ID is missing	1	1	PASS
+NC-10	an extra probe ID	1	1	PASS
+NC-11	a duplicated probe ID	1	1	PASS
+NC-12	a probe is skipped	1	1	PASS
+NC-13	summary disagrees with the records	1	1	PASS
+NC-14	results file has a duplicated JSON key	1	1	PASS
+NC-15	history rewritten: registered commits are not ancestors	1	1	PASS
+NC-16	accepted source file altered and committed	1	1	PASS
+NC-17	accepted source file altered, uncommitted	1	1	PASS
+NC-18	original audit evidence and its inventory rewritten consistently (identity)	1	1	PASS
+NC-19	original audit evidence and its inventory rewritten consistently (inventory pin)	1	1	PASS
+NC-20	registration edited after registration	1	1	PASS
+NC-21	an inventoried original evidence file altered	1	1	PASS
+NC-22	an unlisted file added to the original evidence	1	1	PASS
+NC-23	an inventoried file removed	1	1	PASS
+NC-24	a duplicated entry in the addendum inventory	1	1	PASS
+NC-25	an unlisted file added to the addendum	1	1	PASS
+NC-26	reused kernel at the wrong commit	1	1	PASS
+NC-27	reused kernel with a modified tracked file	1	1	PASS
+NC-28	reused kernel with a substituted executable	1	1	PASS
+NC-29	reused kernel directory that is not a git checkout	1	1	PASS
+NC-30	interpreter without the packages	1	1	PASS
+NC-31	installed package differs from the checkout	1	1	PASS

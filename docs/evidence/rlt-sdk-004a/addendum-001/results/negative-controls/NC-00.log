@@ -1,0 +1,23 @@
+# RLT-SDK-004A addendum 001: fail-closed reproduction of the audit's baseline runs and probes.
+#
+#   sh docs/evidence/rlt-sdk-004a/addendum-001/reproduce-hardened.sh WORKDIR
+#
+# Exit status
+#   0  every stage ran and every check held (a full reproduction)
+#   1  a check failed: ancestry, accepted files, inventories, kernel identity, installed packages,
+#      a test suite, the probe harness, or the comparison with the recorded probe run
+#   2  usage or environment error (nothing reproduced)
+#   3  a partial run (RLT_004A_ONLY) whose selected stages held; never a full reproduction
+#
+# Environment
+#   PYTHON                     interpreter for the venv and the checks (default python3, >= 3.10)
+#   RLT_004A_VPY               use this interpreter for suites and probes instead of creating a venv;
+#                              it must import rlt_rv, rlt_sdk and rlt_studio installed from this checkout
+#   RLT_004A_ONLY              space-separated subset of: identity inventory kernels install suites probes
+#   RLT_004A_ACCEPT_HOST_BUILD=1  accept an RLT executable digest that differs from the recorded one
+#                              (reported in the summary; the commit and clean-tree checks still apply)
+#
+# WORKDIR/kernel/{rlt,rv,audit} are reused when present and verified like fresh builds: pinned commit,
+# clean tracked files, executable digest. The original reproduce.sh is preserved unchanged beside this one.
+set -eu
+[ $# -eq 1 ] || { sed -n '2,24p' "$0" >&2; exit 2; }

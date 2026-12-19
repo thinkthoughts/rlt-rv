@@ -1,0 +1,7 @@
+== identity: ancestry, planning records, accepted files
+FAIL  changes since the accepted record limited to audit paths (26 changed; outside: ['src/rlt_rv/reconcile.py'])
+ok    registration unchanged since d699da748088
+ok    original audit findings and evidence unchanged since dac176e58169 (changed: [])
+ok    working tree clean (status: [])
+accepted-files: FAILED (1 failure(s))
+reproduce: FAILED at accepted-files

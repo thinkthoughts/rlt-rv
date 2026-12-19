@@ -1,0 +1,2 @@
+ok    4 of 4 inventory entries verified; 4 covered files
+inventory: PASSED (0 failure(s))

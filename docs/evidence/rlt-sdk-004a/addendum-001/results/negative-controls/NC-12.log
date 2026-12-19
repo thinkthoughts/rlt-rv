@@ -1,0 +1,14 @@
+== probes
+ok    new run: probe IDs unique (duplicates [])
+ok    new run: outcomes in the vocabulary (unknown [])
+ok    new run: summary {'HANDLED': 15, 'DEFECT_REPRODUCED': 11, 'BOUNDARY': 6, 'SKIPPED': 1, 'PROBE_ERROR': 0} agrees with the records {'HANDLED': 15, 'DEFECT_REPRODUCED': 11, 'BOUNDARY': 6, 'SKIPPED': 1, 'PROBE_ERROR': 0}
+ok    recorded run: probe IDs unique (duplicates [])
+ok    recorded run: outcomes in the vocabulary (unknown [])
+ok    recorded run: summary {'BOUNDARY': 6, 'DEFECT_REPRODUCED': 12, 'HANDLED': 15, 'PROBE_ERROR': 0, 'SKIPPED': 0} agrees with the records {'HANDLED': 15, 'DEFECT_REPRODUCED': 12, 'BOUNDARY': 6, 'SKIPPED': 0, 'PROBE_ERROR': 0}
+ok    probe ID sets equal (33 vs 33; missing [], extra [])
+ok    no probe errors ([])
+FAIL  no skipped probes (['P-033'])
+FAIL  outcomes identical to the recorded run (mismatches [('P-033', 'DEFECT_REPRODUCED', 'SKIPPED')])
+ok    requirement assignments identical ([])
+probes: FAILED (2 failure(s))
+reproduce: FAILED at probes-compare

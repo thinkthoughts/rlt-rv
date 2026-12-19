@@ -1,0 +1,5 @@
+== inventory: original audit (pinned) and this addendum
+FAIL  present but unlisted: docs/evidence/rlt-sdk-004a/addendum-001/unlisted.txt
+ok    4 of 4 inventory entries verified; 5 covered files
+inventory: FAILED (1 failure(s))
+reproduce: FAILED at inventory-addendum

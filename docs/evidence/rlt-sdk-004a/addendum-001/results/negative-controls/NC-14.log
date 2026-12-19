@@ -1,0 +1,7 @@
+== probes
+FAIL  new run: unreadable (duplicate key 'format')
+ok    recorded run: probe IDs unique (duplicates [])
+ok    recorded run: outcomes in the vocabulary (unknown [])
+ok    recorded run: summary {'BOUNDARY': 6, 'DEFECT_REPRODUCED': 12, 'HANDLED': 15, 'PROBE_ERROR': 0, 'SKIPPED': 0} agrees with the records {'HANDLED': 15, 'DEFECT_REPRODUCED': 12, 'BOUNDARY': 6, 'SKIPPED': 0, 'PROBE_ERROR': 0}
+probes: FAILED (1 failure(s))
+reproduce: FAILED at probes-compare

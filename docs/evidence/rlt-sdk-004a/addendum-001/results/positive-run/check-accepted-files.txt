@@ -1,0 +1,5 @@
+ok    changes since the accepted record limited to audit paths (25 changed; outside: [])
+ok    registration unchanged since d699da748088
+ok    original audit findings and evidence unchanged since dac176e58169 (changed: [])
+ok    working tree clean (status: [])
+accepted-files: PASSED (0 failure(s))

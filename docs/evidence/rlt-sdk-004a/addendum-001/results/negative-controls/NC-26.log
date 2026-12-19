@@ -1,0 +1,6 @@
+== kernels
+FAIL  rlt: HEAD 58f1d40b3e07fb0e2681e5208da319a1f388a7ce == pinned 06763c721149
+ok    rlt: tracked files clean ([])
+FAIL  rlt: executable sha256 da49aee185bba74f5fe170aedeefe14d97ba6b7d6c62e641566cbfa78af9721d differs from recorded e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e (rebuild here, or pass the host-build option explicitly)
+kernel: FAILED (2 failure(s))
+reproduce: FAILED at kernel-rlt

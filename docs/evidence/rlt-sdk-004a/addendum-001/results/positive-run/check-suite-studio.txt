@@ -1,0 +1,5 @@
+ok    /home/claude/pos/run/logs/suite-studio.txt: exit status 0 == 0
+ok    /home/claude/pos/run/logs/suite-studio.txt: ran ['52'] == exactly one 'Ran 52'
+ok    /home/claude/pos/run/logs/suite-studio.txt: final status ['OK (skipped=2)']
+ok    /home/claude/pos/run/logs/suite-studio.txt: 0 FAIL/ERROR entries
+suite: PASSED (0 failure(s))

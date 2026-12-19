@@ -1,0 +1,6 @@
+== kernels
+ok    rlt: HEAD 06763c72114953a9b1f2251b8e7d993aae9674a6 == pinned 06763c721149
+FAIL  rlt: tracked files clean (['M README.md'])
+ok    rlt: executable sha256 e66a75a121cfd62a… == recorded
+kernel: FAILED (1 failure(s))
+reproduce: FAILED at kernel-rlt

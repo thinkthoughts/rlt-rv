@@ -1,0 +1,5 @@
+== inventory: original audit (pinned) and this addendum
+FAIL  docs/evidence/rlt-sdk-004a/addendum-001/SHA256SUMS:7: duplicate entry docs/RLT-SDK-004A-SEMANTIC-POLICY-AMENDMENT-001.md
+ok    4 of 4 inventory entries verified; 4 covered files
+inventory: FAILED (1 failure(s))
+reproduce: FAILED at inventory-addendum
