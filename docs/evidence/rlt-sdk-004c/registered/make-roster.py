@@ -121,7 +121,7 @@ FIXTURES = [
        findings=[("/o/a", "MISSING_RIGHT")]),
     fx("X07", "a set of the text 1 against a set of the integer 1: no coercion", pol(r("s", lst(union("string", "int")), comparator="set", duplicates="invalid")),
        '{"s":["1"]}', '{"s":[1]}', "DIFFERENT", findings=[("/s", "DIFFERENT")]),
-    fx("X08", "a forbidden path present", pol(r("a", "int"), r("secret", "string", presence="forbidden")), '{"a":1,"secret":"x"}', '{"a":1}',
+    fx("X08", "a forbidden path present", pol(r("a", "int"), {"path": ["secret"], "presence": "forbidden"}), '{"a":1,"secret":"x"}', '{"a":1}',
        "INVALID", validation=[("left", "/secret", "FORBIDDEN_PRESENT")]),
     fx("X10", "keys holding / and ~ against nested keys: RFC 6901 pointers stay distinct",
        pol(r("a/b", "int"), r("a~b", "int"), r("a", "object")), '{"a/b":1,"a":{"b":2},"a~b":3}', '{"a/b":1,"a":{"b":3},"a~b":3}', "DIFFERENT",

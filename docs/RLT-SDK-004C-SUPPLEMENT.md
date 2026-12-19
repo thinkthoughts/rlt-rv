@@ -4,7 +4,7 @@ Registered 2026-12-19 on branch `rlt-sdk-004c-semantic`, as gate C0 of [the SDK-
 
 | File | Holds |
 |---|---|
-| `docs/evidence/rlt-sdk-004c/controls-roster.json` (`483abf44…78fa`) | 106 controls with exact fixture bytes and expected baseline and candidate outcomes, 4 versioned probes, 8 mutants |
+| `docs/evidence/rlt-sdk-004c/controls-roster.json` (`483abf44…78fa`; `2a547435…9b1e` after amendment 001) | 106 controls with exact fixture bytes and expected baseline and candidate outcomes, 4 versioned probes, 8 mutants |
 | `docs/evidence/rlt-sdk-004c/registered/policies/*.json` | the seven built-in policies, exact bytes (digests in §3.4) |
 | `docs/evidence/rlt-sdk-004c/registered/make-policies.py`, `make-roster.py` | the generators of both |
 
@@ -251,3 +251,7 @@ Consolidated acceptance procedure `scripts/sdk004c-acceptance.sh`: stages C0-IDE
 ## 13. Deferred
 
 Multiset and numeric tolerance comparators, kernel-checked comparison decision tables, other coverage/correspondence work, backends, deployment, interface redesign, RV-DEV-008 author reading, RV-DEV-011 source anchors.
+
+## Amendment 001 (2026-12-19, before any acceptance run)
+
+Fixture X08 as registered at `534858e` wrote its forbidden rule as `{"path": ["secret"], "presence": "forbidden", "type": …, "comparator": "exact"}`, which §3.2 refuses (a forbidden rule has exactly a path and its presence). The first developer check of the fixtures against the comparator showed the contradiction. The grammar stands; the fixture's policy is corrected to `{"path": ["secret"], "presence": "forbidden"}`. Inputs and expected outcome (INVALID, left `/secret` FORBIDDEN_PRESENT) are unchanged; no other control changes. Roster digest: `483abf44…78fa` → `2a547435b36f3787fac67d59bff16ddbd86ca9a4fc276c70bf4ea039982a9b1e`. The original roster remains in history at `534858e`.
