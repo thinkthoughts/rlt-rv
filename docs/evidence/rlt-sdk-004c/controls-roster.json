@@ -1,0 +1,2694 @@
+{
+ "format": "rlt-sdk-004c/controls-roster/1",
+ "baseline": {
+  "commit": "d620b0badf15be5f614a8456dcaad881ba2bc4e8",
+  "distributions": [
+   "0.4.0+sdk004b",
+   "0.1.0.dev4",
+   "0.1.0.dev2"
+  ]
+ },
+ "candidate_distributions": [
+  "0.4.0+sdk004c",
+  "0.1.0.dev5",
+  "0.1.0.dev3"
+ ],
+ "fixtures": [
+  {
+   "id": "F01",
+   "description": "identical bytes, both conforming",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"n\":1}",
+   "right": "same",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "raw_byte_identical": true,
+    "canonical_identical": true
+   },
+   "symmetric": true,
+   "amended_from": "004A proposal C2 (byte identity as a verdict rule) withdrawn; amendment 001 F01"
+  },
+  {
+   "id": "F02",
+   "description": "same content, keys reordered and whitespace differing",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "b"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"b\":\"x\"}",
+   "right": "{ \"b\" : \"x\", \"a\" : 1 }",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "raw_byte_identical": false,
+    "canonical_identical": true
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F03",
+   "description": "set comparator: reordered list",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "verified"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "string"
+       }
+      },
+      "comparator": "set",
+      "duplicates": "different"
+     }
+    ]
+   },
+   "left": "{\"verified\":[\"a\",\"b\"]}",
+   "right": "{\"verified\":[\"b\",\"a\"]}",
+   "expected": {
+    "verdict": "EQUIVALENT"
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F04",
+   "description": "ordered comparator: reordered list",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "verified"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "string"
+       }
+      },
+      "comparator": "ordered"
+     }
+    ]
+   },
+   "left": "{\"verified\":[\"a\",\"b\"]}",
+   "right": "{\"verified\":[\"b\",\"a\"]}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/verified/0",
+      "DIFFERENT"
+     ],
+     [
+      "/verified/1",
+      "DIFFERENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F05",
+   "description": "true against 1 where the policy types the path bool (the P-021 case)",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "flag"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "bool"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"flag\":true}",
+   "right": "{\"flag\":1}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "right",
+      "/flag",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true,
+   "amended_from": "DIFFERENT (TYPE_MISMATCH) -> INVALID: amendment 001 V2, per-side type validation"
+  },
+  {
+   "id": "F06",
+   "description": "0 against false where the policy types the path int (the P-023 case)",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"n\":0}",
+   "right": "{\"n\":false}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "right",
+      "/n",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true,
+   "amended_from": "DIFFERENT (TYPE_MISMATCH) -> INVALID: amendment 001 V2"
+  },
+  {
+   "id": "F07",
+   "description": "missing against null, path required",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "union",
+       "of": [
+        {
+         "kind": "string"
+        },
+        {
+         "kind": "null"
+        }
+       ]
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{}",
+   "right": "{\"x\":null}",
+   "expected": {
+    "verdict": "INCOMPLETE",
+    "validation": [
+     [
+      "left",
+      "/x",
+      "REQUIRED_MISSING"
+     ]
+    ]
+   },
+   "symmetric": true,
+   "amended_from": "DIFFERENT (MISSING_LEFT) -> INCOMPLETE: amendment 001 V3, required path per side"
+  },
+  {
+   "id": "F08",
+   "description": "missing against the text (absent), path optional (the P-022 case)",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{}",
+   "right": "{\"x\":\"(absent)\"}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/x",
+      "MISSING_LEFT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F09",
+   "description": "null on both sides, string|null",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "union",
+       "of": [
+        {
+         "kind": "string"
+        },
+        {
+         "kind": "null"
+        }
+       ]
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"x\":null}",
+   "right": "{\"x\":null}",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "raw_byte_identical": true
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F10",
+   "description": "unknown field on one side",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1}",
+   "right": "{\"a\":1,\"b\":2}",
+   "expected": {
+    "verdict": "INCOMPLETE",
+    "validation": [
+     [
+      "right",
+      "/b",
+      "UNKNOWN_FIELD"
+     ]
+    ]
+   },
+   "symmetric": true,
+   "amended_from": "DIFFERENT (UNKNOWN_FIELD) -> INCOMPLETE: amendment 001 V3"
+  },
+  {
+   "id": "F11",
+   "description": "the extra field ignored with a reason",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "b"
+      ],
+      "comparator": "ignore",
+      "reason": "host-dependent, reported and never judged"
+     }
+    ]
+   },
+   "left": "{\"a\":1}",
+   "right": "{\"a\":1,\"b\":2}",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "findings": [
+     [
+      "/b",
+      "IGNORED"
+     ]
+    ],
+    "coverage": {
+     "ignored": 1
+    }
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F12",
+   "description": "duplicate key on one side",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"a\":2}",
+   "right": "{\"a\":2}",
+   "expected": {
+    "verdict": "NOT_COMPARABLE"
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F13",
+   "description": "bytes differ from their recorded digest",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1}",
+   "right": "{\"a\":1}",
+   "expected": {
+    "verdict": "NOT_COMPARABLE"
+   },
+   "symmetric": true,
+   "left_recorded_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": "F14",
+   "description": "set with a duplicate, contract: a duplicate is a definitive difference",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "int"
+       }
+      },
+      "comparator": "set",
+      "duplicates": "different"
+     }
+    ]
+   },
+   "left": "{\"s\":[1,1]}",
+   "right": "{\"s\":[1]}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/s",
+      "DIFFERENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F15",
+   "description": "nested true against 1 inside an untyped object",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "o"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "object"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"o\":{\"k\":[true]}}",
+   "right": "{\"o\":{\"k\":[1]}}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/o/k/0",
+      "TYPE_MISMATCH"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F18",
+   "description": "registered required child path present on neither side",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "c"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "object"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "c",
+       "d"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"c\":{}}",
+   "right": "{\"c\":{}}",
+   "expected": {
+    "verdict": "INCOMPLETE",
+    "validation": [
+     [
+      "left",
+      "/c/d",
+      "REQUIRED_MISSING"
+     ],
+     [
+      "right",
+      "/c/d",
+      "REQUIRED_MISSING"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F19",
+   "description": "uppercase hex where the policy types a digest",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "digest"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "digest"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"digest\":\"ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789\"}",
+   "right": "{\"digest\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\"}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "left",
+      "/digest",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true,
+   "amended_from": "DIFFERENT (TYPE_MISMATCH) -> INVALID: amendment 001 V2"
+  },
+  {
+   "id": "F20",
+   "description": "changed substantive observation; inputs kept unchanged",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "native"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "enum",
+       "values": [
+        "A",
+        "B"
+       ]
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"native\":\"A\",\"x\":1}",
+   "right": "{\"native\":\"B\",\"x\":1}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/native",
+      "DIFFERENT"
+     ],
+     [
+      "/x",
+      "EQUAL"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F21",
+   "description": "identical bytes, both of the wrong type",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"n\":true}",
+   "right": "same",
+   "expected": {
+    "verdict": "INVALID",
+    "raw_byte_identical": true,
+    "canonical_identical": true,
+    "validation": [
+     [
+      "left",
+      "/n",
+      "TYPE_INVALID"
+     ],
+     [
+      "right",
+      "/n",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F22",
+   "description": "identical bytes, both lacking a required path",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{}",
+   "right": "same",
+   "expected": {
+    "verdict": "INCOMPLETE",
+    "raw_byte_identical": true,
+    "validation": [
+     [
+      "left",
+      "/n",
+      "REQUIRED_MISSING"
+     ],
+     [
+      "right",
+      "/n",
+      "REQUIRED_MISSING"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F23",
+   "description": "identical bytes, both with an unknown field",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"z\":2}",
+   "right": "same",
+   "expected": {
+    "verdict": "INCOMPLETE",
+    "raw_byte_identical": true,
+    "validation": [
+     [
+      "left",
+      "/z",
+      "UNKNOWN_FIELD"
+     ],
+     [
+      "right",
+      "/z",
+      "UNKNOWN_FIELD"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F24",
+   "description": "identical bytes with a duplicated key",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"a\":1}",
+   "right": "same",
+   "expected": {
+    "verdict": "NOT_COMPARABLE",
+    "raw_byte_identical": true
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F25",
+   "description": "identical bytes, uppercase hex digest",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "d"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "digest"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"d\":\"ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789\"}",
+   "right": "same",
+   "expected": {
+    "verdict": "INVALID",
+    "raw_byte_identical": true,
+    "validation": [
+     [
+      "left",
+      "/d",
+      "TYPE_INVALID"
+     ],
+     [
+      "right",
+      "/d",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F26",
+   "description": "precomposed against decomposed e-acute; no Unicode normalization",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"s\":\"é\"}",
+   "right": "{\"s\":\"é\"}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "raw_byte_identical": false,
+    "canonical_identical": false,
+    "findings": [
+     [
+      "/s",
+      "DIFFERENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "F27",
+   "description": "identical bytes, conforming, one path ignored with a reason",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "h"
+      ],
+      "comparator": "ignore",
+      "reason": "host-dependent, reported and never judged"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"h\":\"x\"}",
+   "right": "same",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "raw_byte_identical": true,
+    "canonical_identical": true,
+    "findings": [
+     [
+      "/h",
+      "IGNORED"
+     ]
+    ],
+    "coverage": {
+     "ignored": 1
+    }
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X01",
+   "description": "identical sets with a duplicate, contract: a duplicate makes the side INVALID",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "int"
+       }
+      },
+      "comparator": "set",
+      "duplicates": "invalid"
+     }
+    ]
+   },
+   "left": "{\"s\":[1,1]}",
+   "right": "same",
+   "expected": {
+    "verdict": "INVALID",
+    "raw_byte_identical": true,
+    "validation": [
+     [
+      "left",
+      "/s",
+      "DUPLICATE_IN_SET"
+     ],
+     [
+      "right",
+      "/s",
+      "DUPLICATE_IN_SET"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X02",
+   "description": "F14 under the invalid-duplicate contract",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "int"
+       }
+      },
+      "comparator": "set",
+      "duplicates": "invalid"
+     }
+    ]
+   },
+   "left": "{\"s\":[1,1]}",
+   "right": "{\"s\":[1]}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "left",
+      "/s",
+      "DUPLICATE_IN_SET"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X03",
+   "description": "null against the text (absent)",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "union",
+       "of": [
+        {
+         "kind": "string"
+        },
+        {
+         "kind": "null"
+        }
+       ]
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"x\":null}",
+   "right": "{\"x\":\"(absent)\"}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/x",
+      "TYPE_MISMATCH"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X04",
+   "description": "missing against null, path optional",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "x"
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "union",
+       "of": [
+        {
+         "kind": "string"
+        },
+        {
+         "kind": "null"
+        }
+       ]
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{}",
+   "right": "{\"x\":null}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/x",
+      "MISSING_LEFT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X05",
+   "description": "nested true against 1 where a child rule types the list",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "o"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "object"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "o",
+       "k"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "bool"
+       }
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"o\":{\"k\":[true]}}",
+   "right": "{\"o\":{\"k\":[1]}}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "right",
+      "/o/k/0",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X06",
+   "description": "nested key missing inside an untyped object",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "o"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "object"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"o\":{\"a\":1}}",
+   "right": "{\"o\":{}}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/o/a",
+      "MISSING_RIGHT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X07",
+   "description": "a set of the text 1 against a set of the integer 1: no coercion",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "string"
+         },
+         {
+          "kind": "int"
+         }
+        ]
+       }
+      },
+      "comparator": "set",
+      "duplicates": "invalid"
+     }
+    ]
+   },
+   "left": "{\"s\":[\"1\"]}",
+   "right": "{\"s\":[1]}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/s",
+      "DIFFERENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X08",
+   "description": "a forbidden path present",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "secret"
+      ],
+      "presence": "forbidden",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a\":1,\"secret\":\"x\"}",
+   "right": "{\"a\":1}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "left",
+      "/secret",
+      "FORBIDDEN_PRESENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X10",
+   "description": "keys holding / and ~ against nested keys: RFC 6901 pointers stay distinct",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "a/b"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "a~b"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "object"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"a/b\":1,\"a\":{\"b\":2},\"a~b\":3}",
+   "right": "{\"a/b\":1,\"a\":{\"b\":3},\"a~b\":3}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/a/b",
+      "DIFFERENT"
+     ],
+     [
+      "/a~1b",
+      "EQUAL"
+     ],
+     [
+      "/a~0b",
+      "EQUAL"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X11",
+   "description": "prefix precedence: exact key, then longest prefix",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       {
+        "prefix": "p:"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       {
+        "prefix": "p:x"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "p:xy"
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "bool"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"p:1\":1,\"p:x1\":\"s\",\"p:xy\":true}",
+   "right": "same",
+   "expected": {
+    "verdict": "EQUIVALENT",
+    "raw_byte_identical": true
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X11B",
+   "description": "the longest prefix rule governs: an int under the string rule",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       {
+        "prefix": "p:"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       {
+        "prefix": "p:x"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"p:x1\":1}",
+   "right": "{\"p:x1\":\"s\"}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "left",
+      "/p:x1",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X18",
+   "description": "a float on one side",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"n\":1}",
+   "right": "{\"n\":1.0}",
+   "expected": {
+    "verdict": "NOT_COMPARABLE"
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X20",
+   "description": "integers beyond 64 bits keep their value",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "n"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"n\":123456789012345678901234567890}",
+   "right": "{\"n\":123456789012345678901234567891}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/n",
+      "DIFFERENT"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X21",
+   "description": "0 against false inside a json-typed value",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "j"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "json"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"j\":[0]}",
+   "right": "{\"j\":[false]}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/j/0",
+      "TYPE_MISMATCH"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X22",
+   "description": "a value outside the registered enumeration",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "e"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "enum",
+       "values": [
+        "A",
+        "B"
+       ]
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "left": "{\"e\":\"C\"}",
+   "right": "{\"e\":\"A\"}",
+   "expected": {
+    "verdict": "INVALID",
+    "validation": [
+     [
+      "left",
+      "/e",
+      "TYPE_INVALID"
+     ]
+    ]
+   },
+   "symmetric": true
+  },
+  {
+   "id": "X23",
+   "description": "the text (absent) as a list element against an empty list",
+   "policy": {
+    "format": "rlt-sdk/comparison-policy/1",
+    "id": "fixture",
+    "version": "1.0.0",
+    "applies_to": {
+     "document": "rlt-sdk/fixture/1"
+    },
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "1"
+    },
+    "unknown_fields": "fail",
+    "rules": [
+     {
+      "path": [
+       "l"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "string"
+       }
+      },
+      "comparator": "ordered"
+     }
+    ]
+   },
+   "left": "{\"l\":[\"(absent)\"]}",
+   "right": "{\"l\":[]}",
+   "expected": {
+    "verdict": "DIFFERENT",
+    "findings": [
+     [
+      "/l/0",
+      "MISSING_RIGHT"
+     ]
+    ]
+   },
+   "symmetric": true
+  }
+ ],
+ "policy_refusals": [
+  {
+   "id": "F16",
+   "description": "policy bytes differ from the digest its reference names (edited without a new version)",
+   "change": "digest-mismatch",
+   "expected": "POLICY_DIGEST_MISMATCH"
+  },
+  {
+   "id": "F28",
+   "description": "unknown canonicalization version",
+   "change": {
+    "canonicalization": {
+     "id": "rlt-sdk/json-canonical",
+     "version": "2"
+    }
+   },
+   "expected": "POLICY_CANONICALIZATION_UNKNOWN"
+  },
+  {
+   "id": "F28B",
+   "description": "unknown canonicalization id",
+   "change": {
+    "canonicalization": {
+     "id": "jcs",
+     "version": "1"
+    }
+   },
+   "expected": "POLICY_CANONICALIZATION_UNKNOWN"
+  },
+  {
+   "id": "X09",
+   "description": "two rules with the same path (ambiguous)",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X09B",
+   "description": "two prefix rules with the same prefix",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       {
+        "prefix": "p:"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       {
+        "prefix": "p:"
+       }
+      ],
+      "presence": "optional",
+      "type": {
+       "kind": "string"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X12",
+   "description": "a child rule without its parent rule",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "c",
+       "d"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X12B",
+   "description": "a child rule under a parent that is not an object",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "c"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     },
+     {
+      "path": [
+       "c",
+       "d"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X13",
+   "description": "ignore without a reason",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "h"
+      ],
+      "comparator": "ignore"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X14",
+   "description": "set comparator without a duplicate contract",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "list",
+       "items": {
+        "kind": "int"
+       }
+      },
+      "comparator": "set"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X14B",
+   "description": "set comparator on a non-list type",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "s"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "set",
+      "duplicates": "invalid"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X15",
+   "description": "a wildcard rule marked required",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       {
+        "prefix": "p:"
+       }
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X16",
+   "description": "an unknown key in the policy",
+   "change": {
+    "extra": 1
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X16B",
+   "description": "unknown_fields other than fail",
+   "change": {
+    "unknown_fields": "allow"
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X16C",
+   "description": "a version that is not MAJOR.MINOR.PATCH",
+   "change": {
+    "version": "1.0"
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X16D",
+   "description": "an executable-looking comparator name",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "int"
+      },
+      "comparator": "python:eq"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X16E",
+   "description": "a float type",
+   "change": {
+    "rules": [
+     {
+      "path": [
+       "a"
+      ],
+      "presence": "required",
+      "type": {
+       "kind": "float"
+      },
+      "comparator": "exact"
+     }
+    ]
+   },
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "X17",
+   "description": "policy bytes that are not their canonical serialization",
+   "change": "non-canonical",
+   "expected": "POLICY_MALFORMED"
+  }
+ ],
+ "authority": [
+  {
+   "id": "A01",
+   "description": "registration names a policy no registry holds",
+   "expected": "POLICY_UNREGISTERED"
+  },
+  {
+   "id": "A02",
+   "description": "registration names a digest that is not the registry's bytes (substitution)",
+   "expected": "POLICY_DIGEST_MISMATCH"
+  },
+  {
+   "id": "A03",
+   "description": "operator registry holds a built-in id@version with other bytes",
+   "expected": "POLICY_CONFLICT"
+  },
+  {
+   "id": "A04",
+   "description": "operator registry holds a built-in id@version with the same bytes",
+   "expected": "ACCEPTED"
+  },
+  {
+   "id": "A05",
+   "description": "operator registry inside the workspace it judges",
+   "expected": "POLICY_NOT_INDEPENDENT"
+  },
+  {
+   "id": "A06",
+   "description": "replay with the registry inside the frozen workspace under review",
+   "expected": "POLICY_NOT_INDEPENDENT"
+  },
+  {
+   "id": "A07",
+   "description": "package names an operator policy and carries its bytes as an artifact; reviewer registry lacks it",
+   "expected": "POLICY_UNREGISTERED"
+  },
+  {
+   "id": "A07B",
+   "description": "the same replay with the reviewer holding identical bytes in the reviewer's own registry",
+   "expected": "ACCEPTED"
+  },
+  {
+   "id": "A08",
+   "description": "two registered policies for one workflow kind",
+   "expected": "POLICY_AMBIGUOUS"
+  },
+  {
+   "id": "A09",
+   "description": "a workflow kind without a registered policy",
+   "expected": "POLICY_MISSING"
+  },
+  {
+   "id": "A10",
+   "description": "a policy for another kind or document",
+   "expected": "POLICY_NOT_APPLICABLE"
+  },
+  {
+   "id": "A11",
+   "description": "expectation of the wrong type under the policy (P-023 expectation false for an int)",
+   "expected": "INVALID_EXPECTATION"
+  },
+  {
+   "id": "A12",
+   "description": "expectation on a path the policy ignores",
+   "expected": "INVALID_EXPECTATION"
+  },
+  {
+   "id": "A13",
+   "description": "expectation on a field the policy does not register",
+   "expected": "INVALID_EXPECTATION"
+  },
+  {
+   "id": "A14",
+   "description": "registry file named other than its id@version",
+   "expected": "POLICY_MALFORMED"
+  },
+  {
+   "id": "A15",
+   "description": "registry directory holding a file that is not a policy",
+   "expected": "POLICY_REGISTRY_MALFORMED"
+  },
+  {
+   "id": "A16",
+   "description": "a built-in policy file altered on disk",
+   "expected": "POLICY_DIGEST_MISMATCH"
+  },
+  {
+   "id": "A17",
+   "description": "registration/2 without policies",
+   "expected": "SCHEMA"
+  },
+  {
+   "id": "A18",
+   "description": "a registry entry that is a symbolic link",
+   "expected": "POLICY_REGISTRY_MALFORMED"
+  }
+ ],
+ "current_attempt": [
+  {
+   "id": "CA-01",
+   "description": "COMPLETED run-0001, then ERROR run-0002",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+    "exit": 3,
+    "current": [
+     "run-0002",
+     "ERROR"
+    ],
+    "last_definite": "run-0001"
+   }
+  },
+  {
+   "id": "CA-02",
+   "description": "COMPLETED run-0001, then TIMEOUT run-0002",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+    "exit": 3,
+    "current": [
+     "run-0002",
+     "TIMEOUT"
+    ],
+    "last_definite": "run-0001"
+   }
+  },
+  {
+   "id": "CA-03",
+   "description": "COMPLETED run-0001, then an execution killed mid-run (interrupted)",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+    "exit": 3,
+    "current": [
+     "interrupted-0001",
+     "INTERRUPTED"
+    ],
+    "last_definite": "run-0001"
+   }
+  },
+  {
+   "id": "CA-04",
+   "description": "COMPLETED, ERROR, then COMPLETED with an equivalent reading",
+   "expected": {
+    "status": "SATISFIED",
+    "class": "CURRENT_DEFINITE_EQUIVALENT",
+    "exit": 0,
+    "current": [
+     "run-0003",
+     "COMPLETED"
+    ],
+    "last_definite": "run-0003"
+   }
+  },
+  {
+   "id": "CA-05",
+   "description": "COMPLETED, interrupted, then COMPLETED",
+   "expected": {
+    "status": "SATISFIED",
+    "class": "CURRENT_DEFINITE_EQUIVALENT",
+    "exit": 0,
+    "current": [
+     "run-0002",
+     "COMPLETED"
+    ],
+    "last_definite": "run-0002"
+   }
+  },
+  {
+   "id": "CA-06",
+   "description": "two obligations; run-0002 selects only OB-B and errors: OB-A keeps its current definite attempt",
+   "expected": {
+    "rows": {
+     "OB-A": [
+      "SATISFIED",
+      "CURRENT_DEFINITE_EQUIVALENT"
+     ],
+     "OB-B": [
+      "UNRESOLVED",
+      "CURRENT_ATTEMPT_UNSUCCESSFUL"
+     ]
+    },
+    "exit": 3
+   }
+  },
+  {
+   "id": "CA-07",
+   "description": "an obligation never selected, beside one attempted and failed",
+   "expected": {
+    "rows": {
+     "OB-A": [
+      "UNRESOLVED",
+      "CURRENT_ATTEMPT_UNSUCCESSFUL"
+     ],
+     "OB-B": [
+      "UNRESOLVED",
+      "NOT_ATTEMPTED"
+     ]
+    },
+    "exit": 3
+   }
+  },
+  {
+   "id": "CA-08",
+   "description": "mixed: OB-A definite and different from its expectation, OB-B current ERROR",
+   "expected": {
+    "rows": {
+     "OB-A": [
+      "CONTRADICTED",
+      "CURRENT_DEFINITE_DIFFERENT"
+     ],
+     "OB-B": [
+      "UNRESOLVED",
+      "CURRENT_ATTEMPT_UNSUCCESSFUL"
+     ]
+    },
+    "exit": 1
+   }
+  },
+  {
+   "id": "CA-09",
+   "description": "two definite attempts that disagree under the policy",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "ATTEMPTS_DISAGREE",
+    "exit": 3
+   }
+  },
+  {
+   "id": "CA-10",
+   "description": "ERROR with no earlier attempt: unresolved, never contradicted",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+    "exit": 3,
+    "last_definite": null
+   }
+  },
+  {
+   "id": "CA-11",
+   "description": "an interrupted run that did not select the obligation leaves it alone",
+   "expected": {
+    "rows": {
+     "OB-A": [
+      "SATISFIED",
+      "CURRENT_DEFINITE_EQUIVALENT"
+     ],
+     "OB-B": [
+      "UNRESOLVED",
+      "CURRENT_ATTEMPT_UNSUCCESSFUL"
+     ]
+    },
+    "exit": 3
+   }
+  },
+  {
+   "id": "CA-12",
+   "description": "CA-01 frozen, reported and replayed: frozen as unresolved; the replay row is NOT_COMPARABLE",
+   "expected": {
+    "reconcile_exit": 3,
+    "report_exit": 3,
+    "replay_row": "NOT_COMPARABLE",
+    "replay_exit": 3
+   }
+  },
+  {
+   "id": "CA-13",
+   "description": "a run that completed but was never recorded (its event missing) counts as an interrupted attempt of what it selected",
+   "expected": {
+    "status": "UNRESOLVED",
+    "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+    "exit": 3,
+    "current": [
+     "interrupted-0001",
+     "INTERRUPTED"
+    ]
+   }
+  }
+ ],
+ "legacy": [
+  {
+   "id": "L-01",
+   "description": "format-1 workspaces and packages made by the baseline: candidate verifies, recomputes reconciliation and report byte for byte, inspects identically",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-02",
+   "description": "P-018 on a format-1 workspace: SATISFIED, exit 0 (legacy rule, kept as historical behaviour)",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-03",
+   "description": "P-021/P-022 legacy replay comparison (_fields): true equals 1, missing equals the text (absent)",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-04",
+   "description": "P-023 on a format-1 workspace: SATISFIED (legacy top-level type check)",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-05",
+   "description": "format-1 texts digest f2aaccdd513db30a175338cc99841450711198d9f9b487a961873d238b75af0d",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-06",
+   "description": "format-1 schema files byte-identical",
+   "expected": "BASELINE_EQUAL"
+  },
+  {
+   "id": "L-07",
+   "description": "format-1 reconcile exit codes and CLI JSON shape for the four examples",
+   "expected": "BASELINE_EQUAL"
+  }
+ ],
+ "integration": [
+  {
+   "id": "I-01",
+   "description": "registration/2 evidence example: register, acquire, execute, reconcile (SATISFIED, 0), freeze, verify, report (report/2), export, inspect (names the policies), replay (replay/2 REPRODUCED, 0), impact (impact/2, all unchanged)",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-02",
+   "description": "registration/2 arithmetic example with the pinned kernel: SATISFIED (0); every row EQUIVALENT under rlt-sdk.stable.op-001/002",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-03",
+   "description": "registration/2 comparison example: SATISFIED (0); assessment_sha256 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-04",
+   "description": "registration/2 lean example without backends: UNRESOLVED (3), current attempts UNAVAILABLE; never SATISFIED",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-05",
+   "description": "reevaluate a format-1 workspace (the P-023 registration) under rlt-sdk.stable.op-005@1.0.0: record says INVALID_EXPECTATION; workspace bytes and its reconciliation/1 unchanged",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-06",
+   "description": "reevaluate a registration/2 workspace under an operator op-005@1.1.0 (F17): new record names 1.1.0; the recorded reconciliation still names 1.0.0, byte-identical",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-07",
+   "description": "CLI: --policy-registry on reconcile and replay; reevaluate writes outside the workspace, refuses to overwrite; exit codes",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-08",
+   "description": "impact between a format-1 and a registration/2 workspace is refused (FORMAT_MIXED)",
+   "expected": "AS_DESCRIBED"
+  },
+  {
+   "id": "I-09",
+   "description": "Studio registers and reconciles a registration/2 workspace with built-in policies; one naming an unregistered policy is refused (POLICY_UNREGISTERED)",
+   "expected": "AS_DESCRIBED"
+  }
+ ],
+ "versioned_probes": [
+  {
+   "id": "P-018/004C-1",
+   "maps_to": "P-018",
+   "description": "registration/2: a later ERROR or TIMEOUT after COMPLETED is UNRESOLVED (exit 3) with the current attempt and the retained observation",
+   "baseline": "UNSUPPORTED_OPTION",
+   "candidate": "HANDLED"
+  },
+  {
+   "id": "P-021/004C-1",
+   "maps_to": "P-021",
+   "description": "replay comparison under rlt-sdk.stable policy: true against 1 is not REPRODUCED",
+   "baseline": "UNSUPPORTED_OPTION",
+   "candidate": "HANDLED"
+  },
+  {
+   "id": "P-022/004C-1",
+   "maps_to": "P-022",
+   "description": "replay comparison: missing against the text (absent) is not REPRODUCED",
+   "baseline": "UNSUPPORTED_OPTION",
+   "candidate": "HANDLED"
+  },
+  {
+   "id": "P-023/004C-1",
+   "maps_to": "P-023",
+   "description": "registration/2: the nested expectation false for an int is refused (INVALID_EXPECTATION); with 0 it is SATISFIED",
+   "baseline": "UNSUPPORTED_OPTION",
+   "candidate": "HANDLED"
+  }
+ ],
+ "original_probes": {
+  "count": 33,
+  "candidate": "classes equal to the baseline's; P-003 PROBE_ERROR with the 004B amendment-002 signature on both"
+ },
+ "mutants": [
+  {
+   "id": "M01",
+   "description": "identity shortcut: canonical identity returns EQUIVALENT before validation",
+   "must_fail": [
+    "F21",
+    "F22",
+    "F23",
+    "F25",
+    "X01"
+   ]
+  },
+  {
+   "id": "M02",
+   "description": "values compared with Python equality",
+   "must_fail": [
+    "F15",
+    "X21"
+   ]
+  },
+  {
+   "id": "M03",
+   "description": "types checked with isinstance (bool counts as int)",
+   "must_fail": [
+    "F06",
+    "F21"
+   ]
+  },
+  {
+   "id": "M04",
+   "description": "missing rendered as the text (absent)",
+   "must_fail": [
+    "F08"
+   ]
+  },
+  {
+   "id": "M05",
+   "description": "unknown fields skipped from coverage",
+   "must_fail": [
+    "F10",
+    "F23"
+   ]
+  },
+  {
+   "id": "M06",
+   "description": "policy digest not compared with the registry bytes",
+   "must_fail": [
+    "A02",
+    "F16"
+   ]
+  },
+  {
+   "id": "M07",
+   "description": "stale success: the last definite attempt judged, the current attempt ignored",
+   "must_fail": [
+    "CA-01",
+    "CA-02",
+    "CA-03"
+   ]
+  },
+  {
+   "id": "M08",
+   "description": "sets silently deduplicated",
+   "must_fail": [
+    "F14",
+    "X01",
+    "X02"
+   ]
+  }
+ ],
+ "baseline_new_contract": "UNSUPPORTED"
+}
