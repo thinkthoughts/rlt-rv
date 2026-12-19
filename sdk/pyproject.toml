@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rlt-sdk"
-version = "0.1.0.dev3"
+version = "0.1.0.dev4"
 description = "RLT SDK (developer preview): a Python client for the RLT proof checker and prover and for RLT-RV comparative verification"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 # rlt-rv is installed from the same pinned checkout (sdk/../); it has no runtime dependencies.
-dependencies = ["rlt-rv==0.4.0+sdk003"]
+dependencies = ["rlt-rv==0.4.0+sdk004b"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Programming Language :: Python :: 3",

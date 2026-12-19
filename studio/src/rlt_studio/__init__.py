@@ -4,4 +4,4 @@ Studio shows, plans, asks for consent and keeps records. Every verdict, digest r
 from rlt_sdk and rlt_rv; nothing in this package decides whether a statement holds.
 """
 
-__version__ = "0.1.0.dev1"
+__version__ = "0.1.0.dev2"

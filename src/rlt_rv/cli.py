@@ -14,8 +14,8 @@ from .adapters import BUILTIN, detect_adapter, find_compliance, load_adapter
 from .archive import detect_kind, extract
 from .engines import available
 from .ingest import import_submission
-from .reconcile import reconcile
-from .report import write_reports
+from .reconcile import bind_roster, reconcile
+from .report import load_reconciliation, verdict_exit, write_reports
 from .requirements import (
     REQ_SCHEMA,
     load_checks_source,
@@ -113,26 +113,39 @@ def cmd_validate(args) -> int:
 def cmd_reconcile(args) -> int:
     ws = _ws(args)
     mode = "none" if args.no_checks else "cached" if args.cached else "run"
-    doc = reconcile(ws, allow_exec=args.allow_exec, mode=mode)
+    binding = None
+    if args.expect_requirements is not None or args.expect_checks is not None:
+        binding = bind_roster(ws, args.expect_requirements, args.expect_checks)  # refuses before anything runs
+    doc = reconcile(ws, allow_exec=args.allow_exec, mode=mode, roster_binding=binding)
     width = max([len(r["id"]) for r in doc["requirements"]] + [11])
     for r in doc["requirements"]:
         print(f"{r['id']:{width}}  {r['independent']['status']:11}  {r['consolidated']}")
     counts = ", ".join(f"{k} {v}" for k, v in doc["counts"].items() if v)
     print(f"reconciled {len(doc['requirements'])} requirement(s) across {len(doc['reviewers'])} reviewer(s): {counts}")
     print(f"overall: {doc['overall']['status']} — {doc['overall']['reason']}")
+    if binding is not None:
+        print(f"roster binding: {binding['status']} — {binding['meaning']} (requirements sha256 {binding['requirements']['observed']}, "
+              f"checks sha256 {binding['checks']['observed']}{'' if binding['checks']['pinned'] else ', unpinned'})")
     print(f"wrote {ws.rel(ws.reports_dir / 'reconciliation.json')}, matrix.tsv, matrix.md")
+    if args.verdict_exit:
+        return verdict_exit(doc)
     errs = sum(f["severity"] == "error" for f in doc["validation"])
     return 1 if args.strict and errs else 0
 
 
 def cmd_report(args) -> int:
     ws = _ws(args)
+    code = verdict_exit(load_reconciliation(ws)) if args.verdict_exit else 0  # refuses before writing anything
     a = write_reports(ws)
     if args.print:
         print((ws.reports_dir / "assessment.md").read_text(encoding="utf-8"))
     print(f"overall: {a['overall']['status']} — {a['overall']['reason']}")
     print(f"wrote {ws.rel(ws.reports_dir / 'assessment.md')}, assessment.json")
-    return 0
+    return code
+
+
+VERDICT_HELP = ("exit with the overall verdict: VERIFIED 0, FAIL 1, INCOMPLETE 3, refusal 2 "
+                "(an unknown or inconsistent recorded verdict is a refusal); without it the exit status is the legacy one")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -171,10 +184,16 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--no-checks", action="store_true", help="execute nothing; reuse results whose binding is unchanged, mark the rest STALE")
     g.add_argument("--cached", action="store_true", help="reuse cached PASS/FAIL results whose binding is unchanged; execute the rest")
     s.add_argument("--strict", action="store_true", help="exit 1 when validation reports errors")
+    s.add_argument("--expect-requirements", metavar="SHA256",
+                   help="independently supplied SHA-256 of requirements/requirements.json; a mismatch refuses (exit 2) before anything runs")
+    s.add_argument("--expect-checks", metavar="SHA256",
+                   help="independently supplied SHA-256 of requirements/checks.json; a mismatch refuses (exit 2) before anything runs")
+    s.add_argument("--verdict-exit", action="store_true", help=VERDICT_HELP)
     s.set_defaults(func=cmd_reconcile)
 
     s = sub.add_parser("report", parents=[common], help="write the consolidated Markdown and JSON assessment")
     s.add_argument("--print", action="store_true", help="also print the Markdown assessment")
+    s.add_argument("--verdict-exit", action="store_true", help=VERDICT_HELP)
     s.set_defaults(func=cmd_report)
 
     from .compare import add_parser as _compare_parser

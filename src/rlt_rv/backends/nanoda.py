@@ -30,6 +30,7 @@ from pathlib import Path
 
 from . import engines, lean_export
 from .oxilean import sha256_file
+from ..strictjson import loads as strict_loads_json
 
 REPOSITORY = "https://github.com/ammkrn/nanoda_lib"
 COMMIT = "7aa17cf6d5aca6a298db935f5a317076db2d1e25"
@@ -91,7 +92,7 @@ def identify(executable, provenance=None) -> NanodaIdentity:
                                       "it is not used as the pinned Nanoda")
         return NanodaIdentity("unidentified", str(exe), sha, None, f"no {PROVENANCE_NAME} beside the executable")
     try:
-        doc = json.loads(prov.read_text(encoding="utf-8"))
+        doc = strict_loads_json(prov.read_bytes())
     except (OSError, ValueError) as exc:
         raise NanodaIdentityError(f"build record {prov} is unreadable: {exc}") from None
     variant = doc.get("variant") if isinstance(doc, dict) else None

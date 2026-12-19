@@ -38,7 +38,7 @@ from .semantics import (
     overall,
     profile,
 )
-from .util import atomic_write_text, canonical_json, dump_json, load_json, sha256_file
+from .util import HEX64_RE, RvError, atomic_write_text, canonical_json, dump_json, load_json, sha256_file
 from .validate import evidence_problems, validate_workspace
 from .workspace import Workspace
 
@@ -131,6 +131,72 @@ def run_independent(ws: Workspace, allow_exec: bool, mode: str = "run") -> dict:
     return doc
 
 
+# --------------------------------------------------------------------------- roster binding (RLT-SDK-004B, B2)
+
+BINDING_SCOPE = ("requirements/requirements.json and requirements/checks.json, as read once at the start of this "
+                 "reconciliation; check assets are bound through the digests the checks registry records")
+BINDING_MEANING = {"BOUND": "every registry present was pinned by an independently supplied digest",
+                   "PARTIAL": "some registry present was not pinned: this reconciliation is not independently roster-bound"}
+
+
+def bind_roster(ws: Workspace, expect_requirements: str | None = None, expect_checks: str | None = None) -> dict:
+    """Pin the registries to independently supplied SHA-256 digests before anything else reads them.
+
+    Each registry is read once; its bytes are checked against the pin, parsed strictly and validated, and then
+    served by `ws` for the rest of the reconciliation, so the bytes interpreted are the bytes pinned. Any
+    mismatch, malformed pin, absent registry or invalid pinned roster is a refusal (RvError, CLI exit 2) raised
+    before any check runs or any cached result is read."""
+    from .requirements import CHECKS_SCHEMA, REQ_SCHEMA, normalise_requirement
+    from .strictjson import loads
+
+    if expect_requirements is None and expect_checks is None:
+        raise RvError("ROSTER_PIN_MALFORMED: no pin given")
+    for name, pin in (("requirements", expect_requirements), ("checks", expect_checks)):
+        if pin is not None and not HEX64_RE.fullmatch(pin):
+            raise RvError(f"ROSTER_PIN_MALFORMED: --expect-{name} must be 64 lowercase hexadecimal digits, got {pin!r}")
+    entries = {}
+    for name, pin, path in (("requirements", expect_requirements, ws.requirements_file), ("checks", expect_checks, ws.checks_file)):
+        if pin is None:
+            continue
+        if not path.is_file() or path.is_symlink():
+            raise RvError(f"ROSTER_ABSENT: --expect-{name} given, but {ws.rel(path)} is not a regular file")
+        data = path.read_bytes()
+        observed = hashlib.sha256(data).hexdigest()
+        if observed != pin:
+            raise RvError(f"ROSTER_MISMATCH: {ws.rel(path)} has SHA-256 {observed}; the independently supplied pin is {pin}")
+        try:
+            doc = loads(data)
+        except ValueError as exc:
+            raise RvError(f"ROSTER_INVALID: {ws.rel(path)}: invalid JSON ({exc})") from None
+        if name == "requirements":
+            if not isinstance(doc, dict) or doc.get("schema") != REQ_SCHEMA or not isinstance(doc.get("requirements"), list):
+                raise RvError(f"ROSTER_INVALID: {ws.rel(path)} is not an {REQ_SCHEMA} registry")
+            seen: set = set()
+            for i, r in enumerate(doc["requirements"]):
+                n = normalise_requirement(r, f"{ws.rel(path)}#requirements[{i}]")
+                if n["id"] in seen:
+                    raise RvError(f"ROSTER_INVALID: {ws.rel(path)} registers requirement {n['id']} twice")
+                seen.add(n["id"])
+            if not seen:
+                raise RvError(f"ROSTER_INVALID: {ws.rel(path)} registers no requirement")
+        elif not isinstance(doc, dict) or doc.get("schema") != CHECKS_SCHEMA or not isinstance(doc.get("checks"), dict) \
+                or not isinstance(doc.get("assets", {}), dict):
+            raise RvError(f"ROSTER_INVALID: {ws.rel(path)} is not an {CHECKS_SCHEMA} registry")
+        entries[name] = {"doc": doc, "sha256": observed}
+    ws.pinned.update(entries)
+    checks_present = "checks" in entries or ws.checks_file.is_file()
+    status = "BOUND" if "requirements" in entries and ("checks" in entries or not checks_present) else "PARTIAL"
+    return {
+        "status": status,
+        "meaning": BINDING_MEANING[status],
+        "scope": BINDING_SCOPE,
+        "requirements": {"pinned": "requirements" in entries, "expected": expect_requirements,
+                         "observed": ws.registry_sha256("requirements") if ws.requirements_file.is_file() or "requirements" in entries else None},
+        "checks": {"pinned": "checks" in entries, "present": checks_present, "expected": expect_checks,
+                   "observed": ws.registry_sha256("checks") if checks_present else None},
+    }
+
+
 def corresponds(req: dict, run: dict) -> bool:
     """An integrity check corresponds to an integrity requirement when it is an
     integrity check whose bound inputs include every artifact the requirement declares."""
@@ -212,7 +278,9 @@ def _issues(verdict: str, claims: dict[str, dict], reviewers: list[str], ind: di
 # --------------------------------------------------------------------------- reconcile
 
 
-def reconcile(ws: Workspace, allow_exec: bool = False, mode: str = "run") -> dict:
+def reconcile(ws: Workspace, allow_exec: bool = False, mode: str = "run", roster_binding: dict | None = None) -> dict:
+    """`roster_binding` is the record returned by :func:`bind_roster` for this same `ws` (RLT-SDK-004B); without
+    it the reconciliation is the legacy, unpinned one and its document carries no binding."""
     findings = validate_workspace(ws)
     indep = run_independent(ws, allow_exec, mode)
     reqs = ws.requirements()
@@ -294,8 +362,8 @@ def reconcile(ws: Workspace, allow_exec: bool = False, mode: str = "run") -> dic
         counts[row["consolidated"]] += 1
     results_file = ws.independent_dir / "results.json"
     inputs = {
-        "requirements_sha256": sha256_file(ws.requirements_file),
-        "checks_sha256": sha256_file(ws.checks_file) if ws.checks_file.is_file() else None,
+        "requirements_sha256": ws.registry_sha256("requirements"),
+        "checks_sha256": ws.registry_sha256("checks"),
         "independent_sha256": hashlib.sha256(canonical_json(indep["results"]).encode()).hexdigest(),
         "submissions": {
             rv: {"source": s["source"]["name"], "archive_sha256": s["source"]["sha256"], "tree_sha256": s["tree_sha256"], "adapter": s["adapter"]["name"]}
@@ -317,6 +385,8 @@ def reconcile(ws: Workspace, allow_exec: bool = False, mode: str = "run") -> dic
         "unregistered_claims": [{"reviewer": rv, "requirement": rid} for rv, rid in unknown],
         "validation": findings,
     }
+    if roster_binding is not None:
+        doc["roster_binding"] = roster_binding
     dump_json(doc, ws.reports_dir / "reconciliation.json")
     write_matrix(ws, doc)
     return doc

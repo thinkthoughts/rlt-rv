@@ -61,9 +61,13 @@ def dump_json(obj: Any, path: Path) -> None:
 
 
 def load_json(path: Path) -> Any:
+    """Read a JSON file strictly (RLT-SDK-004B): duplicate keys and nonfinite numbers are refused."""
+    from .strictjson import loads
+
+    with open(path, "rb") as fh:
+        data = fh.read()
     try:
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
+        return loads(data)
     except json.JSONDecodeError as exc:
         raise RvError(f"{path}: invalid JSON ({exc})") from exc
 

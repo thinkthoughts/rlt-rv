@@ -31,6 +31,7 @@ from pathlib import Path
 from .. import outcomes as _spec_mod
 from . import lean_export
 from .oxilean import run_backend
+from ..strictjson import loads as strict_loads_json
 
 # What an engine's outcome is evidence of. Lean's native check reads the source; only the others
 # replay the serialized export, and they all read the same bytes (RLT-SDK-003).
@@ -109,7 +110,7 @@ def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) ->
     if r["exit_code"] == 2:
         return EngineRun("oxilean", "refused", err, _all(exp, cell("ERROR", "exit 2", err, "export_incompatibility")), res)
     try:
-        doc = json.loads(r["stdout"])
+        doc = strict_loads_json(r["stdout"])
         decls = doc["decls"]
     except (json.JSONDecodeError, KeyError, TypeError):
         sub = "resource_limit" if any(w in err for w in _RESOURCE_WORDS) else "execution_failure"
@@ -153,7 +154,7 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
     lines = {}
     for line in r["stdout"].decode(errors="replace").splitlines():
         try:
-            x = json.loads(line)
+            x = strict_loads_json(line)
             lines[x["name"]] = x
         except (json.JSONDecodeError, KeyError):
             continue  # a torn last line after an abort carries no verdict

@@ -166,6 +166,16 @@
    }
   },
   {
+   "id": "B1-18",
+   "gate": "B1",
+   "kind": "control",
+   "description": "correspondence outcomes document (--left-outcomes) naming one declaration twice (FAIL then PASS) [amendment 001]",
+   "expected": {
+    "baseline": "ACCEPTED_LAST_WINS",
+    "candidate": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+   }
+  },
+  {
    "id": "B1-17",
    "gate": "B1",
    "kind": "control",
@@ -848,7 +858,8 @@
    "src/rlt_rv/backends/oxilean.py",
    "src/rlt_rv/backends/nanoda.py",
    "src/rlt_rv/backends/engines.py",
-   "src/rlt_rv/backends/lean_export.py"
+   "src/rlt_rv/backends/lean_export.py",
+   "src/rlt_rv/correspondence/compare.py (amendment 001)"
   ],
   "B2": [
    "src/rlt_rv/cli.py",
@@ -899,5 +910,19 @@
    "backends/",
    "all docs and evidence of earlier milestones"
   ]
- }
+ },
+ "amendments": [
+  {
+   "id": "AMENDMENT-001",
+   "recorded": "2026-12-18, during B1 implementation, before any control ran",
+   "reason": "The B1 reader inventory found one further ingress reader that the pre-registered file list did not name: rlt_rv.correspondence.compare.load_outcomes reads an operator-supplied --left/--right-outcomes document as a declaration -> outcome map, so a declaration named twice resolved last-wins and could mask a FAIL. This is the B1 defect class; the reader is made strict and a control is added.",
+   "added_controls": [
+    "B1-18"
+   ],
+   "added_files": [
+    "src/rlt_rv/correspondence/compare.py"
+   ],
+   "original_roster_commit": "6977ece1d7bcce6aa2ceed1f3ced6611eaaf8749"
+  }
+ ]
 }

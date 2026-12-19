@@ -14,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 from ..util import sha256_bytes, sha256_file
+from ..strictjson import loads as strict_loads_json
 
 AUDIT_FORMAT = "rlt-audit/1"
 
@@ -98,7 +99,7 @@ def audit(root: Path, binary: Path, claim: Path, timeout: int = 600) -> dict:
     except OSError as exc:
         return {"status": "AUDIT_ERROR", "detail": f"cannot run rlt: {exc}"}
     try:
-        doc = json.loads(cp.stdout.decode("utf-8"))
+        doc = strict_loads_json(cp.stdout)
     except (UnicodeDecodeError, json.JSONDecodeError):
         return {"status": "AUDIT_ERROR", "detail": f"rlt audit exit {cp.returncode}: output is not JSON",
                 "stderr": cp.stderr.decode("utf-8", "replace")[:2000]}

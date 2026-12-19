@@ -52,6 +52,7 @@ from pathlib import Path
 
 from . import lean_export
 from .lean_export import ExportError
+from ..strictjson import loads as strict_loads_json
 
 REQUEST_FORMAT = "rlt-rv/lean-backend-request/1"
 REPORT_FORMAT = "rlt-rv/lean-backend-report/1"
@@ -222,7 +223,7 @@ def check_identity(b: dict) -> dict:
         return _req(FAILED, f"executable SHA-256 {actual} differs from the registered {b['sha256']}", **facts)
     if "provenance" in b:
         try:
-            prov = json.loads(Path(b["provenance"]).read_text())
+            prov = strict_loads_json(Path(b["provenance"]).read_bytes())
         except (OSError, json.JSONDecodeError) as exc:
             return _req(FAILED, f"build provenance unreadable: {exc}", **facts)
         want = {"executable_sha256": actual, "source_commit": b["source"]["commit"],
@@ -515,7 +516,7 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
 
     # ---- the report: well formed, complete, consistent --------------------------------
     try:
-        doc = json.loads(run["stdout"])
+        doc = strict_loads_json(run["stdout"])
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         reqs["backend_execution"] = _req(SATISFIED, f"exit {code}")
         reqs["backend_report"] = _req(FAILED, f"report is not JSON: {exc}")

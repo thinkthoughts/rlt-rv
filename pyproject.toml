@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rlt-rv"
-# 0.4.0 is the version recorded in evidence (rlt_rv.__version__); the local label identifies this build (RLT-SDK-003)
-version = "0.4.0+sdk003"
+# 0.4.0 is the version recorded in evidence (rlt_rv.__version__); the local label identifies this build
+# (RLT-SDK-003: +sdk003; RLT-SDK-004B candidate: +sdk004b)
+version = "0.4.0+sdk004b"
 description = "RLT-RV: independent reciprocal verification of reviewer compliance submissions"
 readme = "README.md"
 license = { text = "Apache-2.0" }

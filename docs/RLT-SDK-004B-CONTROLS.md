@@ -29,3 +29,7 @@ The machine-readable roster is [`evidence/rlt-sdk-004b/controls-roster.json`](ev
 | B6-PRESERVE | B6-01 … B6-08 | original and versioned probes; `scripts/replay.sh`; unchanged formats and pins; baseline-made format-1 workspaces recompute byte-for-byte; legacy CLI identity; changed-file inventory; interfaces |
 | B7-INTEGRATION | B7-01 … B7-08 | three suites; wheels and offline install; actual CLIs; backends absent and named-present; browser suite |
 | B8-EVIDENCE | procedure stage | identities, commands, stage roster and exit mapping, mutation controls, blast radius, manifest, VPS instructions |
+
+## Amendment 001 (recorded during B1 implementation, before any control ran)
+
+The B1 reader inventory found one further ingress reader that the registered file list did not name: `rlt_rv.correspondence.compare.load_outcomes` reads an operator-supplied `--left-outcomes`/`--right-outcomes` document as a declaration → outcome map, so a declaration named twice resolved last-wins and could mask a FAIL. This falls inside B1's defect class. The reader is made strict, `src/rlt_rv/correspondence/compare.py` joins the registered changes, and control **B1-18** is added (baseline `ACCEPTED_LAST_WINS`, candidate `REFUSED_EXIT2:JSON_DUPLICATE_KEY`). The roster now holds 84 controls; the original 83-control roster stays at `6977ece`.

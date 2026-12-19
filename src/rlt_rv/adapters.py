@@ -195,13 +195,14 @@ def split_refs(adapter: Adapter, value: Any) -> list[str]:
 
 
 def _parse_json_compliance(text: str, display: str) -> tuple[list[dict], list[dict], dict]:
-    import json
+    from .strictjson import DUPLICATE_KEY, StrictJSONError, loads
 
     findings: list[dict] = []
     try:
-        data = json.loads(text)
-    except json.JSONDecodeError as exc:
-        return [], [_finding("error", "COMPLIANCE_UNPARSEABLE", f"{display}: invalid JSON ({exc})")], {}
+        data = loads(text)
+    except StrictJSONError as exc:
+        code = "COMPLIANCE_DUPLICATE_KEY" if exc.code == DUPLICATE_KEY else "COMPLIANCE_UNPARSEABLE"
+        return [], [_finding("error", code, f"{display}: invalid JSON ({exc})")], {}
     if not isinstance(data, dict) or not isinstance(data.get("claims"), list):
         return [], [_finding("error", "COMPLIANCE_UNPARSEABLE", f"{display}: expected an object with a 'claims' list")], {}
     if data.get("schema") not in (None, "rlt-rv/compliance/v1"):

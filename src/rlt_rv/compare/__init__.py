@@ -16,6 +16,7 @@ from ..util import atomic_write_text
 from . import assess as _assess
 from . import report as _report
 from .registry import RegistryError, load, verify_inputs
+from ..strictjson import loads as strict_loads_json
 from .runner import NotAuthorized, run_experiment
 from .sandbox import IsolationUnavailable
 
@@ -60,7 +61,7 @@ def cmd_compare(args) -> int:
         return 0
     if args.action == "verify":
         p = exp / "assessment.json" if exp.is_dir() else exp
-        a = json.loads(p.read_text(encoding="utf-8"))
+        a = strict_loads_json(p.read_bytes())
         ok = _assess.assessment_digest(a) == a.get("assessment_sha256")
         print(("verified " if ok else "MISMATCH ") + str(a.get("assessment_sha256")))
         return 0 if ok else 1
@@ -75,7 +76,7 @@ def cmd_compare(args) -> int:
         return o["exit"]
     # replay
     ref_path = Path(args.against) / "assessment.json"
-    ref = json.loads(ref_path.read_text(encoding="utf-8"))
+    ref = strict_loads_json(ref_path.read_bytes())
     if _assess.assessment_digest(ref) != ref.get("assessment_sha256"):
         print(f"replay: {ref_path} has been modified (digest mismatch)", file=sys.stderr)
         return 1

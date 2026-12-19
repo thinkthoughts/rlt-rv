@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rlt-studio"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "RLT Studio (RLT-STUDIO-001, development): a local-first research interface over the accepted RLT SDK"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 # The one dependency, installed from the same checkout. Studio adds no third-party package, at run time or in the browser.
-dependencies = ["rlt-sdk==0.1.0.dev3"]
+dependencies = ["rlt-sdk==0.1.0.dev4"]
 classifiers = ["Development Status :: 2 - Pre-Alpha", "Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
 
 [project.scripts]

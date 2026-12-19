@@ -34,6 +34,7 @@ def build_assessment(doc: dict) -> dict:
         "validation_error_count": len(errors),
         "requirements": doc["requirements"],
         "validation": doc["validation"],
+        **({"roster_binding": doc["roster_binding"]} if "roster_binding" in doc else {}),
     }
 
 
@@ -76,6 +77,11 @@ def render_markdown(a: dict) -> str:
     L.append("")
     L.append(f"Requirements registry sha256 `{a['inputs']['requirements_sha256']}`; checks registry sha256 `{a['inputs']['checks_sha256']}`.")
     L.append("")
+    if "roster_binding" in a:
+        b = a["roster_binding"]
+        L.append(f"Roster binding: **{b['status']}** — {b['meaning']}. Requirements pinned: {'yes' if b['requirements']['pinned'] else 'no'}; "
+                 f"checks pinned: {'yes' if b['checks']['pinned'] else 'no'}{'' if b['checks']['present'] else ' (no checks registry)'}.")
+        L.append("")
     L.append("## Summary")
     L.append("")
     L.append("| Consolidated status | Count | Meaning |")
@@ -197,6 +203,37 @@ def render_markdown(a: dict) -> str:
         L.append(f"{info} informational finding(s) are listed in assessment.json.")
     L.append("")
     return "\n".join(L)
+
+
+VERDICT_EXIT = {"VERIFIED": 0, "FAIL": 1, "INCOMPLETE": 3}  # RLT-SDK-004B (B4); refusals exit 2
+
+
+def verdict_exit(doc: dict) -> int:
+    """The registered exit code of a reconciliation's overall verdict, after recomputing that verdict from the
+    document's own requirement rows and gates. An unknown, malformed or inconsistent result is a refusal."""
+    from .semantics import ReqFacts, overall
+
+    try:
+        status = doc["overall"]["status"]
+        if status not in VERDICT_EXIT:
+            raise RvError(f"RESULT_UNKNOWN: overall status {status!r} is not one of {sorted(VERDICT_EXIT)}")
+        facts = [ReqFacts(r["id"], bool(r["mandatory"]), r["consolidated"], bool(r["explanation"]["has_required_check"]),
+                          bool(r["explanation"]["stale"]), r["explanation"]["evidence_basis"] != "cached") for r in doc["requirements"]]
+        again = overall(facts, len(doc["unregistered_claims"]), sum(f["severity"] == "error" for f in doc["validation"]))
+    except RvError:
+        raise
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        raise RvError(f"RESULT_MALFORMED: the reconciliation cannot be read for a verdict ({type(exc).__name__}: {exc})") from None
+    if (again["status"], again["rule"]) != (status, doc["overall"].get("rule")):
+        raise RvError(f"RESULT_INCONSISTENT: the recorded overall {status} disagrees with its own rows and gates ({again['status']})")
+    return VERDICT_EXIT[status]
+
+
+def load_reconciliation(ws: Workspace) -> dict:
+    p = ws.reports_dir / "reconciliation.json"
+    if not p.is_file():
+        raise RvError("no reconciliation found; run 'rlt-rv reconcile' first")
+    return load_json(p)
 
 
 def write_reports(ws: Workspace) -> dict:

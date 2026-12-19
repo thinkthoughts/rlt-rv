@@ -28,6 +28,7 @@ import json
 from pathlib import Path
 
 from .lean4export import PROFILES, Digester, Export, ExportError, closure, read_export
+from ..strictjson import loads as strict_loads_json
 
 FORMAT = "rlt-rv/declaration-correspondence/1"
 LEVELS = ("declaration", "header", "statement_strict", "statement_kernel", "body_strict", "body_kernel",
@@ -168,7 +169,7 @@ def load_outcomes(path) -> dict:
     spec = load_spec()
     allowed = set(spec.doc["outcomes"]) if isinstance(spec.doc.get("outcomes"), dict) else set(
         o["id"] if isinstance(o, dict) else o for o in spec.doc["outcomes"])
-    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    doc = strict_loads_json(Path(path).read_bytes())  # RLT-SDK-004B: a declaration named twice is refused, never last-wins
     out = {}
     for k, v in doc.items():
         o = v["outcome"] if isinstance(v, dict) else v

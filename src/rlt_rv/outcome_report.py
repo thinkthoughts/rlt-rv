@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 from .outcomes import SpecError, for_evidence
+from .strictjson import loads as strict_loads_json
 
 
 def render(doc: dict) -> str:
@@ -72,7 +73,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     try:
-        md = render(json.loads(Path(a.document).read_text()))
+        md = render(strict_loads_json(Path(a.document).read_bytes()))
     except SpecError as exc:
         print(f"outcome_report: refused: {exc}", file=sys.stderr)
         return 2

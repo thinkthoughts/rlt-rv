@@ -24,6 +24,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..strictjson import loads as strict_loads_json
+
 SUPPORTED_FORMAT_MAJOR = "3"
 SORRY_AXIOM = "sorryAx"
 
@@ -156,7 +158,7 @@ def read(path: str | Path) -> Export:
             if not line.strip():
                 continue
             try:
-                rec = json.loads(line)
+                rec = strict_loads_json(line)
             except (json.JSONDecodeError, UnicodeDecodeError) as exc:
                 raise ExportError(f"line {lineno}: invalid JSON ({exc})") from None
             if not isinstance(rec, dict) or not rec:

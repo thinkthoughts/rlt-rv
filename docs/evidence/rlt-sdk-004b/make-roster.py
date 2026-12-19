@@ -19,6 +19,7 @@ c("B1-13","B1","requirements source with NaN, Infinity or 1e999","ACCEPTED_NONFI
 c("B1-14","B1","truncated (malformed) requirements source","REFUSED_EXIT2:INVALID_JSON","REFUSED_EXIT2:INVALID_JSON")
 c("B1-15","B1","legitimate finite non-integer number where the contract admits one (check timeout 30.0) is accepted","ACCEPTED","ACCEPTED")
 c("B1-16","B1","every committed JSON/NDJSON file under examples/, tests/data/, spec/, formal/ and package data parses under the strict reader","N/A","ALL_PARSE")
+c("B1-18","B1","correspondence outcomes document (--left-outcomes) naming one declaration twice (FAIL then PASS) [amendment 001]","ACCEPTED_LAST_WINS","REFUSED_EXIT2:JSON_DUPLICATE_KEY")
 c("B1-17","B1","reader inventory: every registered ingress reader uses the strict reader; documented exceptions only","N/A","INVENTORY_MATCHES")
 # ---------------- B2 roster binding
 c("B2-01","B2","P-006 scenario: roster replaced after INCOMPLETE; reconcile with --expect-requirements of the original roster","USAGE_ERROR","REFUSED_EXIT2_BEFORE_EXECUTION")
@@ -104,7 +105,8 @@ from collections import Counter; print(len(C), Counter(x["gate"] for x in C))
 roster["registered_changes"] = {
  "B1": ["src/rlt_rv/strictjson.py (new)", "src/rlt_rv/util.py", "src/rlt_rv/adapters.py", "src/rlt_rv/compare/__init__.py", "src/rlt_rv/compare/rltbridge.py",
         "src/rlt_rv/outcome_report.py", "src/rlt_rv/engines/builtin.py", "src/rlt_rv/backends/oxilean.py", "src/rlt_rv/backends/nanoda.py",
-        "src/rlt_rv/backends/engines.py", "src/rlt_rv/backends/lean_export.py"],
+        "src/rlt_rv/backends/engines.py", "src/rlt_rv/backends/lean_export.py",
+        "src/rlt_rv/correspondence/compare.py (amendment 001)"],
  "B2": ["src/rlt_rv/cli.py", "src/rlt_rv/reconcile.py", "src/rlt_rv/workspace.py", "src/rlt_rv/report.py"],
  "B3": ["src/rlt_rv/engines/builtin.py"],
  "B4": ["src/rlt_rv/cli.py", "src/rlt_rv/report.py"],
@@ -118,5 +120,15 @@ roster["registered_changes"] = {
  "unchanged_by_registration": ["formal/", "spec/", "examples/", "docs/DECISION_TABLE.md", "src/rlt_rv/semantics.py", "sdk/src/rlt_sdk/workspace/",
                                "studio/src/rlt_studio/ (except __init__.__version__)", "studio/src/rlt_studio/static/", ".github/workflows/", "scripts/ (existing files)",
                                "sdk/scripts/", "backends/", "all docs and evidence of earlier milestones"]}
+json.dump(roster, open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","w"), indent=1, ensure_ascii=False)
+open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","a").write("\n")
+roster["amendments"] = [{"id": "AMENDMENT-001", "recorded": "2026-12-18, during B1 implementation, before any control ran",
+  "reason": "The B1 reader inventory found one further ingress reader that the pre-registered file list did not name: "
+            "rlt_rv.correspondence.compare.load_outcomes reads an operator-supplied --left/--right-outcomes document as a "
+            "declaration -> outcome map, so a declaration named twice resolved last-wins and could mask a FAIL. This is the "
+            "B1 defect class; the reader is made strict and a control is added.",
+  "added_controls": ["B1-18"], "added_files": ["src/rlt_rv/correspondence/compare.py"],
+  "original_roster_commit": "6977ece1d7bcce6aa2ceed1f3ced6611eaaf8749"}]
+ids = [x["id"] for x in C]; assert len(ids) == len(set(ids))
 json.dump(roster, open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","w"), indent=1, ensure_ascii=False)
 open("/home/claude/rlt-rv/docs/evidence/rlt-sdk-004b/controls-roster.json","a").write("\n")

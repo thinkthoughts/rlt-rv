@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from ..util import HEX64_RE, RvError, resolve_within, sha256_file
+from ..strictjson import loads as strict_loads_json
 from . import Context, Result
 
 
@@ -39,6 +40,22 @@ def _run(argv: list[str], cwd: Path, timeout: int) -> tuple[int | None, str, str
         return None, "", f"timeout after {timeout}s"
     except OSError as exc:
         return None, "", f"cannot execute: {exc}"
+
+
+def _interrupted(code: int | None, log: str) -> Result | None:
+    """A process ended by a signal (negative return code) observed nothing: BLOCKED, never FAIL (RLT-SDK-004B, B3).
+
+    The raw return code stays in the log ('--- exit -N') and in the run's evidence."""
+    if code is None or code >= 0:
+        return None
+    import signal as _signal
+
+    try:
+        name = _signal.Signals(-code).name
+    except ValueError:
+        name = f"signal {-code}"
+    return Result("BLOCKED", f"interrupted by {name} (exit {code}); the check did not complete", log,
+                  {"process": {"exit": code, "signal": name}})
 
 
 class Sha256Engine:
@@ -111,6 +128,9 @@ class CommandEngine:
         log = f"$ {' '.join(spec['argv'])}\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
         if code is None:
             return Result("BLOCKED", err, log)
+        stopped = _interrupted(code, log)
+        if stopped:
+            return stopped
         want = int(spec.get("expect_exit", 0))
         if code != want:
             return Result("FAIL", f"exit {code} (expected {want})", log)
@@ -159,6 +179,9 @@ class LeanEngine:
         log = f"$ lake env lean {spec['file']}\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
         if code is None:
             return Result("BLOCKED", err, log)
+        stopped = _interrupted(code, log)
+        if stopped:
+            return stopped
         if code != 0:
             return Result("FAIL", f"lean exit {code}", log)
         for word in spec.get("forbid", ["sorry"]):
@@ -282,7 +305,7 @@ class RltEngine:
             code, out, err = rlt_run(binary, root, ["explain", spec["record"], "--format", "json"], timeout)
             log = f"$ rlt explain {spec['record']} --format json\n--- stdout\n{out}--- stderr\n{err}--- exit {code}\n"
             try:
-                doc = _json.loads(out)
+                doc = strict_loads_json(out)
             except ValueError:
                 return Result("BLOCKED", err or "unreadable rlt explain output", log, evidence)
             k = doc.get("kernel", {}) or {}

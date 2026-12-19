@@ -39,6 +39,30 @@ def _audit_digest(doc: dict) -> str:
     return audit_digest(doc)
 
 
+_CHECK_EXIT = {0: "ACCEPT", 1: "REJECT", 2: "MALFORMED", 4: "EXPLORATORY"}
+
+
+def _check_verdict(report: str, code: int | None, path: str) -> tuple[str, str]:
+    """(verdict, detail) of one completed `rlt check` run (RLT-SDK-004B, B5)."""
+    from rlt_rv.rltkernel import parse_check_report, verdict_of
+
+    reports = parse_check_report(report)
+    if len(reports) != 1:
+        return "OUTPUT_ERROR", f"expected exactly one check report, found {len(reports)} (exit {code})"
+    r = reports[0]
+    if r.get("file", "").strip() != path:
+        return "OUTPUT_ERROR", f"the report concerns {r.get('file', '').strip()!r}, not the requested {path!r}"
+    verdict_lines = [ln for ln in report.splitlines() if ln[:16].strip() == "verdict" and not ln.startswith(" ")]
+    if len(verdict_lines) != 1:
+        return "OUTPUT_ERROR", f"expected exactly one verdict line, found {len(verdict_lines)} (exit {code})"
+    word = verdict_of(r)
+    if word not in _CHECK_EXIT.values():
+        return "OUTPUT_ERROR", f"unrecognised verdict {r.get('verdict', '').strip()!r} (exit {code})"
+    if _CHECK_EXIT.get(code) != word:
+        return "OUTPUT_ERROR", f"report verdict {word} disagrees with exit status {code}"
+    return word, ""
+
+
 class RLT:
     """A handle on one identified RLT installation.
 
@@ -219,15 +243,24 @@ class RLT:
         return py_ok and cp.returncode == 0
 
     def check(self, *files: str | os.PathLike) -> list[CheckResult]:
-        """Replay proof files with the kernel (`rlt check`), one process per file."""
+        """Replay proof files with the kernel (`rlt check`), one process per file.
+
+        A verdict is taken only from exactly one well-formed check report for the requested file whose verdict
+        agrees with the exit status (0 ACCEPT, 1 REJECT, 2 MALFORMED, 4 EXPLORATORY). Anything else that ran to
+        completion is OUTPUT_ERROR, kept apart from a mathematical REJECT; the native output is always kept."""
         out = []
         for f in files:
-            cp = _process.run([str(self.binary), "--root", str(self.root), "check", str(Path(f).resolve())],
-                              cwd=str(self.root), timeout=self.timeout)
-            verdict = ("TIMEOUT" if cp.timed_out else "PROCESS_ERROR" if cp.failed_to_run else
-                       {0: "ACCEPT", 1: "REJECT", 2: "MALFORMED", 4: "EXPLORATORY"}.get(cp.returncode, "PROCESS_ERROR"))
-            out.append(CheckResult(str(f), verdict, cp.returncode, cp.stdout.decode("utf-8", "replace"),
-                                   cp.stderr.decode("utf-8", "replace")))
+            path = str(Path(f).resolve())
+            cp = _process.run([str(self.binary), "--root", str(self.root), "check", path], cwd=str(self.root), timeout=self.timeout)
+            report, stderr = cp.stdout.decode("utf-8", "replace"), cp.stderr.decode("utf-8", "replace")
+            if cp.timed_out:
+                verdict, detail = "TIMEOUT", f"rlt check exceeded {self.timeout}s and was killed"
+            elif cp.failed_to_run:
+                verdict = "PROCESS_ERROR"
+                detail = cp.start_error and f"cannot start {self.binary}: {cp.start_error}" or f"rlt check killed by signal {-cp.returncode}"
+            else:
+                verdict, detail = _check_verdict(report, cp.returncode, path)
+            out.append(CheckResult(str(f), verdict, cp.returncode, report, stderr, detail))
         return out
 
     def compare(self, experiment: str | os.PathLike, out: str | os.PathLike | None = None, *,

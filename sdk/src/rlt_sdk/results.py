@@ -129,10 +129,11 @@ class AuditResult:
 @dataclass
 class CheckResult:
     file: str
-    verdict: str            # ACCEPT | REJECT | MALFORMED | EXPLORATORY | TIMEOUT | PROCESS_ERROR
+    verdict: str            # ACCEPT | REJECT | MALFORMED | EXPLORATORY | TIMEOUT | PROCESS_ERROR | OUTPUT_ERROR
     exit: int | None
-    report: str
+    report: str             # the native `rlt check` output, unchanged
     stderr: str = ""
+    detail: str = ""        # why the output was not accepted as a check report (OUTPUT_ERROR), or a process diagnostic
 
     @property
     def accepted(self) -> bool:
