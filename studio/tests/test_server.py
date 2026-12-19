@@ -96,7 +96,7 @@ class Process(StudioCase):  # S01
         cp = subprocess.run([PY, "-c", code], capture_output=True, text=True, env=self.env)
         if cp.returncode:
             self.skipTest("rlt-studio runs from source here")
-        self.assertEqual(cp.stdout.split("\n")[:2], ["['rlt-sdk==0.1.0.dev4']", "[]"])
+        self.assertEqual(cp.stdout.split("\n")[:2], ["['rlt-sdk==0.1.0.dev5']", "[]"])
 
 
 class Requests(StudioCase):  # S05

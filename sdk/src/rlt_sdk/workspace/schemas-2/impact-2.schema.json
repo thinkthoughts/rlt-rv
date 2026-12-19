@@ -1,0 +1,267 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:impact:2",
+ "title": "rlt-ws/impact/2",
+ "description": "What an amendment changed between two registration/2 workspaces, compared under their registered policies. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "before",
+  "after",
+  "declared_amendment",
+  "artifacts",
+  "obligations",
+  "outcomes",
+  "unchanged_controls",
+  "changed_controls",
+  "scope",
+  "policies"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/impact/2"
+  },
+  "before": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "registration_sha256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "registration_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "after": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "registration_sha256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "registration_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "declared_amendment": {
+   "type": "boolean"
+  },
+  "artifacts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "added",
+    "removed",
+    "changed",
+    "unchanged"
+   ],
+   "properties": {
+    "added": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "removed": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "changed": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "unchanged": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    }
+   }
+  },
+  "obligations": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "added",
+    "removed",
+    "changed",
+    "unchanged"
+   ],
+   "properties": {
+    "added": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "removed": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "changed": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "unchanged": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    }
+   }
+  },
+  "outcomes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "changed",
+    "unchanged",
+    "not_comparable",
+    "invalid",
+    "incomplete"
+   ],
+   "properties": {
+    "changed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "fields"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       },
+       "fields": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "field",
+          "before",
+          "after"
+         ],
+         "properties": {
+          "field": {
+           "type": "string"
+          },
+          "before": {},
+          "after": {}
+         }
+        }
+       }
+      }
+     }
+    },
+    "unchanged": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "not_comparable": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     }
+    },
+    "invalid": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "incomplete": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "unchanged_controls": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "changed_controls": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "scope": {
+   "type": "string"
+  },
+  "policies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "version",
+     "sha256",
+     "kind"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "kind": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

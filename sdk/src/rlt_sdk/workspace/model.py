@@ -15,7 +15,13 @@ from ._io import HEX64, ID, WorkspaceError, safe_path
 
 FORMATS = ("registration", "workspace", "procedures", "event", "execution", "run", "reconciliation", "freeze",
            "report", "package", "replay", "impact")
+# Versioned formats of RLT-SDK-004C (docs/RLT-SDK-004C-SUPPLEMENT.md): a registration/2 workspace is judged under
+# registered comparison policies; every format-1 record keeps the rules that created it.
+FORMATS_2 = ("registration-2", "attempt-1", "reconciliation-2", "report-2", "replay-2", "impact-2", "reevaluation-1",
+             "comparison-1", "comparison-policy-1")
+REGISTRATION_2 = "rlt-ws/registration/2"
 _SCHEMAS = Path(__file__).resolve().parent / "schemas"
+_SCHEMAS_2 = Path(__file__).resolve().parent / "schemas-2"  # versioned formats; schemas/ holds format 1 exactly
 
 # event -> (states it may start from, state it leads to). None is "no workspace yet".
 TRANSITIONS = {
@@ -74,6 +80,13 @@ MEANING = ("whether the registered test obligations were met; a control is met b
            "not a verdict on any statement")
 # These texts are part of format 1: reconciliations and reports are recomputed and compared byte for byte. Changing one
 # needs a new format version (tests/test_workspace.py pins their digest).
+LEGACY_LIMITATIONS = (
+    "Format 1 reconciliation checks registered field types at the top level only: a nested false equals an observed 0 (P-023).",
+    "Format 1 replay and impact compare stable fields with Python equality (true equals 1) and render a missing field as the text "
+    "'(absent)' (P-021, P-022).",
+    "Format 1 keeps an earlier definite result SATISFIED with exit 0 after a later failed, timed-out or interrupted attempt (P-018).",
+    "Format 1 records no comparison policy identity and does not distinguish raw, canonical and semantic identity.",
+)
 MAX_TIMEOUT, MAX_ARTIFACT, MAX_ITEMS = 3600, 1 << 30, 2000
 
 
@@ -83,12 +96,19 @@ def kind(ob: dict) -> str:
 
 @lru_cache(maxsize=None)
 def _schema(name: str) -> dict:
-    return json.loads((_SCHEMAS / f"{name}-1.schema.json").read_text(encoding="utf-8"))
+    """`name` is a format-1 name (reconciliation) or a versioned one (reconciliation-2)."""
+    path = _SCHEMAS_2 / f"{name}.schema.json" if name in FORMATS_2 else _SCHEMAS / f"{name}-1.schema.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def schema(name: str) -> dict:
-    """The published JSON Schema of rlt-ws/<name>/1."""
+    """The published JSON Schema of rlt-ws/<name>/1, or of a versioned format named like reconciliation-2."""
     return json.loads(json.dumps(_schema(name)))
+
+
+def version(reg: dict) -> int:
+    """1 for a format-1 registration (legacy rules), 2 for rlt-ws/registration/2 (registered comparison policies)."""
+    return 2 if reg.get("format") == REGISTRATION_2 else 1
 
 
 def conform(doc, name: str, what: str | None = None, defn: str | None = None) -> dict:
@@ -137,7 +157,9 @@ def artifact_refs(ob: dict) -> list[str]:
 def validate_registration(doc) -> dict:
     """Validate a registration; return it unchanged or raise WorkspaceError."""
     _refuse(not isinstance(doc, dict), "SCHEMA", "registration: expected an object")
-    conform(doc, "registration")
+    conform(doc, "registration-2" if doc.get("format") == REGISTRATION_2 else "registration")
+    if doc["format"] == REGISTRATION_2:
+        _unique((f"{p['id']}@{p['version']}" for p in doc["policies"]), "policy reference", "POLICY_AMBIGUOUS")
     arts, obs = doc["artifacts"], doc["obligations"]
     ids = [doc["id"]] + [x["id"] for x in arts + obs + doc.get("physical_records", [])]
     _refuse(not all(ID.fullmatch(i) for i in ids), "SCHEMA", "registration: an identifier ends in a line break")

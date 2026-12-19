@@ -1,5 +1,9 @@
 """One research workspace on disk: register -> acquire -> execute -> reconcile -> freeze -> report.
 
+A registration/2 workspace (RLT-SDK-004C) is judged under registered comparison policies resolved in the operator's
+own registries, and its reconciliation separates the current attempt of each obligation from the last definite
+observation. A format-1 workspace keeps every format-1 rule (model.LEGACY_LIMITATIONS).
+
 Files are added, never replaced. Each step appends one event to a hash chain (lifecycle/), and the state is
 the last event's. `reconcile` is a pure function of the registration, the artifacts and the evidence, and is
 recomputed before anything relies on it, so a stale or edited result is noticed rather than trusted.
@@ -16,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 from .. import _pins
-from . import model, ops
+from . import model, ops, semantic
 from ._io import (HEX64, WorkspaceError, inventory, load, locked, parse, pretty, publish, read, read_bounded, regular, sha256)
 
 REGISTRATION = "specification/registration.json"
@@ -40,10 +44,51 @@ def read_registration(source) -> tuple[dict, bytes]:
     return model.validate_registration(parse(data, "registration")), data
 
 
-class Workspace:
-    """An existing workspace. Opening validates its identity, its registration and its event chain."""
+def resolve_policies(reg: dict, registry: "semantic.Registry", refs=None) -> dict:
+    """kind -> (Policy, registry name) for every workflow kind the registration uses; refusals are WorkspaceErrors.
 
-    def __init__(self, path: str | os.PathLike):
+    `refs` overrides the registration's references (re-evaluation); without it the registration's own are used."""
+    kinds = sorted({model.kind(o) for o in reg["obligations"]})
+    by: dict = {}
+    for ref in (reg.get("policies", []) if refs is None else refs):
+        pol, where = registry.resolve(ref)
+        a = pol.doc["applies_to"]
+        if a.get("document") != semantic.STABLE_DOCUMENT or a.get("kind") not in model.DEFINITE:
+            raise WorkspaceError("POLICY_NOT_APPLICABLE", f"policy {pol.id}@{pol.version} applies to {a}, not to a stable reading of a workflow kind")
+        if a["kind"] in by:
+            raise WorkspaceError("POLICY_AMBIGUOUS", f"two policies are registered for {a['kind']}: {by[a['kind']][0].id} and {pol.id}")
+        by[a["kind"]] = (pol, where)
+    if refs is None:
+        missing = [k for k in kinds if k not in by]
+        if missing:
+            raise WorkspaceError("POLICY_MISSING", f"no registered policy for {', '.join(missing)}")
+        unused = sorted(set(by) - set(kinds))
+        if unused:
+            raise WorkspaceError("POLICY_NOT_APPLICABLE", f"a registered policy concerns a kind no obligation uses: {', '.join(unused)}")
+    return by
+
+
+def expectation(o: dict) -> dict:
+    return {"native": o["expect"]["native"], **o["expect"].get("fields", {})}
+
+
+def check_expectations(reg: dict, pols: dict) -> None:
+    for o in reg["obligations"]:
+        bad = semantic.validate_expectation(pols[model.kind(o)][0], expectation(o))
+        if bad:
+            raise WorkspaceError("INVALID_EXPECTATION", f"obligation {o['id']}.expect under {pols[model.kind(o)][0].id}: " +
+                                 "; ".join(f"{f['pointer'] or '/'} {f['code']}" for f in bad[:6]))
+
+
+class Workspace:
+    """An existing workspace. Opening validates its identity, its registration and its event chain.
+
+    `policy_registry` names the operator's own policy directory, beside the built-in registry; it is consulted only
+    for a registration/2 workspace and must lie outside the workspace."""
+
+    def __init__(self, path: str | os.PathLike, *, policy_registry=None):
+        self.policy_registry = policy_registry
+        self._policies = None
         self.root = Path(path).resolve()
         if not self.root.is_dir():
             raise WorkspaceError("NOT_A_WORKSPACE", f"{path} is not a directory")
@@ -61,6 +106,22 @@ class Workspace:
         self.events = self._chain()
         self.obligations = {o["id"]: o for o in self.registration["obligations"]}
         self.artifacts = {a["id"]: a for a in self.registration["artifacts"]}
+        self.version = model.version(self.registration)
+
+    def registry(self) -> "semantic.Registry":
+        r = semantic.Registry(self.policy_registry)
+        r.check_independent(self.root)
+        return r
+
+    def policies(self) -> dict:
+        """kind -> (Policy, registry) under which this registration/2 workspace is judged (resolved once per object)."""
+        if self.version == 1:
+            raise WorkspaceError("NOT_APPLICABLE", "a format-1 workspace is judged by the format-1 rules; use reevaluate for a policy")
+        if self._policies is None:
+            pols = resolve_policies(self.registration, self.registry())
+            check_expectations(self.registration, pols)
+            self._policies = pols
+        return self._policies
 
     # ------------------------------------------------------------------ identity and lifecycle
     @staticmethod
@@ -73,7 +134,8 @@ class Workspace:
                                 for o in reg["obligations"]], "sdk": sdk}
 
     @classmethod
-    def register(cls, registration, path, *, role: str = "developer", operator: str | None = None, parent=None) -> "Workspace":
+    def register(cls, registration, path, *, role: str = "developer", operator: str | None = None, parent=None,
+                 policy_registry=None) -> "Workspace":
         """Create a workspace from a registration. Nothing is executed and nothing is fetched.
 
         An amendment (registration.parent set) needs the parent workspace, whose registration digest must match."""
@@ -86,13 +148,17 @@ class Workspace:
                 raise WorkspaceError("PARENT_MISMATCH", "the parent workspace is not the registration this one amends")
         elif parent is not None:
             raise WorkspaceError("PARENT_MISMATCH", "the registration names no parent")
-        return cls._create(reg, data, path, role, operator)
+        return cls._create(reg, data, path, role, operator, policy_registry=policy_registry)
 
     @classmethod
-    def _create(cls, reg: dict, data: bytes, path, role: str, operator: str | None) -> "Workspace":
+    def _create(cls, reg: dict, data: bytes, path, role: str, operator: str | None, *, policy_registry=None) -> "Workspace":
         if role not in ("developer", "reviewer"):
             raise WorkspaceError("INVALID_ROLE", "role: developer or reviewer")
         dest = Path(path)
+        if model.version(reg) == 2:  # the policies resolve, independently of the new workspace, before anything is written
+            registry = semantic.Registry(policy_registry)
+            registry.check_independent(dest)
+            check_expectations(reg, resolve_policies(reg, registry))
         if dest.is_symlink() or dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
             raise WorkspaceError("ALREADY_EXISTS", f"{path} exists and is not an empty directory")
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -115,7 +181,7 @@ class Workspace:
         except BaseException:
             shutil.rmtree(tmp, ignore_errors=True)
             raise
-        return cls(dest)
+        return cls(dest, policy_registry=policy_registry)
 
     @staticmethod
     def _write_event(root: Path, events: list, name: str, role: str, operator: str | None, binds: dict) -> dict:
@@ -262,6 +328,9 @@ class Workspace:
             name = f"run-{1 + sum(1 for p in ev.iterdir() if _RUN.fullmatch(p.name)):04d}"
             tmp = Path(tempfile.mkdtemp(prefix=".partial-", dir=ev))
             os.chmod(tmp, 0o755)
+            if self.version == 2:  # before anything runs: an interruption then names the attempt it cut short
+                publish(tmp / "attempt.json", pretty(model.conform({"format": "rlt-ws/attempt/1", "run": name, "selected": chosen,
+                                                                    "started": _now()}, "attempt-1")))
             tools = ops.Tools(self.registration["budget"]["obligation_timeout_seconds"], rlt_root=rlt_root, rlt_bin=rlt_bin)
             started, records, states = _now(), {}, self.artifact_states()
             for i in chosen:
@@ -272,6 +341,8 @@ class Workspace:
                    "sdk": _pins.SDK_VERSION, "rlt_rv": _rv(), "tools": tools.found,
                    "host": {"platform": platform.platform(), "python": platform.python_version(), "started": started, "finished": _now()}}
             sha = publish(tmp / "run.json", pretty(model.conform(run, "run")))
+            if self.version == 2:
+                os.unlink(tmp / "attempt.json")  # run.json now names the attempt
             os.rename(tmp, ev / name)
             self._event("execute", operator, {f"evidence/{name}/run.json": sha})
         return name
@@ -376,6 +447,12 @@ class Workspace:
     # ------------------------------------------------------------------ reconciliation
     def compute(self) -> dict:
         """The reconciliation of what is on disk now. Pure: the same content gives the same document."""
+        if self.version == 2:
+            return self._compute_2(self.policies())
+        return self._compute_1()
+
+    def _compute_1(self) -> dict:
+        """Format 1, unchanged (model.LEGACY_LIMITATIONS)."""
         from rlt_rv.outcomes import load_spec
         runs, attempts, interrupted = self._evidence()
         states = self.artifact_states()
@@ -441,6 +518,188 @@ class Workspace:
                 "test_obligation": {"status": status, "reasons": why}, "run": x and x["run"], "executed_by": x and x["role"],
                 "attempts": [{"run": y["run"], "execution": y["execution"]["status"], "native": y["native"],
                               "stable_sha256": y["stable_sha256"]} for y in attempts]}
+
+    # ------------------------------------------------------------------ reconciliation/2: policies and the current attempt
+    def _markers(self, interrupted: list) -> list[dict]:
+        """Each interrupted run: the run it would have been and what it selected (rlt-ws/attempt/1 or an unrecorded run.json).
+
+        A directory with neither never started an attempt: it is listed and affects no obligation."""
+        out = []
+        for n in interrupted:
+            mark = None
+            for f, schema in (("attempt.json", "attempt-1"), ("run.json", "run")):
+                if read(self.root, f"evidence/{n}/{f}") is None:
+                    continue
+                d, _ = load(self.root, f"evidence/{n}/{f}")
+                model.conform(d, schema)
+                if schema == "run" and d["registration_sha256"] != self.registration_sha256 or not _RUN.fullmatch(d["run"]) \
+                        or set(d["selected"]) - set(self.obligations):
+                    raise WorkspaceError("EVIDENCE_ALTERED", f"evidence/{n}/{f} does not describe an attempt of this workspace")
+                mark = {"name": n, "would_be_run": d["run"], "selected": list(d["selected"])}
+                break
+            out.append(mark or {"name": n, "would_be_run": None, "selected": None})
+        return out
+
+    def _compute_2(self, pols: dict, *, invalid: dict | None = None, check: bool = True) -> dict:
+        """reconciliation/2 under `pols` (kind -> (Policy, registry)); `invalid` (re-evaluation) maps obligations whose
+        expectation the policy refuses to its findings, or kinds without a policy to None."""
+        from rlt_rv.outcomes import load_spec
+        runs, attempts, interrupted = self._evidence()
+        marks = self._markers(interrupted)
+        states = self.artifact_states()
+        rows: dict = {}
+        for i, o in self.obligations.items():
+            mine = [m for m in marks if m["would_be_run"] and i in m["selected"]]
+            rows[i] = self._reconcile_two(o, attempts[i], mine, states, rows, pols.get(model.kind(o)), (invalid or {}).get(i, False))
+        rows = list(rows.values())
+        need = [r for r in rows if r["required"]]
+        by = {s: [r["id"] for r in need if r["test_obligation"]["status"] in ((s, "NOT_EVALUATED") if s == "UNRESOLVED" else (s,))]
+              for s in ("SATISFIED", "CONTRADICTED", "UNRESOLVED")}
+        status = ("OBLIGATIONS_CONTRADICTED" if by["CONTRADICTED"] else "OBLIGATIONS_UNRESOLVED" if by["UNRESOLVED"] else "OBLIGATIONS_SATISFIED")
+        cls = {r["id"]: r["test_obligation"]["class"] for r in need}
+
+        def having(*c):
+            return [i for i, k in cls.items() if k in c]
+        coverage = {"required": len(need), "current_definite": having("CURRENT_DEFINITE_EQUIVALENT", "CURRENT_DEFINITE_DIFFERENT"),
+                    "current_unsuccessful": having("CURRENT_ATTEMPT_UNSUCCESSFUL"), "not_attempted": having("NOT_ATTEMPTED"),
+                    "attempts_disagree": having("ATTEMPTS_DISAGREE"), "stale": having("STALE"), "not_comparable": having("NOT_COMPARABLE"),
+                    "observation_invalid": having("OBSERVATION_INVALID"), "observation_incomplete": having("OBSERVATION_INCOMPLETE"),
+                    "retained_definite_not_current": [r["id"] for r in need if r["last_definite"] and r["current_attempt"]
+                                                      and r["last_definite"]["run"] != r["current_attempt"]["run"]]}
+        doc = {"format": "rlt-ws/reconciliation/2", "id": self.doc["id"], "registration_sha256": self.registration_sha256,
+               "role": self.doc["role"], "runs": runs, "outcome_spec": load_spec().identity(),
+               "policies": [{**p.identity, "kind": k} for k, (p, _) in sorted(pols.items())],
+               "canonicalization": {"id": "rlt-sdk/json-canonical", "version": "1"},
+               "artifacts": [{"id": a["id"], "path": a["path"], "sha256": a["sha256"], "required": a["required"],
+                              "status": states[a["id"]]["status"], "locator": a.get("locator")} for a in self.artifacts.values()],
+               "obligations": rows, "evidence": self._classes(rows), "interrupted_runs": interrupted, "interrupted": marks,
+               "overall": {"status": status, "exit": {"OBLIGATIONS_SATISFIED": 0, "OBLIGATIONS_CONTRADICTED": 1, "OBLIGATIONS_UNRESOLVED": 3}[status],
+                           "required": len(need), "satisfied": len(by["SATISFIED"]), "contradicted": by["CONTRADICTED"], "unresolved": by["UNRESOLVED"],
+                           "optional_not_satisfied": [r["id"] for r in rows if not r["required"] and r["test_obligation"]["status"] != "SATISFIED"],
+                           "meaning": model.MEANING, "coverage": coverage},
+               "boundaries": model.BOUNDARIES}
+        return model.conform(doc, "reconciliation-2") if check else doc
+
+    @staticmethod
+    def _projection(r: ops.Reading) -> dict:
+        return {"native": r.native, **r.stable}
+
+    def _observation(self, x: dict, r: ops.Reading, label: str) -> dict:
+        native = next((f["sha256"] for f in x["files"] if f["path"] == "native.json"), None)
+        return semantic.derived(self._projection(r), label, {"run": x["run"], "native_json_sha256": native, "stable_sha256": x["stable_sha256"]},
+                                "FAILED" if r.problem else "MATCH", r.problem)
+
+    def _reconcile_two(self, o: dict, attempts: list, marks: list, states: dict, earlier: dict, pol, invalid) -> dict:
+        k, e = model.kind(o), o["expect"]
+        policy = pol[0] if pol else None
+        readings = [(x, self._read_attempt(o, x)) for x in attempts]
+
+        def num(run: str) -> int:
+            return int(run[4:])
+        timeline = sorted([((num(x["run"]), 1, 0), "run", x, r) for x, r in readings] +
+                          [((num(m["would_be_run"]), 0, int(m["name"].rsplit("-", 1)[1])), "interrupted", m, None) for m in marks],
+                          key=lambda t: t[0])
+        definite = [(x, r) for x, r in readings if x["execution"]["status"] == ops.COMPLETED and r.native in model.DEFINITE[k]]
+        current = timeline[-1] if timeline else None
+        cur_def = bool(current) and current[1] == "run" and any(current[2] is x for x, _ in definite)
+        why: list[str] = []
+        comparison = None
+        reg_input = semantic.derived(expectation(o), "registered expectation",
+                                     {"registration_sha256": self.registration_sha256, "obligation_sha256": self._obligation_sha(o["id"])})
+
+        def expect_cmp(x, r):
+            return semantic.compare(policy, reg_input, self._observation(x, r, f"observation {x['run']}"), mode="expectation")
+
+        last = None
+        if definite and policy is not None and invalid is False:
+            ld = definite[-1]
+            last = {"run": ld[0]["run"], "native": ld[1].native, "stable_sha256": ld[0]["stable_sha256"], "comparison_verdict": expect_cmp(*ld)["verdict"]}
+        elif definite:
+            ld = definite[-1]
+            last = {"run": ld[0]["run"], "native": ld[1].native, "stable_sha256": ld[0]["stable_sha256"], "comparison_verdict": None}
+        if invalid is not False:  # re-evaluation only: this policy cannot judge this obligation
+            status, cls = "NOT_EVALUATED", "NO_POLICY" if invalid is None else "INVALID_EXPECTATION"
+            why.append("no policy for this workflow kind" if invalid is None else
+                       "the registered expectation does not conform to the policy: " + "; ".join(f"{f['pointer'] or '/'} {f['code']}" for f in invalid[:6]))
+        elif current is None:
+            ran = [x for x in self.events if x["event"] == "execute"]
+            status, cls = "UNRESOLVED", "NOT_ATTEMPTED"
+            why.append(f"not attempted: never selected in any run ({len(ran)} recorded)" if ran else "not attempted: no run recorded")
+        elif current[1] == "interrupted":
+            m = current[2]
+            status, cls = "UNRESOLVED", "CURRENT_ATTEMPT_UNSUCCESSFUL"
+            why.append(f"current attempt {m['name']} (would have been {m['would_be_run']}) was interrupted and recorded nothing")
+        elif not cur_def:
+            x, r = current[2], current[3]
+            status, cls = "UNRESOLVED", "CURRENT_ATTEMPT_UNSUCCESSFUL"
+            why.append(f"current attempt {x['run']}: execution {x['execution']['status']}" + (f": {x['execution']['detail']}" if x["execution"]["detail"] else
+                                                                                             f": native status {r.native} is not a definite outcome"))
+        else:
+            x, r = current[2], current[3]
+            status, cls = "UNRESOLVED", None
+            if r.problem:
+                cls = "NOT_COMPARABLE"
+                why.append(r.problem)
+            if cls is None:
+                for y, ry in definite[:-1]:
+                    c = semantic.compare(policy, self._observation(y, ry, f"observation {y['run']}"), self._observation(x, r, f"observation {x['run']}"))
+                    if c["verdict"] != "EQUIVALENT":
+                        cls = "ATTEMPTS_DISAGREE"
+                        why.append(f"definite attempts disagree under {policy.id}@{policy.version}: {y['run']} and {x['run']} are {c['verdict']}")
+            if cls is None:
+                b = x["bindings"]
+                if b["registration_sha256"] != self.registration_sha256 or b["obligation_sha256"] != self._obligation_sha(o["id"]):
+                    why.append("stale: recorded for another registration")
+                for inp in b["inputs"]:
+                    sort, name = inp["ref"].split(":", 1)
+                    now = states[name]["observed_sha256"] if sort == "artifact" else earlier[name]["stable"].get("certificate_sha256")
+                    if now != inp["sha256"]:
+                        why.append(f"stale: {inp['ref']} is no longer what this attempt used")
+                cls = "STALE" if why else None
+            if cls is None:
+                comparison = expect_cmp(x, r)
+                v = comparison["verdict"]
+                cls, status = {"EQUIVALENT": ("CURRENT_DEFINITE_EQUIVALENT", "SATISFIED"), "DIFFERENT": ("CURRENT_DEFINITE_DIFFERENT", "CONTRADICTED"),
+                               "INVALID": ("OBSERVATION_INVALID", "UNRESOLVED")}.get(v, ("OBSERVATION_INCOMPLETE", "UNRESOLVED"))
+                if v != "EQUIVALENT":
+                    why.append(f"under {policy.id}@{policy.version}: {v}: {comparison['reason']}")
+        if last and not cur_def and current is not None:
+            why.append(f"last definite observation {last['run']} ({last['native']}) is retained" +
+                       (f"; under the policy it was {last['comparison_verdict']}" if last["comparison_verdict"] else "") + "; it does not decide the present result")
+        # the reading shown: the current attempt's if definite, else the last definite one, else the current one
+        if cur_def:
+            sx, sr = current[2], current[3]
+        elif definite:
+            sx, sr = definite[-1]
+        elif current is not None and current[1] == "run":
+            sx, sr = current[2], current[3]
+        else:
+            sx, sr = None, ops.interpret(o, None, {})
+        dims = sr.dimensions
+        refs = sx["bindings"]["inputs"] if sx else [{"status": states[i]["status"]} for i in model.artifact_refs(o)]
+        if refs and o["workflow"] != "RLT-OP-005":
+            worst = {y["status"] for y in refs}
+            dims["artifact_identity"] = next(s for s in ("MISMATCH", "MISSING", "MATCH") if s in worst)
+        if current is None:
+            execution = {"status": ops.NOT_RUN, "detail": "not attempted", "exit": None}
+            cur = None
+        elif current[1] == "interrupted":
+            m = current[2]
+            execution = {"status": "INTERRUPTED", "detail": f"{m['name']}: interrupted before it was recorded", "exit": None}
+            cur = {"run": m["name"], "execution": "INTERRUPTED", "detail": execution["detail"], "native": None, "interrupted": True}
+        else:
+            x = current[2]
+            execution = x["execution"]
+            cur = {"run": x["run"], "execution": x["execution"]["status"], "detail": x["execution"]["detail"], "native": x["native"], "interrupted": False}
+        hist = [{"run": t[2]["run"], "execution": t[2]["execution"]["status"], "native": t[2]["native"], "stable_sha256": t[2]["stable_sha256"], "interrupted": False}
+                if t[1] == "run" else {"run": t[2]["name"], "execution": "INTERRUPTED", "native": None, "stable_sha256": None, "interrupted": True}
+                for t in timeline]
+        return {"id": o["id"], "workflow": o["workflow"], "role": o["role"], "required": o["required"], "question": o["question"],
+                "registered": {"native": e["native"], "fields": e.get("fields", {})}, "native": sr.native, "normalized": sr.normalized,
+                "execution": execution, "dimensions": dims, "stable": sr.stable, "open": sr.open, "measurements": sr.measurements,
+                "test_obligation": {"status": status, "class": cls, "reasons": why}, "run": sx and sx["run"], "executed_by": sx and sx["role"],
+                "attempts": hist, "policy": policy.identity if policy else {"id": "none", "version": "0.0.0", "sha256": "0" * 64},
+                "comparison": comparison, "current_attempt": cur, "last_definite": last}
 
     def _classes(self, rows: list) -> dict:
         """Evidence by kind. Only satisfied claims are listed as evidence; a control supports the procedure, not a statement."""

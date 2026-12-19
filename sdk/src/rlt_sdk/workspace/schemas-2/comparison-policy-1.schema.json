@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-sdk:comparison-policy:1",
+ "title": "rlt-sdk/comparison-policy/1",
+ "description": "A comparison policy: typed rules over paths with a finite set of comparators. Its identity is the SHA-256 of its canonical bytes; the full grammar is in docs/RLT-SDK-004C-SUPPLEMENT.md section 3. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "version",
+  "applies_to",
+  "canonicalization",
+  "unknown_fields",
+  "rules"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-sdk/comparison-policy/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+  },
+  "applies_to": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "document"
+   ],
+   "properties": {
+    "document": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    }
+   }
+  },
+  "canonicalization": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "version"
+   ],
+   "properties": {
+    "id": {
+     "const": "rlt-sdk/json-canonical"
+    },
+    "version": {
+     "const": "1"
+    }
+   }
+  },
+  "unknown_fields": {
+   "const": "fail"
+  },
+  "description": {
+   "type": "string"
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  }
+ }
+}

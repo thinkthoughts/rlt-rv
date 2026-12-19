@@ -4,7 +4,7 @@ Changing a pin is a deliberate act: it requires re-running the consolidated
 acceptance (sdk/scripts/acceptance.sh) and recording the result.
 """
 
-SDK_VERSION = "0.1.0.dev4"
+SDK_VERSION = "0.1.0.dev5"
 
 # thinkthoughts/rlt, branch rlt-agent-001: the registered RLT-SDK-001 baseline.
 # Rust sources are identical to 5b89f97 (the RLT-RV-004 audit pin); 06763c7 adds
@@ -18,7 +18,7 @@ RLT_TOOLCHAIN = "1.97.0"
 # committed Euler fixture and the RLT-RV-003/004 results must stay as they are. The distribution carries a
 # local version label, so a wheel of this code is never mistaken for the 0.4.0 installed before it.
 RLT_RV_VERSION = "0.4.0"
-RLT_RV_DISTRIBUTION = "0.4.0+sdk004b"
+RLT_RV_DISTRIBUTION = "0.4.0+sdk004c"
 
 # Versioned interchange formats the SDK reads and writes.
 CLAIM_FORMAT = "rlt-claim/1"

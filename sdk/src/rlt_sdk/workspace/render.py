@@ -32,6 +32,8 @@ def document(ws) -> dict:
     reg = ws.registration
     keep = ("id", "workflow", "role", "required", "question", "registered", "native", "normalized", "execution", "dimensions",
             "test_obligation", "open", "measurements", "run", "executed_by", "attempts")
+    if ws.version == 2:
+        keep += ("policy", "comparison", "current_attempt", "last_definite")
     rep = {"format": "rlt-ws/report/1", "id": reg["id"], "title": reg["title"], "question": reg["question"], "role": ws.doc["role"],
            "freeze_manifest_sha256": sha, "registration_sha256": ws.registration_sha256, "parent": reg["parent"], "overall": doc["overall"],
            "obligations": [{k: r[k] for k in keep} for r in doc["obligations"]], "evidence": doc["evidence"],
@@ -39,7 +41,13 @@ def document(ws) -> dict:
            "unresolved": [{"id": r["id"], "required": r["required"], "reasons": r["test_obligation"]["reasons"]}
                           for r in doc["obligations"] if r["test_obligation"]["status"] == "UNRESOLVED"],
            "limitations": [*LIMITATIONS, *reg.get("limitations", [])], "replay": replay_steps(reg, sha)}
-    return model.conform(rep, "report")
+    if ws.version == 1:
+        return model.conform(rep, "report")
+    rep.update(format="rlt-ws/report/2", policies=doc["policies"],
+               current_attempts=[{"id": r["id"], "required": r["required"], "class": r["test_obligation"]["class"],
+                                  "current_attempt": r["current_attempt"], "last_definite": r["last_definite"]}
+                                 for r in doc["obligations"] if r["test_obligation"]["class"] in ("CURRENT_ATTEMPT_UNSUCCESSFUL", "NOT_ATTEMPTED", "ATTEMPTS_DISAGREE")])
+    return model.conform(rep, "report-2")
 
 
 def _md(s) -> str:
@@ -90,6 +98,15 @@ def markdown(r: dict) -> str:
                   f"- Corrected cases: {', '.join(m['cases_corrected']) or 'none'}", f"- Regressed cases: {', '.join(m['cases_regressed']) or 'none'}",
                   f"- Unchanged controls: {', '.join(m['unchanged_controls']) or 'none'}",
                   f"- Controls whose observation changed: {', '.join(m['controls_with_changed_observation']) or 'none'}", f"- Scope: {m['scope']}"]
+    if r["format"] == "rlt-ws/report/2":
+        L += ["", "## Comparison policies", "", "Registered expectations and observations were compared under these policies, resolved in the "
+              "registry of whoever computed this report:", ""]
+        L += [f"- {p['kind']}: `{_md(p['id'])}` {p['version']}, SHA-256 `{p['sha256']}`" for p in r["policies"]]
+        L += ["", "## Current attempts", ""]
+        L += [f"- {x['id']}: {x['class']}" + (f"; current {x['current_attempt']['run']} {x['current_attempt']['execution']}" if x["current_attempt"] else "")
+              + (f"; last definite observation {x['last_definite']['run']} ({x['last_definite']['native']}) retained, not deciding" if x["last_definite"]
+                 and (not x["current_attempt"] or x["last_definite"]["run"] != x["current_attempt"]["run"]) else "")
+              for x in r["current_attempts"]] or ["- every obligation's current attempt is definite"]
     L += ["", "## Open", ""]
     opened = [f"- {x['id']}: {_md('; '.join(x['test_obligation']['reasons']))}" for x in r["obligations"] if x["test_obligation"]["reasons"]]
     opened += [f"- missing artifact {a['id']} (`{a['path']}`, SHA-256 `{a['sha256']}`" + (f", locator {_md(a['locator'])}" if a["locator"] else "") + ")"

@@ -1,0 +1,343 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-sdk:comparison:1",
+ "title": "rlt-sdk/comparison/1",
+ "description": "One comparison of two inputs under a registered policy: integrity, identities, per-side validation, per-path findings, coverage and the verdict. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "mode",
+  "policy",
+  "canonicalization",
+  "inputs",
+  "identities",
+  "validation",
+  "findings",
+  "coverage",
+  "verdict",
+  "rule",
+  "reason"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-sdk/comparison/1"
+  },
+  "mode": {
+   "enum": [
+    "symmetric",
+    "expectation"
+   ]
+  },
+  "policy": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "version",
+    "sha256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "canonicalization": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "version"
+   ],
+   "properties": {
+    "id": {
+     "const": "rlt-sdk/json-canonical"
+    },
+    "version": {
+     "const": "1"
+    }
+   }
+  },
+  "inputs": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "left",
+    "right"
+   ],
+   "properties": {
+    "left": {
+     "$ref": "#/$defs/input"
+    },
+    "right": {
+     "$ref": "#/$defs/input"
+    }
+   }
+  },
+  "identities": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "raw_byte_identical",
+    "canonical_identical"
+   ],
+   "properties": {
+    "raw_byte_identical": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "canonical_identical": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   }
+  },
+  "validation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "left",
+    "right"
+   ],
+   "properties": {
+    "left": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/validation"
+     }
+    },
+    "right": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/validation"
+     }
+    }
+   }
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/finding"
+   }
+  },
+  "coverage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "paths",
+    "compared",
+    "ignored",
+    "unknown",
+    "not_registered",
+    "ignored_paths",
+    "unmatched_rules"
+   ],
+   "properties": {
+    "paths": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "compared": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ignored": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unknown": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "not_registered": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ignored_paths": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unmatched_rules": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "verdict": {
+   "enum": [
+    "NOT_COMPARABLE",
+    "INVALID",
+    "INCOMPLETE",
+    "DIFFERENT",
+    "EQUIVALENT"
+   ]
+  },
+  "rule": {
+   "enum": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  }
+ },
+ "$defs": {
+  "input": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "label",
+    "integrity",
+    "detail",
+    "canonical_sha256",
+    "raw",
+    "source"
+   ],
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "integrity": {
+     "enum": [
+      "MATCH",
+      "FAILED",
+      "NOT_RECORDED"
+     ]
+    },
+    "detail": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "canonical_sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "available",
+      "sha256",
+      "boundary"
+     ],
+     "properties": {
+      "available": {
+       "type": "boolean"
+      },
+      "sha256": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "boundary": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "source": {
+     "type": "object"
+    }
+   }
+  },
+  "validation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pointer",
+    "code",
+    "rule"
+   ],
+   "properties": {
+    "pointer": {
+     "type": "string"
+    },
+    "code": {
+     "enum": [
+      "TYPE_INVALID",
+      "FORBIDDEN_PRESENT",
+      "DUPLICATE_IN_SET",
+      "IGNORED_PATH_REGISTERED",
+      "REQUIRED_MISSING",
+      "UNKNOWN_FIELD"
+     ]
+    },
+    "rule": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "finding": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pointer",
+    "status",
+    "rule"
+   ],
+   "properties": {
+    "pointer": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "EQUAL",
+      "DIFFERENT",
+      "TYPE_MISMATCH",
+      "MISSING_LEFT",
+      "MISSING_RIGHT",
+      "IGNORED",
+      "NOT_REGISTERED"
+     ]
+    },
+    "rule": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "left": {
+     "type": "object"
+    },
+    "right": {
+     "type": "object"
+    }
+   }
+  }
+ }
+}

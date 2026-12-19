@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-ws:attempt:1",
+ "title": "rlt-ws/attempt/1",
+ "description": "Marker of a registration/2 execution in progress: the run it will be and what it selected. Removed before the run is recorded. A published version of this schema is immutable; a change is a new format version.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "run",
+  "selected",
+  "started"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-ws/attempt/1"
+  },
+  "run": {
+   "type": "string",
+   "pattern": "^run-[0-9]{4}$"
+  },
+  "selected": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "started": {
+   "type": "string"
+  }
+ }
+}
