@@ -1,0 +1,213 @@
+ok    check controls establishes stage C0-BASELINE-CONTROLS
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    results are the harness's for the baseline
+ok    results name the registered roster's digest
+ok    a full run (no --only selection)
+ok    every registered control recorded exactly once (105 of 105)
+ok    A01: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A01: the baseline lacks the new contract
+ok    A02: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A02: the baseline lacks the new contract
+ok    A03: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A03: the baseline lacks the new contract
+ok    A04: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A04: the baseline lacks the new contract
+ok    A05: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A05: the baseline lacks the new contract
+ok    A06: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A06: the baseline lacks the new contract
+ok    A07: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A07: the baseline lacks the new contract
+ok    A07B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A07B: the baseline lacks the new contract
+ok    A08: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A08: the baseline lacks the new contract
+ok    A09: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A09: the baseline lacks the new contract
+ok    A10: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A10: the baseline lacks the new contract
+ok    A11: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A11: the baseline lacks the new contract
+ok    A12: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A12: the baseline lacks the new contract
+ok    A13: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A13: the baseline lacks the new contract
+ok    A14: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A14: the baseline lacks the new contract
+ok    A15: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A15: the baseline lacks the new contract
+ok    A16: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A16: the baseline lacks the new contract
+ok    A17: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A17: the baseline lacks the new contract
+ok    A18: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    A18: the baseline lacks the new contract
+ok    CA-01: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-01: the baseline lacks the new contract
+ok    CA-02: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-02: the baseline lacks the new contract
+ok    CA-03: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-03: the baseline lacks the new contract
+ok    CA-04: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-04: the baseline lacks the new contract
+ok    CA-05: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-05: the baseline lacks the new contract
+ok    CA-06: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-06: the baseline lacks the new contract
+ok    CA-07: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-07: the baseline lacks the new contract
+ok    CA-08: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-08: the baseline lacks the new contract
+ok    CA-09: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-09: the baseline lacks the new contract
+ok    CA-10: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-10: the baseline lacks the new contract
+ok    CA-11: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-11: the baseline lacks the new contract
+ok    CA-12: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-12: the baseline lacks the new contract
+ok    CA-13: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    CA-13: the baseline lacks the new contract
+ok    F01: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F01: the baseline lacks the new contract
+ok    F02: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F02: the baseline lacks the new contract
+ok    F03: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F03: the baseline lacks the new contract
+ok    F04: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F04: the baseline lacks the new contract
+ok    F05: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F05: the baseline lacks the new contract
+ok    F06: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F06: the baseline lacks the new contract
+ok    F07: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F07: the baseline lacks the new contract
+ok    F08: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F08: the baseline lacks the new contract
+ok    F09: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F09: the baseline lacks the new contract
+ok    F10: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F10: the baseline lacks the new contract
+ok    F11: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F11: the baseline lacks the new contract
+ok    F12: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F12: the baseline lacks the new contract
+ok    F13: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F13: the baseline lacks the new contract
+ok    F14: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F14: the baseline lacks the new contract
+ok    F15: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F15: the baseline lacks the new contract
+ok    F16: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F16: the baseline lacks the new contract
+ok    F18: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F18: the baseline lacks the new contract
+ok    F19: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F19: the baseline lacks the new contract
+ok    F20: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F20: the baseline lacks the new contract
+ok    F21: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F21: the baseline lacks the new contract
+ok    F22: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F22: the baseline lacks the new contract
+ok    F23: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F23: the baseline lacks the new contract
+ok    F24: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F24: the baseline lacks the new contract
+ok    F25: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F25: the baseline lacks the new contract
+ok    F26: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F26: the baseline lacks the new contract
+ok    F27: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F27: the baseline lacks the new contract
+ok    F28: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F28: the baseline lacks the new contract
+ok    F28B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    F28B: the baseline lacks the new contract
+ok    I-01: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-01: the baseline lacks the new contract
+ok    I-02: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-02: the baseline lacks the new contract
+ok    I-03: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-03: the baseline lacks the new contract
+ok    I-04: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-04: the baseline lacks the new contract
+ok    I-05: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-05: the baseline lacks the new contract
+ok    I-06: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-06: the baseline lacks the new contract
+ok    I-07: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-07: the baseline lacks the new contract
+ok    I-08: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-08: the baseline lacks the new contract
+ok    I-09: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    I-09: the baseline lacks the new contract
+ok    L-02: legacy observation recorded
+ok    L-03: legacy observation recorded
+ok    L-04: legacy observation recorded
+ok    L-05: legacy observation recorded
+ok    L-06: legacy observation recorded
+ok    L-07: legacy observation recorded
+ok    X01: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X01: the baseline lacks the new contract
+ok    X02: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X02: the baseline lacks the new contract
+ok    X03: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X03: the baseline lacks the new contract
+ok    X04: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X04: the baseline lacks the new contract
+ok    X05: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X05: the baseline lacks the new contract
+ok    X06: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X06: the baseline lacks the new contract
+ok    X07: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X07: the baseline lacks the new contract
+ok    X08: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X08: the baseline lacks the new contract
+ok    X09: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X09: the baseline lacks the new contract
+ok    X09B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X09B: the baseline lacks the new contract
+ok    X10: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X10: the baseline lacks the new contract
+ok    X11: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X11: the baseline lacks the new contract
+ok    X11B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X11B: the baseline lacks the new contract
+ok    X12: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X12: the baseline lacks the new contract
+ok    X12B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X12B: the baseline lacks the new contract
+ok    X13: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X13: the baseline lacks the new contract
+ok    X14: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X14: the baseline lacks the new contract
+ok    X14B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X14B: the baseline lacks the new contract
+ok    X15: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X15: the baseline lacks the new contract
+ok    X16: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X16: the baseline lacks the new contract
+ok    X16B: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X16B: the baseline lacks the new contract
+ok    X16C: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X16C: the baseline lacks the new contract
+ok    X16D: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X16D: the baseline lacks the new contract
+ok    X16E: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X16E: the baseline lacks the new contract
+ok    X17: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X17: the baseline lacks the new contract
+ok    X18: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X18: the baseline lacks the new contract
+ok    X20: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X20: the baseline lacks the new contract
+ok    X21: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X21: the baseline lacks the new contract
+ok    X22: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X22: the baseline lacks the new contract
+ok    X23: PASS (token UNSUPPORTED, expected UNSUPPORTED)
+ok    X23: the baseline lacks the new contract
+ok    the candidate's legacy observations are compared with the baseline's
+controls: PASSED (PASS)

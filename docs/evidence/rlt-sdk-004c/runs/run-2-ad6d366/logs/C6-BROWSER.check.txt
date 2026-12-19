@@ -1,0 +1,9 @@
+ok    check suite establishes stage C6-BROWSER
+ok    exit 0 == 0
+ok    ran ['11'] == exactly one 'Ran 11'
+ok    final status ['OK']
+ok    no FAIL/ERROR entries
+ok    no skip matching /pinned RLT|RLT_RV_RLT_ROOT|RLT_RV_AUDIT_ROOT|RLT is not installed/ ([])
+ok    no skip matching /[Oo]xi[Ll]ean|[Nn]anoda|RLT_SDK_OXILEAN|RLT_SDK_NANODA|RLT_STUDIO_TEST/ ([])
+ok    no skip matching /./ ([])
+suite: PASSED (PASS)

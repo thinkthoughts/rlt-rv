@@ -1,0 +1,44 @@
+{
+ "format": "rlt-sdk-002/backend-discovery/1",
+ "phase": "absent",
+ "expected": "absent",
+ "as_expected": true,
+ "problems": [],
+ "path": [
+  "/root/.claude/rm-guard/ad64c0feebca73c9c12496664b0ad6f9/refuse",
+  "/root/.claude/rm-guard/bceb09436966cede2c6d8b0b137ca991",
+  "/home/claude/.npm-global/bin",
+  "/nix/var/nix/profiles/default/bin",
+  "/root/.local/bin",
+  "/root/.cargo/bin",
+  "/usr/local/go/bin",
+  "/opt/node22/bin",
+  "/opt/maven/bin",
+  "/opt/gradle/bin",
+  "/opt/rbenv/bin",
+  "/root/.bun/bin",
+  "/usr/local/sbin",
+  "/usr/local/bin",
+  "/usr/sbin",
+  "/usr/bin",
+  "/sbin",
+  "/bin"
+ ],
+ "variables": {},
+ "backends": {
+  "oxilean": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "oxilean-verify not found (optional). Build it from thinkthoughts/oxilean branch rlt-oxi-001 with rlt-oxi-001/baseline.sh and set RLT_SDK_OXILEAN_VERIFY"
+  },
+  "nanoda": {
+   "on_path": null,
+   "available": false,
+   "executable": null,
+   "executable_sha256": null,
+   "detail": "rlt-oxi-nanoda-perdecl not found (optional comparison engine; build rlt-oxi-001/harness/nanoda-perdecl, set RLT_SDK_NANODA_PERDECL)"
+  }
+ }
+}

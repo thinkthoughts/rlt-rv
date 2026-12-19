@@ -1,0 +1,61 @@
+test_listens_on_loopback_only (test_server.Process.test_listens_on_loopback_only) ... ok
+test_no_dependency_beyond_the_sdk (test_server.Process.test_no_dependency_beyond_the_sdk) ... ok
+test_nothing_in_the_page_names_another_host (test_server.Process.test_nothing_in_the_page_names_another_host) ... ok
+test_one_server_for_one_root (test_server.Process.test_one_server_for_one_root) ... ok
+test_session_files_are_private_and_the_key_is_not_in_the_page (test_server.Process.test_session_files_are_private_and_the_key_is_not_in_the_page) ... ok
+test_start_stop_restart_keeps_workspaces_and_changes_the_key (test_server.Process.test_start_stop_restart_keeps_workspaces_and_changes_the_key) ... ok
+test_stop_under_a_parent_that_collects_no_children (test_server.Process.test_stop_under_a_parent_that_collects_no_children)
+As in a container whose first process never waits: the ended server stays in the process table. ... ok
+test_unsafe_roots_are_refused (test_server.Process.test_unsafe_roots_are_refused) ... ok
+test_bodies (test_server.Requests.test_bodies) ... ok
+test_connections_are_bounded_and_slow_ones_do_not_block (test_server.Requests.test_connections_are_bounded_and_slow_ones_do_not_block) ... ok
+test_duplicate_headers_and_query_fields (test_server.Requests.test_duplicate_headers_and_query_fields) ... ok
+test_host (test_server.Requests.test_host) ... ok
+test_key (test_server.Requests.test_key) ... ok
+test_names_and_paths_stay_below_the_root (test_server.Requests.test_names_and_paths_stay_below_the_root) ... ok
+test_no_cors_and_strict_headers_everywhere (test_server.Requests.test_no_cors_and_strict_headers_everywhere) ... ok
+test_origin (test_server.Requests.test_origin) ... ok
+test_symbolic_links_are_not_followed (test_server.Requests.test_symbolic_links_are_not_followed) ... ok
+test_unsafe_archives (test_server.Requests.test_unsafe_archives) ... ok
+test_uploads_are_kept_and_not_opened_or_run (test_server.Requests.test_uploads_are_kept_and_not_opened_or_run) ... ok
+test_writing_is_refused_below_the_reserve (test_server.Storage.test_writing_is_refused_below_the_reserve) ... ok
+test_cancel_ends_every_process (test_workflows.Consent.test_cancel_ends_every_process) ... ok
+test_consent_for_a_workspace_lapses_when_the_workspace_moves_on (test_workflows.Consent.test_consent_for_a_workspace_lapses_when_the_workspace_moves_on) ... ok
+test_consent_is_used_once (test_workflows.Consent.test_consent_is_used_once) ... ok
+test_execution_needs_consent_for_the_plan_that_was_shown (test_workflows.Consent.test_execution_needs_consent_for_the_plan_that_was_shown) ... ok
+test_steps_that_read_or_record_execute_nothing (test_workflows.Consent.test_steps_that_read_or_record_execute_nothing) ... ok
+test_a_package_altered_after_inspection_is_refused (test_workflows.Lifecycle.test_a_package_altered_after_inspection_is_refused) ... ok
+test_altered_evidence_is_reported_and_no_result_is_shown (test_workflows.Lifecycle.test_altered_evidence_is_reported_and_no_result_is_shown) ... ok
+test_arithmetic_study_and_independent_replay (test_workflows.Lifecycle.test_arithmetic_study_and_independent_replay) ... ok
+test_comparison_needs_the_subject_named_separately (test_workflows.Lifecycle.test_comparison_needs_the_subject_named_separately) ... ok
+test_contradicted_expectation_then_amendment_and_impact (test_workflows.Lifecycle.test_contradicted_expectation_then_amendment_and_impact) ... ok
+test_evidence_study_with_a_missing_artifact (test_workflows.Lifecycle.test_evidence_study_with_a_missing_artifact) ... ok
+test_refused_registration_leaves_nothing_behind (test_workflows.Lifecycle.test_refused_registration_leaves_nothing_behind) ... ok
+test_replay_needs_the_reviewers_own_consent_and_manifest (test_workflows.Lifecycle.test_replay_needs_the_reviewers_own_consent_and_manifest) ... ok
+test_unselected_checkers_give_explicit_noncomparable_obligations (test_workflows.Lifecycle.test_unselected_checkers_give_explicit_noncomparable_obligations) ... ok
+test_altered_certificate (test_workflows.Proofs.test_altered_certificate) ... ok
+test_an_altered_record_is_not_shown_as_a_result (test_workflows.Proofs.test_an_altered_record_is_not_shown_as_a_result) ... ok
+test_assumptions_and_physical_statements_stay_open (test_workflows.Proofs.test_assumptions_and_physical_statements_stay_open) ... ok
+test_claims_the_sdk_or_kernel_refuses (test_workflows.Proofs.test_claims_the_sdk_or_kernel_refuses) ... ok
+test_positive_then_explicit_replay (test_workflows.Proofs.test_positive_then_explicit_replay) ... ok
+test_saved_results_by_digest_only (test_workflows.Proofs.test_saved_results_by_digest_only) ... ok
+test_search_exhaustion_is_the_same_for_a_false_and_an_unprovable_statement (test_workflows.Proofs.test_search_exhaustion_is_the_same_for_a_false_and_an_unprovable_statement) ... ok
+test_wrong_goal (test_workflows.Proofs.test_wrong_goal) ... ok
+test_a_link_to_an_obligation_follows_the_evidence (test_workflows.Readings.test_a_link_to_an_obligation_follows_the_evidence) ... ok
+test_a_reading_never_has_a_proof_status (test_workflows.Readings.test_a_reading_never_has_a_proof_status) ... ok
+test_labels_physical_records_and_amendments (test_workflows.Readings.test_labels_physical_records_and_amendments) ... ok
+test_a_build_without_a_record_stays_unestablished (test_backends.Identities.test_a_build_without_a_record_stays_unestablished) ... ok
+test_records_that_do_not_fit_are_refused_at_registration (test_backends.Identities.test_records_that_do_not_fit_are_refused_at_registration) ... ok
+test_the_pinned_and_the_patched_nanoda_are_different_checkers (test_backends.Identities.test_the_pinned_and_the_patched_nanoda_are_different_checkers) ... skipped 'both Nanoda builds are needed'
+test_wrong_digest_changed_and_missing_files (test_backends.Identities.test_wrong_digest_changed_and_missing_files) ... ok
+test_found_shown_and_never_used (test_backends.PathOnly.test_found_shown_and_never_used) ... ok
+test_it_cannot_be_selected_by_digest_either (test_backends.PathOnly.test_it_cannot_be_selected_by_digest_either) ... ok
+test_registration_is_not_possible_through_the_browser (test_backends.PathOnly.test_registration_is_not_possible_through_the_browser) ... ok
+setUpClass (test_backends.Selected) ... skipped 'no oxilean given (RLT_STUDIO_TEST_*)'
+test_registered_and_shown (test_sdk004c.Registration2InStudio.test_registered_and_shown) ... ok
+test_unregistered_policy_is_refused (test_sdk004c.Registration2InStudio.test_unregistered_policy_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 56.341s
+
+OK (skipped=2)

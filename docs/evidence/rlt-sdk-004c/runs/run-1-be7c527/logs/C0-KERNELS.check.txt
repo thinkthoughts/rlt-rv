@@ -1,0 +1,11 @@
+ok    check kernels establishes stage C0-KERNELS
+ok    kernel record rlt present
+ok    kernel rlt verified (PASS)
+ok    kernel rlt identity recorded
+ok    kernel record rv present
+ok    kernel rv verified (PASS)
+ok    kernel rv identity recorded
+ok    kernel record audit present
+ok    kernel audit verified (PASS)
+ok    kernel audit identity recorded
+kernels: PASSED (PASS)

@@ -1,0 +1,13 @@
+{
+ "check": "suite",
+ "failures": [],
+ "ran": 138,
+ "skips": {
+  "RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)": 1,
+  "RLT_SDK_NANODA_PINNED not set (Nanoda is optional)": 1,
+  "RLT_SDK_OXILEAN_VERIFY and RLT_SDK_NANODA_PINNED not set (OxiLean is optional)": 1,
+  "RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)": 6
+ },
+ "stage": "C6-SDK-SUITE",
+ "status": "PASS"
+}

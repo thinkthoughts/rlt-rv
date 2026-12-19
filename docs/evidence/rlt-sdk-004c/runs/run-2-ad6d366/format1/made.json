@@ -1,0 +1,45 @@
+{
+ "sdk": "0.1.0.dev4",
+ "workspaces": [
+  {
+   "freeze_manifest_sha256": "157cdfdecabfc59c58954bfc381e65ef84071d56e74e6adfa2d622a8cdf6d8bf",
+   "name": "arithmetic",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4c-2/format1/packages/arithmetic.zip",
+   "package_sha256": "36ed8e0bd560fa9016715019375a3106b7a87db0d28c97f305f1053a5707053e",
+   "path": "/home/claude/run4c-2/format1/ws/arithmetic",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "8adf50cba17e395af5bc4d3fc5124242b46738c7c954d4755fb0495a7602b447"
+  },
+  {
+   "freeze_manifest_sha256": "41345490431eae2d28390af90021c3fe6b3f7110c097b697a75908e53e8b624a",
+   "name": "evidence",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4c-2/format1/packages/evidence.zip",
+   "package_sha256": "e819e95d9c55030e5ea1bf9a1ae862ebebe300a272ebf68e41ec3a8678863e4d",
+   "path": "/home/claude/run4c-2/format1/ws/evidence",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "b95b68513db59f38bfe3fd5dc9b90a03549d08da27a9e98d9a75c0e0dc6e2ece"
+  },
+  {
+   "freeze_manifest_sha256": "1747c70ed6a43826aa446507aeabedbae424f978df01b4e711b0938ed18ab845",
+   "name": "lean",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4c-2/format1/packages/lean.zip",
+   "package_sha256": "31bcc873fce91310cc9db62de6c8af4f47db7b8910bf023aaf046e604fe1b5ff",
+   "path": "/home/claude/run4c-2/format1/ws/lean",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "a1d2e3307ec428e367d8c415c4b219a96b99cb27d9bc624dfcd22c70beec2074"
+  },
+  {
+   "freeze_manifest_sha256": "ca39d81c3e87ef234cdfe2e1bdccf19667298c1763047345c0aa416db703cf7a",
+   "name": "comparison",
+   "overall": "OBLIGATIONS_SATISFIED",
+   "package": "/home/claude/run4c-2/format1/packages/comparison.zip",
+   "package_sha256": "d939b7b4fe915f0f5b95712425eec5fcc36f380c512b6524f1ef8e5808a28c5b",
+   "path": "/home/claude/run4c-2/format1/ws/comparison",
+   "reconciliation": "results/reconciliation-0001.json",
+   "reconciliation_sha256": "e028dc3a151efbfce7b1dee8cfdf30c9a9a2afa43f9f58d8bb2ce793ac80dc62"
+  }
+ ]
+}

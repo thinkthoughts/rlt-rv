@@ -1,0 +1,7 @@
+ok    check suite establishes stage C6-STUDIO-SUITES
+ok    exit 0 == 0
+ok    ran ['54'] == exactly one 'Ran 54'
+ok    final status ['OK (skipped=2)']
+ok    no FAIL/ERROR entries
+ok    no skip matching /pinned RLT|RLT_RV_RLT_ROOT|RLT_RV_AUDIT_ROOT|RLT is not installed/ ([])
+suite: PASSED (PASS)

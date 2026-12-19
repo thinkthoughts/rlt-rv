@@ -1,0 +1,13 @@
+== RLT-SDK-004C acceptance of 9f27f9eaccef63517d639feaae82f9a1c5369def into /home/claude/pc4c/out-C-07
+C2-ORIGINAL-PROBES           FAIL  FAIL  producer exit status(es) [2] in [1] 
+overall FAIL (exit 1); failed ['C2-ORIGINAL-PROBES']; open []; missing ['C0-IDENTITY', 'C0-INVENTORIES', 'C0-KERNELS', 'C0-BASELINE-INSTALL', 'C0-BASELINE-PROBES', 'C0-BASELINE-CONTROLS', 'C0-REGISTERED-POLICIES', 'C6-CHANGED-FILES', 'C4-UNCHANGED', 'C6-WHEELS', 'C6-OFFLINE-INSTALL', 'C6-CLI', 'C1-C4-CANDIDATE-CONTROLS', 'C3-VERSIONED-PROBES', 'C4-REPLAY', 'C4-LEGACY-WORKSPACES', 'C4-LEGACY-CLI', 'C4-INTERFACES', 'C4-B1-B5', 'C5-MUTANTS', 'C6-RLTRV-SUITE', 'C6-SDK-SUITE', 'C6-STUDIO-SUITES', 'C6-BACKENDS-ABSENT', 'C6-BACKENDS-PRESENT', 'C6-BROWSER', 'C7-IDENTITIES']
+ok    no symbolic link among the sealed files
+seal: PASSED (SEALED)
+ok    summary.json equals the summary recomputed from stages.tsv (FAIL vs FAIL)
+ok    SHA256SUMS present
+ok    every sealable file is sealed (unlisted [])
+ok    every sealed file is present (absent [])
+ok    sealed digests match ([])
+ok    stage table, summary, identities and every stage record sealed (missing [])
+final FAIL (exit 1); seal VERIFIED
+records: /home/claude/pc4c/out-C-07/stages.tsv, /home/claude/pc4c/out-C-07/summary.json, /home/claude/pc4c/out-C-07/identities.json, /home/claude/pc4c/out-C-07/SHA256SUMS, /home/claude/pc4c/out-C-07/final.json (summary exit 1)

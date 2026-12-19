@@ -1,0 +1,19 @@
+ok    check identities establishes stage C7-IDENTITIES
+ok    identity stage record present
+FAIL  candidate commit and tree equal the identity stage's (0000000000000000000000000000000000000000)
+ok    git --version -> exit 0
+ok    rustc --version -> exit 0
+ok    cargo --version -> exit 0
+ok    python3 -m pip -> exit 0
+ok    python3 --version -> exit 0
+ok    kernel record rlt
+ok    kernel rlt: verified commit and observed digest
+ok    kernel record rv
+ok    kernel rv: verified commit and observed digest
+ok    kernel record audit
+ok    kernel audit: verified commit and observed digest
+FAIL  C0-BASELINE-INSTALL record
+FAIL  C6-OFFLINE-INSTALL record
+FAIL  wheel record
+ok    every tool identity obtained
+identities: FAILED (INCOMPLETE_IDENTITY)

@@ -1,0 +1,91 @@
+{
+ "check": "identities",
+ "failures": [],
+ "identities": {
+  "backends": {
+   "nanoda_patched": {
+    "path": "/home/claude/backends/nanoda-patched/rlt-oxi-nanoda-perdecl",
+    "provenance_sha256": "db214e3197fa6af2d6b85d14097d45b78f3b5b96a2747a013db3cf5ffa00f7b4",
+    "sha256": "76eee3f44cbf4f94d9407ffb02039ece7f17204cd8eb78648aaae99f5bd9bc44"
+   },
+   "nanoda_pinned": {
+    "path": "/home/claude/backends/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+    "provenance_sha256": "f6107135e339f3fc64f20408fbb6659abf19962fbaba6c4ee670a4af434ae65d",
+    "sha256": "49091e5c4886b621ba58d479b1287a1db16c679b246dbe92f47e8bcd8954b634"
+   },
+   "oxilean_provenance": {
+    "path": "/home/claude/backends/oxi-build/build-provenance.json",
+    "sha256": "7f42eafe299f7f2dd450e2962376f16292832ff1bbc5b69360d52b0aa7b2e87b"
+   },
+   "oxilean_verify": {
+    "path": "/home/claude/backends/oxi-build/oxilean-verify",
+    "sha256": "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0"
+   },
+   "stage": "PASS"
+  },
+  "browser": {
+   "executable": "/tmp/pwtest/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+   "sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+   "stage": "PASS",
+   "version": "Google Chrome for Testing 153.0.8010.12"
+  },
+  "candidate": {
+   "commit": "be7c527c15b767601cea689bc90990c7c55d9433",
+   "tree": "67e9bc3eb1a76474e5c110f5be3c1c419a791153"
+  },
+  "distributions": {
+   "baseline": {
+    "rlt-rv": "0.4.0+sdk004b",
+    "rlt-sdk": "0.1.0.dev4",
+    "rlt-studio": "0.1.0.dev2"
+   },
+   "candidate": {
+    "rlt-rv": "0.4.0+sdk004c",
+    "rlt-sdk": "0.1.0.dev5",
+    "rlt-studio": "0.1.0.dev3"
+   }
+  },
+  "host": {
+   "machine": "x86_64",
+   "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+   "python": "3.13.18"
+  },
+  "kernels": {
+   "audit": {
+    "cargo_lock_sha256": "d24d9822b21d690fb790c47022903650ce6287beff95ab0be49c0ff274dbf407",
+    "commit": "5b89f97a32f0628e5a810e3e47eb049352535107",
+    "executable_identity": "HOST_BUILD_OBSERVED (no independent expectation; cross-machine binary identity not established)",
+    "observed_executable_sha256": "e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e",
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)"
+   },
+   "rlt": {
+    "cargo_lock_sha256": "d24d9822b21d690fb790c47022903650ce6287beff95ab0be49c0ff274dbf407",
+    "commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+    "executable_identity": "HOST_BUILD_OBSERVED (no independent expectation; cross-machine binary identity not established)",
+    "observed_executable_sha256": "e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e",
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)"
+   },
+   "rv": {
+    "cargo_lock_sha256": "d24d9822b21d690fb790c47022903650ce6287beff95ab0be49c0ff274dbf407",
+    "commit": "58f1d40b3e07fb0e2681e5208da319a1f388a7ce",
+    "executable_identity": "HOST_BUILD_OBSERVED (no independent expectation; cross-machine binary identity not established)",
+    "observed_executable_sha256": "da49aee185bba74f5fe170aedeefe14d97ba6b7d6c62e641566cbfa78af9721d",
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)"
+   }
+  },
+  "tools": {
+   "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+   "git": "git version 2.43.0",
+   "pip": "pip 26.2.1 from /usr/local/lib/python3.13/site-packages/pip (python 3.13)",
+   "python": "Python 3.13.18",
+   "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)"
+  },
+  "wheels": {
+   "rlt_rv-0.4.0+sdk004c-py3-none-any.whl": "8d07b5c7e82b8717dddef6209ef31f09d5670349e09bed523319ce9dae70886d",
+   "rlt_sdk-0.1.0.dev5-py3-none-any.whl": "67ee3afc7f96b0d5f40c908d8c879131cf8eab6f3f95055011f403fe5940fee0",
+   "rlt_studio-0.1.0.dev3-py3-none-any.whl": "83b158a5753f95832282f5d9f386f26b8443758196580930652c0e44d16c49eb"
+  }
+ },
+ "stage": "C7-IDENTITIES",
+ "status": "COMPLETE"
+}

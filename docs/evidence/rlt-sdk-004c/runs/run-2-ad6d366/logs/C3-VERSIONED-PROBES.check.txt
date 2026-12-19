@@ -1,0 +1,14 @@
+ok    check versioned establishes stage C3-VERSIONED-PROBES
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    /home/claude/run4c-2/versioned-candidate.json: probe IDs unique
+ok    versioned probe set ['P-018/004C-1', 'P-021/004C-1', 'P-022/004C-1', 'P-023/004C-1'] == registered ['P-018/004C-1', 'P-021/004C-1', 'P-022/004C-1', 'P-023/004C-1']
+ok    P-018/004C-1 maps to P-018
+ok    P-018/004C-1: HANDLED == HANDLED
+ok    P-021/004C-1 maps to P-021
+ok    P-021/004C-1: HANDLED == HANDLED
+ok    P-022/004C-1 maps to P-022
+ok    P-022/004C-1: HANDLED == HANDLED
+ok    P-023/004C-1 maps to P-023
+ok    P-023/004C-1: HANDLED == HANDLED
+versioned: PASSED (AS_REGISTERED)

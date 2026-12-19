@@ -1,0 +1,2 @@
+FAIL  C6-CLI: record records/C6-CLI.json is a file inside the run
+overall FAIL (exit 1); failed ['C6-CLI']; open []; missing []

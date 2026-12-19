@@ -1,0 +1,12 @@
+ok    check unchanged establishes stage C4-UNCHANGED
+ok    registered-unchanged paths untouched ([])
+ok    no earlier document or evidence modified or removed ([])
+ok    no existing script modified ([])
+ok    Studio source unchanged except its version ([])
+ok    studio/src/rlt_studio/__init__.py: only its version line(s) changed
+ok    studio/tests/test_server.py: only its version line(s) changed
+ok    sdk/src/rlt_sdk/_pins.py: only its version line(s) changed
+ok    verification-outcomes 1.0.0 digest
+ok    packaged outcome spec digest
+ok    RV004 expected assessment digest
+unchanged: PASSED (UNCHANGED)

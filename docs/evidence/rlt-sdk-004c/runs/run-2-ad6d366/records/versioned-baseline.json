@@ -1,0 +1,14 @@
+{
+ "check": "versioned",
+ "classes": {
+  "P-018/004C-1": "UNSUPPORTED_OPTION",
+  "P-021/004C-1": "UNSUPPORTED_OPTION",
+  "P-022/004C-1": "UNSUPPORTED_OPTION",
+  "P-023/004C-1": "UNSUPPORTED_OPTION"
+ },
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "status": "AS_REGISTERED"
+}

@@ -1,0 +1,49 @@
+C-01  PASS expected 1 observed 1  candidate control harness exits 1 while its records read all PASS
+C-02  PASS expected 1 observed 1  baseline probe harness exits 2 (its exit 1 is the registered P-003 exception on this baseline)
+C-03  PASS expected 3 observed 3  candidate probes exit 1 with only P-003 erroring, registered signature (partial run)
+C-04  PASS expected 1 observed 1  candidate probes exit 1, P-003 error with another signature
+C-05  PASS expected 1 observed 1  candidate probes exit 1, a further probe also errors
+C-06  PASS expected 1 observed 1  candidate probe records hold the P-003 error, harness exits 0
+C-07  PASS expected 1 observed 1  candidate probe harness exits 2
+C-08  PASS expected 1 observed 1  candidate probes exit 1, records incomplete (a probe lacks a field)
+C-09  PASS expected 1 observed 1  versioned probe harness exits 1 with records as registered
+C-10  PASS expected 1 observed 1  workspace verification exits 1 while its record reads identical
+C-11  PASS expected 1 observed 1  backend discovery exits 1
+C-12  PASS expected 1 observed 1  mutation runner exits 1 while its record reads every mutant detected
+C-13  PASS expected 1 observed 1  the 004B B1-B5 harness exits 1 while its records read PASS
+C-14  PASS expected 3 observed 3  candidate controls replayed with their recorded results and exit 0 (partial run)
+R-01  PASS expected 2 observed 2  no output directory (usage)
+R-02  PASS expected 2 observed 2  non-empty output directory refused
+R-03  PASS expected 3 observed 3  clean partial run is INCOMPLETE, never PASS
+R-04  PASS expected 1 observed 1  uncommitted change in the candidate checkout
+R-05  PASS expected 1 observed 1  a registered fixture expectation edited after registration
+R-06  PASS expected 1 observed 1  a registered policy file edited after registration
+R-07  PASS expected 1 observed 1  a registered-unchanged file altered (ops.py)
+R-08  PASS expected 1 observed 1  a changed file outside the registered change boundary
+R-09  PASS expected 1 observed 1  an SDK-004B correction file altered (src/rlt_rv)
+R-10  PASS expected 1 observed 1  reused kernel at the wrong commit
+R-11  PASS expected 1 observed 1  independently supplied executable digest differs
+S-01  PASS expected 1 observed 1  summarizer: unknown status
+S-02  PASS expected 1 observed 1  summarizer: three-field row
+S-03  PASS expected 1 observed 1  summarizer: altered header
+S-04  PASS expected 1 observed 1  summarizer: PASS with no record (-)
+S-05  PASS expected 1 observed 1  summarizer: PASS whose record is absent
+S-06  PASS expected 1 observed 1  summarizer: record of another check
+S-07  PASS expected 1 observed 1  summarizer: record status not passing
+S-08  PASS expected 1 observed 1  summarizer: record of another stage
+S-09  PASS expected 1 observed 1  summarizer: record path outside the run
+S-10  PASS expected 1 observed 1  summarizer: UNAVAILABLE for a non-optional stage
+S-11  PASS expected 3 observed 3  summarizer: UNAVAILABLE for C6-BROWSER (registered optional) gives INCOMPLETE
+S-12  PASS expected 0 observed 0  summarizer: every stage with an established PASS
+S-13  PASS expected 3 observed 3  summarizer: C7-IDENTITIES absent gives INCOMPLETE
+I-01  PASS expected 1 observed 1  identity stage run without kernel records (partial run)
+I-02  PASS expected 1 observed 1  identities: candidate head differs from the identity stage's record
+E-01  PASS expected 1 observed 1  finalize: a sealed file altered
+E-02  PASS expected 1 observed 1  finalize: an unlisted file added
+E-03  PASS expected 1 observed 1  finalize: manifest absent
+E-04  PASS expected 1 observed 1  finalize: a stage record omitted from the manifest
+E-05  PASS expected 0 observed 0  finalize: valid seal of a passing run
+E-06  PASS expected 1 observed 1  finalize: summary edited (and resealed) to contradict the stage table
+
+correction-001 controls: all 46 passed
+EXIT 0

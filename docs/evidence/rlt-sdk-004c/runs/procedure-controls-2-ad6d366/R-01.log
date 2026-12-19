@@ -1,0 +1,41 @@
+# RLT-SDK-004C consolidated acceptance procedure for the developer candidate (versioned semantic comparison and
+# current-attempt coverage, docs/RLT-SDK-004C-SUPPLEMENT.md).
+#
+#   sh scripts/sdk004c-acceptance.sh OUT_DIR
+#
+# Runs on a clean checkout of the candidate. Historical acceptance procedures are not run here: they belong to their
+# own pinned checkouts and stay unchanged. This procedure installs the accepted SDK-004B candidate (d620b0b) beside
+# the candidate, records the baseline's behaviour, demonstrates the registered contract on the candidate (controls,
+# versioned probes, mutants), and checks legacy preservation and integration. It keeps the SDK-004B Correction 001
+# rules: every producer's exit status is validated by its stage check; every stage writes a record bound to its stage
+# ID; identity evidence (C7-IDENTITIES) is mandatory; the run is sealed and the final status comes from verifying the
+# seal and the summary together.
+#
+# Exit status (derived by docs/evidence/rlt-sdk-004c/check.py from the stage records and the seal)
+#   0 PASS        every registered stage ran and has an established PASS, and the sealed run verifies
+#   1 FAIL        a stage failed, a stage table row or record is malformed or inconsistent, or the seal does not verify
+#   2 refusal     usage or environment error; nothing assessed
+#   3 INCOMPLETE  a registered stage did not run (missing prerequisite, unavailable backend or browser, or a
+#                 partial run selected with RLT_004C_ONLY)
+#
+# Environment
+#   PYTHON                       base interpreter (default python3, >= 3.10)
+#   RLT_004C_KERNELS             directory holding built RLT checkouts rlt/ (06763c7), rv/ (58f1d40), audit/ (5b89f97);
+#                                default: fetched and built below OUT_DIR. Reused checkouts are verified like fresh ones.
+#   RLT_004C_EXPECT_SHA256_RLT, _RV, _AUDIT
+#                                independently supplied expected executable digests; without them the observed
+#                                digests are recorded as host builds and cross-machine binary identity stays open
+#   RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE, RLT_SDK_NANODA_PINNED, RLT_SDK_NANODA_PATCHED
+#                                optional backends for the named-present stage (C6-BACKENDS-PRESENT); absent: UNAVAILABLE
+#   RLT_004C_BROWSER_ENV         environment file from studio/tests/browser-setup.sh; default: prepared below OUT_DIR
+#                                (network); no browser: UNAVAILABLE
+#   RLT_004C_ONLY                space-separated stage IDs for a partial run (result at best INCOMPLETE)
+#   RLT_004C_CANDIDATE_PYTHON    interpreter for candidate stages instead of the offline-installed venv (procedure
+#                                controls only; it must still hold installations equal to the checkout)
+#   RLT_004C_BASELINE_PYTHON     interpreter for baseline stages instead of a fresh baseline venv (procedure controls
+#                                only; it must still hold installations equal to the baseline commit)
+set -eu
+[ $# -eq 1 ] || { sed -n '2,42p' "$0" >&2; exit 2; }
+OUT=$1
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+PY=${PYTHON:-python3}

@@ -1,0 +1,210 @@
+test_a_variable_defeats_absence_even_on_a_clean_path (test_backend_isolation.Discovery.test_a_variable_defeats_absence_even_on_a_clean_path) ... ok
+test_every_occurrence_on_path_is_hidden (test_backend_isolation.Discovery.test_every_occurrence_on_path_is_hidden) ... ok
+test_isolation_hides_both_names_and_nothing_else (test_backend_isolation.Discovery.test_isolation_hides_both_names_and_nothing_else) ... ok
+test_mixed_availability (test_backend_isolation.Discovery.test_mixed_availability) ... ok
+test_path_alone_is_enough_for_discovery (test_backend_isolation.Discovery.test_path_alone_is_enough_for_discovery)
+The accepted SDK behaviour the failed candidate overlooked: variables unset, backends in use. ... ok
+test_presence_means_the_named_executables (test_backend_isolation.Discovery.test_presence_means_the_named_executables) ... ok
+test_relative_entries_are_dropped_and_a_clean_path_is_kept (test_backend_isolation.Discovery.test_relative_entries_are_dropped_and_a_clean_path_is_kept) ... ok
+test_absent_workspace (test_backend_isolation.Evidence.test_absent_workspace) ... ok
+test_an_empty_workspace_shows_nothing (test_backend_isolation.Evidence.test_an_empty_workspace_shows_nothing) ... ok
+test_one_backend_on_path_is_neither_absence_nor_agreement (test_backend_isolation.Evidence.test_one_backend_on_path_is_neither_absence_nor_agreement) ... ok
+test_the_failure_and_its_correction (test_backend_isolation.RealBackends.test_the_failure_and_its_correction)
+Independent failure 001: both backends reachable through PATH alone, as links, every variable unset. ... skipped 'RLT_SDK_OXILEAN_VERIFY and RLT_SDK_NANODA_PINNED not set (OxiLean is optional)'
+test_never_a_verification_result (test_correspondence.Api.test_never_a_verification_result)
+An invalid proof corresponds to itself; nothing in the result reads as verified. ... ok
+test_positive_and_negative_controls (test_correspondence.Api.test_positive_and_negative_controls) ... ok
+test_refusal_is_a_result (test_correspondence.Api.test_refusal_is_a_result) ... ok
+test_exit_status_and_documents (test_correspondence.CommandLine.test_exit_status_and_documents) ... ok
+test_usage_errors_exit_64 (test_correspondence.CommandLine.test_usage_errors_exit_64) ... ok
+test_unavailable_not_failed (test_correspondence.NanodaAbsent.test_unavailable_not_failed) ... ok
+test_candidate_behaviour (test_correspondence.NanodaPatched.test_candidate_behaviour) ... skipped 'RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)'
+test_execution_error_reproduced (test_correspondence.NanodaPinned.test_execution_error_reproduced) ... skipped 'RLT_SDK_NANODA_PINNED not set (Nanoda is optional)'
+test_the_patched_candidate_is_never_picked_up (test_correspondence.NanodaSelection.test_the_patched_candidate_is_never_picked_up) ... ok
+test_demo (test_lean_backends.WithOxiLean.test_demo) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_python_api (test_lean_backends.WithOxiLean.test_python_api) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_verify_exit_codes (test_lean_backends.WithOxiLean.test_verify_exit_codes) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_bad_provenance_is_not_available (test_lean_backends.WithoutOxiLean.test_bad_provenance_is_not_available) ... ok
+test_digest_needs_no_backend (test_lean_backends.WithoutOxiLean.test_digest_needs_no_backend) ... ok
+test_import_is_lazy (test_lean_backends.WithoutOxiLean.test_import_is_lazy) ... ok
+test_pins_unchanged (test_lean_backends.WithoutOxiLean.test_pins_unchanged) ... ok
+test_status_reports_optional (test_lean_backends.WithoutOxiLean.test_status_reports_optional) ... ok
+test_verify_without_backend_is_unavailable (test_lean_backends.WithoutOxiLean.test_verify_without_backend_is_unavailable) ... ok
+test_audit_file_and_result_verification (test_sdk.Integration.test_audit_file_and_result_verification) ... ok
+test_design_target (test_sdk.Integration.test_design_target) ... ok
+test_doctor (test_sdk.Integration.test_doctor) ... ok
+test_mathematical_demonstrations (test_sdk.Integration.test_mathematical_demonstrations) ... ok
+test_claim_is_explicit (test_sdk.Unit.test_claim_is_explicit) ... ok
+test_cli_exit_codes (test_sdk.Unit.test_cli_exit_codes) ... {
+  "audit": {
+    "errors": [],
+    "evidence": {
+      "mathematical": {
+        "status": "ESTABLISHED"
+      }
+    },
+    "exit": 1,
+    "format": "rlt-audit/1",
+    "obligations": [],
+    "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+    "status": "NOT_VERIFIED"
+  },
+  "axiom_set": {
+    "id": "PEANO-ARITH",
+    "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"
+  },
+  "checked_goal": null,
+  "detail": null,
+  "digest_verified": true,
+  "discovery": null,
+  "evidence": {
+    "mathematical": {
+      "status": "ESTABLISHED"
+    }
+  },
+  "exit": 1,
+  "format": "rlt-sdk/result/1",
+  "identity": {
+    "binary": "/tmp/tmp8ab3obqy/tmp2m53cr0i/rlt/target/release/rlt",
+    "binary_sha256": "f83b7579d1e2094cbe4c401052d76d373ac09a27889a943078e03cfc4558b9b5",
+    "commit": null,
+    "commit_source": "unknown",
+    "manifest_binary_sha256": null,
+    "pinned_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+    "problems": [
+      "RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6",
+      "cannot determine whether RLT tracked files are unmodified (no git metadata)"
+    ],
+    "root": "/tmp/tmp8ab3obqy/tmp2m53cr0i/rlt",
+    "status": "UNPINNED",
+    "tracked_files_clean": null
+  },
+  "kind": "audit",
+  "obligations": [],
+  "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+  "statement": {
+    "convention": "NAT-DEC",
+    "mode": "unconditional",
+    "written": "1 = 2"
+  },
+  "status": "NOT_VERIFIED",
+  "verified": false
+}
+rlt-sdk: RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6; cannot determine whether RLT tracked files are unmodified (no git metadata) (pass strict=False to run anyway; results then carry identity status UNPINNED)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+rlt-sdk: /tmp/tmp8ab3obqy/nowhere is not an RLT checkout (no kernel/ or spec/axioms.yaml)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+ok
+test_crash_and_garbage (test_sdk.Unit.test_crash_and_garbage) ... ok
+test_exit_disagreement_detected (test_sdk.Unit.test_exit_disagreement_detected) ... ok
+test_forged_digest_detected (test_sdk.Unit.test_forged_digest_detected) ... ok
+test_inline_certificate_pin (test_sdk.Unit.test_inline_certificate_pin) ... ok
+test_missing_executable_message (test_sdk.Unit.test_missing_executable_message) ... ok
+test_missing_installation_message (test_sdk.Unit.test_missing_installation_message) ... ok
+test_not_a_checkout (test_sdk.Unit.test_not_a_checkout) ... ok
+test_strict_refuses_unpinned (test_sdk.Unit.test_strict_refuses_unpinned) ... ok
+test_timeout_kills_process_group (test_sdk.Unit.test_timeout_kills_process_group) ... ok
+test_verified_response_passes_through (test_sdk.Unit.test_verified_response_passes_through) ... ok
+test_output_errors (test_sdk004b.CheckReport.test_output_errors) ... ok
+test_process_outcomes_and_consistent_reports (test_sdk004b.CheckReport.test_process_outcomes_and_consistent_reports) ... ok
+test_real_kernel (test_sdk004b.CheckReport.test_real_kernel) ... ok
+test_check_result_fields_are_a_superset (test_sdk004b.Interface.test_check_result_fields_are_a_superset) ... ok
+test_identity_never_rescues_a_nonconforming_document (test_sdk004c.Comparison.test_identity_never_rescues_a_nonconforming_document) ... ok
+test_missing_null_and_the_text_absent_differ (test_sdk004c.Comparison.test_missing_null_and_the_text_absent_differ) ... ok
+test_no_unicode_normalization_and_ignored_paths_are_counted (test_sdk004c.Comparison.test_no_unicode_normalization_and_ignored_paths_are_counted) ... ok
+test_order_independent_and_deterministic (test_sdk004c.Comparison.test_order_independent_and_deterministic) ... ok
+test_pointers_escape_and_precedence (test_sdk004c.Comparison.test_pointers_escape_and_precedence) ... ok
+test_sets_never_deduplicate_silently (test_sdk004c.Comparison.test_sets_never_deduplicate_silently) ... ok
+test_types_are_distinct_at_every_depth (test_sdk004c.Comparison.test_types_are_distinct_at_every_depth) ... ok
+test_a_later_failure_is_unresolved_and_the_past_success_is_kept (test_sdk004c.CurrentAttempt.test_a_later_failure_is_unresolved_and_the_past_success_is_kept) ... ok
+test_format_one_keeps_its_rule (test_sdk004c.CurrentAttempt.test_format_one_keeps_its_rule) ... ok
+test_interrupted_attempts (test_sdk004c.CurrentAttempt.test_interrupted_attempts) ... ok
+test_unselected_failed_and_contradicted_stay_apart (test_sdk004c.CurrentAttempt.test_unselected_failed_and_contradicted_stay_apart) ... ok
+test_format_one_reevaluated_without_change (test_sdk004c.Integration.test_format_one_reevaluated_without_change) ... ok
+test_lifecycle_replay_impact_and_reevaluation (test_sdk004c.Integration.test_lifecycle_replay_impact_and_reevaluation) ... ok
+test_builtin_policies_are_the_registered_bytes (test_sdk004c.Policies.test_builtin_policies_are_the_registered_bytes) ... ok
+test_malformed_policies_are_refused (test_sdk004c.Policies.test_malformed_policies_are_refused) ... ok
+test_registry_authority (test_sdk004c.Policies.test_registry_authority) ... ok
+test_expectations_are_validated_under_the_policy (test_sdk004c.Registration2.test_expectations_are_validated_under_the_policy) ... ok
+test_registry_outside_the_workspace (test_sdk004c.Registration2.test_registry_outside_the_workspace) ... ok
+test_amendment_keeps_the_parent_and_measures_its_reach (test_workspace.Amendments.test_amendment_keeps_the_parent_and_measures_its_reach) ... ok
+test_parent_must_be_the_one_named (test_workspace.Amendments.test_parent_must_be_the_one_named) ... ok
+test_a_replay_of_another_certificate_is_stale (test_workspace.Arithmetic.test_a_replay_of_another_certificate_is_stale)
+OB-REPLAY must concern the certificate OB-PROVE has, not whichever one it was once given. ... ok
+test_examples_regenerate (test_workspace.Arithmetic.test_examples_regenerate) ... ok
+test_missing_dependency (test_workspace.Arithmetic.test_missing_dependency) ... ok
+test_unparsable_statement_is_an_error_not_a_rejection (test_workspace.Arithmetic.test_unparsable_statement_is_an_error_not_a_rejection) ... ok
+test_w02 (test_workspace.Arithmetic.test_w02) ... ok
+test_wrong_expectations_are_contradicted (test_workspace.Arithmetic.test_wrong_expectations_are_contradicted) ... ok
+test_subject_runs_only_when_named (test_workspace.Comparison.test_subject_runs_only_when_named) ... ok
+test_unregistered_input_is_not_used (test_workspace.Comparison.test_unregistered_input_is_not_used) ... ok
+test_w04 (test_workspace.Comparison.test_w04) ... ok
+test_freeze_survives_an_interruption (test_workspace.Frozen.test_freeze_survives_an_interruption) ... ok
+test_frozen_content_cannot_change (test_workspace.Frozen.test_frozen_content_cannot_change) ... ok
+test_report_text_is_inert (test_workspace.Frozen.test_report_text_is_inert) ... ok
+test_the_external_digest_detects_a_rewritten_workspace (test_workspace.Frozen.test_the_external_digest_detects_a_rewritten_workspace) ... ok
+test_unrecorded_files_block_the_freeze (test_workspace.Frozen.test_unrecorded_files_block_the_freeze) ... ok
+test_unresolved_work_is_frozen_as_it_is (test_workspace.Frozen.test_unresolved_work_is_frozen_as_it_is) ... ok
+test_a_consistently_forged_execution_record_is_recomputed (test_workspace.Integrity.test_a_consistently_forged_execution_record_is_recomputed)
+Digests repaired all the way up: the verdict still has to follow from the native document. ... ok
+test_altered_evidence (test_workspace.Integrity.test_altered_evidence) ... ok
+test_altered_registration_chain_and_result (test_workspace.Integrity.test_altered_registration_chain_and_result) ... ok
+test_attempts_that_disagree_stay_unresolved (test_workspace.Integrity.test_attempts_that_disagree_stay_unresolved) ... ok
+test_changed_and_removed_artifacts_make_results_stale (test_workspace.Integrity.test_changed_and_removed_artifacts_make_results_stale) ... ok
+test_evidence_example (test_workspace.Integrity.test_evidence_example) ... ok
+test_links_inside_a_workspace (test_workspace.Integrity.test_links_inside_a_workspace) ... ok
+test_malformed_native_documents_are_refused (test_workspace.Integrity.test_malformed_native_documents_are_refused) ... ok
+test_new_run_supersedes_the_reconciliation (test_workspace.Integrity.test_new_run_supersedes_the_reconciliation) ... ok
+test_capture_is_per_thread_and_undone (test_workspace.Interfaces.test_capture_is_per_thread_and_undone) ... ok
+test_cli_round_trip_without_network_kernel_or_backend (test_workspace.Interfaces.test_cli_round_trip_without_network_kernel_or_backend)
+W07: the tool-free example from registration to independent replay, in a namespace with no network. ... ok
+test_format_texts_are_pinned (test_workspace.Interfaces.test_format_texts_are_pinned)
+A frozen workspace is recomputed byte for byte: these texts change only with a new format version. ... ok
+test_import_stays_lazy (test_workspace.Interfaces.test_import_stays_lazy) ... ok
+test_json_output_and_refusals (test_workspace.Interfaces.test_json_output_and_refusals) ... ok
+test_long_raw_output_is_bounded_and_said_so (test_workspace.Interfaces.test_long_raw_output_is_bounded_and_said_so) ... ok
+test_strict_parser (test_workspace.Interfaces.test_strict_parser) ... ok
+test_a_target_the_export_lacks_is_no_outcome (test_workspace.Lean.test_a_target_the_export_lacks_is_no_outcome) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_absent_backend_is_explicit (test_workspace.Lean.test_absent_backend_is_explicit) ... ok
+test_one_engine_is_no_consensus (test_workspace.Lean.test_one_engine_is_no_consensus) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_required_backend_leaves_the_workspace_unresolved (test_workspace.Lean.test_required_backend_leaves_the_workspace_unresolved) ... ok
+test_w03_registered_controls (test_workspace.Lean.test_w03_registered_controls) ... skipped 'RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)'
+test_a_run_interrupted_after_a_good_one_is_reported (test_workspace.Lifecycle.test_a_run_interrupted_after_a_good_one_is_reported) ... ok
+test_acquire_accepts_only_registered_bytes (test_workspace.Lifecycle.test_acquire_accepts_only_registered_bytes) ... ok
+test_acquire_refuses_links_and_special_files (test_workspace.Lifecycle.test_acquire_refuses_links_and_special_files) ... ok
+test_another_pin_is_not_executed (test_workspace.Lifecycle.test_another_pin_is_not_executed) ... ok
+test_interrupted_run_is_kept_and_carries_no_result (test_workspace.Lifecycle.test_interrupted_run_is_kept_and_carries_no_result) ... ok
+test_no_execution_without_consent (test_workspace.Lifecycle.test_no_execution_without_consent) ... ok
+test_one_writer (test_workspace.Lifecycle.test_one_writer) ... ok
+test_register_never_overwrites (test_workspace.Lifecycle.test_register_never_overwrites) ... ok
+test_registration_executes_and_fetches_nothing (test_workspace.Lifecycle.test_registration_executes_and_fetches_nothing) ... ok
+test_transitions (test_workspace.Lifecycle.test_transitions) ... ok
+test_unattempted_and_partial_runs_are_explicit (test_workspace.Lifecycle.test_unattempted_and_partial_runs_are_explicit) ... ok
+test_a_contradiction_outranks_an_incomplete_scope (test_workspace.Packages.test_a_contradiction_outranks_an_incomplete_scope) ... ok
+test_a_reproduced_negative_stays_negative (test_workspace.Packages.test_a_reproduced_negative_stays_negative) ... ok
+test_acquire_from_an_archive (test_workspace.Packages.test_acquire_from_an_archive) ... ok
+test_altered_packages (test_workspace.Packages.test_altered_packages) ... ok
+test_hostile_archives (test_workspace.Packages.test_hostile_archives) ... ok
+test_narrow_scope_is_incomplete (test_workspace.Packages.test_narrow_scope_is_incomplete) ... ok
+test_replay_needs_its_own_consent_and_place (test_workspace.Packages.test_replay_needs_its_own_consent_and_place) ... ok
+test_reviewer_supplies_an_artifact_the_developer_lacked (test_workspace.Packages.test_reviewer_supplies_an_artifact_the_developer_lacked) ... ok
+test_round_trip_and_independent_replay (test_workspace.Packages.test_round_trip_and_independent_replay) ... ok
+test_the_reviewer_inherits_no_verdict (test_workspace.Packages.test_the_reviewer_inherits_no_verdict)
+The reviewer's tool disagrees with the developer's record: the replay must say so. ... ok
+test_failures_are_not_verdicts (test_workspace.ProcessFailures.test_failures_are_not_verdicts) ... ok
+test_forged_and_edited_audits (test_workspace.ProcessFailures.test_forged_and_edited_audits) ... ok
+test_missing_kernel_is_explicit (test_workspace.ProcessFailures.test_missing_kernel_is_explicit) ... ok
+test_examples_are_valid_and_consistent_with_their_materials (test_workspace.Registration.test_examples_are_valid_and_consistent_with_their_materials) ... ok
+test_expectations_cannot_hide_a_missing_or_negative_result (test_workspace.Registration.test_expectations_cannot_hide_a_missing_or_negative_result) ... ok
+test_malformed_json (test_workspace.Registration.test_malformed_json) ... ok
+test_minimal_workspace (test_workspace.Registration.test_minimal_workspace) ... ok
+test_missing_and_duplicate_identifiers (test_workspace.Registration.test_missing_and_duplicate_identifiers) ... ok
+test_path_escapes (test_workspace.Registration.test_path_escapes) ... ok
+test_references (test_workspace.Registration.test_references) ... ok
+test_schemas_are_published_once (test_workspace.Registration.test_schemas_are_published_once) ... ok
+test_unknown_fields_and_types (test_workspace.Registration.test_unknown_fields_and_types) ... ok
+
+----------------------------------------------------------------------
+Ran 138 tests in 32.843s
+
+OK (skipped=9)

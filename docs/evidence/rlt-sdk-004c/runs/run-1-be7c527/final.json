@@ -1,0 +1,12 @@
+{
+ "check": "finalize",
+ "exit": 0,
+ "failures": [],
+ "manifest_sha256": "18612dd1d2474bc467ff9a25cabe63c7d131b570a41334c7b4bfe3a9841a67b2",
+ "overall": "PASS",
+ "seal": "VERIFIED",
+ "sealed_files": 158,
+ "status": "PASS",
+ "summary_exit": 0,
+ "summary_overall": "PASS"
+}

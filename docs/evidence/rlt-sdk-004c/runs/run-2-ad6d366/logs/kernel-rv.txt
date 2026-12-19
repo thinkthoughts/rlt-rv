@@ -1,0 +1,6 @@
+ok    /home/claude/kernel/rv: git checkout
+ok    HEAD 58f1d40b3e07fb0e2681e5208da319a1f388a7ce == pinned 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+ok    tracked files clean ([])
+ok    executable present
+ok    executable digest observed da49aee185bba74f5fe170aedeefe14d97ba6b7d6c62e641566cbfa78af9721d (host build; not compared)
+kernel: PASSED (PASS)

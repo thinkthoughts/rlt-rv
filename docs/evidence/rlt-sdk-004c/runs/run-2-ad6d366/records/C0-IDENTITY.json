@@ -1,0 +1,15 @@
+{
+ "check": "identity",
+ "failures": [],
+ "head": "ad6d366b25d74293cf55b9fc061d330bf246313f",
+ "roster": {
+  "amended": [
+   "X08"
+  ],
+  "controls": 106,
+  "sha256": "2a547435b36f3787fac67d59bff16ddbd86ca9a4fc276c70bf4ea039982a9b1e"
+ },
+ "stage": "C0-IDENTITY",
+ "status": "PASS",
+ "tree": "d798b2b4126f1b87cda5ca030b4fba9c3e5df6e7"
+}

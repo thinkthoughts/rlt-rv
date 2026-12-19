@@ -1,0 +1,33 @@
+{
+ "format": "rlt-sdk-004c/versioned-probes/1",
+ "probes": [
+  {
+   "id": "P-018/004C-1",
+   "maps_to": "P-018",
+   "observed": "cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-1/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-010"
+  },
+  {
+   "id": "P-021/004C-1",
+   "maps_to": "P-021",
+   "observed": "cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-1/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "id": "P-022/004C-1",
+   "maps_to": "P-022",
+   "observed": "cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-1/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "id": "P-023/004C-1",
+   "maps_to": "P-023",
+   "observed": "cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-1/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "outcome": "UNSUPPORTED_OPTION",
+   "requirement": "RV-DEV-006"
+  }
+ ]
+}

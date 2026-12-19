@@ -1,0 +1,12 @@
+{
+ "cargo_lock_sha256": "d24d9822b21d690fb790c47022903650ce6287beff95ab0be49c0ff274dbf407",
+ "check": "kernel",
+ "commit": "58f1d40b3e07fb0e2681e5208da319a1f388a7ce",
+ "executable_identity": "HOST_BUILD_OBSERVED (no independent expectation; cross-machine binary identity not established)",
+ "failures": [],
+ "name": "rv",
+ "observed_executable_sha256": "da49aee185bba74f5fe170aedeefe14d97ba6b7d6c62e641566cbfa78af9721d",
+ "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+ "status": "PASS",
+ "toolchain_file": "[toolchain]\nchannel = \"1.97.0\"\ncomponents = [\"rustfmt\", \"clippy\"]"
+}

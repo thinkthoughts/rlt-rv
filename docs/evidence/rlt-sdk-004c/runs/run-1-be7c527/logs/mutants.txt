@@ -1,0 +1,9 @@
+reference (unmutated): PASS {'A02': 'PASS', 'CA-01': 'PASS', 'CA-02': 'PASS', 'CA-03': 'PASS', 'F06': 'PASS', 'F08': 'PASS', 'F10': 'PASS', 'F14': 'PASS', 'F15': 'PASS', 'F16': 'PASS', 'F21': 'PASS', 'F22': 'PASS', 'F23': 'PASS', 'F25': 'PASS', 'X01': 'PASS', 'X02': 'PASS', 'X21': 'PASS'}
+M01  DETECTED  {'F21': 'FAIL', 'F22': 'FAIL', 'F23': 'FAIL', 'F25': 'FAIL', 'X01': 'FAIL'}
+M02  DETECTED  {'F15': 'FAIL', 'X21': 'FAIL'}
+M03  DETECTED  {'F06': 'FAIL', 'F21': 'FAIL'}
+M04  DETECTED  {'F08': 'FAIL'}
+M05  DETECTED  {'F10': 'FAIL', 'F23': 'FAIL'}
+M06  DETECTED  {'A02': 'FAIL', 'F16': 'FAIL'}
+M07  DETECTED  {'CA-01': 'FAIL', 'CA-02': 'FAIL', 'CA-03': 'FAIL'}
+M08  DETECTED  {'F14': 'FAIL', 'X01': 'FAIL', 'X02': 'FAIL'}

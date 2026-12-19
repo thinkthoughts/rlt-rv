@@ -1,0 +1,2 @@
+FAIL  stage table header is exactly 'stage\tstatus\trecord\tdetail'
+overall FAIL (exit 1); failed []; open []; missing []

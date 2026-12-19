@@ -1,0 +1,292 @@
+test_directory_symlink_rejected (tests.test_archive.ArchiveSafety.test_directory_symlink_rejected) ... ok
+test_tar_device (tests.test_archive.ArchiveSafety.test_tar_device) ... ok
+test_tar_hardlink (tests.test_archive.ArchiveSafety.test_tar_hardlink) ... ok
+test_tar_ok (tests.test_archive.ArchiveSafety.test_tar_ok) ... ok
+test_tar_symlink (tests.test_archive.ArchiveSafety.test_tar_symlink) ... ok
+test_tar_traversal (tests.test_archive.ArchiveSafety.test_tar_traversal) ... ok
+test_unsupported (tests.test_archive.ArchiveSafety.test_unsupported) ... ok
+test_zip_absolute (tests.test_archive.ArchiveSafety.test_zip_absolute) ... ok
+test_zip_backslash_and_drive (tests.test_archive.ArchiveSafety.test_zip_backslash_and_drive) ... ok
+test_zip_duplicate_and_case (tests.test_archive.ArchiveSafety.test_zip_duplicate_and_case) ... ok
+test_zip_member_count_limit (tests.test_archive.ArchiveSafety.test_zip_member_count_limit) ... ok
+test_zip_ok (tests.test_archive.ArchiveSafety.test_zip_ok) ... ok
+test_zip_size_limit (tests.test_archive.ArchiveSafety.test_zip_size_limit) ... ok
+test_zip_symlink (tests.test_archive.ArchiveSafety.test_zip_symlink) ... ok
+test_zip_traversal (tests.test_archive.ArchiveSafety.test_zip_traversal) ... ok
+test_no_execution_without_authorization (tests.test_compare.TestAuthorization.test_no_execution_without_authorization) ... ok
+test_no_unisolated_fallback (tests.test_compare.TestAuthorization.test_no_unisolated_fallback) ... ok
+test_assess_math_failure_is_not_supported (tests.test_compare.TestBridge.test_assess_math_failure_is_not_supported) ... ok
+test_rust_canonical_escaping (tests.test_compare.TestBridge.test_rust_canonical_escaping) ... ok
+test_demo_supported_and_deterministic (tests.test_compare.TestComparative.test_demo_supported_and_deterministic) ... ok
+test_demo_without_rlt_is_at_most_inconclusive (tests.test_compare.TestComparative.test_demo_without_rlt_is_at_most_inconclusive) ... ok
+test_execution_error_is_not_a_reproduced_defect (tests.test_compare.TestComparative.test_execution_error_is_not_a_reproduced_defect) ... ok
+test_false_mathematical_claim_is_not_supported (tests.test_compare.TestComparative.test_false_mathematical_claim_is_not_supported) ... ok
+test_negative_control_that_passes_is_a_control_failure (tests.test_compare.TestComparative.test_negative_control_that_passes_is_a_control_failure) ... ok
+test_swapped_versions_contradict_registration (tests.test_compare.TestComparative.test_swapped_versions_contradict_registration) ... ok
+test_tampered_assessment_detected (tests.test_compare.TestComparative.test_tampered_assessment_detected) ... ok
+test_unknown_commit_and_tree_mismatch_are_invalid (tests.test_compare.TestComparative.test_unknown_commit_and_tree_mismatch_are_invalid) ... ok
+test_example_is_valid_and_inputs_verify (tests.test_compare.TestRegistry.test_example_is_valid_and_inputs_verify) ... ok
+test_pinned_inputs_fail_closed (tests.test_compare.TestRegistry.test_pinned_inputs_fail_closed) ... ok
+test_refusals (tests.test_compare.TestRegistry.test_refusals) ... ok
+test_strict_json (tests.test_compare.TestRegistry.test_strict_json) ... ok
+test_isolation_properties (tests.test_compare.TestSandbox.test_isolation_properties) ... ok
+test_timeout_and_output_cap (tests.test_compare.TestSandbox.test_timeout_and_output_cap) ... ok
+test_dev_shm_is_private (tests.test_compare.TestSandboxHardening.test_dev_shm_is_private) ... ok
+test_every_inherited_mount_is_read_only (tests.test_compare.TestSandboxHardening.test_every_inherited_mount_is_read_only) ... ok
+test_host_processes_are_not_visible (tests.test_compare.TestSandboxHardening.test_host_processes_are_not_visible) ... ok
+test_process_count_is_limited (tests.test_compare.TestSandboxHardening.test_process_count_is_limited) ... skipped 'RLIMIT_NPROC does not bind uid 0'
+test_unbounded_output_is_drained_with_bounded_capture (tests.test_compare.TestSandboxHardening.test_unbounded_output_is_drained_with_bounded_capture) ... ok
+test_aggregate (tests.test_correspondence.ImplementationVsReference.test_aggregate) ... ok
+test_effective_complete (tests.test_correspondence.ImplementationVsReference.test_effective_complete) ... ok
+test_integrity_correspondence (tests.test_correspondence.ImplementationVsReference.test_integrity_correspondence) ... ok
+test_overall_exhaustive_to_two_requirements_and_sampled_beyond (tests.test_correspondence.ImplementationVsReference.test_overall_exhaustive_to_two_requirements_and_sampled_beyond) ... ok
+test_verdict_complete_over_realizable_profiles (tests.test_correspondence.ImplementationVsReference.test_verdict_complete_over_realizable_profiles) ... ok
+test_committed_artifacts_regenerate_byte_identically (tests.test_correspondence.ImplementationVsTranscription.test_committed_artifacts_regenerate_byte_identically) ... ok
+test_graph_is_the_implementation_on_the_whole_domain (tests.test_correspondence.ImplementationVsTranscription.test_graph_is_the_implementation_on_the_whole_domain) ... ok
+test_theorems_hold_computationally (tests.test_correspondence.ImplementationVsTranscription.test_theorems_hold_computationally) ... ok
+test_each_mutant_is_rejected_three_ways (tests.test_correspondence.RejectsIncorrectRules.test_each_mutant_is_rejected_three_ways) ... ok
+test_original_tables_agree_with_reference_on_realizable_inputs (tests.test_correspondence.RejectsIncorrectRules.test_original_tables_agree_with_reference_on_realizable_inputs) ... ok
+test_a_difference_below_a_target_is_not_hidden (tests.test_correspondence_result.Controls.test_a_difference_below_a_target_is_not_hidden)
+The target's own statement and proof are equal; what it rests on is not, under the requested profile. ... ok
+test_incomplete_closure_is_not_established (tests.test_correspondence_result.Controls.test_incomplete_closure_is_not_established) ... ok
+test_negative_controls (tests.test_correspondence_result.Controls.test_negative_controls) ... ok
+test_nothing_compared_is_not_established (tests.test_correspondence_result.Controls.test_nothing_compared_is_not_established) ... ok
+test_positive_controls (tests.test_correspondence_result.Controls.test_positive_controls) ... ok
+test_strict_only_controls (tests.test_correspondence_result.Controls.test_strict_only_controls) ... ok
+test_universe_parameter_names (tests.test_correspondence_result.Controls.test_universe_parameter_names) ... ok
+test_rlt001 (tests.test_correspondence_result.DigestStability.test_rlt001) ... ok
+test_a_partial_comparison_does_not_explain_the_files (tests.test_correspondence_result.LegacyDiagnosis.test_a_partial_comparison_does_not_explain_the_files) ... ok
+test_bindings_are_enforced (tests.test_correspondence_result.Outcomes.test_bindings_are_enforced) ... ok
+test_malformed_documents (tests.test_correspondence_result.Outcomes.test_malformed_documents) ... ok
+test_native_source_is_not_comparable_with_export_replay (tests.test_correspondence_result.Outcomes.test_native_source_is_not_comparable_with_export_replay) ... ok
+test_same_export_replayed_by_two_engines (tests.test_correspondence_result.Outcomes.test_same_export_replayed_by_two_engines) ... ok
+test_long_chains_are_read (tests.test_correspondence_result.ReaderRefusals.test_long_chains_are_read) ... ok
+test_random_damage_never_escapes_as_another_exception (tests.test_correspondence_result.ReaderRefusals.test_random_damage_never_escapes_as_another_exception)
+Every one-token change of a small export is either read or refused with a code. ... ok
+test_real_exports_still_read (tests.test_correspondence_result.ReaderRefusals.test_real_exports_still_read) ... ok
+test_refused_with_a_stable_code_on_either_side (tests.test_correspondence_result.ReaderRefusals.test_refused_with_a_stable_code_on_either_side) ... ok
+test_unreadable_input (tests.test_correspondence_result.ReaderRefusals.test_unreadable_input) ... ok
+test_altered_documents_are_detected (tests.test_correspondence_result.ResultDocument.test_altered_documents_are_detected) ... ok
+test_boundaries_are_in_every_document (tests.test_correspondence_result.ResultDocument.test_boundaries_are_in_every_document) ... ok
+test_command_line (tests.test_correspondence_result.ResultDocument.test_command_line) ... ok
+test_deterministic_and_path_free (tests.test_correspondence_result.ResultDocument.test_deterministic_and_path_free) ... ok
+test_misuse_is_an_exception_not_a_result (tests.test_correspondence_result.ResultDocument.test_misuse_is_an_exception_not_a_result) ... ok
+test_published_schema (tests.test_correspondence_result.ResultDocument.test_published_schema) ... ok
+test_targets (tests.test_correspondence_result.ResultDocument.test_targets) ... ok
+test_components_identify_them (tests.test_correspondence_result.SharedDisplayNames.test_components_identify_them) ... ok
+test_outcomes_that_could_mean_either_are_refused (tests.test_correspondence_result.SharedDisplayNames.test_outcomes_that_could_mean_either_are_refused) ... ok
+test_added_axiom (tests.test_declaration_correspondence.TestDetectedControls.test_added_axiom) ... ok
+test_binder_name_strict_only (tests.test_declaration_correspondence.TestDetectedControls.test_binder_name_strict_only) ... ok
+test_changed_dependency (tests.test_declaration_correspondence.TestDetectedControls.test_changed_dependency) ... ok
+test_changed_proof (tests.test_declaration_correspondence.TestDetectedControls.test_changed_proof) ... ok
+test_changed_statement (tests.test_declaration_correspondence.TestDetectedControls.test_changed_statement) ... ok
+test_mdata_strict_only (tests.test_declaration_correspondence.TestDetectedControls.test_mdata_strict_only) ... ok
+test_removed_dependency_makes_closure_not_established (tests.test_declaration_correspondence.TestDetectedControls.test_removed_dependency_makes_closure_not_established) ... ok
+test_byte_identical (tests.test_declaration_correspondence.TestFixture.test_byte_identical) ... ok
+test_fixture_identity (tests.test_declaration_correspondence.TestFixture.test_fixture_identity) ... ok
+test_report_is_deterministic (tests.test_declaration_correspondence.TestFixture.test_report_is_deterministic) ... ok
+test_renumbered_and_reordered (tests.test_declaration_correspondence.TestInvisibleControls.test_renumbered_and_reordered) ... ok
+test_unshared (tests.test_declaration_correspondence.TestInvisibleControls.test_unshared) ... ok
+test_unshared_then_renumbered (tests.test_declaration_correspondence.TestInvisibleControls.test_unshared_then_renumbered) ... ok
+test_meta_version_only (tests.test_declaration_correspondence.TestMetaHeader.test_meta_version_only) ... ok
+test_native_outcomes_kept_apart (tests.test_declaration_correspondence.TestNativeLevel.test_native_outcomes_kept_apart) ... ok
+test_without_outcomes_native_is_not_run (tests.test_declaration_correspondence.TestNativeLevel.test_without_outcomes_native_is_not_run) ... ok
+test_cli_refuses_with_exit_2 (tests.test_declaration_correspondence.TestRefusals.test_cli_refuses_with_exit_2) ... correspondence: REFUSED: line 1: the meta header is missing
+ok
+test_malformed_inputs (tests.test_declaration_correspondence.TestRefusals.test_malformed_inputs) ... ok
+test_requested_declaration_absent_from_both (tests.test_declaration_correspondence.TestRefusals.test_requested_declaration_absent_from_both) ... ok
+test_unknown_outcome_refused (tests.test_declaration_correspondence.TestRefusals.test_unknown_outcome_refused) ... ok
+test_universe_alpha_renaming_kernel_only (tests.test_declaration_correspondence.TestUniverseNames.test_universe_alpha_renaming_kernel_only) ... ok
+test_asset_tamper_blocks (tests.test_end_to_end.Engines.test_asset_tamper_blocks) ... ok
+test_command_pass_and_fail (tests.test_end_to_end.Engines.test_command_pass_and_fail) ... ok
+test_custom_engine_registration (tests.test_end_to_end.Engines.test_custom_engine_registration) ... ok
+test_exec_requires_permission (tests.test_end_to_end.Engines.test_exec_requires_permission) ... ok
+test_lean_and_rlt_blocked_when_absent (tests.test_end_to_end.Engines.test_lean_and_rlt_blocked_when_absent) ... ok
+test_sha256_engine (tests.test_end_to_end.Engines.test_sha256_engine) ... ok
+test_rebuild_matches_committed_workspace (tests.test_end_to_end.EulerExample.test_rebuild_matches_committed_workspace) ... ok
+test_embedded_checksum_mismatch (tests.test_end_to_end.GenericWorkflow.test_embedded_checksum_mismatch) ... ok
+test_full_cycle_and_determinism (tests.test_end_to_end.GenericWorkflow.test_full_cycle_and_determinism) ... ok
+test_independent_check_establishes_pass (tests.test_end_to_end.GenericWorkflow.test_independent_check_establishes_pass)
+A digest match (integrity) leaves R-3 a claim; a semantic check establishes it. ... ok
+test_pinned_sha256_mismatch_rejected (tests.test_end_to_end.GenericWorkflow.test_pinned_sha256_mismatch_rejected) ... ok
+test_reimport_requires_replace (tests.test_end_to_end.GenericWorkflow.test_reimport_requires_replace) ... ok
+test_workspace_tamper_detected (tests.test_end_to_end.GenericWorkflow.test_workspace_tamper_detected) ... ok
+test_native_source_stays_apart (tests.test_nanoda_regression.EvidenceBasis.test_native_source_stays_apart) ... ok
+test_outcome_documents_carry_their_basis (tests.test_nanoda_regression.EvidenceBasis.test_outcome_documents_carry_their_basis) ... ok
+test_patched_candidate_has_its_own_name (tests.test_nanoda_regression.EvidenceBasis.test_patched_candidate_has_its_own_name) ... ok
+test_recorded_builds (tests.test_nanoda_regression.Identity.test_recorded_builds) ... ok
+test_without_a_record (tests.test_nanoda_regression.Identity.test_without_a_record) ... ok
+test_wrong_records (tests.test_nanoda_regression.Identity.test_wrong_records) ... ok
+test_patched_candidate_build (tests.test_nanoda_regression.Live.test_patched_candidate_build) ... ok
+test_pinned_build (tests.test_nanoda_regression.Live.test_pinned_build) ... ok
+test_altered_fixture_is_refused (tests.test_nanoda_regression.Regression.test_altered_fixture_is_refused) ... ok
+test_each_variant_as_registered (tests.test_nanoda_regression.Regression.test_each_variant_as_registered) ... ok
+test_fixture_digests (tests.test_nanoda_regression.Regression.test_fixture_digests) ... ok
+test_only_the_named_variant_runs (tests.test_nanoda_regression.Regression.test_only_the_named_variant_runs) ... ok
+test_other_behaviour_is_unexpected (tests.test_nanoda_regression.Regression.test_other_behaviour_is_unexpected) ... ok
+test_registered_sources (tests.test_nanoda_regression.Vendored.test_registered_sources) ... ok
+test_the_installer_never_builds_or_names_it (tests.test_nanoda_regression.Vendored.test_the_installer_never_builds_or_names_it) ... ok
+test_adapter_report_records_the_spec (tests.test_outcome_spec.Assessments.test_adapter_report_records_the_spec) ... ok
+test_current_file_is_published_and_identical_everywhere (tests.test_outcome_spec.Published.test_current_file_is_published_and_identical_everywhere) ... ok
+test_engine_neutral (tests.test_outcome_spec.Published.test_engine_neutral) ... ok
+test_every_published_version_is_kept_with_its_digest (tests.test_outcome_spec.Published.test_every_published_version_is_kept_with_its_digest) ... ok
+test_any_byte_change_without_a_new_version (tests.test_outcome_spec.Refusals.test_any_byte_change_without_a_new_version) ... ok
+test_internal_consistency_is_checked_even_for_a_pinned_digest (tests.test_outcome_spec.Refusals.test_internal_consistency_is_checked_even_for_a_pinned_digest) ... ok
+test_missing_outcome_or_definition (tests.test_outcome_spec.Refusals.test_missing_outcome_or_definition) ... ok
+test_reordered_or_renamed_classes_and_changed_rules (tests.test_outcome_spec.Refusals.test_reordered_or_renamed_classes_and_changed_rules) ... ok
+test_unknown_outcome (tests.test_outcome_spec.Refusals.test_unknown_outcome) ... ok
+test_unpublished_version (tests.test_outcome_spec.Refusals.test_unpublished_version) ... ok
+test_refuses_unknown_or_mismatched_vocabulary (tests.test_outcome_spec.ReportGenerator.test_refuses_unknown_or_mismatched_vocabulary) ... ok
+test_renders_under_the_recorded_version (tests.test_outcome_spec.ReportGenerator.test_renders_under_the_recorded_version) ... ok
+test_classes_come_from_the_spec (tests.test_outcome_spec.UseSites.test_classes_come_from_the_spec) ... ok
+test_unknown_outcome_cannot_enter_a_cell_or_a_row (tests.test_outcome_spec.UseSites.test_unknown_outcome_cannot_enter_a_cell_or_a_row) ... ok
+test_admitted_proof_with_exit_zero (tests.test_oxilean_backend.AdapterWithStub.test_admitted_proof_with_exit_zero) ... ok
+test_crash_and_timeout_are_unresolved (tests.test_oxilean_backend.AdapterWithStub.test_crash_and_timeout_are_unresolved) ... ok
+test_damaged_reports_fail_closed (tests.test_oxilean_backend.AdapterWithStub.test_damaged_reports_fail_closed) ... ok
+test_exit_status_must_match_report (tests.test_oxilean_backend.AdapterWithStub.test_exit_status_must_match_report) ... ok
+test_exit_zero_without_statement_is_unresolved (tests.test_oxilean_backend.AdapterWithStub.test_exit_zero_without_statement_is_unresolved) ... ok
+test_forged_established_flag (tests.test_oxilean_backend.AdapterWithStub.test_forged_established_flag) ... ok
+test_identity (tests.test_oxilean_backend.AdapterWithStub.test_identity) ... ok
+test_malformed_input_agreement (tests.test_oxilean_backend.AdapterWithStub.test_malformed_input_agreement) ... ok
+test_missing_target (tests.test_oxilean_backend.AdapterWithStub.test_missing_target) ... ok
+test_pass_requires_everything (tests.test_oxilean_backend.AdapterWithStub.test_pass_requires_everything) ... ok
+test_provenance_must_agree (tests.test_oxilean_backend.AdapterWithStub.test_provenance_must_agree) ... ok
+test_registered_digest_establishes_statement (tests.test_oxilean_backend.AdapterWithStub.test_registered_digest_establishes_statement) ... ok
+test_rejection_is_not_refutation (tests.test_oxilean_backend.AdapterWithStub.test_rejection_is_not_refutation) ... ok
+test_wrong_statement (tests.test_oxilean_backend.AdapterWithStub.test_wrong_statement) ... ok
+test_registered_and_mapped (tests.test_oxilean_backend.EngineMapping.test_registered_and_mapped) ... ok
+test_captured_reports_still_match (tests.test_oxilean_backend.LiveOxiLean.test_captured_reports_still_match)
+The stub fixtures are genuine: the live binary reproduces them (timings aside). ... ok
+test_registered_cases (tests.test_oxilean_backend.LiveOxiLean.test_registered_cases) ... ok
+test_admitted_proof_axiom_found (tests.test_oxilean_backend.ReaderTests.test_admitted_proof_axiom_found) ... ok
+test_fails_closed (tests.test_oxilean_backend.ReaderTests.test_fails_closed) ... ok
+test_flat_and_hierarchical_names_are_distinct (tests.test_oxilean_backend.ReaderTests.test_flat_and_hierarchical_names_are_distinct) ... ok
+test_reads_demo_exports (tests.test_oxilean_backend.ReaderTests.test_reads_demo_exports) ... ok
+test_statement_digests_separate_text_from_meaning (tests.test_oxilean_backend.ReaderTests.test_statement_digests_separate_text_from_meaning) ... ok
+test_missing_evidence_is_never_pass (tests.test_oxilean_backend.RegisteredOutcomeRules.test_missing_evidence_is_never_pass) ... ok
+test_nanoda_abort_mapping (tests.test_oxilean_backend.RegisteredOutcomeRules.test_nanoda_abort_mapping) ... ok
+test_row_classes (tests.test_oxilean_backend.RegisteredOutcomeRules.test_row_classes) ... ok
+test_refusals (tests.test_oxilean_backend.RequestTests.test_refusals) ... ok
+test_valid (tests.test_oxilean_backend.RequestTests.test_valid) ... ok
+test_evidence_version_and_distribution_label (tests.test_preservation.Preservation.test_evidence_version_and_distribution_label) ... ok
+test_outcome_specification (tests.test_preservation.Preservation.test_outcome_specification) ... ok
+test_rv004_reference (tests.test_preservation.Preservation.test_rv004_reference) ... ok
+test_three_historical_rlt_pins (tests.test_preservation.Preservation.test_three_historical_rlt_pins) ... ok
+test_build_failure_propagates (tests.test_replay.ReplayPropagation.test_build_failure_propagates) ... skipped 'running inside a replay (avoids recursion)'
+test_clean_tree_passes (tests.test_replay.ReplayPropagation.test_clean_tree_passes) ... skipped 'running inside a replay (avoids recursion)'
+test_erroring_regression_test_propagates (tests.test_replay.ReplayPropagation.test_erroring_regression_test_propagates) ... skipped 'running inside a replay (avoids recursion)'
+test_failing_regression_test_propagates (tests.test_replay.ReplayPropagation.test_failing_regression_test_propagates) ... skipped 'running inside a replay (avoids recursion)'
+test_formal_artifact_drift_propagates (tests.test_replay.ReplayPropagation.test_formal_artifact_drift_propagates) ... skipped 'running inside a replay (avoids recursion)'
+test_workspace_drift_propagates (tests.test_replay.ReplayPropagation.test_workspace_drift_propagates) ... skipped 'running inside a replay (avoids recursion)'
+test_kernel_check_matches_committed_record (tests.test_rlt_kernel.KernelChecksFormalization.test_kernel_check_matches_committed_record) ... ok
+test_proof_is_bound_to_its_statement (tests.test_rlt_kernel.KernelChecksFormalization.test_proof_is_bound_to_its_statement) ... ok
+test_tampered_step_is_rejected (tests.test_rlt_kernel.KernelChecksFormalization.test_tampered_step_is_rejected) ... ok
+test_accepted_proof_of_unrelated_statement_does_not_satisfy (tests.test_rlt_kernel.RltEngine.test_accepted_proof_of_unrelated_statement_does_not_satisfy) ... ok
+test_accepted_registered_statement_passes (tests.test_rlt_kernel.RltEngine.test_accepted_registered_statement_passes) ... ok
+test_kernel_commit_pin_mismatch_blocks (tests.test_rlt_kernel.RltEngine.test_kernel_commit_pin_mismatch_blocks) ... ok
+test_proof_pin_mismatch_blocks (tests.test_rlt_kernel.RltEngine.test_proof_pin_mismatch_blocks) ... ok
+test_record_mode_uses_structured_explain (tests.test_rlt_kernel.RltEngine.test_record_mode_uses_structured_explain) ... ok
+test_rejected_proof_blocks_or_fails_on_request (tests.test_rlt_kernel.RltEngine.test_rejected_proof_blocks_or_fails_on_request) ... ok
+test_unavailable_rlt_blocks (tests.test_rlt_kernel.RltEngine.test_unavailable_rlt_blocks) ... ok
+test_subject_cannot_unmount_remount_or_write_host (tests.test_sandbox_mounts.TestHostWritePrevention.test_subject_cannot_unmount_remount_or_write_host) ... ok
+test_extra_interpreters (tests.test_sandbox_mounts.TestInterpreterExposure.test_extra_interpreters) ... skipped 'RLT_RV_EXTRA_PYTHONS not set'
+test_system_python (tests.test_sandbox_mounts.TestInterpreterExposure.test_system_python) ... ok
+test_virtual_environments_under_home (tests.test_sandbox_mounts.TestInterpreterExposure.test_virtual_environments_under_home) ... ok
+test_virtual_environments_under_tmp (tests.test_sandbox_mounts.TestInterpreterExposure.test_virtual_environments_under_tmp) ... ok
+test_atime_modes (tests.test_sandbox_mounts.TestMountinfoFlags.test_atime_modes) ... ok
+test_locked_flags_are_carried (tests.test_sandbox_mounts.TestMountinfoFlags.test_locked_flags_are_carried) ... ok
+test_per_mount_options_not_superblock_options_decide (tests.test_sandbox_mounts.TestMountinfoFlags.test_per_mount_options_not_superblock_options_decide) ... ok
+test_unknown_option_on_writable_mount_is_ambiguous (tests.test_sandbox_mounts.TestMountinfoFlags.test_unknown_option_on_writable_mount_is_ambiguous) ... ok
+test_ambiguous_records_fail_closed (tests.test_sandbox_mounts.TestMountinfoParsing.test_ambiguous_records_fail_closed) ... ok
+test_escaped_paths_are_decoded (tests.test_sandbox_mounts.TestMountinfoParsing.test_escaped_paths_are_decoded) ... ok
+test_several_optional_fields (tests.test_sandbox_mounts.TestMountinfoParsing.test_several_optional_fields) ... ok
+test_vps_snap_record (tests.test_sandbox_mounts.TestMountinfoParsing.test_vps_snap_record) ... ok
+test_kernel_refuses_rv004_remount_of_locked_read_only_mount (tests.test_sandbox_mounts.TestRealMounts.test_kernel_refuses_rv004_remount_of_locked_read_only_mount) ... ok
+test_mounts_are_secured_and_proved (tests.test_sandbox_mounts.TestRealMounts.test_mounts_are_secured_and_proved) ... ok
+test_negative_control_remount_without_locked_flags_is_refused (tests.test_sandbox_mounts.TestRealMounts.test_negative_control_remount_without_locked_flags_is_refused) ... ok
+test_negative_control_writable_mount_left_behind_is_refused (tests.test_sandbox_mounts.TestRealMounts.test_negative_control_writable_mount_left_behind_is_refused) ... ok
+test_already_read_only_snap_mounts_are_preserved (tests.test_sandbox_mounts.TestSecureSimulated.test_already_read_only_snap_mounts_are_preserved) ... ok
+test_nested_and_escaped_mounts (tests.test_sandbox_mounts.TestSecureSimulated.test_nested_and_escaped_mounts) ... ok
+test_own_scratch_mounts_are_exempt_only_by_id (tests.test_sandbox_mounts.TestSecureSimulated.test_own_scratch_mounts_are_exempt_only_by_id) ... ok
+test_remount_that_changes_nothing_is_caught_by_verification (tests.test_sandbox_mounts.TestSecureSimulated.test_remount_that_changes_nothing_is_caught_by_verification) ... ok
+test_rv004_remount_of_snap_mount_is_refused_by_the_locked_flags (tests.test_sandbox_mounts.TestSecureSimulated.test_rv004_remount_of_snap_mount_is_refused_by_the_locked_flags) ... ok
+test_shadowed_and_unreachable_mounts_are_left_alone (tests.test_sandbox_mounts.TestSecureSimulated.test_shadowed_and_unreachable_mounts_are_left_alone) ... ok
+test_shadowed_status_is_rechecked_in_verification (tests.test_sandbox_mounts.TestSecureSimulated.test_shadowed_status_is_rechecked_in_verification) ... ok
+test_writable_mount_is_secured (tests.test_sandbox_mounts.TestSecureSimulated.test_writable_mount_is_secured) ... ok
+test_writable_mount_that_cannot_be_secured_fails_closed (tests.test_sandbox_mounts.TestSecureSimulated.test_writable_mount_that_cannot_be_secured_fails_closed) ... ok
+test_genuine_failure_stays_fail (tests.test_sdk004b.Interrupted.test_genuine_failure_stays_fail) ... ok
+test_signals_block (tests.test_sdk004b.Interrupted.test_signals_block) ... /usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp_gqh3hko'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_bound (tests.test_sdk004b.RosterBinding.test_bound) ... ok
+test_duplicate_id_in_pinned_roster (tests.test_sdk004b.RosterBinding.test_duplicate_id_in_pinned_roster) ... ok
+test_malformed_pins (tests.test_sdk004b.RosterBinding.test_malformed_pins) ... ok
+test_partial_and_legacy (tests.test_sdk004b.RosterBinding.test_partial_and_legacy) ... ok
+test_pinned_bytes_are_the_bytes_interpreted (tests.test_sdk004b.RosterBinding.test_pinned_bytes_are_the_bytes_interpreted) ... ok
+test_substitution_refused_before_anything_runs (tests.test_sdk004b.RosterBinding.test_substitution_refused_before_anything_runs) ... ok
+test_duplicate_check_key_refused (tests.test_sdk004b.StrictIngress.test_duplicate_check_key_refused) ... ok
+test_duplicate_compliance_key_yields_no_claims (tests.test_sdk004b.StrictIngress.test_duplicate_compliance_key_yields_no_claims) ... ok
+test_bytes_and_invalid_utf8 (tests.test_sdk004b.StrictReader.test_bytes_and_invalid_utf8) ... ok
+test_duplicate_keys_at_any_depth_both_orders (tests.test_sdk004b.StrictReader.test_duplicate_keys_at_any_depth_both_orders) ... ok
+test_load_json_refusal_is_an_rv_error (tests.test_sdk004b.StrictReader.test_load_json_refusal_is_an_rv_error) ... ok
+test_nonfinite_refused_finite_kept (tests.test_sdk004b.StrictReader.test_nonfinite_refused_finite_kept) ... ok
+test_inconsistent_or_unknown_record_refused (tests.test_sdk004b.VerdictExit.test_inconsistent_or_unknown_record_refused) ... ok
+test_mapping_and_legacy (tests.test_sdk004b.VerdictExit.test_mapping_and_legacy) ... /usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpv2r2aq91'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_all_multisets_up_to_three (tests.test_semantics.Aggregate.test_all_multisets_up_to_three) ... ok
+test_rejects_unknown (tests.test_semantics.Aggregate.test_rejects_unknown) ... ok
+test_every_rule_reachable (tests.test_semantics.Decision.test_every_rule_reachable) ... ok
+test_profile (tests.test_semantics.Decision.test_profile) ... ok
+test_total_and_invariants (tests.test_semantics.Decision.test_total_and_invariants) ... ok
+test_decision_table_doc_in_sync (tests.test_semantics.Docs.test_decision_table_doc_in_sync) ... ok
+test_every_rule_reachable (tests.test_semantics.Effective.test_every_rule_reachable) ... ok
+test_total_and_properties (tests.test_semantics.Effective.test_total_and_properties) ... ok
+test_missing_mandatory_check_blocks_verified (tests.test_semantics.Overall.test_missing_mandatory_check_blocks_verified) ... ok
+test_optional_requirements_do_not_gate (tests.test_semantics.Overall.test_optional_requirements_do_not_gate) ... ok
+test_verified_only_when_all_gates_hold (tests.test_semantics.Overall.test_verified_only_when_all_gates_hold) ... ok
+test_positional_fallback_and_blank_rows (tests.test_units.Adapters.test_positional_fallback_and_blank_rows) ... ok
+test_status_synonyms (tests.test_units.Adapters.test_status_synonyms) ... ok
+test_template_requirements (tests.test_units.Adapters.test_template_requirements) ... ok
+test_alias (tests.test_units.Evidence.test_alias) ... ok
+test_ambiguous (tests.test_units.Evidence.test_ambiguous) ... ok
+test_basename_with_prose (tests.test_units.Evidence.test_basename_with_prose) ... ok
+test_directory (tests.test_units.Evidence.test_directory) ... ok
+test_exact (tests.test_units.Evidence.test_exact) ... ok
+test_locator (tests.test_units.Evidence.test_locator) ... ok
+test_under_evidence_root (tests.test_units.Evidence.test_under_evidence_root) ... ok
+test_unresolved_and_unsafe (tests.test_units.Evidence.test_unresolved_and_unsafe) ... ok
+test_check_list (tests.test_units.Integrity.test_check_list) ... ok
+test_parse_formats (tests.test_units.Integrity.test_parse_formats) ... ok
+test_altered_cache_record_is_stale (tests.test_verification.Binding.test_altered_cache_record_is_stale) ... ok
+test_asset_change_invalidates (tests.test_verification.Binding.test_asset_change_invalidates) ... ok
+test_cached_mode_reruns_only_changed (tests.test_verification.Binding.test_cached_mode_reruns_only_changed) ... ok
+test_check_spec_change_invalidates (tests.test_verification.Binding.test_check_spec_change_invalidates) ... ok
+test_input_change_invalidates (tests.test_verification.Binding.test_input_change_invalidates) ... ok
+test_no_cache_is_stale_not_verified (tests.test_verification.Binding.test_no_cache_is_stale_not_verified) ... ok
+test_requirement_change_invalidates (tests.test_verification.Binding.test_requirement_change_invalidates) ... ok
+test_result_moved_to_other_requirement_is_stale (tests.test_verification.Binding.test_result_moved_to_other_requirement_is_stale) ... ok
+test_unchanged_inputs_reuse_as_cached_not_fresh (tests.test_verification.Binding.test_unchanged_inputs_reuse_as_cached_not_fresh) ... ok
+test_command_declared_integrity_is_integrity (tests.test_verification.KindsAndGates.test_command_declared_integrity_is_integrity) ... ok
+test_duplicate_claims_never_promote (tests.test_verification.KindsAndGates.test_duplicate_claims_never_promote) ... ok
+test_explanations_complete (tests.test_verification.KindsAndGates.test_explanations_complete) ... ok
+test_integrity_check_never_establishes_semantic_requirement (tests.test_verification.KindsAndGates.test_integrity_check_never_establishes_semantic_requirement) ... ok
+test_integrity_failure_blocks_semantic_pass (tests.test_verification.KindsAndGates.test_integrity_failure_blocks_semantic_pass) ... ok
+test_missing_mandatory_check_prevents_verified (tests.test_verification.KindsAndGates.test_missing_mandatory_check_prevents_verified) ... ok
+test_positive_path_reaches_verified (tests.test_verification.KindsAndGates.test_positive_path_reaches_verified) ... ok
+test_validation_error_prevents_verified (tests.test_verification.KindsAndGates.test_validation_error_prevents_verified) ... ok
+test_workspace_tamper_prevents_verified (tests.test_verification.KindsAndGates.test_workspace_tamper_prevents_verified) ... ok
+test_engine_bad_status_blocks (tests.test_verification.UnsuccessfulChecks.test_engine_bad_status_blocks) ... ok
+test_engine_exception_blocks (tests.test_verification.UnsuccessfulChecks.test_engine_exception_blocks) ... ok
+test_exec_not_permitted_blocks (tests.test_verification.UnsuccessfulChecks.test_exec_not_permitted_blocks) ... ok
+test_failing_check_against_pass_claim_is_contradictory (tests.test_verification.UnsuccessfulChecks.test_failing_check_against_pass_claim_is_contradictory) ... ok
+test_failing_check_gives_verified_fail_and_overall_fail (tests.test_verification.UnsuccessfulChecks.test_failing_check_gives_verified_fail_and_overall_fail) ... ok
+test_missing_input_file_blocks_sha256 (tests.test_verification.UnsuccessfulChecks.test_missing_input_file_blocks_sha256) ... ok
+test_one_failure_among_passes_fails (tests.test_verification.UnsuccessfulChecks.test_one_failure_among_passes_fails) ... ok
+test_stdout_mismatch_fails (tests.test_verification.UnsuccessfulChecks.test_stdout_mismatch_fails) ... ok
+test_timeout_blocks (tests.test_verification.UnsuccessfulChecks.test_timeout_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 278 tests in 132.548s
+
+OK (skipped=8)

@@ -1,0 +1,16 @@
+test_arithmetic_from_registration_to_independent_replay (test_browser.Studies) ... ok
+test_lean_without_and_with_selected_checkers (test_browser.Studies) ... ok
+test_software_comparison_with_separate_subject_trust (test_browser.Studies) ... ok
+test_audit (test_browser.Views) ... ok
+test_every_view_fits_reads_and_names_its_controls (test_browser.Views) ... ok
+test_keyboard_only (test_browser.Views) ... ok
+test_phone_navigation_and_missing_key (test_browser.Views) ... ok
+test_prove_cases (test_browser.Views) ... ok
+test_reading_points (test_browser.Views) ... ok
+test_system_and_files (test_browser.Views) ... ok
+test_theme_choice_is_kept (test_browser.Views) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 61.821s
+
+OK

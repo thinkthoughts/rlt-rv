@@ -1,0 +1,5 @@
+ok    check offline-install establishes stage C6-OFFLINE-INSTALL
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0, 0, 0] in [0]
+ok    installed record PASS (PASS)
+offline-install: PASSED (PASS)

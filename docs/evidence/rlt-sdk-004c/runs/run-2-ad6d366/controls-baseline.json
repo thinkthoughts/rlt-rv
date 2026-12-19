@@ -1,0 +1,1076 @@
+{
+ "controls": [
+  {
+   "description": "registration names a policy no registry holds",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A01",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration names a digest that is not the registry's bytes (substitution)",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A02",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "operator registry holds a built-in id@version with other bytes",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A03",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "operator registry holds a built-in id@version with the same bytes",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A04",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "operator registry inside the workspace it judges",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A05",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "replay with the registry inside the frozen workspace under review",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A06",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "package names an operator policy and carries its bytes as an artifact; reviewer registry lacks it",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A07",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "the same replay with the reviewer holding identical bytes in the reviewer's own registry",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A07B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "two registered policies for one workflow kind",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A08",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a workflow kind without a registered policy",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A09",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a policy for another kind or document",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A10",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "expectation of the wrong type under the policy (P-023 expectation false for an int)",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A11",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "expectation on a path the policy ignores",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A12",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "expectation on a field the policy does not register",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A13",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registry file named other than its id@version",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A14",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registry directory holding a file that is not a policy",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A15",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a built-in policy file altered on disk",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A16",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration/2 without policies",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A17",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a registry entry that is a symbolic link",
+   "expected": "UNSUPPORTED",
+   "group": "authority",
+   "id": "A18",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "COMPLETED run-0001, then ERROR run-0002",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-01",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "COMPLETED run-0001, then TIMEOUT run-0002",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-02",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "COMPLETED run-0001, then an execution killed mid-run (interrupted)",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-03",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "COMPLETED, ERROR, then COMPLETED with an equivalent reading",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-04",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "COMPLETED, interrupted, then COMPLETED",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-05",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "two obligations; run-0002 selects only OB-B and errors: OB-A keeps its current definite attempt",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-06",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "an obligation never selected, beside one attempted and failed",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-07",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "mixed: OB-A definite and different from its expectation, OB-B current ERROR",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-08",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "two definite attempts that disagree under the policy",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-09",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "ERROR with no earlier attempt: unresolved, never contradicted",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-10",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "an interrupted run that did not select the obligation leaves it alone",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-11",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "CA-01 frozen, reported and replayed: frozen as unresolved; the replay row is NOT_COMPARABLE",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-12",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a run that completed but was never recorded (its event missing) counts as an interrupted attempt of what it selected",
+   "expected": "UNSUPPORTED",
+   "group": "current",
+   "id": "CA-13",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, both conforming",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F01",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "same content, keys reordered and whitespace differing",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F02",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "set comparator: reordered list",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F03",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "ordered comparator: reordered list",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F04",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "true against 1 where the policy types the path bool (the P-021 case)",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F05",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "0 against false where the policy types the path int (the P-023 case)",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F06",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "missing against null, path required",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F07",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "missing against the text (absent), path optional (the P-022 case)",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F08",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "null on both sides, string|null",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F09",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "unknown field on one side",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F10",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "the extra field ignored with a reason",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F11",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "duplicate key on one side",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F12",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "bytes differ from their recorded digest",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F13",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "set with a duplicate, contract: a duplicate is a definitive difference",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F14",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "nested true against 1 inside an untyped object",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F15",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "policy bytes differ from the digest its reference names (edited without a new version)",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "F16",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registered required child path present on neither side",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F18",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "uppercase hex where the policy types a digest",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F19",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "changed substantive observation; inputs kept unchanged",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F20",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, both of the wrong type",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F21",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, both lacking a required path",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F22",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, both with an unknown field",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F23",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes with a duplicated key",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F24",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, uppercase hex digest",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F25",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "precomposed against decomposed e-acute; no Unicode normalization",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F26",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "identical bytes, conforming, one path ignored with a reason",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "F27",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "unknown canonicalization version",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "F28",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "unknown canonicalization id",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "F28B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration/2 evidence example: register, acquire, execute, reconcile (SATISFIED, 0), freeze, verify, report (report/2), export, inspect (names the policies), replay (replay/2 REPRODUCED, 0), impact (impact/2, all unchanged)",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-01",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration/2 arithmetic example with the pinned kernel: SATISFIED (0); every row EQUIVALENT under rlt-sdk.stable.op-001/002",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-02",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration/2 comparison example: SATISFIED (0); assessment_sha256 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-03",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "registration/2 lean example without backends: UNRESOLVED (3), current attempts UNAVAILABLE; never SATISFIED",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-04",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "reevaluate a format-1 workspace (the P-023 registration) under rlt-sdk.stable.op-005@1.0.0: record says INVALID_EXPECTATION; workspace bytes and its reconciliation/1 unchanged",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-05",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "reevaluate a registration/2 workspace under an operator op-005@1.1.0 (F17): new record names 1.1.0; the recorded reconciliation still names 1.0.0, byte-identical",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-06",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "CLI: --policy-registry on reconcile and replay; reevaluate writes outside the workspace, refuses to overwrite; exit codes",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-07",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "impact between a format-1 and a registration/2 workspace is refused (FORMAT_MIXED)",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-08",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "Studio registers and reconciles a registration/2 workspace with built-in policies; one naming an unregistered policy is refused (POLICY_UNREGISTERED)",
+   "expected": "UNSUPPORTED",
+   "group": "integration",
+   "id": "I-09",
+   "observed": "this SDK has no registration/2",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "P-018 on a format-1 workspace: SATISFIED, exit 0 (legacy rule, kept as historical behaviour)",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-02",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "rlt-ws/reconciliation/1 SATISFIED exit 0 reasons 0"
+  },
+  {
+   "description": "P-021/P-022 legacy replay comparison (_fields): true equals 1, missing equals the text (absent)",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-03",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "true~1 []; missing~(absent) []; missing~null [('note', '(absent)', None)]"
+  },
+  {
+   "description": "P-023 on a format-1 workspace: SATISFIED (legacy top-level type check)",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-04",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "rlt-ws/reconciliation/1 SATISFIED"
+  },
+  {
+   "description": "format-1 texts digest f2aaccdd513db30a175338cc99841450711198d9f9b487a961873d238b75af0d",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-05",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "f2aaccdd513db30a175338cc99841450711198d9f9b487a961873d238b75af0d"
+  },
+  {
+   "description": "format-1 schema files byte-identical",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-06",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "f09194822c1dec9a5c43be5bfb84e2e5b29c5a814f7d0cb91248ce7ee0a4c6a2"
+  },
+  {
+   "description": "format-1 reconcile exit codes and CLI JSON shape for the four examples",
+   "expected": "BASELINE_EQUAL",
+   "group": "legacy",
+   "id": "L-07",
+   "observed": null,
+   "result": "RECORDED",
+   "token": "register:0:artifacts,frozen,id,next,obligations,registration_sha256,role,runs,state,title acquire:0:acquired,missing execute:0:executions,run reconcile:0:artifacts,boundaries,evidence,format,id,interrupted_runs,obligations,outcome_spec,overall,registration_sha256,role,runs"
+  },
+  {
+   "description": "identical sets with a duplicate, contract: a duplicate makes the side INVALID",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X01",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "F14 under the invalid-duplicate contract",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X02",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "null against the text (absent)",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X03",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "missing against null, path optional",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X04",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "nested true against 1 where a child rule types the list",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X05",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "nested key missing inside an untyped object",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X06",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a set of the text 1 against a set of the integer 1: no coercion",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X07",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a forbidden path present",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X08",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "two rules with the same path (ambiguous)",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X09",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "two prefix rules with the same prefix",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X09B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "keys holding / and ~ against nested keys: RFC 6901 pointers stay distinct",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X10",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "prefix precedence: exact key, then longest prefix",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X11",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "the longest prefix rule governs: an int under the string rule",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X11B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a child rule without its parent rule",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X12",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a child rule under a parent that is not an object",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X12B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "ignore without a reason",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X13",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "set comparator without a duplicate contract",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X14",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "set comparator on a non-list type",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X14B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a wildcard rule marked required",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X15",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "an unknown key in the policy",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X16",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "unknown_fields other than fail",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X16B",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a version that is not MAJOR.MINOR.PATCH",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X16C",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "an executable-looking comparator name",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X16D",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a float type",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X16E",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "policy bytes that are not their canonical serialization",
+   "expected": "UNSUPPORTED",
+   "group": "refusal",
+   "id": "X17",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a float on one side",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X18",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "integers beyond 64 bits keep their value",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X20",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "0 against false inside a json-typed value",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X21",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "a value outside the registered enumeration",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X22",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  },
+  {
+   "description": "the text (absent) as a list element against an empty list",
+   "expected": "UNSUPPORTED",
+   "group": "fixture",
+   "id": "X23",
+   "observed": "no rlt_sdk.workspace.semantic: cannot import name 'semantic' from 'rlt_sdk.workspace' (/home/claude/run4c-2/baseline-venv/lib/python3.13/site-packages/rlt_sdk/workspace/__init__.py)",
+   "result": "PASS",
+   "token": "UNSUPPORTED"
+  }
+ ],
+ "environment": {
+  "executable": "/home/claude/run4c-2/baseline-venv/bin/python",
+  "python": "3.13.18",
+  "rlt_root": "/home/claude/kernel/rlt",
+  "rlt_rv": "0.4.0",
+  "rlt_sdk": "0.1.0.dev4",
+  "sdk_src": null
+ },
+ "exit": 0,
+ "format": "rlt-sdk-004c/control-results/1",
+ "implemented": [
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "A05",
+  "A06",
+  "A07",
+  "A07B",
+  "A08",
+  "A09",
+  "A10",
+  "A11",
+  "A12",
+  "A13",
+  "A14",
+  "A15",
+  "A16",
+  "A17",
+  "A18",
+  "CA-01",
+  "CA-02",
+  "CA-03",
+  "CA-04",
+  "CA-05",
+  "CA-06",
+  "CA-07",
+  "CA-08",
+  "CA-09",
+  "CA-10",
+  "CA-11",
+  "CA-12",
+  "CA-13",
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F06",
+  "F07",
+  "F08",
+  "F09",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16",
+  "F18",
+  "F19",
+  "F20",
+  "F21",
+  "F22",
+  "F23",
+  "F24",
+  "F25",
+  "F26",
+  "F27",
+  "F28",
+  "F28B",
+  "I-01",
+  "I-02",
+  "I-03",
+  "I-04",
+  "I-05",
+  "I-06",
+  "I-07",
+  "I-08",
+  "I-09",
+  "L-02",
+  "L-03",
+  "L-04",
+  "L-05",
+  "L-06",
+  "L-07",
+  "X01",
+  "X02",
+  "X03",
+  "X04",
+  "X05",
+  "X06",
+  "X07",
+  "X08",
+  "X09",
+  "X09B",
+  "X10",
+  "X11",
+  "X11B",
+  "X12",
+  "X12B",
+  "X13",
+  "X14",
+  "X14B",
+  "X15",
+  "X16",
+  "X16B",
+  "X16C",
+  "X16D",
+  "X16E",
+  "X17",
+  "X18",
+  "X20",
+  "X21",
+  "X22",
+  "X23"
+ ],
+ "only": null,
+ "roster_sha256": "2a547435b36f3787fac67d59bff16ddbd86ca9a4fc276c70bf4ea039982a9b1e",
+ "summary": {
+  "ERROR": 0,
+  "FAIL": 0,
+  "PASS": 99,
+  "RECORDED": 6,
+  "UNAVAILABLE": 0
+ },
+ "target": "baseline"
+}

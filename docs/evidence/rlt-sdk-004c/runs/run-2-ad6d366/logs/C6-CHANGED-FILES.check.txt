@@ -1,0 +1,7 @@
+ok    check changed-files establishes stage C6-CHANGED-FILES
+ok    every changed file lies inside the registered change boundary (48 changed; outside [])
+ok    sdk/src/rlt_sdk/workspace/semantic.py changed
+ok    sdk/src/rlt_sdk/workspace/core.py changed
+ok    scripts/sdk004c-acceptance.sh changed
+ok    exactly the registered built-in policies added (['rlt-sdk.stable.op-001@1.0.0.json', 'rlt-sdk.stable.op-002@1.0.0.json', 'rlt-sdk.stable.op-003-compare@1.0.0.json', 'rlt-sdk.stable.op-003-correspond@1.0.0.json', 'rlt-sdk.stable.op-003-verify@1.0.0.json', 'rlt-sdk.stable.op-004@1.0.0.json', 'rlt-sdk.stable.op-005@1.0.0.json'])
+changed-files: PASSED (MATCHES_REGISTERED)

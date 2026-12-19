@@ -1,0 +1,52 @@
+
+== 1/8 install into a fresh virtual environment
+rlt-rv 0.4.0
+
+== 2/8 RLT kernel at pinned commit 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+RLT 58f1d40b3e07fb0e2681e5208da319a1f388a7ce (tracked files unmodified)
+
+== 2b/8 RLT with rlt audit at 5b89f97a32f0628e5a810e3e47eb049352535107
+RLT (audit) 5b89f97a32f0628e5a810e3e47eb049352535107 (tracked files unmodified)
+
+== 3/8 regression tests
+----------------------------------------------------------------------
+Ran 278 tests in 127.575s
+
+OK (skipped=12)
+RLT kernel tests run: 10
+
+== 4/8 formal artifacts: regenerate and kernel-check
+RV-T1-consensus                            ACCEPT   steps  265  axioms q2_zero_ne_succ
+RV-T1b-consensus-fail                      ACCEPT   steps  284  axioms q1_succ_inj, q2_zero_ne_succ
+RV-T2-integrity-alone                      ACCEPT   steps  186  axioms q2_zero_ne_succ
+RV-T2b-no-semantic-check                   ACCEPT   steps  184  axioms q1_succ_inj, q2_zero_ne_succ
+RV-T3-integrity-correspondence             ACCEPT   steps  182  axioms q2_zero_ne_succ
+RV-T3b-integrity-unchecked                 ACCEPT   steps  184  axioms q1_succ_inj, q2_zero_ne_succ
+RV-T4-stale                                ACCEPT   steps   61  axioms q2_zero_ne_succ
+RV-T5a-contradiction-independent-pass      ACCEPT   steps  236  axioms q2_zero_ne_succ
+RV-T5b-contradiction-independent-fail      ACCEPT   steps  236  axioms q2_zero_ne_succ
+RV-T5c-contradiction-reviewers             ACCEPT   steps  272  axioms none
+RV-T6-gates                                ACCEPT   steps  139  axioms q2_zero_ne_succ
+RV-T7-empty                                ACCEPT   steps   60  axioms q2_zero_ne_succ
+RLT 58f1d40b3e07: all accepted
+formal artifacts and kernel-check record: IDENTICAL
+
+== 5/8 rlt-semantics workspace (rlt-rv verifies its own semantics through the RLT engine)
+overall: VERIFIED — every mandatory requirement is independently established as PASS by freshly executed checks, and every gate holds
+reconciled 13 requirement(s) across 0 reviewer(s): VERIFIED_PASS 13
+
+== 6/8 rebuild Euler example workspace and compare with the committed copy
+committed workspace: IDENTICAL
+
+== 7/8 second rebuild (determinism) and digests
+rebuild: IDENTICAL
+a49274322a7b7fc2a7ca1fda2fecb8c096995f53d577f3e352b08ffadbbd4264  assessment.md
+914d15a7e0217f637be9b62c230525a99533bbd2a4c44da79c3998ec78127110  assessment.json
+3e82ca942957c5b8f16861f4d624f4f3ff0447ffe4c360eab113456e1d783d92  matrix.tsv
+77e48983c38239afcfed9a1f228f8712d96b118b906911bf4097a5f14f23cf32  reconciliation.json
+
+== 8/8 RLT-RV-004 comparative demonstration (isolated execution)
+replay: SUPPORTED; assessment sha256 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63 IDENTICAL to 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63
+verified 7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63
+
+== REPLAY PASS

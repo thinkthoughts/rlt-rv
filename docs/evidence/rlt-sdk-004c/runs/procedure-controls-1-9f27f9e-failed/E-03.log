@@ -1,0 +1,7 @@
+ok    summary.json equals the summary recomputed from stages.tsv (PASS vs PASS)
+FAIL  SHA256SUMS present
+FAIL  every sealable file is sealed (unlisted ['identities.json', 'logs/x.txt', 'records/C0-BASELINE-CONTROLS.json', 'records/C0-BASELINE-INSTALL.json', 'records/C0-BASELINE-PROBES.json'])
+ok    every sealed file is present (absent [])
+ok    sealed digests match ([])
+FAIL  stage table, summary, identities and every stage record sealed (missing ['identities.json', 'records/C0-BASELINE-CONTROLS.json', 'records/C0-BASELINE-INSTALL.json', 'records/C0-BASELINE-PROBES.json', 'records/C0-IDENTITY.json'])
+final FAIL (exit 1); seal FAILED
