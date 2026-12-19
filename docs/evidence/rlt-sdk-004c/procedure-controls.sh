@@ -78,7 +78,7 @@ done
 # ------------------------------------------------------------------ C: producer exit statuses (partial runs)
 id=C-01; expect C-01 1 "candidate control harness exits 1 while its records read all PASS" -- \
   proc C1-C4-CANDIDATE-CONTROLS FAKE_TARGET=cand FAKE_ON=rlt-sdk-004c/controls.py FAKE_RECORD="$FAKE_SRC_CONTROLS" FAKE_EXIT=1
-id=C-02; expect C-02 1 "baseline probe harness exits 1" -- proc C0-BASELINE-PROBES FAKE_TARGET=base FAKE_ON=probes.py FAKE_EXIT=1
+id=C-02; expect C-02 1 "baseline probe harness exits 2 (its exit 1 is the registered P-003 exception on this baseline)" -- proc C0-BASELINE-PROBES FAKE_TARGET=base FAKE_ON=probes.py FAKE_EXIT=2
 id=C-03; expect C-03 3 "candidate probes exit 1 with only P-003 erroring, registered signature (partial run)" -- \
   proc C2-ORIGINAL-PROBES FAKE_TARGET=cand FAKE_ON=probes/probes.py FAKE_RECORD="$FAKE_SRC_PROBES" FAKE_EXIT=1
 id=C-04; expect C-04 1 "candidate probes exit 1, P-003 error with another signature" -- \
