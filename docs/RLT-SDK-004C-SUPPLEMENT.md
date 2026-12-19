@@ -255,3 +255,7 @@ Multiset and numeric tolerance comparators, kernel-checked comparison decision t
 ## Amendment 001 (2026-12-19, before any acceptance run)
 
 Fixture X08 as registered at `534858e` wrote its forbidden rule as `{"path": ["secret"], "presence": "forbidden", "type": …, "comparator": "exact"}`, which §3.2 refuses (a forbidden rule has exactly a path and its presence). The first developer check of the fixtures against the comparator showed the contradiction. The grammar stands; the fixture's policy is corrected to `{"path": ["secret"], "presence": "forbidden"}`. Inputs and expected outcome (INVALID, left `/secret` FORBIDDEN_PRESENT) are unchanged; no other control changes. Roster digest: `483abf44…78fa` → `2a547435b36f3787fac67d59bff16ddbd86ca9a4fc276c70bf4ea039982a9b1e`. The original roster remains in history at `534858e`.
+
+## Amendment 002 (2026-12-19, before any acceptance run)
+
+§11 placed the new schema files in `sdk/src/rlt_sdk/workspace/schemas/`. The format-1 test `test_schemas_are_published_once` pins that directory to exactly the twelve format-1 schemas and to its mirror in `spec/workspace/`, which stays unchanged. Changing either would alter format-1 tests or the specification tree. The new schemas (`registration-2`, `attempt-1`, `reconciliation-2`, `report-2`, `replay-2`, `impact-2`, `reevaluation-1`, `comparison-1`, `comparison-policy-1`) therefore live in `sdk/src/rlt_sdk/workspace/schemas-2/`, which joins the change boundary; `schemas/` and `spec/` stay byte-identical. No format, control or expected outcome changes.
