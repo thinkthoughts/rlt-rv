@@ -1,0 +1,2 @@
+overall: INVALID — IsolationUnavailable: user/network/mount namespaces are unavailable or do not isolate (rc 125; rv-sandbox: cannot mount tmpfs on /mnt: No such file or directory (errno 2)). On Ubuntu 24.04 enable unprivileged user namespaces (sysctl kernel.apparmor_restrict_unprivileged_userns=0).
+wrote /workspace/scratch/a767cc2ad771/oxi001-baseline/../oxi001-runs/compare-baseline/assessment.json, /workspace/scratch/a767cc2ad771/oxi001-baseline/../oxi001-runs/compare-baseline/assessment.md

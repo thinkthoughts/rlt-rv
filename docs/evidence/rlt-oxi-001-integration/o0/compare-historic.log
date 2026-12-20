@@ -1,0 +1,3 @@
+overall: INVALID — IsolationUnavailable: user/network/mount namespaces are unavailable or do not isolate (rc 32; mount: /mnt: mount point does not exist.
+       dmesg(1) may have more information after failed mount system call.). On Ubuntu 24.04 enable unprivileged user namespaces (sysctl kernel.apparmor_restrict_unprivileged_userns=0).
+wrote /workspace/scratch/a767cc2ad771/oxi001-historic/../oxi001-runs/compare-historic/assessment.json, /workspace/scratch/a767cc2ad771/oxi001-historic/../oxi001-runs/compare-historic/assessment.md

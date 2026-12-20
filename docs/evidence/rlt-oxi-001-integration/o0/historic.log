@@ -1,0 +1,41 @@
+test_clean_tree_passes (tests.test_replay.ReplayPropagation.test_clean_tree_passes) ... FAIL
+
+======================================================================
+FAIL: test_clean_tree_passes (tests.test_replay.ReplayPropagation.test_clean_tree_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a767cc2ad771/oxi001-historic/tests/test_replay.py", line 36, in test_clean_tree_passes
+    self.assertEqual(code, 0, out)
+AssertionError: 1 != 0 : 
+== 1/8 mode: source tree (RLT_RV_REPLAY_SOURCE=1)
+
+== 2/8 RLT kernel: SKIPPED (RLT_RV_SKIP_KERNEL=1)
+
+== 3/8 regression tests
+----------------------------------------------------------------------
+Ran 128 tests in 6.122s
+
+OK (skipped=31)
+
+== 4/8 formal kernel check: SKIPPED
+
+== 5/8 rlt-semantics workspace: SKIPPED
+
+== 6/8 rebuild Euler example workspace and compare with the committed copy
+committed workspace: IDENTICAL
+
+== 7/8 second rebuild (determinism) and digests
+rebuild: IDENTICAL
+a49274322a7b7fc2a7ca1fda2fecb8c096995f53d577f3e352b08ffadbbd4264  assessment.md
+914d15a7e0217f637be9b62c230525a99533bbd2a4c44da79c3998ec78127110  assessment.json
+3e82ca942957c5b8f16861f4d624f4f3ff0447ffe4c360eab113456e1d783d92  matrix.tsv
+77e48983c38239afcfed9a1f228f8712d96b118b906911bf4097a5f14f23cf32  reconciliation.json
+
+== 8/8 RLT-RV-004 comparative demonstration (isolated execution)
+replay: RLT-RV-004 without RLT: expected INCONCLUSIVE (3), got 2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 11.776s
+
+FAILED (failures=1)

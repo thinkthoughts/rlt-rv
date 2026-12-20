@@ -1,0 +1,15 @@
+{
+  "assessment_sha256": "f212c8a1e641f997da8003806801512d7894cadca06ddc0731f98ad312f5d58f",
+  "experiment": {
+    "path": "examples/rv004-synthetic/experiment.json"
+  },
+  "format": "rlt-rv/comparative-assessment/v1",
+  "overall": {
+    "exit": 2,
+    "reasons": [
+      "IsolationUnavailable: user/network/mount namespaces are unavailable or do not isolate (rc 32; mount: /mnt: mount point does not exist.\n       dmesg(1) may have more information after failed mount system call.). On Ubuntu 24.04 enable unprivileged user namespaces (sysctl kernel.apparmor_restrict_unprivileged_userns=0)."
+    ],
+    "scope": "Correction is demonstrated on the registered test inputs only. No result here establishes that the candidate is correct on every input; RLT certificates establish the stated mathematical relationships, not the correspondence between the program and them.",
+    "status": "INVALID"
+  }
+}

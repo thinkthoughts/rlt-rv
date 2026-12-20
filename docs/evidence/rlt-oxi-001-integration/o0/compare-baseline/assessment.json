@@ -1,0 +1,15 @@
+{
+  "assessment_sha256": "7ad12928dc39cd8532078797e1036f788243989d6d5c9697e1dc2bccfb411058",
+  "experiment": {
+    "path": "examples/rv004-synthetic/experiment.json"
+  },
+  "format": "rlt-rv/comparative-assessment/v1",
+  "overall": {
+    "exit": 2,
+    "reasons": [
+      "IsolationUnavailable: user/network/mount namespaces are unavailable or do not isolate (rc 125; rv-sandbox: cannot mount tmpfs on /mnt: No such file or directory (errno 2)). On Ubuntu 24.04 enable unprivileged user namespaces (sysctl kernel.apparmor_restrict_unprivileged_userns=0)."
+    ],
+    "scope": "Correction is demonstrated on the registered test inputs only. No result here establishes that the candidate is correct on every input; RLT certificates establish the stated mathematical relationships, not the correspondence between the program and them.",
+    "status": "INVALID"
+  }
+}
