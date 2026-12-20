@@ -1,0 +1,102 @@
+{
+ "engines_py_sha256": "6d455ad10f52bb9078b49f71bc698396544c539fbf74bbd8332ba88c7e2836a1",
+ "python": "3.13.18",
+ "rows": [
+  {
+   "engine": "oxilean",
+   "names": 1000,
+   "input": "distinct",
+   "median_s": 0.014603,
+   "list_count_calls": 1000,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 1000,
+   "input": "distinct",
+   "median_s": 0.016099,
+   "list_count_calls": 1000,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 1024,
+   "input": "planted",
+   "median_s": 0.015596,
+   "list_count_calls": 1024,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 1024,
+   "input": "planted",
+   "median_s": 0.016593,
+   "list_count_calls": 1024,
+   "status": "failed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 5000,
+   "input": "distinct",
+   "median_s": 0.195853,
+   "list_count_calls": 5000,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 5000,
+   "input": "distinct",
+   "median_s": 0.201485,
+   "list_count_calls": 5000,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 5024,
+   "input": "planted",
+   "median_s": 0.192535,
+   "list_count_calls": 5024,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 5024,
+   "input": "planted",
+   "median_s": 0.194966,
+   "list_count_calls": 5024,
+   "status": "failed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 20000,
+   "input": "distinct",
+   "median_s": 3.839974,
+   "list_count_calls": 20000,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 20000,
+   "input": "distinct",
+   "median_s": 5.165297,
+   "list_count_calls": 20000,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 20024,
+   "input": "planted",
+   "median_s": 4.811113,
+   "list_count_calls": 20024,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 20024,
+   "input": "planted",
+   "median_s": 5.520871,
+   "list_count_calls": 20024,
+   "status": "failed"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) ... 
+  test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) (engine='oxilean') ... FAIL
+  test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) (engine='nanoda') ... FAIL
+test_small_sequences_match_the_registered_expression (tests.test_o1_f01_duplicates.DuplicateSemantics.test_small_sequences_match_the_registered_expression) ... ok
+
+======================================================================
+FAIL: test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) (engine='oxilean')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_f01_duplicates.py", line 110, in test_large_input_one_pass
+    self.assertEqual(probe.calls, 0, f"{engine}: list.count called {probe.calls} times on {len(names)} names")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 20024 != 0 : oxilean: list.count called 20024 times on 20024 names
+
+======================================================================
+FAIL: test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) (engine='nanoda')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_f01_duplicates.py", line 110, in test_large_input_one_pass
+    self.assertEqual(probe.calls, 0, f"{engine}: list.count called {probe.calls} times on {len(names)} names")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 20024 != 0 : nanoda: list.count called 20024 times on 20024 names
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.443s
+
+FAILED (failures=2)
+exit 1
