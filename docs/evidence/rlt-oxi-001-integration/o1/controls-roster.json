@@ -1,0 +1,1349 @@
+{
+ "admission_prefix": "report not admitted",
+ "controls": [
+  {
+   "build": "ox_pass",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "PASS",
+      null
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "PASS",
+      null
+     ]
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "PASS",
+     null
+    ],
+    "status": "completed"
+   },
+   "id": "O1-P01",
+   "role": "positive"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "PASS",
+      null
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "PASS",
+      null
+     ]
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "PASS",
+     null
+    ],
+    "status": "completed"
+   },
+   "id": "O1-P02",
+   "lines": "all_verified",
+   "role": "positive"
+  },
+  {
+   "build": "ox_wrong_sha",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "input.sha256"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-N01",
+   "role": "negative"
+  },
+  {
+   "build": "ox_conflict",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "more than once"
+    },
+    "native": {
+     "simple_add": "rejected | verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-N02",
+   "role": "negative"
+  },
+  {
+   "build": "ox_pass",
+   "engine": "oxilean",
+   "exit": 99,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "exit status 99"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-N03",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "unknown native verdict 'nonsense'"
+    },
+    "native": {
+     "simple_add": "nonsense"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-N04",
+   "lines": "all_nonsense",
+   "role": "negative"
+  },
+  {
+   "build": "ox_null_sha",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "input.sha256"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A01",
+   "role": "negative"
+  },
+  {
+   "build": "ox_wrong_size",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "input.size_bytes"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A02",
+   "role": "negative"
+  },
+  {
+   "build": "ox_dup_identical",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "more than once"
+    },
+    "native": {
+     "simple_add": "verified | verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A03",
+   "role": "negative"
+  },
+  {
+   "build": "ox_unknown_verdict",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "decls["
+    },
+    "native": {
+     "simple_add": "maybe"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A04",
+   "role": "negative"
+  },
+  {
+   "build": "ox_no_verdict_key",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "decls["
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A05",
+   "role": "negative"
+  },
+  {
+   "build": "ox_bad_totals",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "totals"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A06",
+   "role": "negative"
+  },
+  {
+   "build": "ox_pass",
+   "engine": "oxilean",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "exit status 1"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A07",
+   "role": "negative"
+  },
+  {
+   "build": "ox_pass",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "exit status 0"
+    },
+    "native": {
+     "simple_add": "rejected"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "export": "invalid",
+   "id": "O1-A08",
+   "report": "invalid.plain.json",
+   "role": "negative"
+  },
+  {
+   "build": "ox_unknown_record",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "bogus"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A09",
+   "role": "negative"
+  },
+  {
+   "build": "ox_out_of_order",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "file order"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A10",
+   "role": "negative"
+  },
+  {
+   "build": "ox_compare_in_plain",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "compare section unexpected"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A11",
+   "role": "negative"
+  },
+  {
+   "build": "ox_wrong_tool",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "not oxilean-verify"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A12",
+   "role": "negative"
+  },
+  {
+   "build": "ox_rejected_list_empty",
+   "engine": "oxilean",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "rejected list"
+    },
+    "native": {
+     "simple_add": "rejected"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "export": "invalid",
+   "id": "O1-A13",
+   "report": "invalid.plain.json",
+   "role": "negative"
+  },
+  {
+   "build": "ox_extra_top_key",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "extra"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A14",
+   "role": "negative"
+  },
+  {
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A15",
+   "raw": "[]",
+   "role": "preserved"
+  },
+  {
+   "build": "ox_pass",
+   "engine": "oxilean",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "instAddNat": [
+      "PASS",
+      null
+     ],
+     "simple_add": [
+      "FAIL",
+      null
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "FAIL",
+      null
+     ]
+    },
+    "native": {
+     "simple_add": "rejected"
+    },
+    "status": "completed"
+   },
+   "export": "invalid",
+   "id": "O1-A20",
+   "report": "invalid.plain.json",
+   "role": "preserved"
+  },
+  {
+   "build": "ox_missing_record",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "instAddNat": [
+      "ERROR",
+      "missing_evidence"
+     ],
+     "simple_add": [
+      "PASS",
+      null
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "missing_evidence"
+     ]
+    },
+    "status": "completed"
+   },
+   "id": "O1-A21",
+   "role": "preserved"
+  },
+  {
+   "build": "ox_unsupported",
+   "engine": "oxilean",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "UNSUPPORTED",
+      "feature"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "UNSUPPORTED",
+      "feature"
+     ]
+    },
+    "native": {
+     "simple_add": "unsupported"
+    },
+    "status": "completed"
+   },
+   "id": "O1-A22",
+   "role": "preserved"
+  },
+  {
+   "engine": "oxilean",
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "TIMEOUT",
+      null
+     ]
+    },
+    "others": [
+     "TIMEOUT",
+     null
+    ],
+    "status": "timeout"
+   },
+   "id": "O1-A23",
+   "process": {
+    "exit_code": -9,
+    "timed_out": true
+   },
+   "raw": "",
+   "role": "preserved"
+  },
+  {
+   "engine": "oxilean",
+   "exit": 2,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "export_incompatibility"
+     ]
+    },
+    "others": [
+     "ERROR",
+     "export_incompatibility"
+    ],
+    "status": "refused"
+   },
+   "id": "O1-A24",
+   "raw": "",
+   "role": "preserved",
+   "stderr": "error: malformed export"
+  },
+  {
+   "engine": "oxilean",
+   "exit": 134,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "UNSUPPORTED",
+      "resource_limit"
+     ]
+    },
+    "others": [
+     "UNSUPPORTED",
+     "resource_limit"
+    ],
+    "status": "aborted"
+   },
+   "id": "O1-A25",
+   "raw": "",
+   "role": "preserved",
+   "stderr": "memory allocation of 1048576 bytes failed"
+  },
+  {
+   "engine": "oxilean",
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-A26",
+   "process": {
+    "error": "No such file or directory",
+    "started": false
+   },
+   "raw": "",
+   "role": "preserved"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "unknown native verdict 'nonsense'"
+    },
+    "native": {
+     "simple_add": "nonsense"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B01",
+   "lines": "target_unknown_verdict",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "more than once"
+    },
+    "native": {
+     "simple_add": "rejected | verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B02",
+   "lines": "target_conflict",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "more than once"
+    },
+    "native": {
+     "simple_add": "verified | verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B03",
+   "lines": "target_duplicate",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line 3"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B04",
+   "lines": "garbage_mid",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B05",
+   "lines": "target_extra_key",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B06",
+   "lines": "target_no_verdict",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "exit status 0"
+    },
+    "native": {
+     "simple_add": "rejected"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B07",
+   "lines": "target_rejected",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "exit status 1"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B08",
+   "lines": "all_verified",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line"
+    },
+    "native": {
+     "simple_add": "verified"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B09",
+   "lines": "torn_tail",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 0,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B10",
+   "lines": "target_verdict_not_string",
+   "role": "negative"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 134,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "line 2"
+    },
+    "others": [
+     "ERROR",
+     "execution_failure"
+    ],
+    "status": "failed"
+   },
+   "id": "O1-B11",
+   "lines": "prefix_garbage_mid",
+   "role": "negative",
+   "stderr": "fatal runtime error"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "FAIL",
+      null
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "FAIL",
+      null
+     ]
+    },
+    "native": {
+     "simple_add": "rejected"
+    },
+    "status": "completed"
+   },
+   "id": "O1-B20",
+   "lines": "target_rejected",
+   "role": "preserved"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "execution_failure"
+     ]
+    },
+    "diagnostic": {
+     "simple_add": "internal panic"
+    },
+    "native": {
+     "simple_add": "error"
+    },
+    "status": "completed"
+   },
+   "id": "O1-B21",
+   "lines": "target_error",
+   "role": "preserved"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 134,
+   "expect": {
+    "cells": {
+     "Eq": [
+      "PASS",
+      null
+     ],
+     "Nat": [
+      "UNSUPPORTED",
+      "resource_limit"
+     ],
+     "outParam": [
+      "NOT_RUN",
+      "after_abort"
+     ],
+     "simple_add": [
+      "NOT_RUN",
+      "after_abort"
+     ]
+    },
+    "status": "aborted"
+   },
+   "id": "O1-B22",
+   "lines": "prefix_first_record",
+   "role": "preserved",
+   "stderr": "thread '<unknown>' has overflowed its stack\nfatal runtime error: stack overflow, aborting"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 139,
+   "expect": {
+    "cells": {
+     "Eq": [
+      "PASS",
+      null
+     ],
+     "Nat": [
+      "ERROR",
+      "execution_failure"
+     ],
+     "outParam": [
+      "NOT_RUN",
+      "after_abort"
+     ]
+    },
+    "status": "aborted"
+   },
+   "id": "O1-B23",
+   "lines": "prefix_first_record_torn",
+   "role": "preserved",
+   "stderr": "Segmentation fault"
+  },
+  {
+   "engine": "nanoda",
+   "expect": {
+    "cells": {
+     "Eq": [
+      "PASS",
+      null
+     ],
+     "Nat": [
+      "TIMEOUT",
+      null
+     ],
+     "simple_add": [
+      "TIMEOUT",
+      null
+     ]
+    },
+    "status": "timeout"
+   },
+   "id": "O1-B24",
+   "lines": "prefix_first_record_torn",
+   "process": {
+    "exit_code": -9,
+    "timed_out": true
+   },
+   "role": "preserved"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 2,
+   "expect": {
+    "cells": {
+     "simple_add": [
+      "ERROR",
+      "export_incompatibility"
+     ]
+    },
+    "others": [
+     "ERROR",
+     "export_incompatibility"
+    ],
+    "status": "refused"
+   },
+   "id": "O1-B25",
+   "lines": "none",
+   "role": "preserved",
+   "stderr": "rlt-oxi-nanoda-perdecl: refused input: x"
+  },
+  {
+   "engine": "nanoda",
+   "exit": 1,
+   "expect": {
+    "cells": {
+     "Eq": [
+      "PASS",
+      null
+     ],
+     "simple_add": [
+      "ERROR",
+      "missing_evidence"
+     ]
+    },
+    "closure": {
+     "simple_add": [
+      "ERROR",
+      "missing_evidence"
+     ]
+    },
+    "status": "completed"
+   },
+   "id": "O1-B26",
+   "lines": "target_missing",
+   "role": "preserved"
+  }
+ ],
+ "export": "simple_add.solution.ndjson",
+ "format": "rlt-rv/oxi-001-o1-controls/1",
+ "target": "simple_add"
+}
