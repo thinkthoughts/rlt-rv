@@ -9,7 +9,11 @@
     python3 -I o2.py native-supplement --out DIR --lean LEAN [--leanexport EXE] [--release-archive FILE] --rlt-root ROOT
     python3 -I o2.py native-observe --out DIR --supplement FILE --supplement-sha256 HEX
     python3 -I o2.py synthetic-run --out DIR --scenario clean|faults|deviation|mutate_input [--omit ENGINE]
-    python3 -I o2.py report DIR --out SUMMARY.md [--native NATIVE_DIR] [--synthetic]   one-page summary of verified evidence
+    python3 -I o2.py report DIR --out SUMMARY.md [--native NATIVE_DIR --native-supplement-sha256 HEX] [--synthetic]
+                                                                     one-page summary of verified evidence
+    python3 -I o2.py native-validate NATIVE_DIR --supplement-sha256 HEX [--report FILE]   independent native check
+    python3 -I o2.py kernels KERNELS_DIR [--record FILE]             the inherited RLT roots rlt/ rv/ audit/ (O1)
+    python3 -I o2.py nanoda-cases --out DIR                          registered Nanoda regression, both variants
 
 Exit status: 0 COMPLETE (validate: verified and COMPLETE); 1 INVALID or (validate) inconsistent evidence;
 2 usage or refusal; 3 INCOMPLETE or UNEXPECTED (validate: verified, not COMPLETE).
@@ -48,7 +52,12 @@ def main(argv=None) -> int:
     p.add_argument("--scenario", default="clean"); p.add_argument("--omit", action="append", default=[])
     p.add_argument("--timeout", type=int, default=2)
     p = sub.add_parser("report"); p.add_argument("dir"); p.add_argument("--out", required=True); p.add_argument("--native")
+    p.add_argument("--native-supplement-sha256")
     p.add_argument("--root", default=str(CHECKOUT)); p.add_argument("--synthetic", action="store_true")
+    p = sub.add_parser("native-validate"); p.add_argument("dir"); p.add_argument("--supplement-sha256", required=True)
+    p.add_argument("--report")
+    p = sub.add_parser("kernels"); p.add_argument("dir"); p.add_argument("--record")
+    p = sub.add_parser("nanoda-cases"); p.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
     if a.cmd == "worker":
@@ -111,10 +120,56 @@ def main(argv=None) -> int:
         if not (Path(a.dir) / "summary.json").is_file():
             print(f"o2 report: no comparison was executed (status {rep['recomputed_status']}); no summary written", file=sys.stderr)
             return 3
-        native = read_json(Path(a.native) / "native.json") if a.native else None
-        Path(a.out).write_text(render(a.dir, validation=rep, native=native), encoding="utf-8")
+        native = nv = None
+        if a.native:
+            from o2study.native import validate_native
+            if not a.native_supplement_sha256:
+                print("o2 report: --native needs --native-supplement-sha256 (the approved supplement digest)", file=sys.stderr)
+                return 2
+            nv = validate_native(a.native, supplement_sha256=a.native_supplement_sha256)
+            if nv["verdict"] != "VERIFIED":
+                for p in nv["problems"]:
+                    print(f"FAIL native: {p}", file=sys.stderr)
+                print("o2 report: native records do not verify; no summary written", file=sys.stderr)
+                return 1
+            native = read_json(Path(a.native) / "native.json")
+        Path(a.out).write_text(render(a.dir, validation=rep, native=native, native_validation=nv), encoding="utf-8")
         print(f"wrote {a.out} ({rep['recomputed_status']})")
         return 0
+    if a.cmd == "native-validate":
+        from o2study.native import validate_native
+        nv = validate_native(a.dir, supplement_sha256=a.supplement_sha256)
+        if a.report:
+            Path(a.report).write_text(json.dumps(nv, indent=1, sort_keys=True) + "\n")
+        for p in nv["problems"]:
+            print(f"FAIL {p}")
+        print(f"{nv['verdict']}: {nv['status']}, {nv['observations']} observation(s)")
+        return 0 if nv["verdict"] == "VERIFIED" and nv["status"] == "OBSERVED" else 1
+    if a.cmd == "kernels":
+        from o2study.kernels import check
+        doc = check(a.dir)
+        if a.record:
+            Path(a.record).write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+        for p in doc["problems"]:
+            print(f"FAIL {p}")
+        print(f"kernels: {doc['status']}")
+        return 0 if doc["status"] == "PASS" else 1
+    if a.cmd == "nanoda-cases":
+        import os
+        from rlt_rv.backends import nanoda
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        bad = 0
+        for variant, var in (("pinned", R.ENV[R.NANODA]), ("patched-candidate", R.ENV[R.NANODA_PATCHED])):
+            if not os.environ.get(var) or not os.environ.get(R.ENV[R.OXILEAN]):
+                print(f"{variant}: {var} or {R.ENV[R.OXILEAN]} not set")
+                bad = 1
+                continue
+            d = nanoda.run_regression(os.environ[var], variant=variant, oxilean=os.environ[R.ENV[R.OXILEAN]])
+            (out / f"S13-nanoda-{variant}.json").write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
+            print(variant, d["status"], d["reason"], d["result_sha256"])
+            bad |= d["status"] != "AS_REGISTERED"
+        return 1 if bad else 0
     if a.cmd == "native-supplement":
         from o2study.native import supplement
         doc = supplement(a.out, lean=a.lean, leanexport=a.leanexport, release_archive=a.release_archive,

@@ -103,7 +103,12 @@ if script == "o2.py":
         write(opt("--out"), "# stand-in summary\n")
     elif sub == "kernels":
         if opt("--record"):
-            write(opt("--record"), json.dumps({"status": "PASS" if SC.get("exits", {}).get("o2.kernels", 0) == 0 else "FAIL"}))
+            roots = {"rlt": ("06763c72114953a9b1f2251b8e7d993aae9674a6", "cb55753f55e2eb73040e8b741b568f0334344d55300d331721d00be7b5c61a87"),
+                     "rv": ("58f1d40b3e07fb0e2681e5208da319a1f388a7ce", "1513390b2c03e9f06f1e70d9480da2a256e7cb6e2e5e362824445e6129c0ebc8"),
+                     "audit": ("5b89f97a32f0628e5a810e3e47eb049352535107", "cb55753f55e2eb73040e8b741b568f0334344d55300d331721d00be7b5c61a87")}
+            good = SC.get("exits", {}).get("o2.kernels", 0) == 0
+            write(opt("--record"), json.dumps({"status": "PASS" if good else "FAIL", "synthetic_stand_in": True,
+                                               "roots": {n: {"commit": c if good else "0" * 40, "executable_sha256": h} for n, (c, h) in roots.items()}}))
     elif sub == "nanoda-cases":
         d = Path(opt("--out"))
         for v in ("pinned", "patched-candidate"):
@@ -116,7 +121,7 @@ if script == "controls.py" and "/o2/" in a[0]:
           + json.dumps({"summary": {"controls": 45, "passed": n}}) + "\n")
     ex("o2controls")
 if script == "procedure_controls.py":
-    write(opt("--out"), json.dumps({"summary": {"controls": SC.get("procedure_controls", 1), "passed": SC.get("procedure_controls", 1)}}) + "\n")
+    write(opt("--out"), json.dumps({"summary": {"controls": 42, "passed": SC.get("procedure_controls", 42)}}) + "\n")
     ex("procedure_controls")
 if script == "controls.py":
     write(opt("--out"), json.dumps({"controls": 46, "pass": 46, "not_pass": [], "summary": True}) + "\n")

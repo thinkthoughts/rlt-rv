@@ -15,7 +15,10 @@ def _counts(d: dict) -> str:
     return ", ".join(f"{k} {v}" for k, v in sorted(d.items())) or "none"
 
 
-def render(d, *, validation: dict, native=None) -> str:
+def render(d, *, validation: dict, native=None, native_validation=None) -> str:
+    """native is rendered only together with a VERIFIED native_validation (Correction 001 P06)."""
+    if native is not None and (native_validation or {}).get("verdict") != "VERIFIED":
+        raise ValueError("native records are rendered only after validate_native verified them")
     d = Path(d)
     run, s, pre = read_json(d / "run.json"), read_json(d / "summary.json"), read_json(d / "preflight.json")
     lines = [f"# RLT-OXI-001 O2 — same-export comparison summary ({run['mode']})", "",
@@ -41,7 +44,7 @@ def render(d, *, validation: dict, native=None) -> str:
                   f"Kernel disagreements ({len(m['disagreements'])}):" + ("" if m["disagreements"] else " none.")]
         for x in m["disagreements"]:
             cells = "; ".join(f"{e} {c['outcome']}{'/' + c['subkind'] if c.get('subkind') else ''} (native {c.get('native_verdict')!r}: "
-                              f"{(c.get('diagnostic') or '')[:160]!r})" for e, c in x["cells"].items())
+                              f"{c.get('diagnostic')!r})" for e, c in x["cells"].items())  # verbatim (Correction 001 P06)
             clo = ", ".join(f"{e} {c['outcome']}{'/' + c['subkind'] if c.get('subkind') else ''}" for e, c in x["closure"].items())
             lines.append(f"- `{x['export_path']}` `{x['record']}`: local {cells}; closure {clo}")
     t = s["transitions"]
@@ -59,9 +62,13 @@ def render(d, *, validation: dict, native=None) -> str:
     for x in s["notes"][:40]:
         lines.append(f"- `{x['export_path']}` `{x['record']}`: primary {x['primary']}, sensitivity {x['sensitivity']}")
     if native:
-        lines += ["", "## Native source companion (module-scoped, separate from the matrices)", ""]
+        lines += ["", "## Native source companion (module-scoped, separate from the matrices)", "",
+                  f"Validated against the approved supplement `{native_validation['supplement_sha256']}`: "
+                  f"{native_validation['status']}, {native_validation['observations']} module observations. "
+                  f"Resource qualification: {native.get('resource_qualification')}.", ""]
         for o in native["observations"]:
-            lines.append(f"- {o['id']} (`{o['source']['path']}`, SHA-256 `{o['source']['registered_sha256']}`): {o.get('module_verdict')}")
+            lines.append(f"- {o['id']} (`{o['source']['path']}`, SHA-256 `{o['source']['registered_sha256']}`, before = after): "
+                         f"{o.get('module_verdict')}; argv `{' '.join(o['argv'])}`; stdout `{o.get('stdout_sha256')}`")
     lines += ["", "## Qualifications", "",
               "Both matrices replay the same export bytes: agreement says nothing about export fidelity or the intended statement. "
               "Kernel proof rejection is a rejection of the proof as supplied, never a refutation of the theorem. Permitting axioms for "

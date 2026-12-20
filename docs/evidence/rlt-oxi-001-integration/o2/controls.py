@@ -474,7 +474,10 @@ def _N(which):
             (root / s["path"]).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(CHECKOUT / s["path"], root / s["path"])
     lean = _standin(d)
-    doc = supplement(d / "sup", lean=str(lean), rlt_root=RLT_ROOT, checkout=root)
+    leanexport = d / "bin" / "leanexport"  # Correction 001 amendment 002: the leanexport identity is required
+    leanexport.write_text("#!/bin/sh\necho stand-in leanexport\n")
+    leanexport.chmod(0o755)
+    doc = supplement(d / "sup", lean=str(lean), leanexport=str(leanexport), rlt_root=RLT_ROOT, checkout=root)
     sha = doc["supplement_sha256"]
     sp = d / "sup" / "supplement.json"
     if doc["status"] != "READY":

@@ -93,3 +93,27 @@ NATIVE_FORMAT = "rlt-rv/oxi-001-o2-native-observation/1"
 
 STATUSES = ("COMPLETE", "UNEXPECTED", "INCOMPLETE", "INVALID")  # precedence: INVALID > INCOMPLETE > UNEXPECTED
 EXIT = {"COMPLETE": 0, "INVALID": 1, "USAGE": 2, "INCOMPLETE": 3, "UNEXPECTED": 3}
+
+# ---- Correction 001 (docs/RLT-OXI-001-O2-CORRECTION-001-CONTROLS.md, registration 003) ----
+CORRECTION_001_COMMIT = "8d49b04cd889cf84038b41368fe22314fc6b9590"
+# Inherited RLT roots and their executables, as accepted in O1 (docs/RLT-OXI-001-O1-ACCEPTANCE.md).
+KERNELS = {"rlt": {"commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+                   "executable_sha256": "cb55753f55e2eb73040e8b741b568f0334344d55300d331721d00be7b5c61a87"},
+           "rv": {"commit": "58f1d40b3e07fb0e2681e5208da319a1f388a7ce",
+                  "executable_sha256": "1513390b2c03e9f06f1e70d9480da2a256e7cb6e2e5e362824445e6129c0ebc8"},
+           "audit": {"commit": "5b89f97a32f0628e5a810e3e47eb049352535107",
+                     "executable_sha256": "cb55753f55e2eb73040e8b741b568f0334344d55300d331721d00be7b5c61a87"}}
+KERNEL_EXECUTABLE = "target/release/rlt"
+PROCEDURE_STAGES = ("S00-IDENTITY", "S01-INSTALL", "S01-INSTALLED-FILES", "S01-KERNELS", "S02-PREFLIGHT", "S03-COMPARISON",
+                    "S04-VALIDATE", "S05-NATIVE-SUPPLEMENT", "S06-NATIVE-OBSERVE", "S06-NATIVE-VALIDATE", "S07-O2-CONTROLS",
+                    "S07-PROCEDURE-CONTROLS", "S08-O2-TESTS", "S09-O1-CONTROLS", "S10-O1-M01-M10", "S11-O1-M11", "S12-F01-TESTS",
+                    "S13-NANODA-CASES", "S14-RLTRV-SUITE", "S15-SDK-SUITE", "S16-STUDIO-SUITE", "S17-SUMMARY")
+STAGE_STATUSES = ("PASS", "FAIL", "NOT_RUN", "BLOCKED")
+# Stages that may be NOT_RUN by design (native companion inputs absent; pass 1). Any NOT_RUN makes the result INCOMPLETE.
+NOT_RUN_ALLOWED = ("S05-NATIVE-SUPPLEMENT", "S06-NATIVE-OBSERVE", "S06-NATIVE-VALIDATE")
+SUITES = {"S14-RLTRV-SUITE": {"ran": 285, "allow_skip": ("RLT_RV_EXTRA_PYTHONS not set",)},
+          "S15-SDK-SUITE": {"ran": 139, "allow_skip": ()}, "S16-STUDIO-SUITE": {"ran": 60, "allow_skip": ()}}
+O2_CONTROLS, PROCEDURE_CONTROLS, O1_CONTROLS = 45, 42, 46
+NATIVE_RESOURCE_QUALIFICATION = ("native source checks run with the 900 s wall deadline and process-group kill only; "
+                                 "registration 001 applies the 4096 MiB address-space bound to the replay engines, and "
+                                 "Lean 4.37.0-rc1 cannot start its threads under that bound (developer host)")
