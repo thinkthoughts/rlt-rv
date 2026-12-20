@@ -1,0 +1,78 @@
+{
+ "evidence_basis": "native_source",
+ "format": "rlt-rv/oxi-001-o2-native-observation/1",
+ "observations": [
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/tmp/rltk/lean/RLT001.lean"
+   ],
+   "evidence_basis": "native_source",
+   "exit_code": 0,
+   "id": "RLT001",
+   "max_rss_kib_children": 294180,
+   "module_verdict": "module checked: exit 0",
+   "scope": "module",
+   "source": {
+    "path": "lean/RLT001.lean",
+    "registered_sha256": "fe9c38866d93187c269bcfde6ec1481155d474f35d8afe93a89e789436a18d0a",
+    "sha256_after": "fe9c38866d93187c269bcfde6ec1481155d474f35d8afe93a89e789436a18d0a",
+    "sha256_before": "fe9c38866d93187c269bcfde6ec1481155d474f35d8afe93a89e789436a18d0a"
+   },
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_sha256": "3895f903cdfedea58699d6daa8c42498788d38dd31a253e355ba46fc60348b7d",
+   "timed_out": false,
+   "wall_s": 0.502,
+   "work_dir_files": []
+  },
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProj.lean"
+   ],
+   "evidence_basis": "native_source",
+   "exit_code": 0,
+   "id": "IndexedProj",
+   "max_rss_kib_children": 302720,
+   "module_verdict": "module checked: exit 0",
+   "scope": "module",
+   "source": {
+    "path": "src/rlt_rv/data/nanoda/IndexedProj.lean",
+    "registered_sha256": "83fac00f17c046929dfcfc76e9f44b824ca0da11d1d60f745729fed11d51a55e",
+    "sha256_after": "83fac00f17c046929dfcfc76e9f44b824ca0da11d1d60f745729fed11d51a55e",
+    "sha256_before": "83fac00f17c046929dfcfc76e9f44b824ca0da11d1d60f745729fed11d51a55e"
+   },
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "timed_out": false,
+   "wall_s": 0.171,
+   "work_dir_files": []
+  },
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProjParam.lean"
+   ],
+   "evidence_basis": "native_source",
+   "exit_code": 0,
+   "id": "IndexedProjParam",
+   "max_rss_kib_children": 302876,
+   "module_verdict": "module checked: exit 0",
+   "scope": "module",
+   "source": {
+    "path": "src/rlt_rv/data/nanoda/IndexedProjParam.lean",
+    "registered_sha256": "f8a0a87732139aeccc9ea1b606c1949a560ad606180edafc67bc8bcf5fd600e8",
+    "sha256_after": "f8a0a87732139aeccc9ea1b606c1949a560ad606180edafc67bc8bcf5fd600e8",
+    "sha256_before": "f8a0a87732139aeccc9ea1b606c1949a560ad606180edafc67bc8bcf5fd600e8"
+   },
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "timed_out": false,
+   "wall_s": 0.163,
+   "work_dir_files": []
+  }
+ ],
+ "scope": "module-scoped source checks of the three registered sources; separate from the replay matrices; no declaration attribution; no claim of export fidelity",
+ "status": "OBSERVED",
+ "supplement_sha256": "881ffc12e5c9fdb6f707364bd136f5c6730cb967026aeccf9dae6fe65c312a02"
+}

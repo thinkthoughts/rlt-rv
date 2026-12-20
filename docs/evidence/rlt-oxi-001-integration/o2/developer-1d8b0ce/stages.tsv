@@ -1,0 +1,14 @@
+o1-controls	0
+o1-mutants-M01-M10	0
+o1-m11	0
+f01-tests	0
+o2-controls	0
+o2-tests	0
+synthetic-clean-run	0
+synthetic-clean-validate	0
+synthetic-faults-run	0
+synthetic-faults-validate	0
+live-preflight-no-backends	3
+live-run-no-backends	3
+live-validate-no-backends	3
+synthetic-faults-report	0

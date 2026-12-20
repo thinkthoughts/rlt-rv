@@ -1,0 +1,101 @@
+{
+ "commands": [
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/tmp/rltk/lean/RLT001.lean"
+   ],
+   "cwd": "fresh empty directory",
+   "id": "RLT001",
+   "memory_bound": null,
+   "timeout_s": 900
+  },
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProj.lean"
+   ],
+   "cwd": "fresh empty directory",
+   "id": "IndexedProj",
+   "memory_bound": null,
+   "timeout_s": 900
+  },
+  {
+   "argv": [
+    "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+    "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProjParam.lean"
+   ],
+   "cwd": "fresh empty directory",
+   "id": "IndexedProjParam",
+   "memory_bound": null,
+   "timeout_s": 900
+  }
+ ],
+ "created_utc": "2026-12-20T20:26:52Z",
+ "evidence_basis": "native_source",
+ "format": "rlt-rv/oxi-001-o2-native-supplement/1",
+ "lean": {
+  "path": "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/lean",
+  "prefix": "/home/claude/lean-dl/lean-4.37.0-rc1-linux",
+  "sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "version": {
+   "exit": 0,
+   "stdout": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)\n",
+   "stdout_sha256": "91cb3661433be8a70db28be8ac1889777bc65ed26eafa0e835f229b4e0e4baae"
+  }
+ },
+ "leanexport": {
+  "note": "identity only; no export is regenerated in O2",
+  "path": "/home/claude/lean-dl/lean-4.37.0-rc1-linux/bin/leanexport",
+  "sha256": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542"
+ },
+ "problems": [],
+ "registration": "7fb2dbfb4ce95f982d5a5981879d74f1c71f649f",
+ "release_archive": {
+  "documented_sha256": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d",
+  "matches": true,
+  "name": "lean-4.37.0-rc1-linux.tar.zst",
+  "path": "/home/claude/lean-dl/lean-4.37.0-rc1-linux.tar.zst",
+  "registered_name": "lean-4.37.0-rc1-linux.tar.zst",
+  "sha256": "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d"
+ },
+ "rlt_root": {
+  "head": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+  "path": "/tmp/rltk",
+  "registered_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6"
+ },
+ "scope": "module-scoped source checks of the three registered sources; separate from the replay matrices; no declaration attribution; no claim of export fidelity",
+ "sources": [
+  {
+   "abspath": "/tmp/rltk/lean/RLT001.lean",
+   "export_for_reference_only": "tests/data/correspondence/RLT001.ndjson",
+   "id": "RLT001",
+   "matches": true,
+   "observed_sha256": "fe9c38866d93187c269bcfde6ec1481155d474f35d8afe93a89e789436a18d0a",
+   "path": "lean/RLT001.lean",
+   "registered_sha256": "fe9c38866d93187c269bcfde6ec1481155d474f35d8afe93a89e789436a18d0a",
+   "root": "rlt"
+  },
+  {
+   "abspath": "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProj.lean",
+   "export_for_reference_only": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+   "id": "IndexedProj",
+   "matches": true,
+   "observed_sha256": "83fac00f17c046929dfcfc76e9f44b824ca0da11d1d60f745729fed11d51a55e",
+   "path": "src/rlt_rv/data/nanoda/IndexedProj.lean",
+   "registered_sha256": "83fac00f17c046929dfcfc76e9f44b824ca0da11d1d60f745729fed11d51a55e",
+   "root": "checkout"
+  },
+  {
+   "abspath": "/home/claude/rlt-rv/src/rlt_rv/data/nanoda/IndexedProjParam.lean",
+   "export_for_reference_only": "src/rlt_rv/data/nanoda/IndexedProjParam.ndjson",
+   "id": "IndexedProjParam",
+   "matches": true,
+   "observed_sha256": "f8a0a87732139aeccc9ea1b606c1949a560ad606180edafc67bc8bcf5fd600e8",
+   "path": "src/rlt_rv/data/nanoda/IndexedProjParam.lean",
+   "registered_sha256": "f8a0a87732139aeccc9ea1b606c1949a560ad606180edafc67bc8bcf5fd600e8",
+   "root": "checkout"
+  }
+ ],
+ "status": "READY"
+}

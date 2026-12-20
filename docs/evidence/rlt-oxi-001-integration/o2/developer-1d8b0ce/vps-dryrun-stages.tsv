@@ -1,0 +1,20 @@
+stage	expected	observed	status	detail
+S00-IDENTITY	0	0	PASS	HEAD = candidate, clean, registrations ancestors, code byte-identical to 593b31d
+S01-INSTALL	0	0	PASS	No broken requirements found.
+S01-INSTALLED-FILES	0	0	PASS	problems []
+S02-PREFLIGHT	0	1	FAIL	  }  } } 
+S03-COMPARISON	0	1	FAIL	  ]  } } 
+S04-VALIDATE	0	3	FAIL	VERIFIED: recorded status INVALID, recomputed INVALID, 0 problem(s) 
+S05-NATIVE-SUPPLEMENT	0	0	PASS	}
+S06-NATIVE-OBSERVE	-	-	NOT_RUN	no reviewer-verified supplement digest yet (pass 1): native companion gate open
+S07-O2-CONTROLS	0	0	PASS	45/45 controls passed
+S08-O2-TESTS	0	0	PASS	OK
+S09-O1-CONTROLS	0	0	PASS	{"controls": 46, "engines_py_sha256": "8dbbacecc0c2ad506f2babf995b016858bcdf8e61903d35a1a2d2a6b8a0ac30f", "not_pass": [], "pass": 46, "roster_sha256": "46debfab
+S10-O1-M01-M10	0	0	PASS	{"reference_passed": true, "all_detected": true, "status": {"M01": "DETECTED", "M02": "DETECTED", "M03": "DETECTED", "M04": "DETECTED", "M05": "DETECTED", "M06"
+S11-O1-M11	0	0	PASS	{"mutant": "M11", "matches": 2, "reference": {"exit": 0, "tail": ["OK"]}, "mutated": {"exit": 1, "tail": ["FAILED (failures=2)"]}, "status": "DETECTED"}
+S12-F01-TESTS	0	0	PASS	OK
+S13-NANODA-CASES	0	1	FAIL	pinned REFUSED /tmp/vpsdry/fake/nanoda-pinned is unidentified, not pinned (no nanoda-provenance.json beside the executable) d6d3f8de69a5d0f47c5568d7ad6aaa242b4fa7c6579de67a682c7317b41f6f0b patched-can
+S14-RLTRV-SUITE	0	1	FAIL	FAIL: ran 285, 13 skip(s) {'RLT_RV_AUDIT_ROOT does not name a built RLT checkout with rlt audit': 2, '/tmp/vpsdry/k/rv is not an RLT checkout (no kernel/)': 10, 'RLT_RV_EXTRA_PYTHONS not set': 1}; ['s
+S15-SDK-SUITE	0	1	FAIL	FAIL: ran 139, 15 skip(s) {'no pinned RLT available (RLT executable not found at /tmp/vpsdry/k/rlt/target/release/rlt. Build it in /tmp/vpsdry/k/rlt with `cargo build --release --locked` (Rust toolcha
+S16-STUDIO-SUITE	0	1	FAIL	FAIL: ran 54, 25 skip(s) {'no pinned RLT kernel': 25}; ['ran 54, registered 60', 'suite not OK (failures=1, errors=1, skipped=25)', "skips outside the allowed reasons: ['no pinned RLT kernel']"] 
+S17-SUMMARY	0	1	FAIL	    return io.open(self, mode, buffering, encoding, errors, newline)            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/

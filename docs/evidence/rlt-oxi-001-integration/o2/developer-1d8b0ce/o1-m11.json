@@ -1,0 +1,17 @@
+{
+ "mutant": "M11",
+ "matches": 2,
+ "reference": {
+  "exit": 0,
+  "tail": [
+   "OK"
+  ]
+ },
+ "mutated": {
+  "exit": 1,
+  "tail": [
+   "FAILED (failures=2)"
+  ]
+ },
+ "status": "DETECTED"
+}

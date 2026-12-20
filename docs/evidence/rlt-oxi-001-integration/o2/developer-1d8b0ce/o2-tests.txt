@@ -1,0 +1,15 @@
+test_clean_synthetic_run_validates (test_o2.EndToEnd.test_clean_synthetic_run_validates) ... ok
+test_accepted_adapter_unchanged_in_checkout (test_o2.Registered.test_accepted_adapter_unchanged_in_checkout) ... ok
+test_constants_match_accepted_pins (test_o2.Registered.test_constants_match_accepted_pins) ... ok
+test_constants_match_registration_001 (test_o2.Registered.test_constants_match_registration_001) ... ok
+test_installed_adapter_is_accepted (test_o2.Registered.test_installed_adapter_is_accepted) ... ok
+test_frozen_corpus_loads (test_o2.Roster.test_frozen_corpus_loads) ... ok
+test_registered_cases_are_in_the_roster (test_o2.Roster.test_registered_cases_are_in_the_roster) ... ok
+test_random_cells (test_o2.Rules.test_random_cells) ... ok
+test_result_passes_through_unchanged (test_o2.Seam.test_result_passes_through_unchanged) ... ok
+test_worker_uses_the_accepted_run_backend (test_o2.Seam.test_worker_uses_the_accepted_run_backend) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 23.245s
+
+OK

@@ -1,0 +1,9 @@
+{
+ "directory": "/home/claude/devrep/synthetic-faults",
+ "exit": 0,
+ "problems": [],
+ "reasons": [],
+ "recomputed_status": "COMPLETE",
+ "recorded_status": "COMPLETE",
+ "verdict": "VERIFIED"
+}

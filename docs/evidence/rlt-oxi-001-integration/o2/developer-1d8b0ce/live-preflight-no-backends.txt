@@ -1,0 +1,20 @@
+{
+ "problems": [],
+ "backends": {
+  "oxilean": {
+   "available": false,
+   "executable_sha256": null,
+   "reason": "RLT_SDK_OXILEAN_VERIFY not set"
+  },
+  "nanoda": {
+   "available": false,
+   "executable_sha256": null,
+   "reason": "RLT_SDK_NANODA_PINNED not set"
+  },
+  "nanoda-patched-candidate": {
+   "available": false,
+   "executable_sha256": null,
+   "reason": "RLT_SDK_NANODA_PATCHED not set"
+  }
+ }
+}
