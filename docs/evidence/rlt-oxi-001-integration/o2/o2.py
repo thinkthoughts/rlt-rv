@@ -8,6 +8,7 @@
     python3 -I o2.py native-supplement --out DIR --lean LEAN [--leanexport EXE] [--release-archive FILE] --rlt-root ROOT
     python3 -I o2.py native-observe --out DIR --supplement FILE --supplement-sha256 HEX
     python3 -I o2.py synthetic-run --out DIR --scenario clean|faults|deviation|mutate_input [--omit ENGINE]
+    python3 -I o2.py report DIR --out SUMMARY.md [--native NATIVE_DIR] [--synthetic]   one-page summary of verified evidence
 
 Exit status: 0 COMPLETE (validate: verified and COMPLETE); 1 INVALID or (validate) inconsistent evidence;
 2 usage or refusal; 3 INCOMPLETE or UNEXPECTED (validate: verified, not COMPLETE).
@@ -45,6 +46,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("synthetic-run"); p.add_argument("--out", required=True); p.add_argument("--root", default=str(CHECKOUT))
     p.add_argument("--scenario", default="clean"); p.add_argument("--omit", action="append", default=[])
     p.add_argument("--timeout", type=int, default=2)
+    p = sub.add_parser("report"); p.add_argument("dir"); p.add_argument("--out", required=True); p.add_argument("--native")
+    p.add_argument("--root", default=str(CHECKOUT)); p.add_argument("--synthetic", action="store_true")
     a = ap.parse_args(argv)
 
     if a.cmd == "worker":
@@ -96,6 +99,18 @@ def main(argv=None) -> int:
         print(f"{rep['verdict']}: recorded status {rep.get('recorded_status')}, recomputed {rep.get('recomputed_status')}, "
               f"{len(rep['problems'])} problem(s)")
         return rep["exit"]
+    if a.cmd == "report":
+        from o2study.report import render
+        from o2study.util import read_json
+        from o2study.validate import validate
+        rep = validate(a.dir, root=a.root, synthetic=a.synthetic)
+        if rep["problems"]:
+            print(f"o2 report: evidence does not verify ({len(rep['problems'])} problems); no summary written", file=sys.stderr)
+            return 1
+        native = read_json(Path(a.native) / "native.json") if a.native else None
+        Path(a.out).write_text(render(a.dir, validation=rep, native=native), encoding="utf-8")
+        print(f"wrote {a.out} ({rep['recomputed_status']})")
+        return 0
     if a.cmd == "native-supplement":
         from o2study.native import supplement
         doc = supplement(a.out, lean=a.lean, leanexport=a.leanexport, release_archive=a.release_archive,
