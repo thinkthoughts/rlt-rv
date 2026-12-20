@@ -1,0 +1,246 @@
+{
+ "all_detected": true,
+ "engines_py_sha256": "6d455ad10f52bb9078b49f71bc698396544c539fbf74bbd8332ba88c7e2836a1",
+ "format": "rlt-rv/oxi-001-o1-mutants/1",
+ "mutants": {
+  "M01": {
+   "controls": [
+    "O1-N01",
+    "O1-A01",
+    "O1-A02"
+   ],
+   "matches": [
+    1,
+    1
+   ],
+   "mutated_sha256": "9b063e56a33cc4f6756f2e7fcd26951622af622be0dcc36cf3dfecf428967f62",
+   "results": {
+    "O1-A01": "FAIL",
+    "O1-A02": "FAIL",
+    "O1-N01": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M02": {
+   "controls": [
+    "O1-N02",
+    "O1-A03"
+   ],
+   "matches": [
+    1
+   ],
+   "mutated_sha256": "e1ac31184c6785cc180f4de0e47298e295e909128e888ef5d4fe63035996fc9e",
+   "results": {
+    "O1-A03": "FAIL",
+    "O1-N02": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M03": {
+   "controls": [
+    "O1-N03",
+    "O1-A07",
+    "O1-A08"
+   ],
+   "matches": [
+    1
+   ],
+   "mutated_sha256": "2e8c399a6160d5b4e7c98285139cf20a1734cd7feb7b70e3cb32ba9c410682c6",
+   "results": {
+    "O1-A07": "FAIL",
+    "O1-A08": "FAIL",
+    "O1-N03": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M04": {
+   "controls": [
+    "O1-A04",
+    "O1-A05",
+    "O1-A11",
+    "O1-A12",
+    "O1-A14"
+   ],
+   "matches": [
+    1
+   ],
+   "mutated_sha256": "d2506baa086213458567b78c37be5ca6c5ccf7490f22baeba3fa1a3f0cbfa179",
+   "results": {
+    "O1-A04": "FAIL",
+    "O1-A05": "ERROR",
+    "O1-A11": "FAIL",
+    "O1-A12": "FAIL",
+    "O1-A14": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M05": {
+   "controls": [
+    "O1-A06",
+    "O1-A13"
+   ],
+   "matches": [
+    1,
+    1,
+    1
+   ],
+   "mutated_sha256": "3817c4405d3363147f79273a1e1dcee86638596b479576be6dc2736fb6a36249",
+   "results": {
+    "O1-A06": "FAIL",
+    "O1-A13": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M06": {
+   "controls": [
+    "O1-A09",
+    "O1-A10"
+   ],
+   "matches": [
+    1,
+    1
+   ],
+   "mutated_sha256": "112f42ceba764e10a94be14f08ff6edfce701165d1e268f0e00e8c2b623afdf8",
+   "results": {
+    "O1-A09": "FAIL",
+    "O1-A10": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M07": {
+   "controls": [
+    "O1-N04",
+    "O1-B01"
+   ],
+   "matches": [
+    1
+   ],
+   "mutated_sha256": "1e8a3ed1fff1fdfe3599d2e5879f840d8608789decfd5d6a2eff8eeac7ea2a91",
+   "results": {
+    "O1-B01": "FAIL",
+    "O1-N04": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M08": {
+   "controls": [
+    "O1-B02",
+    "O1-B03"
+   ],
+   "matches": [
+    1
+   ],
+   "mutated_sha256": "f38d8a9582209182db15c1691f25167d4188d33c4f637e576f91bc2f26993ba1",
+   "results": {
+    "O1-B02": "FAIL",
+    "O1-B03": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M09": {
+   "controls": [
+    "O1-B07",
+    "O1-B08"
+   ],
+   "matches": [
+    1,
+    1
+   ],
+   "mutated_sha256": "22b025b293911fe29f673f5149672192327dbedd751148120373d9ccca051d32",
+   "results": {
+    "O1-B07": "FAIL",
+    "O1-B08": "FAIL"
+   },
+   "status": "DETECTED"
+  },
+  "M10": {
+   "controls": [
+    "O1-B04",
+    "O1-B05",
+    "O1-B06",
+    "O1-B09",
+    "O1-B10",
+    "O1-B11"
+   ],
+   "matches": [
+    1,
+    1
+   ],
+   "mutated_sha256": "7c800057529a2b74df0ee751fae90f0547085dd02fe8075c7a378dfec6449a27",
+   "results": {
+    "O1-B04": "FAIL",
+    "O1-B05": "FAIL",
+    "O1-B06": "FAIL",
+    "O1-B09": "FAIL",
+    "O1-B10": "FAIL",
+    "O1-B11": "FAIL"
+   },
+   "status": "DETECTED"
+  }
+ },
+ "reference": {
+  "controls": [
+   "O1-A01",
+   "O1-A02",
+   "O1-A03",
+   "O1-A04",
+   "O1-A05",
+   "O1-A06",
+   "O1-A07",
+   "O1-A08",
+   "O1-A09",
+   "O1-A10",
+   "O1-A11",
+   "O1-A12",
+   "O1-A13",
+   "O1-A14",
+   "O1-B01",
+   "O1-B02",
+   "O1-B03",
+   "O1-B04",
+   "O1-B05",
+   "O1-B06",
+   "O1-B07",
+   "O1-B08",
+   "O1-B09",
+   "O1-B10",
+   "O1-B11",
+   "O1-N01",
+   "O1-N02",
+   "O1-N03",
+   "O1-N04"
+  ],
+  "passed": true,
+  "results": {
+   "O1-A01": "PASS",
+   "O1-A02": "PASS",
+   "O1-A03": "PASS",
+   "O1-A04": "PASS",
+   "O1-A05": "PASS",
+   "O1-A06": "PASS",
+   "O1-A07": "PASS",
+   "O1-A08": "PASS",
+   "O1-A09": "PASS",
+   "O1-A10": "PASS",
+   "O1-A11": "PASS",
+   "O1-A12": "PASS",
+   "O1-A13": "PASS",
+   "O1-A14": "PASS",
+   "O1-B01": "PASS",
+   "O1-B02": "PASS",
+   "O1-B03": "PASS",
+   "O1-B04": "PASS",
+   "O1-B05": "PASS",
+   "O1-B06": "PASS",
+   "O1-B07": "PASS",
+   "O1-B08": "PASS",
+   "O1-B09": "PASS",
+   "O1-B10": "PASS",
+   "O1-B11": "PASS",
+   "O1-N01": "PASS",
+   "O1-N02": "PASS",
+   "O1-N03": "PASS",
+   "O1-N04": "PASS"
+  }
+ }
+}
