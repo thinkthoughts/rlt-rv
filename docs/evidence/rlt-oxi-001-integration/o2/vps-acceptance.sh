@@ -123,6 +123,10 @@ stage S14-RLTRV-SUITE 0 "$L/S14-check.txt" "$VPY" -I "$O2/suite_check.py" "$L/su
 stage S15-SDK-SUITE 0 "$L/S15-check.txt" "$VPY" -I "$O2/suite_check.py" "$L/suite-sdk.txt" --ran 139 --record "$R/S15-sdk.json"
 stage S16-STUDIO-SUITE 0 "$L/S16-check.txt" "$VPY" -I "$O2/suite_check.py" "$L/suite-studio.txt" --ran 60 --record "$R/S16-studio.json"
 
+# ---------------------------------------------------------------- S17 one-page summary (only from verified evidence)
+NAT=; [ -f "$OUT/native/native.json" ] && NAT="--native $OUT/native"
+stage S17-SUMMARY 0 "$L/S17-summary.txt" "$VPY" -I "$O2/o2.py" report "$OUT/comparison" --out "$OUT/O2-SUMMARY.md" $NAT
+
 # ---------------------------------------------------------------- result, manifest, archive
 rm -rf "$V"
 fails=$(awk -F'\t' 'NR>1 && $4=="FAIL"' "$STAGES" | wc -l); nr=$(awk -F'\t' 'NR>1 && $4=="NOT_RUN"' "$STAGES" | wc -l)
