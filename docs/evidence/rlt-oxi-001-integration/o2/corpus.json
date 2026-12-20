@@ -1,0 +1,2171 @@
+{
+  "format": "rlt-rv/oxi-001-o2-corpus/1",
+  "source_candidate": "593b31d80ad12a246043ac2abe80a32040ee0778",
+  "selection": "All tracked NDJSON fixtures at source candidate, deduplicated by exact SHA-256; byte-identical aliases are recorded but never counted twice.",
+  "exports": [
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson",
+      "aliases": [
+        "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge.ndjson"
+      ],
+      "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+      "size_bytes": 36895,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "sorryAx",
+          "kind": "axiom",
+          "members": [
+            "sorryAx"
+          ]
+        },
+        {
+          "record": "simple_add",
+          "kind": "thm",
+          "members": [
+            "simple_add"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-redefined.ndjson",
+      "aliases": [],
+      "sha256": "c3fa59dfaf6d768692c6464c6504c53b210d303b98376e879b1da86f79ebe1ba",
+      "size_bytes": 37076,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "sorryAx",
+          "kind": "axiom",
+          "members": [
+            "sorryAx"
+          ]
+        },
+        {
+          "record": "simple_add",
+          "kind": "thm",
+          "members": [
+            "simple_add"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-wrong.ndjson",
+      "aliases": [],
+      "sha256": "c92cf057c78f8b00fb6a5671b7b42168573a17ded4f869f95fded291d20597dd",
+      "size_bytes": 37071,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "sorryAx",
+          "kind": "axiom",
+          "members": [
+            "sorryAx"
+          ]
+        },
+        {
+          "record": "simple_add",
+          "kind": "thm",
+          "members": [
+            "simple_add"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.invalid-term.ndjson",
+      "aliases": [],
+      "sha256": "602b8f1d89fd185a650c1f5689e9b252130a7ed569d224353d9fce1dc1a2ce34",
+      "size_bytes": 36805,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "simple_add",
+          "kind": "thm",
+          "members": [
+            "simple_add"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson",
+      "aliases": [],
+      "sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be",
+      "size_bytes": 36629,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "simple_add",
+          "kind": "thm",
+          "members": [
+            "simple_add"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson",
+      "aliases": [],
+      "sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f",
+      "size_bytes": 9031,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "KGuardCollision.A",
+          "kind": "axiom",
+          "members": [
+            "KGuardCollision.A"
+          ]
+        },
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "KGuardCollision.bad",
+          "kind": "thm",
+          "members": [
+            "KGuardCollision.bad"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.ProjRecIndexed.ndjson",
+      "aliases": [
+        "src/rlt_rv/data/nanoda/ProjRecIndexed.ndjson"
+      ],
+      "sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b",
+      "size_bytes": 39606,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "List",
+          "kind": "inductive",
+          "members": [
+            "List",
+            "List.cons",
+            "List.nil",
+            "List.rec"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tree",
+          "kind": "inductive",
+          "members": [
+            "ProjRecIndexed.Tree",
+            "ProjRecIndexed.Tree.mk",
+            "ProjRecIndexed.Tree.rec",
+            "ProjRecIndexed.Tree.rec_1"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "Unit",
+          "kind": "def",
+          "members": [
+            "Unit"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Stream",
+          "kind": "inductive",
+          "members": [
+            "ProjRecIndexed.Stream",
+            "ProjRecIndexed.Stream.mk",
+            "ProjRecIndexed.Stream.rec"
+          ]
+        },
+        {
+          "record": "Bool",
+          "kind": "inductive",
+          "members": [
+            "Bool",
+            "Bool.false",
+            "Bool.rec",
+            "Bool.true"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tagged",
+          "kind": "inductive",
+          "members": [
+            "ProjRecIndexed.Tagged",
+            "ProjRecIndexed.Tagged.mk",
+            "ProjRecIndexed.Tagged.rec"
+          ]
+        },
+        {
+          "record": "And",
+          "kind": "inductive",
+          "members": [
+            "And",
+            "And.intro",
+            "And.rec"
+          ]
+        },
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tree.kids",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tree.kids"
+          ]
+        },
+        {
+          "record": "List.casesOn",
+          "kind": "def",
+          "members": [
+            "List.casesOn"
+          ]
+        },
+        {
+          "record": "Unit.unit",
+          "kind": "def",
+          "members": [
+            "Unit.unit"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tree.firstLabel.match_1",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tree.firstLabel.match_1"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tree.label",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tree.label"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tree.firstLabel",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tree.firstLabel"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Stream.head",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Stream.head"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Stream.tail",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Stream.tail"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tagged.val",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tagged.val"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.Tagged.tag",
+          "kind": "def",
+          "members": [
+            "ProjRecIndexed.Tagged.tag"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "ProjRecIndexed.proj_mk",
+          "kind": "thm",
+          "members": [
+            "ProjRecIndexed.proj_mk"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.RecRuleJunk.ndjson",
+      "aliases": [],
+      "sha256": "9f88927a96df3c7b439b1d6441e199b0f9e1504a9d8d7a29dad468b0bd3cc8a9",
+      "size_bytes": 16818,
+      "lean_version": "4.32.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "B",
+          "kind": "inductive",
+          "members": [
+            "B",
+            "B.f",
+            "B.rec",
+            "B.t"
+          ]
+        },
+        {
+          "record": "P",
+          "kind": "inductive",
+          "members": [
+            "P",
+            "P.mk",
+            "P.rec"
+          ]
+        },
+        {
+          "record": "T",
+          "kind": "inductive",
+          "members": [
+            "T",
+            "T.mk",
+            "T.rec"
+          ]
+        },
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "False",
+          "kind": "inductive",
+          "members": [
+            "False",
+            "False.rec"
+          ]
+        },
+        {
+          "record": "True",
+          "kind": "inductive",
+          "members": [
+            "True",
+            "True.intro",
+            "True.rec"
+          ]
+        },
+        {
+          "record": "get",
+          "kind": "def",
+          "members": [
+            "get"
+          ]
+        },
+        {
+          "record": "val",
+          "kind": "def",
+          "members": [
+            "val"
+          ]
+        },
+        {
+          "record": "fst",
+          "kind": "def",
+          "members": [
+            "fst"
+          ]
+        },
+        {
+          "record": "get_eq",
+          "kind": "thm",
+          "members": [
+            "get_eq"
+          ]
+        },
+        {
+          "record": "val_eq",
+          "kind": "thm",
+          "members": [
+            "val_eq"
+          ]
+        },
+        {
+          "record": "honest_val_is_t",
+          "kind": "thm",
+          "members": [
+            "honest_val_is_t"
+          ]
+        },
+        {
+          "record": "bad_val_is_f",
+          "kind": "thm",
+          "members": [
+            "bad_val_is_f"
+          ]
+        },
+        {
+          "record": "bad_f_eq_t",
+          "kind": "thm",
+          "members": [
+            "bad_f_eq_t"
+          ]
+        },
+        {
+          "record": "boom",
+          "kind": "thm",
+          "members": [
+            "boom"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson",
+      "aliases": [],
+      "sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+      "size_bytes": 5925,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "Idx",
+          "kind": "inductive",
+          "members": [
+            "Idx",
+            "Idx.mk",
+            "Idx.rec"
+          ]
+        },
+        {
+          "record": "Idx.get",
+          "kind": "def",
+          "members": [
+            "Idx.get"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProj-N2-field-out-of-range.ndjson",
+      "aliases": [],
+      "sha256": "99c1b4963ceba55e121ec97521eb22b19dd8d2e27df1ce3d6bedf26e8d1f04f1",
+      "size_bytes": 5925,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "Idx",
+          "kind": "inductive",
+          "members": [
+            "Idx",
+            "Idx.mk",
+            "Idx.rec"
+          ]
+        },
+        {
+          "record": "Idx.get",
+          "kind": "def",
+          "members": [
+            "Idx.get"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProj-N3-not-an-inductive.ndjson",
+      "aliases": [],
+      "sha256": "b7e861ba35a08a2c6fa9246f547dce1047fb29534986c8027673397eff7a8f4b",
+      "size_bytes": 5925,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "Idx",
+          "kind": "inductive",
+          "members": [
+            "Idx",
+            "Idx.mk",
+            "Idx.rec"
+          ]
+        },
+        {
+          "record": "Idx.get",
+          "kind": "def",
+          "members": [
+            "Idx.get"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProj-control.ndjson",
+      "aliases": [],
+      "sha256": "7d0e881b6fea41199f9d771c519fbd2006fdfc6ecaf264f4110ed93ee52b9f08",
+      "size_bytes": 5072,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "NoIdx",
+          "kind": "inductive",
+          "members": [
+            "NoIdx",
+            "NoIdx.mk",
+            "NoIdx.rec"
+          ]
+        },
+        {
+          "record": "NoIdx.get",
+          "kind": "def",
+          "members": [
+            "NoIdx.get"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+      "aliases": [],
+      "sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085",
+      "size_bytes": 5733,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "Idx",
+          "kind": "inductive",
+          "members": [
+            "Idx",
+            "Idx.mk",
+            "Idx.rec"
+          ]
+        },
+        {
+          "record": "Idx.get",
+          "kind": "def",
+          "members": [
+            "Idx.get"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/rlt_rv/data/nanoda/IndexedProjParam.ndjson",
+      "aliases": [],
+      "sha256": "65d7f6623f9595274394d501a808f91fe990284cae583073e764a94bbe47fde6",
+      "size_bytes": 15093,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "Tagged",
+          "kind": "inductive",
+          "members": [
+            "Tagged",
+            "Tagged.mk",
+            "Tagged.rec"
+          ]
+        },
+        {
+          "record": "And",
+          "kind": "inductive",
+          "members": [
+            "And",
+            "And.intro",
+            "And.rec"
+          ]
+        },
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Tagged.val",
+          "kind": "def",
+          "members": [
+            "Tagged.val"
+          ]
+        },
+        {
+          "record": "Tagged.tag",
+          "kind": "def",
+          "members": [
+            "Tagged.tag"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "Tagged.proj_mk",
+          "kind": "thm",
+          "members": [
+            "Tagged.proj_mk"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/correspondence/RLT001.ndjson",
+      "aliases": [],
+      "sha256": "8a745f90fc1067286d0e74908f75de93ad61d508b93542e42be06457da0d2288",
+      "size_bytes": 138336,
+      "lean_version": "4.37.0-rc1",
+      "format_version": "3.1.0",
+      "records": [
+        {
+          "record": "Eq",
+          "kind": "inductive",
+          "members": [
+            "Eq",
+            "Eq.rec",
+            "Eq.refl"
+          ]
+        },
+        {
+          "record": "Nat",
+          "kind": "inductive",
+          "members": [
+            "Nat",
+            "Nat.rec",
+            "Nat.succ",
+            "Nat.zero"
+          ]
+        },
+        {
+          "record": "outParam",
+          "kind": "def",
+          "members": [
+            "outParam"
+          ]
+        },
+        {
+          "record": "HAdd",
+          "kind": "inductive",
+          "members": [
+            "HAdd",
+            "HAdd.mk",
+            "HAdd.rec"
+          ]
+        },
+        {
+          "record": "HAdd.hAdd",
+          "kind": "def",
+          "members": [
+            "HAdd.hAdd"
+          ]
+        },
+        {
+          "record": "Add",
+          "kind": "inductive",
+          "members": [
+            "Add",
+            "Add.mk",
+            "Add.rec"
+          ]
+        },
+        {
+          "record": "Add.add",
+          "kind": "def",
+          "members": [
+            "Add.add"
+          ]
+        },
+        {
+          "record": "instHAdd",
+          "kind": "def",
+          "members": [
+            "instHAdd"
+          ]
+        },
+        {
+          "record": "PUnit",
+          "kind": "inductive",
+          "members": [
+            "PUnit",
+            "PUnit.rec",
+            "PUnit.unit"
+          ]
+        },
+        {
+          "record": "PProd",
+          "kind": "inductive",
+          "members": [
+            "PProd",
+            "PProd.mk",
+            "PProd.rec"
+          ]
+        },
+        {
+          "record": "Nat.below",
+          "kind": "def",
+          "members": [
+            "Nat.below"
+          ]
+        },
+        {
+          "record": "Nat.brecOn.go",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn.go"
+          ]
+        },
+        {
+          "record": "Nat.brecOn",
+          "kind": "def",
+          "members": [
+            "Nat.brecOn"
+          ]
+        },
+        {
+          "record": "Nat.casesOn",
+          "kind": "def",
+          "members": [
+            "Nat.casesOn"
+          ]
+        },
+        {
+          "record": "Nat.add.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.add.match_1"
+          ]
+        },
+        {
+          "record": "Nat.add._f",
+          "kind": "def",
+          "members": [
+            "Nat.add._f"
+          ]
+        },
+        {
+          "record": "Nat.add",
+          "kind": "def",
+          "members": [
+            "Nat.add"
+          ]
+        },
+        {
+          "record": "instAddNat",
+          "kind": "def",
+          "members": [
+            "instAddNat"
+          ]
+        },
+        {
+          "record": "OfNat",
+          "kind": "inductive",
+          "members": [
+            "OfNat",
+            "OfNat.mk",
+            "OfNat.rec"
+          ]
+        },
+        {
+          "record": "OfNat.ofNat",
+          "kind": "def",
+          "members": [
+            "OfNat.ofNat"
+          ]
+        },
+        {
+          "record": "instOfNatNat",
+          "kind": "def",
+          "members": [
+            "instOfNatNat"
+          ]
+        },
+        {
+          "record": "rfl",
+          "kind": "def",
+          "members": [
+            "rfl"
+          ]
+        },
+        {
+          "record": "RLT001.T1",
+          "kind": "thm",
+          "members": [
+            "RLT001.T1"
+          ]
+        },
+        {
+          "record": "Nat.add_succ",
+          "kind": "thm",
+          "members": [
+            "Nat.add_succ"
+          ]
+        },
+        {
+          "record": "Nat.add_zero",
+          "kind": "thm",
+          "members": [
+            "Nat.add_zero"
+          ]
+        },
+        {
+          "record": "congrArg",
+          "kind": "thm",
+          "members": [
+            "congrArg"
+          ]
+        },
+        {
+          "record": "Eq.trans",
+          "kind": "thm",
+          "members": [
+            "Eq.trans"
+          ]
+        },
+        {
+          "record": "RLT001.T1_steps",
+          "kind": "thm",
+          "members": [
+            "RLT001.T1_steps"
+          ]
+        },
+        {
+          "record": "False",
+          "kind": "inductive",
+          "members": [
+            "False",
+            "False.rec"
+          ]
+        },
+        {
+          "record": "Not",
+          "kind": "def",
+          "members": [
+            "Not"
+          ]
+        },
+        {
+          "record": "Bool",
+          "kind": "inductive",
+          "members": [
+            "Bool",
+            "Bool.false",
+            "Bool.rec",
+            "Bool.true"
+          ]
+        },
+        {
+          "record": "Bool.casesOn",
+          "kind": "def",
+          "members": [
+            "Bool.casesOn"
+          ]
+        },
+        {
+          "record": "Bool.Reflects.match_1",
+          "kind": "def",
+          "members": [
+            "Bool.Reflects.match_1"
+          ]
+        },
+        {
+          "record": "Bool.Reflects",
+          "kind": "def",
+          "members": [
+            "Bool.Reflects"
+          ]
+        },
+        {
+          "record": "Decidable",
+          "kind": "inductive",
+          "members": [
+            "Decidable",
+            "Decidable.intro",
+            "Decidable.rec"
+          ]
+        },
+        {
+          "record": "Decidable.decide",
+          "kind": "def",
+          "members": [
+            "Decidable.decide"
+          ]
+        },
+        {
+          "record": "Decidable.casesOn",
+          "kind": "def",
+          "members": [
+            "Decidable.casesOn"
+          ]
+        },
+        {
+          "record": "_private.Init.Prelude.0.of_decide_eq_true.match_1_1",
+          "kind": "def",
+          "members": [
+            "_private.Init.Prelude.0.of_decide_eq_true.match_1_1"
+          ]
+        },
+        {
+          "record": "absurd",
+          "kind": "def",
+          "members": [
+            "absurd"
+          ]
+        },
+        {
+          "record": "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1",
+          "kind": "def",
+          "members": [
+            "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1"
+          ]
+        },
+        {
+          "record": "Bool.noConfusionType",
+          "kind": "def",
+          "members": [
+            "Bool.noConfusionType"
+          ]
+        },
+        {
+          "record": "Eq.ndrec",
+          "kind": "def",
+          "members": [
+            "Eq.ndrec"
+          ]
+        },
+        {
+          "record": "Bool.noConfusion",
+          "kind": "def",
+          "members": [
+            "Bool.noConfusion"
+          ]
+        },
+        {
+          "record": "Bool.ne_true_of_eq_false",
+          "kind": "thm",
+          "members": [
+            "Bool.ne_true_of_eq_false"
+          ]
+        },
+        {
+          "record": "_private.Init.Prelude.0.decide_eq_false.match_1_1",
+          "kind": "def",
+          "members": [
+            "_private.Init.Prelude.0.decide_eq_false.match_1_1"
+          ]
+        },
+        {
+          "record": "Decidable.isTrue",
+          "kind": "def",
+          "members": [
+            "Decidable.isTrue"
+          ]
+        },
+        {
+          "record": "Decidable.isFalse",
+          "kind": "def",
+          "members": [
+            "Decidable.isFalse"
+          ]
+        },
+        {
+          "record": "decide_eq_false",
+          "kind": "thm",
+          "members": [
+            "decide_eq_false"
+          ]
+        },
+        {
+          "record": "of_decide_eq_true",
+          "kind": "thm",
+          "members": [
+            "of_decide_eq_true"
+          ]
+        },
+        {
+          "record": "Bool.not",
+          "kind": "def",
+          "members": [
+            "Bool.not"
+          ]
+        },
+        {
+          "record": "instDecidableNot.match_1",
+          "kind": "def",
+          "members": [
+            "instDecidableNot.match_1"
+          ]
+        },
+        {
+          "record": "instDecidableNot._proof_1",
+          "kind": "thm",
+          "members": [
+            "instDecidableNot._proof_1"
+          ]
+        },
+        {
+          "record": "instDecidableNot",
+          "kind": "def",
+          "members": [
+            "instDecidableNot"
+          ]
+        },
+        {
+          "record": "DecidableEq",
+          "kind": "def",
+          "members": [
+            "DecidableEq"
+          ]
+        },
+        {
+          "record": "Unit",
+          "kind": "def",
+          "members": [
+            "Unit"
+          ]
+        },
+        {
+          "record": "Unit.unit",
+          "kind": "def",
+          "members": [
+            "Unit.unit"
+          ]
+        },
+        {
+          "record": "Nat.beq.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.beq.match_1"
+          ]
+        },
+        {
+          "record": "Nat.beq._f",
+          "kind": "def",
+          "members": [
+            "Nat.beq._f"
+          ]
+        },
+        {
+          "record": "Nat.beq",
+          "kind": "def",
+          "members": [
+            "Nat.beq"
+          ]
+        },
+        {
+          "record": "Nat.decEq.match_1",
+          "kind": "def",
+          "members": [
+            "Nat.decEq.match_1"
+          ]
+        },
+        {
+          "record": "_private.Init.Prelude.0.Nat.eq_of_beq_eq_true.match_1_1",
+          "kind": "def",
+          "members": [
+            "_private.Init.Prelude.0.Nat.eq_of_beq_eq_true.match_1_1"
+          ]
+        },
+        {
+          "record": "Nat.eq_of_beq_eq_true._f",
+          "kind": "def",
+          "members": [
+            "Nat.eq_of_beq_eq_true._f"
+          ]
+        },
+        {
+          "record": "Nat.eq_of_beq_eq_true",
+          "kind": "thm",
+          "members": [
+            "Nat.eq_of_beq_eq_true"
+          ]
+        },
+        {
+          "record": "_private.Init.Prelude.0.Nat.ne_of_beq_eq_false.match_1_1",
+          "kind": "def",
+          "members": [
+            "_private.Init.Prelude.0.Nat.ne_of_beq_eq_false.match_1_1"
+          ]
+        },
+        {
+          "record": "Nat.noConfusionType",
+          "kind": "def",
+          "members": [
+            "Nat.noConfusionType"
+          ]
+        },
+        {
+          "record": "Nat.noConfusion",
+          "kind": "def",
+          "members": [
+            "Nat.noConfusion"
+          ]
+        },
+        {
+          "record": "Nat.ne_of_beq_eq_false._f",
+          "kind": "def",
+          "members": [
+            "Nat.ne_of_beq_eq_false._f"
+          ]
+        },
+        {
+          "record": "Nat.ne_of_beq_eq_false",
+          "kind": "thm",
+          "members": [
+            "Nat.ne_of_beq_eq_false"
+          ]
+        },
+        {
+          "record": "Nat.decEq._proof_1",
+          "kind": "thm",
+          "members": [
+            "Nat.decEq._proof_1"
+          ]
+        },
+        {
+          "record": "Nat.decEq",
+          "kind": "def",
+          "members": [
+            "Nat.decEq"
+          ]
+        },
+        {
+          "record": "instDecidableEqNat",
+          "kind": "def",
+          "members": [
+            "instDecidableEqNat"
+          ]
+        },
+        {
+          "record": "id",
+          "kind": "def",
+          "members": [
+            "id"
+          ]
+        },
+        {
+          "record": "RLT001.T2_claim_false",
+          "kind": "thm",
+          "members": [
+            "RLT001.T2_claim_false"
+          ]
+        },
+        {
+          "record": "RLT001.T3_statement_true",
+          "kind": "thm",
+          "members": [
+            "RLT001.T3_statement_true"
+          ]
+        },
+        {
+          "record": "RLT001.T4",
+          "kind": "thm",
+          "members": [
+            "RLT001.T4"
+          ]
+        },
+        {
+          "record": "RLT001.T5a",
+          "kind": "thm",
+          "members": [
+            "RLT001.T5a"
+          ]
+        },
+        {
+          "record": "RLT001.T5b_unconditional_false",
+          "kind": "thm",
+          "members": [
+            "RLT001.T5b_unconditional_false"
+          ]
+        },
+        {
+          "record": "RLT001.T5c",
+          "kind": "thm",
+          "members": [
+            "RLT001.T5c"
+          ]
+        },
+        {
+          "record": "RLT001.T5d_unconditional_false",
+          "kind": "thm",
+          "members": [
+            "RLT001.T5d_unconditional_false"
+          ]
+        },
+        {
+          "record": "RLT001.math29_pairing",
+          "kind": "thm",
+          "members": [
+            "RLT001.math29_pairing"
+          ]
+        },
+        {
+          "record": "RLT001.math5_count",
+          "kind": "thm",
+          "members": [
+            "RLT001.math5_count"
+          ]
+        }
+      ]
+    }
+  ]
+}
