@@ -22,8 +22,8 @@
 #   RLT_O2_NATIVE_SUPPLEMENT, RLT_O2_NATIVE_SUPPLEMENT_SHA256   pass 2 only
 #
 # Stage statuses: PASS, FAIL, NOT_RUN (native input absent by design), BLOCKED (a prerequisite failed). The live
-# comparison and the native observation run only after S00, the installation, the installed-file digests and the
-# inherited RLT roots all PASS. The result comes from procedure.py finish (stage set, exits and every stage record),
+# comparison and the native observation run only after S00, the installation, the installed-file digests, the
+# inherited RLT roots and the preflight all PASS. The result comes from procedure.py finish (stage set, exits and every stage record),
 # the evidence is sealed by procedure.py seal (nested manifests included, no symlinks), and the archive is checked;
 # O2_ACCEPTANCE=PASS is printed only after all three succeed.
 # Exit status: 0 PASS; 1 FAIL (including seal or archive failure); 2 usage; 3 INCOMPLETE.
@@ -110,10 +110,10 @@ elif [ -n "${RLT_O2_LEAN:-}" ]; then
     --rlt-root "$K/rlt"
 else notrun S05-NATIVE-SUPPLEMENT "RLT_O2_LEAN not set: native companion gate open"; fi
 if [ $PASSNO = 1 ]; then notrun S06-NATIVE-OBSERVE "pass 1: no reviewer-approved supplement digest yet"
-elif [ $GATE = 1 ] && ok S05-NATIVE-SUPPLEMENT; then
+elif [ $GATE = 1 ] && ok S02-PREFLIGHT && ok S05-NATIVE-SUPPLEMENT; then
   stage S06-NATIVE-OBSERVE 0 "$L/S06-native-observe.txt" "$VPY" -I "$O2/o2.py" native-observe --out "$OUT/native" \
     --supplement "$RLT_O2_NATIVE_SUPPLEMENT" --supplement-sha256 "$RLT_O2_NATIVE_SUPPLEMENT_SHA256"
-else blocked S06-NATIVE-OBSERVE "$WHY or native supplement not PASS"; fi
+else blocked S06-NATIVE-OBSERVE "$WHY, preflight or native supplement not PASS"; fi
 if ok S06-NATIVE-OBSERVE; then
   stage S06-NATIVE-VALIDATE 0 "$L/S06-native-validate.txt" "$VPY" -I "$O2/o2.py" native-validate "$OUT/native" \
     --supplement-sha256 "$RLT_O2_NATIVE_SUPPLEMENT_SHA256" --report "$R/S06-native-validate.json"
@@ -162,7 +162,7 @@ res=$(cat "$OUT/result.txt" 2>/dev/null || echo FAIL)
 case "$fc:$res" in 0:PASS|3:INCOMPLETE|1:FAIL) ;; *) echo "o2: result checker exit $fc disagrees with result '$res'"; res=FAIL ;; esac
 if ! "$PY" -I "$O2/procedure.py" seal "$OUT"; then
   echo "o2: SEAL FAILED: the evidence directory could not be sealed and verified"
-  echo "FAIL (seal)" > "$OUT.seal-failure.txt"; res=FAIL
+  echo "FAIL (seal)" > "$OUT.seal-failure.txt"; res=FAIL; echo FAIL > "$OUT/result.txt"
 fi
 A=$(dirname "$OUT")/rlt-oxi-001-o2-vps-pass$PASSNO-$(date -u +%Y%m%d%H%M%S).tar.gz
 ac=0; tar -czf "$A" -C "$OUT" . || ac=$?

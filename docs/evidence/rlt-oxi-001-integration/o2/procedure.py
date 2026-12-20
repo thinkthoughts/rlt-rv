@@ -144,9 +144,22 @@ def records(out: Path, rows: list[dict]) -> list[str]:
     return p
 
 
+def structure(out: Path) -> list[str]:
+    """Evidence holds only directories and regular files (no symlinks, devices or pipes)."""
+    p = []
+    for dirpath, dirnames, filenames in os.walk(out, followlinks=False):
+        for n in dirnames + filenames:
+            f = Path(dirpath) / n
+            mode = os.lstat(f).st_mode
+            if stat.S_ISLNK(mode) or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
+                p.append(f"evidence holds a symlink or non-regular file: {f.relative_to(out).as_posix()}")
+    return p
+
+
 def finish(out, pass_no: int) -> int:
     out = Path(out)
     rows, problems = read_stages(out / "stages.tsv")
+    problems += structure(out)
     rp, not_run = reconcile(rows, pass_no)
     problems += rp
     problems += records(out, rows)
