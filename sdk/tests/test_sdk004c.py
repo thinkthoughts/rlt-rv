@@ -118,6 +118,19 @@ class Comparison(Case):
         r = cmp(policy(rule("a", "int"), {"path": ["h"], "comparator": "ignore", "reason": "host"}), '{"a":1}', '{"a":1,"h":"x"}')
         self.assertEqual((r["verdict"], r["coverage"]["ignored"], r["coverage"]["ignored_paths"]), ("EQUIVALENT", 1, ["/h"]))
 
+    def test_null_roots_are_policy_invalid_not_integrity_failures(self):  # SDK-004C correction 001
+        p = policy(rule("a", "int"))
+        for left, right, raw_, canon in (("null", '{"a":1}', False, False), ("null", "null", True, True), ("null", " null\n", False, True)):
+            r = cmp(p, left, right)
+            self.assertEqual((r["verdict"], r["rule"], r["identities"]["raw_byte_identical"], r["identities"]["canonical_identical"]),
+                             ("INVALID", "V2", raw_, canon), (left, right))
+            self.assertEqual({r["inputs"][s]["integrity"] for s in ("left", "right")}, {"MATCH"})
+            self.assertIn({"pointer": "", "code": "TYPE_INVALID", "rule": None}, r["validation"]["left"])
+        r = semantic.compare(p, semantic.raw(b"null", "0" * 64), semantic.raw(b"null", sha256(b"null")))
+        self.assertEqual((r["verdict"], r["rule"], r["inputs"]["left"]["integrity"], r["identities"]["canonical_identical"]),
+                         ("NOT_COMPARABLE", "V1", "FAILED", None))
+        self.assertIn("left", r["reason"])
+
     def test_order_independent_and_deterministic(self):
         p = policy(rule("x", "string", "optional"), rule("n", "int"))
         a, b = '{"n":1}', '{"n":2,"x":"y"}'

@@ -44,7 +44,8 @@ PY=${PYTHON:-python3}
 for t in git sha256sum; do command -v $t > /dev/null || { echo "sdk004c: $t required" >&2; exit 2; }; done
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 [ -z "$(ls -A "$OUT")" ] || { echo "sdk004c: $OUT must be empty" >&2; exit 2; }
-E=$ROOT/docs/evidence/rlt-sdk-004c
+E0=$ROOT/docs/evidence/rlt-sdk-004c                  # registered helpers (versioned probes)
+E=$E0/correction-001                                  # correction 001: roster with N01-N07 and M09, harness, checker, mutants
 E4B=$ROOT/docs/evidence/rlt-sdk-004b
 ROSTER=$E/controls-roster.json
 ROSTER4B=$E4B/controls-roster.json
@@ -197,8 +198,8 @@ if want C2-ORIGINAL-PROBES; then
 fi
 if want C3-VERSIONED-PROBES; then
   if [ "$cand_ok" = 1 ] && [ "$baseline_ok" = 1 ]; then
-    c1=0; (cd /tmp && "$BPY" -I "$E/probes-004c.py" --out "$OUT/versioned-baseline.json") > "$L/versioned-baseline.txt" 2>&1 || c1=$?
-    c2=0; (cd /tmp && "$CPY" -I "$E/probes-004c.py" --out "$OUT/versioned-candidate.json") > "$L/versioned-candidate.txt" 2>&1 || c2=$?
+    c1=0; (cd /tmp && "$BPY" -I "$E0/probes-004c.py" --out "$OUT/versioned-baseline.json") > "$L/versioned-baseline.txt" 2>&1 || c1=$?
+    c2=0; (cd /tmp && "$CPY" -I "$E0/probes-004c.py" --out "$OUT/versioned-candidate.json") > "$L/versioned-candidate.txt" 2>&1 || c2=$?
     if chk versioned "$OUT/versioned-baseline.json" --target baseline --roster "$ROSTER" --producer-exit $c1 --record "$R/versioned-baseline.json" > "$L/versioned-baseline.check.txt" 2>&1; then
       stage C3-VERSIONED-PROBES versioned "$OUT/versioned-candidate.json" --target candidate --roster "$ROSTER" --producer-exit $c2
     else failed C3-VERSIONED-PROBES "baseline versioned probes (logs/versioned-baseline.check.txt)"; fi
@@ -279,7 +280,7 @@ nobackend_path() { printf '%s' "$PATH" | tr ':' '\n' | grep -v -e '^$' | while r
 if want C6-RLTRV-SUITE || want C6-SDK-SUITE || want C6-STUDIO-SUITES || want C6-BACKENDS-ABSENT; then
   if ready; then
     res="1 1 1"
-    if want C6-RLTRV-SUITE || want C6-SDK-SUITE || want C6-STUDIO-SUITES; then res=$(PATH=$(nobackend_path) suites absent 278 138 54 "$KSKIP"); fi
+    if want C6-RLTRV-SUITE || want C6-SDK-SUITE || want C6-STUDIO-SUITES; then res=$(PATH=$(nobackend_path) suites absent 278 139 54 "$KSKIP"); fi
     case "$res" in [01]" "[01]" "[01]) : ;; *) res="1 1 1" ;; esac   # a malformed result is a failure, never a pass
     set -- $res
     for row in "C6-RLTRV-SUITE:rltrv:$1" "C6-SDK-SUITE:sdk:$2" "C6-STUDIO-SUITES:studio:$3"; do
@@ -303,7 +304,7 @@ if want C6-BACKENDS-PRESENT; then
   elif ! ready; then failed C6-BACKENDS-PRESENT "prerequisite failed (candidate or kernels)"
   else
     res=$(present_env; d=0; (cd /tmp && "$CPY" -I "$ROOT/scripts/backend_discovery.py" discover "$OUT/discovery-present.json" --phase present --expect present \
-            --oxilean "$OXI" --nanoda "$NPIN") > "$L/discovery-present.txt" 2>&1 || d=$?; printf '%s ' "$d"; suites present 278 138 60 "$KSKIP" "$BSKIP")
+            --oxilean "$OXI" --nanoda "$NPIN") > "$L/discovery-present.txt" 2>&1 || d=$?; printf '%s ' "$d"; suites present 278 139 60 "$KSKIP" "$BSKIP")
     set -- $res
     # the suites' records are checked by the stage; the discovery producer's exit status is validated there too
     stage C6-BACKENDS-PRESENT present "$OUT/discovery-present.json" "$R/suite-rltrv-present.json" "$R/suite-sdk-present.json" "$R/suite-studio-present.json" \

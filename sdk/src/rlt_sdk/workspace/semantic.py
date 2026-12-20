@@ -334,7 +334,8 @@ def derived(doc, label: str, source: dict | None = None, integrity: str = "MATCH
 
 
 def _prepare(x: dict):
-    """(INPUT record, document or None): integrity first."""
+    """(INPUT record, document): integrity first. Whether a side is admitted is its record's integrity (FAILED or not),
+    never its document's value: an intact input may parse to null (SDK-004C correction 001)."""
     rec = {"label": x["label"], "integrity": "MATCH", "detail": None, "canonical_sha256": None, "source": x.get("source", {})}
     if "bytes" in x:
         data = x["bytes"]
@@ -544,13 +545,14 @@ def compare(policy: Policy, left: dict, right: dict, *, mode: str = "symmetric")
         raise ValueError("mode: symmetric or expectation")
     li, ld = _prepare(left)
     ri, rd = _prepare(right)
+    admitted = li["integrity"] != "FAILED" and ri["integrity"] != "FAILED"
     rec = {"format": RECORD_FORMAT, "mode": mode, "policy": policy.identity, "canonicalization": policy.canonicalization,
            "inputs": {"left": li, "right": ri},
            "identities": {"raw_byte_identical": (li["raw"]["sha256"] == ri["raw"]["sha256"]) if li["raw"]["available"] and ri["raw"]["available"] else None,
-                          "canonical_identical": (li["canonical_sha256"] == ri["canonical_sha256"]) if ld is not None and rd is not None else None},
+                          "canonical_identical": (li["canonical_sha256"] == ri["canonical_sha256"]) if admitted else None},
            "validation": {"left": [], "right": []}, "findings": [],
            "coverage": {"paths": 0, "compared": 0, "ignored": 0, "unknown": 0, "not_registered": 0, "ignored_paths": [], "unmatched_rules": []}}
-    if ld is None or rd is None:
+    if not admitted:
         bad = [s for s, i in (("left", li), ("right", ri)) if i["integrity"] == "FAILED"]
         return _finish(rec, "NOT_COMPARABLE", "V1", f"integrity failed on the {' and '.join(bad)} input")
     _validate(policy, ld, rec["validation"]["left"], rec["coverage"], partial=(mode == "expectation"))
