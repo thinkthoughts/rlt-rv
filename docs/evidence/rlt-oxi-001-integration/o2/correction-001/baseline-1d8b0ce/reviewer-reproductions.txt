@@ -1,0 +1,12 @@
+Reviewer reproductions of Correction 001, re-run verbatim on 1d8b0cec0f26837649d6dae03617533994f4f6ca
+(developer host, Python 3.13.18; accepted rlt-rv installed from the same tree)
+
+Reproduction 1 (pinned suite_check.py):
+PRODUCER_EXIT=1
+PASS: ran 285, 0 skip(s) {}
+CHECK_EXIT=0
+PASS: ran 285, 0 skip(s) {}
+CHECK_EXIT=0
+
+Reproduction 2 (pinned native.observe, empty supplement with its own digest):
+OBSERVED 0

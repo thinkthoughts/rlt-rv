@@ -27,7 +27,7 @@ The reference scenario has every producer succeed with registered results: RV lo
 | P01-C | procedure | Studio producer exit 0, empty log | S16 FAIL; result FAIL |
 | P01-D | procedure | RV log with two `Ran` summaries (`Ran 1` OK, then `Ran 285` OK) | S14 FAIL |
 | P01-E | procedure | RV log with a `... FAIL` result and a `FAIL:` block, terminal `OK` | S14 FAIL |
-| P01-F | procedure | SDK log `OK (skipped=2)` with one skip line | S15 FAIL |
+| P01-F | procedure | RV log `OK (skipped=2)` with one skip line, the registered one (amendment 001) | S14 FAIL |
 | P01-G | procedure | RV log with an unregistered skip reason | S14 FAIL |
 | P01-H | procedure | reference scenario | S14/S15/S16 records carry `producer_exit` 0, `ran` 285/139/60, status PASS |
 | P02-A | procedure | `RLT_O2_CANDIDATE` ≠ HEAD (S00 fails) | no `o2.py run` and no `native-observe` invocation; S03/S06 BLOCKED; result FAIL; stage table, logs and archive kept |
@@ -68,3 +68,7 @@ Expected on `1d8b0ce`: C1-REF2, C1-REF1 and P06-D pass; the rest reproduce the r
 ## 4. Correction boundary
 
 May change: `docs/evidence/rlt-oxi-001-integration/o2/{vps-acceptance.sh, suite_check.py, o2.py}`, `o2study/{native,report,registration}.py`, new `o2study/procedure.py`, new O2 tests, `correction-001/` and documentation/evidence. Unchanged: `controls.py` and `controls-roster.json` of registration 002, `corpus.json`, `o2study/{corpus,capture,identity,runner,study,validate,synthetic,util}.py`, `src/`, `sdk/`, `studio/`, `spec/`, `backends/`, `tests/`, `scripts/` and every earlier evidence file. Replay limits stay as registered; the native companion keeps the 900 s wall deadline without an address-space bound (registration 001 applies that bound to replay engines), recorded as a resource qualification.
+
+## Amendment 001 (before the baseline evidence was committed)
+
+The first baseline run showed P01-F passing on `1d8b0ce` for an unrelated reason: its stand-in skip reason was unregistered for the SDK, so the pinned checker refused the reason and the skip-count inconsistency went untested. P01-F now uses the RV log, whose single skip line carries the registered reason, under a terminal `OK (skipped=2)`; only the count check can detect it. No other control changed. The first baseline results file is kept beside the final one.
