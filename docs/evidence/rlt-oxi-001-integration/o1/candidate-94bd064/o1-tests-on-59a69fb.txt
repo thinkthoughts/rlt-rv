@@ -1,0 +1,654 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFFFFFFFFEFFFFF...
+======================================================================
+ERROR: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A05')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 37, in test_no_inadmissible_report_yields_pass
+    obs = C.observe(engines, control)
+  File "/home/claude/rlt-rv/tests/o1_controls.py", line 344, in observe
+    run = engines.run_oxilean("stub", str(export), exp)
+  File "/tmp/base-59a69fb/src/rlt_rv/backends/engines.py", line 122, in run_oxilean
+    v, det = d["verdict"], d["detail"]
+             ~^^^^^^^^^^^
+KeyError: 'verdict'
+
+======================================================================
+ERROR: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B06')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 37, in test_no_inadmissible_report_yields_pass
+    obs = C.observe(engines, control)
+  File "/home/claude/rlt-rv/tests/o1_controls.py", line 346, in observe
+    run = engines.run_nanoda("stub", str(export), exp)
+  File "/tmp/base-59a69fb/src/rlt_rv/backends/engines.py", line 176, in run_nanoda
+    bad = next((g for g in got if g["verdict"] == "rejected"), None)
+  File "/tmp/base-59a69fb/src/rlt_rv/backends/engines.py", line 176, in <genexpr>
+    bad = next((g for g in got if g["verdict"] == "rejected"), None)
+                                  ~^^^^^^^^^^^
+KeyError: 'verdict'
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-N01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-N01: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'input.sha256'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-N02')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-N02: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'rejected | verified'", "diagnostic simple_add lacks 'more than once'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-N03')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-N03: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'exit status 99'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-N04')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-N04: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'nonsense'", 'diagnostic simple_add lacks "unknown native verdict \'nonsense\'"'] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A01: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'input.sha256'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A02')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A02: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'input.size_bytes'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A03')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A03: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'verified | verified'", "diagnostic simple_add lacks 'more than once'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A04')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A04: ['status completed != failed', "cell simple_add ('UNSUPPORTED', 'feature') != ('ERROR', 'execution_failure')", "closure simple_add ('UNSUPPORTED', 'feature') != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'decls['"] observed {'status': 'completed', 'cell': {'outcome': 'UNSUPPORTED', 'subkind': 'feature', 'native_verdict': 'maybe', 'diagnostic': None}, 'closure': {'outcome': 'UNSUPPORTED', 'subkind': 'feature'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'PASS'
+- ERROR
++ PASS
+ : O1-A05: ['raised KeyError'] observed {'exception': "KeyError: 'verdict'"}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A06')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A06: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'totals'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A07')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A07: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'exit status 1'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A08')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A08: ['status completed != failed', "cell simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "closure simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'exit status 0'"] observed {'status': 'completed', 'cell': {'outcome': 'FAIL', 'subkind': None, 'native_verdict': 'rejected', 'diagnostic': 'TypeMismatch { expected: App(App(App(Const(Name(Str(Name(Anonymous), "Eq")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(App(App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "HAdd")), "hAdd")), [Level(Zero), Level(Zero), Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(Const(Name(Str(Name(Anonymous), "instHAdd")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "instAddNat")), []))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(2)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(2)))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(3)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(3))))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(5)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(5)))))), got: App(App(App(Const(Name(Str(Name(Anonymous), "Eq")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(6)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(6)))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(6)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(6)))))), context: "checking ((rfl.{1} Nat) (((OfNat.ofNat.{0} Nat) 6) (instOfNatNat 6)))" }'}, 'closure': {'outcome': 'FAIL'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A09')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A09: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'bogus'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A10: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'file order'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A11')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A11: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'compare section unexpected'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A12: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'not oxilean-verify'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A13')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A13: ['status completed != failed', "cell simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "closure simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'rejected list'"] observed {'status': 'completed', 'cell': {'outcome': 'FAIL', 'subkind': None, 'native_verdict': 'rejected', 'diagnostic': 'TypeMismatch { expected: App(App(App(Const(Name(Str(Name(Anonymous), "Eq")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(App(App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "HAdd")), "hAdd")), [Level(Zero), Level(Zero), Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(Const(Name(Str(Name(Anonymous), "instHAdd")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(Name(Str(Name(Anonymous), "instAddNat")), []))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(2)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(2)))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(3)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(3))))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(5)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(5)))))), got: App(App(App(Const(Name(Str(Name(Anonymous), "Eq")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(6)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(6)))))), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "OfNat")), "ofNat")), [Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Lit(Nat(BigNat(6)))), App(Const(Name(Str(Name(Anonymous), "instOfNatNat")), []), Lit(Nat(BigNat(6)))))), context: "checking ((rfl.{1} Nat) (((OfNat.ofNat.{0} Nat) 6) (instOfNatNat 6)))" }'}, 'closure': {'outcome': 'FAIL'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-A14')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-A14: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'extra'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B01: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'nonsense'", 'diagnostic simple_add lacks "unknown native verdict \'nonsense\'"'] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B02')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B02: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'rejected | verified'", "diagnostic simple_add lacks 'more than once'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B03')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B03: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "native simple_add 'verified' != 'verified | verified'", "diagnostic simple_add lacks 'more than once'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B04')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B04: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'line 3'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B05: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'line'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B06')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'PASS'
+- ERROR
++ PASS
+ : O1-B06: ['raised KeyError'] observed {'exception': "KeyError: 'verdict'"}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B07')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B07: ['status completed != failed', "cell simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "closure simple_add ('FAIL', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'exit status 0'"] observed {'status': 'completed', 'cell': {'outcome': 'FAIL', 'subkind': None, 'native_verdict': 'rejected', 'diagnostic': 'simple_add: synthetic rejected [src/synthetic.rs:1]'}, 'closure': {'outcome': 'FAIL'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B08')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B08: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'exit status 1'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B09')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B09: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'line'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B10: ['status completed != failed', "cell simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "closure simple_add ('PASS', None) != ('ERROR', 'execution_failure')", "22 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'line'"] observed {'status': 'completed', 'cell': {'outcome': 'PASS', 'subkind': None, 'native_verdict': 'verified', 'diagnostic': None}, 'closure': {'outcome': 'PASS'}}
+
+======================================================================
+FAIL: test_negative_controls_never_pass (tests.test_o1_report_admission.ReportAdmission.test_negative_controls_never_pass) (control='O1-B11')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 22, in _run
+    self.assertEqual(r["result"], "PASS", f"{control['id']}: {r['mismatches']} observed {r['observed']}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : O1-B11: ['status aborted != failed', "cell simple_add ('NOT_RUN', 'after_abort') != ('ERROR', 'execution_failure')", "21 other records not ('ERROR', 'execution_failure'), e.g. Eq", "diagnostic simple_add lacks 'line 2'"] observed {'status': 'aborted', 'cell': {'outcome': 'NOT_RUN', 'subkind': 'after_abort', 'native_verdict': None, 'diagnostic': 'after the process stopped'}, 'closure': {'outcome': 'ERROR', 'subkind': 'execution_failure'}}
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-N01')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-N02')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-N03')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-N04')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A01')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A02')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A03')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A04')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A06')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A07')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A08')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A09')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A10')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A11')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A12')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A13')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-A14')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B01')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B02')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B03')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B04')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B05')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B07')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B08')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B09')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B10')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq', 'Nat', 'outParam', 'HAdd', 'HAdd.hAdd', 'Add', 'Add.add', 'instHAdd', 'PUnit', 'PProd', 'Nat.below', 'Nat.brecOn.go', 'Nat.brecOn', 'Nat.casesOn', 'Nat.add.match_1', 'Nat.add._f', 'Nat.add', 'instAddNat', 'OfNat', 'OfNat.ofNat', 'instOfNatNat', 'rfl', 'simple_add'] is not false
+
+======================================================================
+FAIL: test_no_inadmissible_report_yields_pass (tests.test_o1_report_admission.ReportAdmission.test_no_inadmissible_report_yields_pass) (control='O1-B11')
+Independent of the detailed expectations: no negative control leaves any PASS cell or closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/tests/test_o1_report_admission.py", line 38, in test_no_inadmissible_report_yields_pass
+    self.assertFalse([r for r, c in obs["records"].items() if c["outcome"] == "PASS"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Eq'] is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.995s
+
+FAILED (failures=56, errors=2)
+exit 1
