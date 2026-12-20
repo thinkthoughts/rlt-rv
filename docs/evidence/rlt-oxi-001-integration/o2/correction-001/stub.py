@@ -127,7 +127,8 @@ if script == "controls.py":
     write(opt("--out"), json.dumps({"controls": 46, "pass": 46, "not_pass": [], "summary": True}) + "\n")
     ex("o1controls")
 if script == "mutants.py":
-    write(opt("--out"), json.dumps({"reference_passed": True, "all_detected": True}))
+    write(opt("--out"), json.dumps({"format": "rlt-rv/oxi-001-o1-mutants/1", "reference": {"passed": True}, "all_detected": True,
+                                    "mutants": {f"M{i:02d}": {"status": "DETECTED"} for i in range(1, 11)}}))  # o1/mutants.py record shape
     ex("mutants")
 if script == "reverse-mutant.py":
     write(opt("--out"), json.dumps({"mutant": "M11", "status": "DETECTED"}))

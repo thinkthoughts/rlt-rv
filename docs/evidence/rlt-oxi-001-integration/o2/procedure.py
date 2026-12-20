@@ -130,7 +130,10 @@ def records(out: Path, rows: list[dict]) -> list[str]:
     c = _last_jsonl(rec / "S09-o1-controls.jsonl") or {}
     need("S09-O1-CONTROLS", c.get("controls") == R.O1_CONTROLS and c.get("pass") == R.O1_CONTROLS and not c.get("not_pass"), "46/46 O1 controls")
     m = _json(rec / "S10-o1-mutants.json") or {}
-    need("S10-O1-M01-M10", m.get("reference_passed") is True and m.get("all_detected") is True, "M01-M10 detected")
+    muts = m.get("mutants") or {}
+    need("S10-O1-M01-M10", (m.get("reference") or {}).get("passed") is True and m.get("all_detected") is True
+         and sorted(muts) == [f"M{i:02d}" for i in range(1, 11)] and all(v.get("status") == "DETECTED" for v in muts.values()),
+         "reference passed and M01-M10 detected (o1/mutants.py record)")
     m = _json(rec / "S11-o1-m11.json") or {}
     need("S11-O1-M11", m.get("status") == "DETECTED", "M11 detected")
     n = [(_json(rec / f"S13-nanoda-{x}.json") or {}).get("status") for x in ("pinned", "patched-candidate")]

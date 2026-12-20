@@ -121,6 +121,24 @@ class Stages(unittest.TestCase):
         self.assertEqual(procedure.seal(d), 1)
 
 
+class RealRecords(unittest.TestCase):
+    """procedure.records accepts the real O1 record formats (the accepted O1 developer evidence)."""
+
+    def test_o1_records(self):
+        import shutil
+        o1 = CHECKOUT / "docs/evidence/rlt-oxi-001-integration/o1/f01/candidate-593b31d"
+        out = Path(tempfile.mkdtemp())
+        (out / "records").mkdir()
+        shutil.copyfile(o1 / "controls.jsonl", out / "records" / "S09-o1-controls.jsonl")
+        shutil.copyfile(o1 / "mutants.json", out / "records" / "S10-o1-mutants.json")
+        shutil.copyfile(o1 / "m11.json", out / "records" / "S11-o1-m11.json")
+        rows = [{"stage": s, "expected": "0", "observed": "0", "status": "PASS", "detail": ""}
+                for s in ("S09-O1-CONTROLS", "S10-O1-M01-M10", "S11-O1-M11")]
+        self.assertEqual(procedure.records(out, rows), [])
+        (out / "records" / "S10-o1-mutants.json").write_text(json.dumps({"reference_passed": True, "all_detected": True}))
+        self.assertTrue(procedure.records(out, rows))  # the printed summary line is not the record
+
+
 class Kernels(unittest.TestCase):
     def test_registered_roots_match_o1_acceptance(self):
         text = (CHECKOUT / "docs/RLT-OXI-001-O1-VPS-RECEIPT.md").read_text()

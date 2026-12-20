@@ -362,8 +362,9 @@ def P03_10():
 def P03_11():
     e = native_env()
     doc, sp = make_supplement(e)
-    subprocess.run(["git", "-C", str(e["rlt"]), "-c", "user.name=c", "-c", "user.email=c@c", "commit", "-q", "--allow-empty", "-m", "moved"],
-                   check=True)
+    # independent of the operator's git configuration (signing, identity)
+    subprocess.run(["git", "-C", str(e["rlt"]), "-c", "user.name=c", "-c", "user.email=c@c", "-c", "commit.gpgsign=false",
+                    "commit", "-q", "--no-verify", "--allow-empty", "-m", "moved"], check=True)
     o = try_observe(e, sp, doc["supplement_sha256"])
     o.pop("out", None)
     return o["refused"], o
