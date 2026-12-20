@@ -1,6 +1,7 @@
 """RLT-OXI-001 O2: registered same-export comparison (docs/RLT-OXI-001-O2-REGISTRATION.md, -CONTROLS.md).
 
     python3 -I o2.py preflight [--root CHECKOUT]                     identities and corpus only; executes nothing
+                                                                     (exit 3 when a backend is not configured)
     python3 -I o2.py run --out DIR [--root CHECKOUT]                 the live comparison (backends from
                                                                      RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE,
                                                                      RLT_SDK_NANODA_PINNED, RLT_SDK_NANODA_PATCHED)
@@ -67,7 +68,7 @@ def main(argv=None) -> int:
         problems += bp
         print(json.dumps({"problems": problems, "backends": {k: {"available": v["available"], "executable_sha256": v["executable_sha256"],
                                                                   "reason": v.get("reason")} for k, v in b.items()}}, indent=1))
-        return 1 if problems else 0
+        return 1 if problems else (3 if any(not v["available"] for v in b.values()) else 0)
     if a.cmd == "run":
         from o2study.runner import UsageError, run
         try:
