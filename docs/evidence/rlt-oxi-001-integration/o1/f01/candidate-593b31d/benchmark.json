@@ -1,0 +1,102 @@
+{
+ "engines_py_sha256": "8dbbacecc0c2ad506f2babf995b016858bcdf8e61903d35a1a2d2a6b8a0ac30f",
+ "python": "3.13.18",
+ "rows": [
+  {
+   "engine": "oxilean",
+   "names": 1000,
+   "input": "distinct",
+   "median_s": 0.007512,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 1000,
+   "input": "distinct",
+   "median_s": 0.008895,
+   "list_count_calls": 0,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 1024,
+   "input": "planted",
+   "median_s": 0.00782,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 1024,
+   "input": "planted",
+   "median_s": 0.009057,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 5000,
+   "input": "distinct",
+   "median_s": 0.015623,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 5000,
+   "input": "distinct",
+   "median_s": 0.022721,
+   "list_count_calls": 0,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 5024,
+   "input": "planted",
+   "median_s": 0.016575,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 5024,
+   "input": "planted",
+   "median_s": 0.023502,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 20000,
+   "input": "distinct",
+   "median_s": 0.04847,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 20000,
+   "input": "distinct",
+   "median_s": 0.072483,
+   "list_count_calls": 0,
+   "status": "completed"
+  },
+  {
+   "engine": "oxilean",
+   "names": 20024,
+   "input": "planted",
+   "median_s": 0.048195,
+   "list_count_calls": 0,
+   "status": "failed"
+  },
+  {
+   "engine": "nanoda",
+   "names": 20024,
+   "input": "planted",
+   "median_s": 0.076349,
+   "list_count_calls": 0,
+   "status": "failed"
+  }
+ ]
+}
