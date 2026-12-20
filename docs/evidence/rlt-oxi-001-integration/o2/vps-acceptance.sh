@@ -39,7 +39,8 @@ mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd)
 K=$(cd "$RLT_O2_KERNELS" && pwd)
 L=$OUT/logs; R=$OUT/records; mkdir -p "$L" "$R"
 STAGES=$OUT/stages.tsv; printf 'stage\texpected\tobserved\tstatus\tdetail\n' > "$STAGES"
-export RLT_RV_IN_REPLAY=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+unset RLT_RV_IN_REPLAY 2>/dev/null || :  # the replay-propagation tests must run (O1: all six passed)
 unset RLT_O2_SYNTH_PLAN 2>/dev/null || :
 rec() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5" >> "$STAGES"; printf '%-22s %-10s %s\n' "$1" "$4" "$5"; }
 stage() { # ID EXPECTED_EXIT LOG CMD...   (runs CMD, compares its exit with EXPECTED_EXIT)
