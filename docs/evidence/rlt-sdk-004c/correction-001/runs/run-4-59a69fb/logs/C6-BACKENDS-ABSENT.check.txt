@@ -1,0 +1,5 @@
+ok    check discovery establishes stage C6-BACKENDS-ABSENT
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    discovery absent: as expected (True, problems [])
+discovery: PASSED (PASS)

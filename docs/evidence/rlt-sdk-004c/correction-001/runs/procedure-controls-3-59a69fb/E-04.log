@@ -1,0 +1,7 @@
+ok    summary.json equals the summary recomputed from stages.tsv (PASS vs PASS)
+ok    SHA256SUMS present
+FAIL  every sealable file is sealed (unlisted ['records/C4-REPLAY.json'])
+ok    every sealed file is present (absent [])
+ok    sealed digests match ([])
+FAIL  stage table, summary, identities and every stage record sealed (missing ['records/C4-REPLAY.json'])
+final FAIL (exit 1); seal FAILED

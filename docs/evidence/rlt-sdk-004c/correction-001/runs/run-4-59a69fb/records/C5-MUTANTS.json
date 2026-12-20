@@ -1,0 +1,9 @@
+{
+ "check": "mutants",
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "stage": "C5-MUTANTS",
+ "status": "ALL_DETECTED"
+}

@@ -1,0 +1,16 @@
+ok    check mutants establishes stage C5-MUTANTS
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0] in [0]
+ok    mutation results for the registered roster
+ok    the unmutated candidate passes every control the mutants target
+ok    every registered mutant run (['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09'])
+ok    M01: DETECTED by ['F21', 'F22', 'F23', 'F25', 'X01']
+ok    M02: DETECTED by ['F15', 'X21']
+ok    M03: DETECTED by ['F06', 'F21']
+ok    M04: DETECTED by ['F08']
+ok    M05: DETECTED by ['F10', 'F23']
+ok    M06: DETECTED by ['A02', 'F16']
+ok    M07: DETECTED by ['CA-01', 'CA-02', 'CA-03']
+ok    M08: DETECTED by ['F14', 'X01', 'X02']
+ok    M09: DETECTED by ['N01', 'N02', 'N03']
+mutants: PASSED (ALL_DETECTED)

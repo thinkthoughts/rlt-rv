@@ -1,0 +1,43 @@
+{
+ "made_by_sdk": "0.1.0.dev4",
+ "status": "RECOMPUTE_IDENTICAL",
+ "verified_by_sdk": "0.1.0.dev5",
+ "workspaces": [
+  {
+   "identical": true,
+   "inspect_overall": "OBLIGATIONS_SATISFIED",
+   "name": "arithmetic",
+   "on_disk_sha256": "dfe1a8277864593e98af36b85ff44ca7d084f31faa9b40a1156d5ef2ba0871d0",
+   "recomputed_sha256": "dfe1a8277864593e98af36b85ff44ca7d084f31faa9b40a1156d5ef2ba0871d0",
+   "recorded_sha256": "dfe1a8277864593e98af36b85ff44ca7d084f31faa9b40a1156d5ef2ba0871d0",
+   "verify_state": "REPORTED"
+  },
+  {
+   "identical": true,
+   "inspect_overall": "OBLIGATIONS_SATISFIED",
+   "name": "evidence",
+   "on_disk_sha256": "6a31ef0b4cb7ebfe15ea07742f7640ed544875e87c81111668c37658ae5b3348",
+   "recomputed_sha256": "6a31ef0b4cb7ebfe15ea07742f7640ed544875e87c81111668c37658ae5b3348",
+   "recorded_sha256": "6a31ef0b4cb7ebfe15ea07742f7640ed544875e87c81111668c37658ae5b3348",
+   "verify_state": "REPORTED"
+  },
+  {
+   "identical": true,
+   "inspect_overall": "OBLIGATIONS_SATISFIED",
+   "name": "lean",
+   "on_disk_sha256": "dd6981b0949130610e8da5c87fe3c16ad6aaeac8828498c33528f3703c9633a6",
+   "recomputed_sha256": "dd6981b0949130610e8da5c87fe3c16ad6aaeac8828498c33528f3703c9633a6",
+   "recorded_sha256": "dd6981b0949130610e8da5c87fe3c16ad6aaeac8828498c33528f3703c9633a6",
+   "verify_state": "REPORTED"
+  },
+  {
+   "identical": true,
+   "inspect_overall": "OBLIGATIONS_SATISFIED",
+   "name": "comparison",
+   "on_disk_sha256": "150791cf6aaed2deb747aa742daaf655e539b08aa64abb811d0984b3ec5cc52e",
+   "recomputed_sha256": "150791cf6aaed2deb747aa742daaf655e539b08aa64abb811d0984b3ec5cc52e",
+   "recorded_sha256": "150791cf6aaed2deb747aa742daaf655e539b08aa64abb811d0984b3ec5cc52e",
+   "verify_state": "REPORTED"
+  }
+ ]
+}

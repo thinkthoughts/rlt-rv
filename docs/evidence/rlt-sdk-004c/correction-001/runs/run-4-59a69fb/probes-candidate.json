@@ -1,0 +1,759 @@
+{
+ "environment": {
+  "executable": "/home/claude/run4c-4/candidate-venv/bin/python",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "rlt_root": "/home/claude/kernel/rlt",
+  "rlt_rv": "0.4.0",
+  "rlt_sdk": "0.1.0.dev5",
+  "uid": 0
+ },
+ "format": "rlt-sdk-004a/probe-results/1",
+ "probes": [
+  {
+   "expected": "The claim is refused as ambiguous (duplicate key), as the SDK's strict JSON reader refuses it.",
+   "hypothesis": "A reviewer's compliance.json object with a duplicated key is accepted and the last value silently wins.",
+   "id": "P-001",
+   "observed": {
+    "claim_statuses_recorded": [],
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-sdk-004a-P-001-iiy1gl46/ws",
+      "import",
+      "submission",
+      "/tmp/rlt-sdk-004a-P-001-iiy1gl46/sub-rev-a",
+      "--reviewer",
+      "rev-a"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "imported rev-a: adapter generic, 0 claim(s), 3 file(s), archive sha256 (directory), 1 parse error(s)\n"
+    },
+    "validation_codes": [
+     "ARCHIVE_UNPINNED",
+     "COMPLIANCE_DUPLICATE_KEY",
+     "MISSING_CLAIM"
+    ]
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "expected": "Both orders give the same consolidated verdict (INVALID claim, UNRESOLVED) and a DUPLICATE_CLAIM error; overall never VERIFIED.",
+   "hypothesis": "Two contradictory claims for one requirement in one submission give an order-dependent verdict.",
+   "id": "P-002",
+   "observed": {
+    "FAIL,PASS": {
+     "claim": "INVALID",
+     "codes": [
+      "DUPLICATE_CLAIM"
+     ],
+     "consolidated": "VERIFIED_PASS",
+     "exit": 0,
+     "overall": "INCOMPLETE"
+    },
+    "PASS,FAIL": {
+     "claim": "INVALID",
+     "codes": [
+      "DUPLICATE_CLAIM"
+     ],
+     "consolidated": "VERIFIED_PASS",
+     "exit": 0,
+     "overall": "INCOMPLETE"
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "expected": "The registry is refused: a duplicated requirement key is an ambiguous identity.",
+   "hypothesis": "A checks.json registry that names one requirement twice keeps only the last list, silently.",
+   "id": "P-003",
+   "observed": {
+    "traceback": "Traceback (most recent call last):\n  File \"/home/claude/rlt-rv/docs/evidence/rlt-sdk-004a/probes/probes.py\", line 855, in main\n    outcome, observed = p[\"fn\"](tmp, **kw)\n                        ~~~~~~~^^^^^^^^^^^\n  File \"/home/claude/rlt-rv/docs/evidence/rlt-sdk-004a/probes/probes.py\", line 138, in p003\n    reg = json.loads((ws / \"requirements\" / \"checks.json\").read_text())\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/rlt-sdk-004a-P-003-p2x_nbke/ws/requirements/checks.json'\n"
+   },
+   "outcome": "PROBE_ERROR",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "expected": "The registry is refused as ambiguous.",
+   "hypothesis": "A requirements.json entry with a duplicated 'mandatory' key is accepted with the last value.",
+   "id": "P-004",
+   "observed": {
+    "R-1_mandatory_registered": null,
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-sdk-004a-P-004-5p2ham8u/ws",
+      "import",
+      "requirements",
+      "/tmp/rlt-sdk-004a-P-004-5p2ham8u/reqs.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-sdk-004a-P-004-5p2ham8u/reqs.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'mandatory': line 1 column 1 (char 0))\n",
+     "stdout": ""
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "expected": "Each malformed registration is refused with a stable code.",
+   "hypothesis": "The SDK's registration reader refuses duplicate keys, floats and duplicate obligation ids.",
+   "id": "P-005",
+   "observed": {
+    "duplicate_key": "MALFORMED_JSON",
+    "duplicate_obligation": "DUPLICATE_ID",
+    "float": "MALFORMED_JSON"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-001"
+  },
+  {
+   "expected": "Full acceptance needs a roster pinned independently of the run (e.g. an expected roster digest); a substituted roster is refused or reported.",
+   "hypothesis": "After an INCOMPLETE reconciliation, replacing the roster to drop an unchecked mandatory requirement yields VERIFIED; only the recorded requirements digest changes, and nothing compares it with an independently registered roster.",
+   "id": "P-006",
+   "observed": {
+    "after": {
+     "exit": 0,
+     "overall": "VERIFIED",
+     "requirements_sha256": "9f5c600dbbe4552829297fd17cf184b7664921f5bc32492ab9ffda424133a612"
+    },
+    "before": {
+     "exit": 0,
+     "overall": "INCOMPLETE",
+     "requirements_sha256": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86"
+    },
+    "cli_has_expected_roster_option": true,
+    "replace": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-sdk-004a-P-006-r2q7_zdk/ws",
+      "import",
+      "requirements",
+      "/tmp/rlt-sdk-004a-P-006-r2q7_zdk/narrow.json",
+      "--replace"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "registered 1 requirement(s); registry holds 1\n"
+    }
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "expected": "Overall is not VERIFIED; the unregistered claim is listed.",
+   "hypothesis": "A claim for an unregistered requirement (an excess or substituted ID) blocks VERIFIED through gate G5.",
+   "id": "P-007",
+   "observed": {
+    "failing_gates": [
+     "G5",
+     "G6"
+    ],
+    "overall": "INCOMPLETE",
+    "unregistered": [
+     {
+      "requirement": "r-1",
+      "reviewer": "rev-a"
+     }
+    ]
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "expected": "The reviewer can bind the replay to a roster registered independently of the package; otherwise the replay says the roster is self-declared.",
+   "hypothesis": "An SDK replay adopts the developer's registration, including which obligations are required: a reviewer cannot replay against an independently registered roster, so a developer-demoted (optional) failing obligation does not stop REPRODUCED.",
+   "id": "P-008",
+   "observed": {
+    "developer_overall": "OBLIGATIONS_SATISFIED",
+    "optional_not_satisfied": [
+     "OB-B"
+    ],
+    "replay_exit": 0,
+    "replay_parameters": [
+     "package",
+     "out",
+     "allow_exec",
+     "trust_subjects",
+     "only",
+     "artifacts",
+     "expect_manifest",
+     "operator",
+     "rlt_root",
+     "rlt_bin",
+     "policy_registry"
+    ],
+    "replay_status": "REPRODUCED",
+    "row_OB-B": "REPRODUCED"
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-002"
+  },
+  {
+   "expected": "WORKSPACE_TAMPERED error; overall not VERIFIED.",
+   "hypothesis": "Editing a submitted evidence file after import is detected (workspace manifest), and blocks VERIFIED.",
+   "id": "P-009",
+   "observed": {
+    "error_codes": [
+     "WORKSPACE_TAMPERED"
+    ],
+    "overall": "INCOMPLETE"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-003"
+  },
+  {
+   "expected": "Integrity is checked against a pin held outside the editable workspace (e.g. --sha256 at import, re-checked on reconcile), or the report states that the record is self-consistent only.",
+   "hypothesis": "Editing an evidence file and rewriting the import record consistently (manifest and tree_sha256 recomputed) is not detected: the workspace pin is internal and nothing compares it with a digest held elsewhere after import.",
+   "id": "P-010",
+   "observed": {
+    "error_codes": [],
+    "note": "directory imports carry no archive pin; --sha256 pins only the archive bytes at import",
+    "validate_exit": 0
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-003"
+  },
+  {
+   "expected": "Overall is not VERIFIED; the run is marked cached and authenticated=false; a row resting on an unauthenticated record is not labelled VERIFIED_PASS.",
+   "hypothesis": "A cached independent result whose status is edited to PASS and whose record digest is recomputed is reused only as 'cached' (unauthenticated) and cannot yield overall VERIFIED (gate G8); the requirement row still reads VERIFIED_PASS.",
+   "id": "P-011",
+   "observed": {
+    "consolidated": "VERIFIED_PASS",
+    "failing_gates": [
+     "G8"
+    ],
+    "note": "the forged PASS is shown as the requirement's consolidated verdict basis, labelled cached",
+    "overall": "INCOMPLETE",
+    "reconcile_exit": 0,
+    "run": {
+     "authenticated": false,
+     "provenance": "cached",
+     "status": "PASS"
+    }
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-003"
+  },
+  {
+   "expected": "The inventory labels the result as internally consistent only, never as replayed or authenticated.",
+   "hypothesis": "A saved audit result whose status is edited and whose result_sha256 is recomputed reads as digest CONSISTENT in an RLT-OP-005 inventory; the record says proof_replay NOT_RUN.",
+   "id": "P-012",
+   "observed": {
+    "evidence_classes": {
+     "computational": 1,
+     "lean_export_replay": 0,
+     "mathematical": 0,
+     "physical": 0,
+     "structural_correspondence": 0
+    },
+    "native": "INVENTORY_COMPLETE",
+    "open": [
+     "saved result SAVED: digest CONSISTENT; its proof was not replayed"
+    ],
+    "proof_replay": "NOT_RUN",
+    "stable": {
+     "artifact:SAVED": "MATCH",
+     "checksums": null,
+     "saved_result:SAVED": "CONSISTENT"
+    },
+    "test_obligation": "SATISFIED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-003"
+  },
+  {
+   "expected": "Run FAIL; consolidated not VERIFIED_PASS.",
+   "hypothesis": "A check that prints a valid-looking PASS line and exits nonzero does not pass.",
+   "id": "P-013",
+   "observed": {
+    "cli_exit": 0,
+    "consolidated": "CONTRADICTORY",
+    "detail": "exit 3 (expected 0)",
+    "overall": "INCOMPLETE",
+    "run_status": "FAIL"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-004"
+  },
+  {
+   "expected": "Run BLOCKED (inconclusive); overall INCOMPLETE.",
+   "hypothesis": "A check that exceeds its timeout does not pass and is not a FAIL.",
+   "id": "P-014",
+   "observed": {
+    "cli_exit": 0,
+    "consolidated": "CLAIMED_PASS",
+    "detail": "timeout after 2s",
+    "overall": "INCOMPLETE",
+    "run_status": "BLOCKED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-004"
+  },
+  {
+   "expected": "An interrupted execution is BLOCKED/inconclusive, distinct from a FAIL established by the check, and cannot make the overall FAIL.",
+   "hypothesis": "A check process killed by a signal after printing a positive line is recorded as an established FAIL rather than as an interrupted (inconclusive) execution; with a reviewer FAIL claim the interruption decides overall FAIL.",
+   "id": "P-015",
+   "observed": {
+    "cli_exit": 0,
+    "consolidated": "CLAIMED_FAIL",
+    "detail": "interrupted by SIGKILL (exit -9); the check did not complete",
+    "overall": "INCOMPLETE",
+    "run_status": "BLOCKED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-010"
+  },
+  {
+   "expected": "Run BLOCKED; overall INCOMPLETE.",
+   "hypothesis": "A check whose executable is missing does not pass and is not a FAIL.",
+   "id": "P-016",
+   "observed": {
+    "cli_exit": 0,
+    "consolidated": "CLAIMED_PASS",
+    "detail": "cannot execute: [Errno 2] No such file or directory: '/nonexistent/rlt-sdk-004a-probe-tool'",
+    "overall": "INCOMPLETE",
+    "run_status": "BLOCKED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-004"
+  },
+  {
+   "expected": "A registered mapping: VERIFIED 0, FAIL nonzero, INCOMPLETE a distinct nonzero code, at every consumer exit path.",
+   "hypothesis": "The rlt-rv CLI exits 0 from `reconcile` and `report` whatever the overall verdict (FAIL or INCOMPLETE); there is no registered verdict-to-exit mapping for this path (only --strict for validation errors).",
+   "id": "P-017",
+   "observed": {
+    "fail": {
+     "overall": "FAIL",
+     "reconcile_exit": 0,
+     "reconcile_strict_exit": 0,
+     "report_exit": 0
+    },
+    "incomplete": {
+     "overall": "INCOMPLETE",
+     "reconcile_exit": 0,
+     "reconcile_strict_exit": 0,
+     "report_exit": 0
+    },
+    "verified": {
+     "overall": "VERIFIED",
+     "reconcile_exit": 0,
+     "reconcile_strict_exit": 0,
+     "report_exit": 0
+    }
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-010"
+  },
+  {
+   "expected": "Historical success and the current attempt are distinguished: the latest attempt's failure is surfaced in the status or reasons, while the earlier observation and verdict are kept.",
+   "hypothesis": "In an SDK workspace, a later attempt that ends in ERROR (or TIMEOUT) after an earlier COMPLETED attempt leaves the obligation SATISFIED with exit 0 and no reason; only the attempts list shows the failed current attempt.",
+   "id": "P-018",
+   "observed": {
+    "after_ERROR": {
+     "attempts": [
+      {
+       "execution": "COMPLETED",
+       "native": "INVENTORY_COMPLETE",
+       "run": "run-0001",
+       "stable_sha256": "e976a0529821698838138175687a4d0562eaaa1bedd7821a8da6bcdf99213f6c"
+      },
+      {
+       "execution": "ERROR",
+       "native": null,
+       "run": "run-0002",
+       "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f"
+      }
+     ],
+     "exit": 0,
+     "overall": "OBLIGATIONS_SATISFIED",
+     "run_used": "run-0001",
+     "test_obligation": {
+      "reasons": [],
+      "status": "SATISFIED"
+     }
+    },
+    "after_TIMEOUT": {
+     "attempts": [
+      {
+       "execution": "COMPLETED",
+       "native": "INVENTORY_COMPLETE",
+       "run": "run-0001",
+       "stable_sha256": "e976a0529821698838138175687a4d0562eaaa1bedd7821a8da6bcdf99213f6c"
+      },
+      {
+       "execution": "ERROR",
+       "native": null,
+       "run": "run-0002",
+       "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f"
+      },
+      {
+       "execution": "TIMEOUT",
+       "native": null,
+       "run": "run-0003",
+       "stable_sha256": "2f5c34cd3eefd151455e9fc82dcea65fae459a58141e4b6dfb766f91e14af30f"
+      }
+     ],
+     "exit": 0,
+     "overall": "OBLIGATIONS_SATISFIED",
+     "run_used": "run-0001",
+     "test_obligation": {
+      "reasons": [],
+      "status": "SATISFIED"
+     }
+    },
+    "after_run_0001": {
+     "exit": 0,
+     "status": {
+      "reasons": [],
+      "status": "SATISFIED"
+     }
+    }
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-010"
+  },
+  {
+   "expected": "ACCEPT requires a well-formed report of the expected format, as the audit path and the RLT-RV engine require.",
+   "hypothesis": "The SDK's RLT.check classifies a pinned-root run by exit status alone: a substituted executable that exits 0 with no report at all is ACCEPT, whereas RLT-RV's rlt engine requires exactly one parsed ACCEPT report.",
+   "id": "P-019",
+   "observed": {
+    "exit": 0,
+    "identity": {
+     "binary": "/tmp/rlt-sdk-004a-P-019-eq0fo6rw/rlt-silent",
+     "binary_sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+     "commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+     "tracked_files_clean": true
+    },
+    "report_bytes": 0,
+    "verdict": "OUTPUT_ERROR"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-004"
+  },
+  {
+   "expected": "DIGEST_MISMATCH / PROCESS_ERROR / OUTPUT_ERROR, never VERIFIED.",
+   "hypothesis": "The SDK's RLT.audit refuses a valid-looking VERIFIED response (digest recomputed) when the process exits nonzero, is killed after printing it, or prints garbage.",
+   "id": "P-020",
+   "observed": {
+    "garbage_exit_0": "OUTPUT_ERROR",
+    "genuine_run_status": "NOT_VERIFIED",
+    "identity_boundary": {
+     "binary_sha256": "7560c092224ed3ebf6e1737f275f7f34975d6bcf771d04570bdde157e1ba5141",
+     "identity_pinned": true,
+     "note": "a different executable at the pinned source commit is not refused; its digest is recorded only",
+     "substituted_executable_consistent_response": "VERIFIED",
+     "verified_property": true
+    },
+    "positive_output_exit_1": "DIGEST_MISMATCH",
+    "positive_output_then_killed": "PROCESS_ERROR",
+    "truncated_exit_0": "OUTPUT_ERROR"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-004"
+  },
+  {
+   "expected": "A typed comparator: bool and int differ; REPRODUCED never coexists with differing stable digests.",
+   "hypothesis": "Replay compares stable fields with Python equality: a developer value true and a reviewer value 1 compare equal, so the row is REPRODUCED although the two stable digests differ.",
+   "id": "P-021",
+   "observed": {
+    "developer_stable_sha256": "39893ae0e4864bcd34a52c22b0e9d1c91cbc9916e2468fd929805b63f1acbdfa",
+    "differences": [],
+    "reviewer_stable_sha256": "b4bc7832142db66b3757a452bc3947150ddd2ae57686578cec32dcd1cbc94a2f"
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "expected": "Missing, null and every value are distinct; no in-band sentinel.",
+   "hypothesis": "Replay uses the string '(absent)' as the missing-field sentinel: a field missing on one side and holding the text '(absent)' on the other compares equal. null and missing do differ.",
+   "id": "P-022",
+   "observed": {
+    "missing_vs_null": [
+     [
+      "note",
+      "(absent)",
+      null
+     ]
+    ],
+    "missing_vs_text_absent": []
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "expected": "Strict typed comparison at every depth: CONTRADICTED.",
+   "hypothesis": "Reconciliation compares registered fields with a top-level type check only: a nested registered value false matches an observed 0, so the obligation is SATISFIED.",
+   "id": "P-023",
+   "observed": {
+    "observed_checksums": {
+     "mismatch": [],
+     "missing": [],
+     "status": "MATCH",
+     "unparsed_lines": 0,
+     "verified": [
+      "DATA.txt"
+     ]
+    },
+    "test_obligation": {
+     "reasons": [],
+     "status": "SATISFIED"
+    }
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "expected": "CONTRADICTED for both.",
+   "hypothesis": "Reconciliation refuses a top-level bool/int mismatch and a missing registered field.",
+   "id": "P-024",
+   "observed": {
+    "missing_field": "CONTRADICTED",
+    "text_vs_status": "CONTRADICTED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "expected": "Every hostile archive is refused before any file is kept.",
+   "hypothesis": "RLT-RV archive ingestion rejects duplicate, case-colliding, traversal, absolute, symlink and hard-link members, and members larger than declared.",
+   "id": "P-025",
+   "observed": {
+    "abs.zip": "refused: unsafe path '/etc/x.txt': absolute",
+    "abs.zip:dest_left": false,
+    "case.zip": "refused: duplicate or case-colliding member 'a.txt' (vs 'A.txt')",
+    "case.zip:dest_left": false,
+    "dirfile.tar": "refused: unsafe path 'x/../x': parent reference",
+    "dirfile.tar:dest_left": false,
+    "dup.zip": "refused: duplicate or case-colliding member 'a.txt' (vs 'a.txt')",
+    "dup.zip:dest_left": false,
+    "hard.tar": "refused: hard link member 'h.txt' rejected",
+    "hard.tar:dest_left": false,
+    "link.zip": "refused: symlink member 'l' rejected",
+    "link.zip:dest_left": false,
+    "sym.tar": "refused: symlink member 's' rejected",
+    "sym.tar:dest_left": false,
+    "trav.zip": "refused: unsafe path '../x.txt': parent reference",
+    "trav.zip:dest_left": false
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-007"
+  },
+  {
+   "expected": "Conflicting, missing and unsafe entries are errors. Unlisted cited evidence is at least reported against the claim.",
+   "hypothesis": "An embedded SHA256SUMS that lists one file twice with different digests, lists a missing file, or lists a traversal path is reported; a file listed nowhere is only 'unlisted' (info), so a PASS claim may cite evidence no checksum list covers.",
+   "id": "P-026",
+   "observed": {
+    "codes": {
+     "ARCHIVE_UNPINNED": "info",
+     "CHECKSUM_LISTED_MISSING": "error",
+     "CHECKSUM_MISMATCH": "error",
+     "CHECKSUM_UNSAFE_PATH": "error",
+     "EVIDENCE_UNLISTED": "info"
+    }
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-007"
+  },
+  {
+   "expected": "PACKAGE_MALFORMED / EVIDENCE_ALTERED / SYMLINK; nothing executed.",
+   "hypothesis": "An SDK package with an unrecorded extra file, or a symlink in the workspace, is refused.",
+   "id": "P-027",
+   "observed": {
+    "symlink_member": "ARCHIVE_REFUSED",
+    "unrecorded_file": "UNEXPECTED_FILE"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-007"
+  },
+  {
+   "expected": "Identity distinguishes 'matches the reference build' from 'labels match the pins'; a non-reference binary is at least reported.",
+   "hypothesis": "OxiLean identity is accepted from a self-attested build provenance: any executable whose provenance file names the pinned commit, lockfile, toolchain and the executable's own digest is accepted; the pinned reference executable digest is never compared or reported.",
+   "id": "P-028",
+   "observed": {
+    "available": true,
+    "detail": "oxilean-verify 0.1.7 from 906967a92fe8 (sha256 e8c589cde2185fa6\u2026)",
+    "executable_sha256": "e8c589cde2185fa68d06db170a541318c56d37d0929c8eb31ab0c81f063d808c",
+    "reference_executable_sha256": "f6b543187edb1b40e02c5aaafc1b7cbf1d4f66ec239c33b861681e7103084ab0"
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-009"
+  },
+  {
+   "expected": "The executable digest built in this environment is recorded; equality with historical records is reported, not assumed.",
+   "hypothesis": "The RLT kernel identity records the commit, clean tracked files and the executable digest, and a rebuild here at the pin can be compared with digests recorded in historical evidence.",
+   "id": "P-029",
+   "observed": {
+    "binary_sha256": "e66a75a121cfd62a99bce5e5b656326c277be47ca75b201251b40bdff8ff183e",
+    "commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+    "commit_source": "git",
+    "tracked_files_clean": true
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-005"
+  },
+  {
+   "expected": "status INCOMPLETE; scope.complete false; denominators present.",
+   "hypothesis": "A replay restricted to part of the required obligations is INCOMPLETE, not REPRODUCED, and reports its scope.",
+   "id": "P-030",
+   "observed": {
+    "exit": 3,
+    "rows": [
+     [
+      "OB-A",
+      "REPRODUCED"
+     ],
+     [
+      "OB-B",
+      "OUT_OF_SCOPE"
+     ]
+    ],
+    "scope": {
+     "complete": false,
+     "not_selected": [
+      "OB-B"
+     ],
+     "selected": [
+      "OB-A"
+     ]
+    },
+    "status": "INCOMPLETE"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-012"
+  },
+  {
+   "expected": "CLAIMED_PASS; overall INCOMPLETE; G3/G4 failing with the requirement named.",
+   "hypothesis": "RLT-RV reports claimed and independently established outcomes separately; a requirement only claimed PASS is CLAIMED_PASS and cannot count toward VERIFIED.",
+   "id": "P-031",
+   "observed": {
+    "failing_gates": {
+     "G3": [
+      "R-2"
+     ],
+     "G4": [
+      "R-2"
+     ]
+    },
+    "overall": "INCOMPLETE",
+    "reason": "1 of 2 mandatory requirements independently established as PASS; open gates G3, G4",
+    "rows": {
+     "R-1": "VERIFIED_PASS",
+     "R-2": "CLAIMED_PASS"
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-012"
+  },
+  {
+   "expected": "Each source anchor is resolved or explicitly recorded as an unresolved mapping; structural or kernel results never imply source fidelity.",
+   "hypothesis": "A kernel-established statement registered with a source anchor whose locator names a passage the pinned source does not contain is still listed as mathematical evidence; source fidelity is labelled NOT_ESTABLISHED, but no per-anchor mapping or unresolved-mapping record exists and the locator is never resolved.",
+   "id": "P-032",
+   "observed": {
+    "dimensions": {
+     "artifact_identity": "NOT_APPLICABLE",
+     "axiom_policy": "NOT_ASSESSED",
+     "physical_observation": "NOT_ESTABLISHED",
+     "proof_replay": "ACCEPTED",
+     "software_comparison": "NOT_ASSESSED",
+     "source_fidelity": "NOT_ESTABLISHED",
+     "statement": "MATCH",
+     "structural_correspondence": "NOT_ASSESSED"
+    },
+    "mathematical_evidence": [
+     {
+      "assumptions": [],
+      "axiom_set": "PEANO-ARITH",
+      "basis": "certificate replayed by the pinned RLT kernel",
+      "checked_goal": "30 = (2 \u00d7 3) \u00d7 5",
+      "convention": "NAT-DEC",
+      "obligation": "OB-PROVE",
+      "source": {
+       "artifact": "SRC-NOTE",
+       "locator": "sentence 9 (absent from the note)"
+      },
+      "source_fidelity": "NOT_ESTABLISHED",
+      "status": "ESTABLISHED",
+      "written": "30 = 2 \u00d7 3 \u00d7 5"
+     }
+    ],
+    "native": "VERIFIED",
+    "overall": "OBLIGATIONS_SATISFIED",
+    "test_obligation": {
+     "reasons": [],
+     "status": "SATISFIED"
+    }
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-011"
+  },
+  {
+   "expected": "The anchor's artifact identity is bound and reported with the statement; a missing or altered source is visible on the evidence row.",
+   "hypothesis": "The source artifact named by a statement's anchor is not bound into the obligation's inputs: with the source never acquired (MISSING), the obligation is still SATISFIED and the mathematical evidence still cites the anchor.",
+   "id": "P-033",
+   "observed": {
+    "acquire": {
+     "acquired": [],
+     "missing": [
+      "SRC-NOTE"
+     ]
+    },
+    "artifact_identity_dimension": "NOT_APPLICABLE",
+    "mathematical_evidence": [
+     {
+      "assumptions": [],
+      "axiom_set": "PEANO-ARITH",
+      "basis": "certificate replayed by the pinned RLT kernel",
+      "checked_goal": "30 = (2 \u00d7 3) \u00d7 5",
+      "convention": "NAT-DEC",
+      "obligation": "OB-PROVE",
+      "source": {
+       "artifact": "SRC-NOTE",
+       "locator": "second sentence"
+      },
+      "source_fidelity": "NOT_ESTABLISHED",
+      "status": "ESTABLISHED",
+      "written": "30 = 2 \u00d7 3 \u00d7 5"
+     }
+    ],
+    "overall": {
+     "contradicted": [],
+     "exit": 0,
+     "meaning": "whether the registered test obligations were met; a control is met by the negative outcome registered for it, so this is not a verdict on any statement",
+     "optional_not_satisfied": [],
+     "required": 1,
+     "satisfied": 1,
+     "status": "OBLIGATIONS_SATISFIED",
+     "unresolved": []
+    },
+    "source_artifact": {
+     "id": "SRC-NOTE",
+     "locator": null,
+     "path": "inputs/source/note.txt",
+     "required": true,
+     "sha256": "4667246ec6f0de9a257552c4669473d240c524af7711608d08eb9c5691c19601",
+     "status": "MISSING"
+    },
+    "test_obligation": {
+     "reasons": [],
+     "status": "SATISFIED"
+    }
+   },
+   "outcome": "DEFECT_REPRODUCED",
+   "requirement": "RV-DEV-011"
+  }
+ ],
+ "summary": {
+  "BOUNDARY": 6,
+  "DEFECT_REPRODUCED": 7,
+  "HANDLED": 19,
+  "PROBE_ERROR": 1,
+  "SKIPPED": 0
+ }
+}

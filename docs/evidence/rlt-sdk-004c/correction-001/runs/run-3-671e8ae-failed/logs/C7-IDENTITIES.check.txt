@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/docs/evidence/rlt-sdk-004c/correction-001/check.py", line 29, in <module>
+    "a8bf9704cce5c975cdc159e36e2563a92dcd27cc", "3ae2396f5a3261c00d5b8eda68891d08f7cfc108", PREVIOUS_CANDIDATE, EVIDENCE_COMMIT,
+                                                                                            ^^^^^^^^^^^^^^^^^^
+NameError: name 'PREVIOUS_CANDIDATE' is not defined

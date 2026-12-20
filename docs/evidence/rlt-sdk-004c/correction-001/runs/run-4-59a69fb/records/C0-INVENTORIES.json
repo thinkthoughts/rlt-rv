@@ -1,0 +1,6 @@
+{
+ "check": "inventories",
+ "failures": [],
+ "stage": "C0-INVENTORIES",
+ "status": "PASS"
+}

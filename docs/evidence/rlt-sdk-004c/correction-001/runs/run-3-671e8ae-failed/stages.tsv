@@ -1,0 +1,29 @@
+stage	status	record	detail
+C0-IDENTITY	FAIL	records/C0-IDENTITY.json	
+C0-INVENTORIES	FAIL	records/C0-INVENTORIES.json	
+C0-KERNELS	FAIL	records/C0-KERNELS.json	
+C0-BASELINE-INSTALL	FAIL	records/C0-BASELINE-INSTALL.json	baseline installation (logs/baseline-*.txt, logs/C0-BASELINE-INSTALL.check.txt)
+C0-BASELINE-PROBES	FAIL	-	prerequisite failed (baseline installation or kernels)
+C0-BASELINE-CONTROLS	FAIL	-	prerequisite failed (baseline installation or kernels)
+C6-CHANGED-FILES	FAIL	records/C6-CHANGED-FILES.json	
+C4-UNCHANGED	FAIL	records/C4-UNCHANGED.json	
+C6-WHEELS	FAIL	records/C6-WHEELS.json	
+C6-OFFLINE-INSTALL	FAIL	records/C6-OFFLINE-INSTALL.json	
+C6-CLI	FAIL	-	prerequisite failed (candidate installation)
+C1-C4-CANDIDATE-CONTROLS	FAIL	-	prerequisite failed (candidate, baseline or kernels)
+C2-ORIGINAL-PROBES	FAIL	-	prerequisite failed (candidate or kernels)
+C3-VERSIONED-PROBES	FAIL	-	prerequisite failed (candidate or baseline)
+C4-REPLAY	FAIL	-	prerequisite failed (kernels)
+C4-LEGACY-WORKSPACES	FAIL	-	prerequisite failed (candidate, baseline or kernels)
+C4-LEGACY-CLI	FAIL	-	prerequisite failed (candidate or baseline)
+C4-INTERFACES	FAIL	-	prerequisite failed (candidate or baseline)
+C0-REGISTERED-POLICIES	FAIL	-	prerequisite failed (candidate installation)
+C4-B1-B5	FAIL	-	prerequisite failed (candidate, baseline or kernels)
+C5-MUTANTS	FAIL	-	prerequisite failed (candidate or kernels)
+C6-RLTRV-SUITE	FAIL	-	prerequisite failed (candidate or kernels)
+C6-SDK-SUITE	FAIL	-	prerequisite failed (candidate or kernels)
+C6-STUDIO-SUITES	FAIL	-	prerequisite failed (candidate or kernels)
+C6-BACKENDS-ABSENT	FAIL	-	prerequisite failed (candidate or kernels)
+C6-BACKENDS-PRESENT	FAIL	-	prerequisite failed (candidate or kernels)
+C6-BROWSER	FAIL	-	prerequisite failed (candidate or kernels)
+C7-IDENTITIES	FAIL	records/C7-IDENTITIES.json	

@@ -1,0 +1,15 @@
+{
+ "check": "suite",
+ "failures": [],
+ "ran": 278,
+ "skips": {
+  "RLIMIT_NPROC does not bind uid 0": 1,
+  "RLT_RV_EXTRA_PYTHONS not set": 1,
+  "RLT_SDK_NANODA_PATCHED not set (Nanoda is optional)": 1,
+  "RLT_SDK_NANODA_PINNED not set (Nanoda is optional)": 1,
+  "RLT_SDK_OXILEAN_VERIFY not set (OxiLean is optional)": 2,
+  "running inside a replay (avoids recursion)": 6
+ },
+ "stage": "C6-RLTRV-SUITE",
+ "status": "PASS"
+}

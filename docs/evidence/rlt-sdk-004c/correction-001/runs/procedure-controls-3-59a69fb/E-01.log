@@ -1,0 +1,8 @@
+FAIL  C4-REPLAY: record records/C4-REPLAY.json unreadable (JSONDecodeError)
+FAIL  summary.json equals the summary recomputed from stages.tsv (FAIL vs PASS)
+ok    SHA256SUMS present
+ok    every sealable file is sealed (unlisted [])
+ok    every sealed file is present (absent [])
+FAIL  sealed digests match (['records/C4-REPLAY.json'])
+ok    stage table, summary, identities and every stage record sealed (missing [])
+final FAIL (exit 1); seal FAILED

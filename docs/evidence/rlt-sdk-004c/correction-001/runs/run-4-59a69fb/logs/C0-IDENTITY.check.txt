@@ -1,0 +1,24 @@
+ok    check identity establishes stage C0-IDENTITY
+ok    d620b0badf15 is an ancestor of HEAD
+ok    d3443435e16a is an ancestor of HEAD
+ok    d9a82303b1be is an ancestor of HEAD
+ok    c19f3759b5a1 is an ancestor of HEAD
+ok    534858ed67a6 is an ancestor of HEAD
+ok    a8bf9704cce5 is an ancestor of HEAD
+ok    3ae2396f5a32 is an ancestor of HEAD
+ok    ad6d366b25d7 is an ancestor of HEAD
+ok    5e64ef7900a6 is an ancestor of HEAD
+ok    b08ce9f3398c is an ancestor of HEAD
+ok    bf7f79d72c1b is an ancestor of HEAD
+ok    the branch base carries the accepted software unchanged ([])
+ok    registration unchanged since its commit
+ok    supplement unchanged except for appended amendments (and the roster digest line)
+ok    registered policy files unchanged since the supplement
+ok    registered roster digest 2a547435b36f3787… == amendment 001's 2a547435b36f3787…
+ok    correction 001 registration, roster and harness unchanged since their commit
+ok    correction roster digest df6bd046a9316015… == registered df6bd046a9316015…
+ok    correction roster = registered roster with exactly N01-N07 and M09 appended
+ok    roster changed only where amendment 001 records (X08's policy) (['X08'])
+ok    X08 inputs and expectation unchanged
+ok    working tree clean ([])
+identity: PASSED (PASS)

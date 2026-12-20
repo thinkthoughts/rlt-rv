@@ -1,0 +1,1731 @@
+{
+ "cli": {
+  "rlt-rv": {
+   "options": [
+    "--help",
+    "--version",
+    "--workspace"
+   ],
+   "subcommands": {
+    "compare": {
+     "options": [
+      "--against",
+      "--allow-exec",
+      "--help",
+      "--out",
+      "--rlt-bin",
+      "--rlt-root",
+      "--skip-rlt"
+     ],
+     "subcommands": {
+      "replay": {
+       "options": [
+        "--against",
+        "--allow-exec",
+        "--help",
+        "--out",
+        "--rlt-bin",
+        "--rlt-root",
+        "--skip-rlt"
+       ]
+      },
+      "run": {
+       "options": [
+        "--against",
+        "--allow-exec",
+        "--help",
+        "--out",
+        "--rlt-bin",
+        "--rlt-root",
+        "--skip-rlt"
+       ]
+      },
+      "validate": {
+       "options": [
+        "--against",
+        "--allow-exec",
+        "--help",
+        "--out",
+        "--rlt-bin",
+        "--rlt-root",
+        "--skip-rlt"
+       ]
+      },
+      "verify": {
+       "options": [
+        "--against",
+        "--allow-exec",
+        "--help",
+        "--out",
+        "--rlt-bin",
+        "--rlt-root",
+        "--skip-rlt"
+       ]
+      }
+     }
+    },
+    "import": {
+     "options": [
+      "--adapter",
+      "--help",
+      "--replace",
+      "--reviewer",
+      "--sha256",
+      "--workspace"
+     ],
+     "subcommands": {
+      "checks": {
+       "options": [
+        "--adapter",
+        "--help",
+        "--replace",
+        "--reviewer",
+        "--sha256",
+        "--workspace"
+       ]
+      },
+      "requirements": {
+       "options": [
+        "--adapter",
+        "--help",
+        "--replace",
+        "--reviewer",
+        "--sha256",
+        "--workspace"
+       ]
+      },
+      "submission": {
+       "options": [
+        "--adapter",
+        "--help",
+        "--replace",
+        "--reviewer",
+        "--sha256",
+        "--workspace"
+       ]
+      }
+     }
+    },
+    "init": {
+     "options": [
+      "--adapter",
+      "--help",
+      "--requirements",
+      "--title"
+     ]
+    },
+    "reconcile": {
+     "options": [
+      "--allow-exec",
+      "--cached",
+      "--expect-checks",
+      "--expect-requirements",
+      "--help",
+      "--no-checks",
+      "--strict",
+      "--verdict-exit",
+      "--workspace"
+     ]
+    },
+    "report": {
+     "options": [
+      "--help",
+      "--print",
+      "--verdict-exit",
+      "--workspace"
+     ]
+    },
+    "validate": {
+     "options": [
+      "--help",
+      "--json",
+      "--verbose",
+      "--workspace"
+     ]
+    }
+   }
+  },
+  "rlt-sdk": {
+   "options": [
+    "--allow-unpinned",
+    "--help",
+    "--json",
+    "--rlt-bin",
+    "--rlt-root",
+    "--timeout",
+    "--version"
+   ],
+   "subcommands": {
+    "audit": {
+     "options": [
+      "--help",
+      "--out"
+     ]
+    },
+    "compare": {
+     "options": [
+      "--allow-exec",
+      "--help",
+      "--out",
+      "--skip-rlt"
+     ]
+    },
+    "correspond": {
+     "options": [
+      "--help",
+      "--left-outcomes",
+      "--left-source",
+      "--out",
+      "--profile",
+      "--right-outcomes",
+      "--right-source",
+      "--target"
+     ],
+     "subcommands": {
+      "kernel": {
+       "options": [
+        "--help",
+        "--left-outcomes",
+        "--left-source",
+        "--out",
+        "--profile",
+        "--right-outcomes",
+        "--right-source",
+        "--target"
+       ]
+      },
+      "strict": {
+       "options": [
+        "--help",
+        "--left-outcomes",
+        "--left-source",
+        "--out",
+        "--profile",
+        "--right-outcomes",
+        "--right-source",
+        "--target"
+       ]
+      }
+     }
+    },
+    "demo": {
+     "options": [
+      "--allow-exec",
+      "--help"
+     ]
+    },
+    "doctor": {
+     "options": [
+      "--help",
+      "--verify-lib"
+     ]
+    },
+    "info": {
+     "options": [
+      "--help"
+     ]
+    },
+    "lean": {
+     "options": [
+      "--help"
+     ],
+     "subcommands": {
+      "compare": {
+       "options": [
+        "--help",
+        "--nanoda-variant",
+        "--out"
+       ]
+      },
+      "demo": {
+       "options": [
+        "--help"
+       ]
+      },
+      "digest": {
+       "options": [
+        "--help"
+       ]
+      },
+      "nanoda-regression": {
+       "options": [
+        "--help",
+        "--nanoda",
+        "--out",
+        "--oxilean",
+        "--provenance",
+        "--variant"
+       ]
+      },
+      "status": {
+       "options": [
+        "--help"
+       ]
+      },
+      "verify": {
+       "options": [
+        "--axiom",
+        "--challenge",
+        "--decl-fuel",
+        "--decl-timeout",
+        "--help",
+        "--kind",
+        "--out",
+        "--oxilean",
+        "--provenance",
+        "--statement-digest",
+        "--target",
+        "--wall-timeout"
+       ]
+      }
+     }
+    },
+    "prove": {
+     "options": [
+      "--assume",
+      "--axiom-set",
+      "--budget",
+      "--convention",
+      "--definitions",
+      "--depth",
+      "--help",
+      "--id",
+      "--nodes",
+      "--rounds",
+      "--witnesses"
+     ]
+    },
+    "verify": {
+     "options": [
+      "--assume",
+      "--axiom-set",
+      "--convention",
+      "--definitions",
+      "--help",
+      "--id"
+     ]
+    },
+    "verify-correspondence": {
+     "options": [
+      "--help"
+     ]
+    },
+    "verify-result": {
+     "options": [
+      "--help"
+     ]
+    },
+    "workspace": {
+     "options": [
+      "--help"
+     ],
+     "subcommands": {
+      "acquire": {
+       "options": [
+        "--artifact",
+        "--from",
+        "--help",
+        "--operator"
+       ]
+      },
+      "example": {
+       "options": [
+        "--help"
+       ]
+      },
+      "execute": {
+       "options": [
+        "--allow-exec",
+        "--help",
+        "--only",
+        "--operator",
+        "--trust-subject"
+       ]
+      },
+      "export": {
+       "options": [
+        "--help",
+        "--scope"
+       ]
+      },
+      "freeze": {
+       "options": [
+        "--help",
+        "--operator"
+       ]
+      },
+      "impact": {
+       "options": [
+        "--help"
+       ]
+      },
+      "inspect": {
+       "options": [
+        "--expect-manifest",
+        "--help"
+       ]
+      },
+      "reconcile": {
+       "options": [
+        "--help",
+        "--operator"
+       ]
+      },
+      "register": {
+       "options": [
+        "--help",
+        "--operator",
+        "--parent"
+       ]
+      },
+      "replay": {
+       "options": [
+        "--allow-exec",
+        "--artifacts",
+        "--expect-manifest",
+        "--help",
+        "--only",
+        "--operator",
+        "--out",
+        "--trust-subject"
+       ]
+      },
+      "report": {
+       "options": [
+        "--help",
+        "--operator"
+       ]
+      },
+      "status": {
+       "options": [
+        "--help"
+       ]
+      },
+      "validate": {
+       "options": [
+        "--help"
+       ]
+      },
+      "verify": {
+       "options": [
+        "--expect-manifest",
+        "--help"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rlt-studio": {
+   "options": [
+    "--help",
+    "--root",
+    "--version"
+   ],
+   "subcommands": {
+    "backend": {
+     "options": [
+      "--help"
+     ],
+     "subcommands": {
+      "list": {
+       "options": [
+        "--help"
+       ]
+      },
+      "register": {
+       "options": [
+        "--help",
+        "--provenance"
+       ]
+      },
+      "remove": {
+       "options": [
+        "--help"
+       ]
+      }
+     }
+    },
+    "start": {
+     "options": [
+      "--detach",
+      "--help",
+      "--port"
+     ]
+    },
+    "status": {
+     "options": [
+      "--help"
+     ]
+    },
+    "stop": {
+     "options": [
+      "--help"
+     ]
+    },
+    "url": {
+     "options": [
+      "--help"
+     ]
+    }
+   }
+  }
+ },
+ "format": "rlt-sdk-004b/interfaces/1",
+ "modules": {
+  "rlt_rv": {
+   "dataclass_fields": {},
+   "names": [],
+   "parameters": {}
+  },
+  "rlt_rv.adapters": {
+   "dataclass_fields": {
+    "Adapter": [
+     "name",
+     "description",
+     "format",
+     "compliance_globs",
+     "evidence_roots",
+     "checksum_globs",
+     "evidence_separator",
+     "aliases",
+     "null_refs",
+     "positional",
+     "columns"
+    ]
+   },
+   "names": [
+    "Adapter",
+    "Any",
+    "BUILTIN",
+    "CLAIM_STATUSES",
+    "FIELD_CANDIDATES",
+    "Path",
+    "PurePosixPath",
+    "RvError",
+    "annotations",
+    "asdict",
+    "checksum_lists",
+    "csv",
+    "dataclass",
+    "detect_adapter",
+    "field",
+    "find_compliance",
+    "fnmatch",
+    "io",
+    "load_adapter",
+    "load_json",
+    "map_columns",
+    "normalise_claim_status",
+    "parse_compliance",
+    "re",
+    "requirements_from_table",
+    "split_refs"
+   ],
+   "parameters": {
+    "Adapter.to_dict": [
+     "self"
+    ],
+    "checksum_lists": [
+     "adapter",
+     "files",
+     "root"
+    ],
+    "detect_adapter": [
+     "files"
+    ],
+    "find_compliance": [
+     "adapter",
+     "files"
+    ],
+    "load_adapter": [
+     "spec"
+    ],
+    "map_columns": [
+     "adapter",
+     "header",
+     "wanted"
+    ],
+    "parse_compliance": [
+     "adapter",
+     "path",
+     "display"
+    ],
+    "requirements_from_table": [
+     "adapter",
+     "text",
+     "display"
+    ],
+    "split_refs": [
+     "adapter",
+     "value"
+    ]
+   }
+  },
+  "rlt_rv.cli": {
+   "dataclass_fields": {},
+   "names": [
+    "BUILTIN",
+    "Path",
+    "REQ_SCHEMA",
+    "RvError",
+    "VERDICT_HELP",
+    "Workspace",
+    "annotations",
+    "argparse",
+    "available",
+    "bind_roster",
+    "build_parser",
+    "cmd_import",
+    "cmd_init",
+    "cmd_reconcile",
+    "cmd_report",
+    "cmd_validate",
+    "detect_adapter",
+    "detect_kind",
+    "dump_json",
+    "extract",
+    "find_compliance",
+    "import_submission",
+    "json",
+    "load_adapter",
+    "load_checks_source",
+    "load_reconciliation",
+    "load_requirements_source",
+    "main",
+    "merge_requirements",
+    "reconcile",
+    "shutil",
+    "sys",
+    "tempfile",
+    "validate_workspace",
+    "verdict_exit",
+    "write_reports"
+   ],
+   "parameters": {
+    "build_parser": [],
+    "cmd_import": [
+     "args"
+    ],
+    "cmd_init": [
+     "args"
+    ],
+    "cmd_reconcile": [
+     "args"
+    ],
+    "cmd_report": [
+     "args"
+    ],
+    "cmd_validate": [
+     "args"
+    ],
+    "main": [
+     "argv"
+    ]
+   }
+  },
+  "rlt_rv.compare": {
+   "dataclass_fields": {},
+   "names": [
+    "IsolationUnavailable",
+    "NotAuthorized",
+    "Path",
+    "RLT_AUDIT_COMMIT",
+    "RegistryError",
+    "add_parser",
+    "annotations",
+    "assess",
+    "atomic_write_text",
+    "cmd_compare",
+    "execute",
+    "json",
+    "load",
+    "registry",
+    "report",
+    "rltbridge",
+    "run_experiment",
+    "runner",
+    "sandbox",
+    "strict_loads_json",
+    "sys",
+    "verify_inputs"
+   ],
+   "parameters": {
+    "add_parser": [
+     "sub"
+    ],
+    "cmd_compare": [
+     "args"
+    ],
+    "execute": [
+     "exp",
+     "out",
+     "allow_exec",
+     "rlt_root",
+     "rlt_bin",
+     "skip_rlt"
+    ]
+   }
+  },
+  "rlt_rv.correspondence": {
+   "dataclass_fields": {},
+   "names": [
+    "CODES",
+    "ExportError",
+    "FORMAT",
+    "LEVELS",
+    "OUTCOMES_FORMAT",
+    "PROFILES",
+    "RESULT_FORMAT",
+    "ResultError",
+    "STATUSES",
+    "check_result",
+    "compare",
+    "correspond",
+    "lean4export",
+    "load_outcomes",
+    "read_export",
+    "result",
+    "schema"
+   ],
+   "parameters": {}
+  },
+  "rlt_rv.engines": {
+   "dataclass_fields": {
+    "Context": [
+     "workspace",
+     "assets",
+     "allow_exec",
+     "asset_hashes",
+     "default_timeout"
+    ],
+    "Result": [
+     "status",
+     "detail",
+     "log",
+     "evidence"
+    ]
+   },
+   "names": [
+    "Context",
+    "Engine",
+    "Path",
+    "Protocol",
+    "Result",
+    "RvError",
+    "annotations",
+    "available",
+    "check_environment",
+    "check_inputs",
+    "check_kind",
+    "dataclass",
+    "engine_kinds",
+    "field",
+    "get_engine",
+    "register",
+    "spec_errors"
+   ],
+   "parameters": {
+    "Engine.check_spec": [
+     "self",
+     "spec"
+    ],
+    "Engine.run": [
+     "self",
+     "spec",
+     "ctx"
+    ],
+    "available": [],
+    "check_environment": [
+     "engine",
+     "spec",
+     "ctx"
+    ],
+    "check_inputs": [
+     "engine",
+     "spec"
+    ],
+    "check_kind": [
+     "engine",
+     "spec"
+    ],
+    "engine_kinds": [
+     "engine"
+    ],
+    "get_engine": [
+     "name"
+    ],
+    "register": [
+     "engine"
+    ],
+    "spec_errors": [
+     "spec"
+    ]
+   }
+  },
+  "rlt_rv.engines.builtin": {
+   "dataclass_fields": {},
+   "names": [
+    "BUILTIN_ENGINES",
+    "CommandEngine",
+    "Context",
+    "HEX64_RE",
+    "LeanEngine",
+    "OxileanEngine",
+    "Path",
+    "Result",
+    "RltEngine",
+    "RvError",
+    "Sha256Engine",
+    "annotations",
+    "hashlib",
+    "re",
+    "resolve_within",
+    "sha256_file",
+    "shutil",
+    "strict_loads_json",
+    "subprocess",
+    "sys"
+   ],
+   "parameters": {
+    "CommandEngine.check_spec": [
+     "self",
+     "spec"
+    ],
+    "CommandEngine.run": [
+     "self",
+     "spec",
+     "ctx"
+    ],
+    "LeanEngine.check_spec": [
+     "self",
+     "spec"
+    ],
+    "LeanEngine.inputs": [
+     "self",
+     "spec"
+    ],
+    "LeanEngine.run": [
+     "self",
+     "spec",
+     "ctx"
+    ],
+    "RltEngine.check_spec": [
+     "self",
+     "spec"
+    ],
+    "RltEngine.environment": [
+     "self",
+     "spec",
+     "ctx"
+    ],
+    "RltEngine.inputs": [
+     "self",
+     "spec"
+    ],
+    "RltEngine.run": [
+     "self",
+     "spec",
+     "ctx"
+    ],
+    "Sha256Engine.check_spec": [
+     "self",
+     "spec"
+    ],
+    "Sha256Engine.inputs": [
+     "self",
+     "spec"
+    ],
+    "Sha256Engine.run": [
+     "self",
+     "spec",
+     "ctx"
+    ]
+   }
+  },
+  "rlt_rv.outcomes": {
+   "dataclass_fields": {
+    "OutcomeSpec": [
+     "version",
+     "sha256",
+     "doc"
+    ]
+   },
+   "names": [
+    "CURRENT_VERSION",
+    "IMPLEMENTED",
+    "OutcomeSpec",
+    "PINNED",
+    "Path",
+    "SPEC_ID",
+    "SpecError",
+    "annotations",
+    "dataclass",
+    "for_evidence",
+    "hashlib",
+    "json",
+    "load_spec",
+    "os"
+   ],
+   "parameters": {
+    "OutcomeSpec.check_outcome": [
+     "self",
+     "outcome",
+     "subkind"
+    ],
+    "OutcomeSpec.check_row_class": [
+     "self",
+     "name"
+    ],
+    "OutcomeSpec.identity": [
+     "self"
+    ],
+    "OutcomeSpec.is_disagreement": [
+     "self",
+     "row_class"
+    ],
+    "OutcomeSpec.kind_of": [
+     "self",
+     "row_class"
+    ],
+    "OutcomeSpec.subkinds": [
+     "self",
+     "outcome"
+    ],
+    "for_evidence": [
+     "identity"
+    ],
+    "load_spec": [
+     "path",
+     "version"
+    ]
+   }
+  },
+  "rlt_rv.reconcile": {
+   "dataclass_fields": {},
+   "names": [
+    "BINDING_MEANING",
+    "BINDING_SCOPE",
+    "CONSOLIDATED",
+    "Context",
+    "DECISION_TABLE",
+    "EFFECTIVE_TABLE",
+    "HEX64_RE",
+    "MODES",
+    "RECON_SCHEMA",
+    "RESULTS_SCHEMA",
+    "ReqFacts",
+    "RvError",
+    "Workspace",
+    "aggregate",
+    "annotations",
+    "atomic_write_text",
+    "bind_roster",
+    "bnd",
+    "canonical_json",
+    "check_kind",
+    "claim_views",
+    "corresponds",
+    "decide",
+    "dump_json",
+    "effective_independent",
+    "evidence_problems",
+    "get_engine",
+    "hashlib",
+    "load_json",
+    "overall",
+    "profile",
+    "re",
+    "reconcile",
+    "record_digest",
+    "run_independent",
+    "sha256_file",
+    "validate_workspace",
+    "write_matrix"
+   ],
+   "parameters": {
+    "bind_roster": [
+     "ws",
+     "expect_requirements",
+     "expect_checks"
+    ],
+    "claim_views": [
+     "sub"
+    ],
+    "corresponds": [
+     "req",
+     "run"
+    ],
+    "reconcile": [
+     "ws",
+     "allow_exec",
+     "mode",
+     "roster_binding"
+    ],
+    "record_digest": [
+     "run"
+    ],
+    "run_independent": [
+     "ws",
+     "allow_exec",
+     "mode"
+    ],
+    "write_matrix": [
+     "ws",
+     "doc"
+    ]
+   }
+  },
+  "rlt_rv.report": {
+   "dataclass_fields": {},
+   "names": [
+    "ASSESS_SCHEMA",
+    "ATTENTION",
+    "CONSOLIDATED",
+    "CONSOLIDATED_MEANING",
+    "RvError",
+    "VERDICT_EXIT",
+    "Workspace",
+    "annotations",
+    "atomic_write_text",
+    "build_assessment",
+    "dump_json",
+    "load_json",
+    "load_reconciliation",
+    "render_markdown",
+    "verdict_exit",
+    "write_reports"
+   ],
+   "parameters": {
+    "build_assessment": [
+     "doc"
+    ],
+    "load_reconciliation": [
+     "ws"
+    ],
+    "render_markdown": [
+     "a"
+    ],
+    "verdict_exit": [
+     "doc"
+    ],
+    "write_reports": [
+     "ws"
+    ]
+   }
+  },
+  "rlt_rv.semantics": {
+   "dataclass_fields": {
+    "And": [
+     "args"
+    ],
+    "Eq": [
+     "var",
+     "value"
+    ],
+    "Flag": [
+     "var"
+    ],
+    "Not": [
+     "arg"
+    ],
+    "Or": [
+     "args"
+    ],
+    "Profile": [
+     "any",
+     "pass_",
+     "fail",
+     "blocked",
+     "not_run",
+     "not_applicable",
+     "invalid",
+     "defective"
+    ],
+    "ReqFacts": [
+     "id",
+     "mandatory",
+     "verdict",
+     "has_required_check",
+     "stale",
+     "fresh"
+    ],
+    "Row": [
+     "id",
+     "when",
+     "guard",
+     "outcome"
+    ],
+    "Table": [
+     "name",
+     "inputs",
+     "outcomes",
+     "rows"
+    ],
+    "TrueE": []
+   },
+   "names": [
+    "AGGREGATE",
+    "AND",
+    "And",
+    "CLAIM_VALUES",
+    "DECISION",
+    "DECISION_TABLE",
+    "EFFECTIVE",
+    "EFFECTIVE_TABLE",
+    "Eq",
+    "Expr",
+    "Flag",
+    "GATE_FLAGS",
+    "INT",
+    "Iterable",
+    "KINDS",
+    "Not",
+    "OR",
+    "OUTCOMES",
+    "OVERALL",
+    "OVERALL_GATES",
+    "OVERALL_TABLE",
+    "Or",
+    "Profile",
+    "RUN_STATUSES",
+    "ReqFacts",
+    "Row",
+    "SEM",
+    "TABLES",
+    "TRUE",
+    "Table",
+    "TrueE",
+    "Union",
+    "VERDICTS",
+    "Value",
+    "aggregate",
+    "annotations",
+    "asdict",
+    "dataclass",
+    "decide",
+    "effective_independent",
+    "gate_failures",
+    "holds",
+    "overall",
+    "profile",
+    "render_tables",
+    "show"
+   ],
+   "parameters": {
+    "AND": [
+     "xs"
+    ],
+    "OR": [
+     "xs"
+    ],
+    "Profile.to_dict": [
+     "self"
+    ],
+    "Row.to_dict": [
+     "self"
+    ],
+    "Table.domain": [
+     "self",
+     "var"
+    ],
+    "Table.evaluate": [
+     "self",
+     "env"
+    ],
+    "aggregate": [
+     "runs"
+    ],
+    "decide": [
+     "effective",
+     "prof"
+    ],
+    "effective_independent": [
+     "required",
+     "integrity",
+     "semantic"
+    ],
+    "gate_failures": [
+     "reqs",
+     "unregistered_claims",
+     "validation_errors"
+    ],
+    "holds": [
+     "e",
+     "env"
+    ],
+    "overall": [
+     "reqs",
+     "unregistered_claims",
+     "validation_errors"
+    ],
+    "profile": [
+     "claims"
+    ],
+    "render_tables": [],
+    "show": [
+     "e"
+    ]
+   }
+  },
+  "rlt_rv.util": {
+   "dataclass_fields": {},
+   "names": [
+    "Any",
+    "HEX64_RE",
+    "ID_RE",
+    "Iterable",
+    "Path",
+    "PurePosixPath",
+    "RvError",
+    "UnsafePath",
+    "annotations",
+    "atomic_write_text",
+    "canonical_json",
+    "check_id",
+    "dump_json",
+    "hashlib",
+    "json",
+    "load_json",
+    "os",
+    "re",
+    "resolve_within",
+    "safe_relpath",
+    "sha256_bytes",
+    "sha256_file",
+    "sorted_unique",
+    "stat",
+    "tempfile",
+    "walk_files"
+   ],
+   "parameters": {
+    "atomic_write_text": [
+     "path",
+     "text"
+    ],
+    "canonical_json": [
+     "obj"
+    ],
+    "check_id": [
+     "value",
+     "what"
+    ],
+    "dump_json": [
+     "obj",
+     "path"
+    ],
+    "load_json": [
+     "path"
+    ],
+    "resolve_within": [
+     "root",
+     "rel"
+    ],
+    "safe_relpath": [
+     "name"
+    ],
+    "sha256_bytes": [
+     "data"
+    ],
+    "sha256_file": [
+     "path",
+     "bufsize"
+    ],
+    "sorted_unique": [
+     "items"
+    ],
+    "walk_files": [
+     "root"
+    ]
+   }
+  },
+  "rlt_rv.workspace": {
+   "dataclass_fields": {
+    "Workspace": [
+     "root",
+     "config",
+     "pinned"
+    ]
+   },
+   "names": [
+    "CONFIG_NAME",
+    "CONFIG_SCHEMA",
+    "Path",
+    "RvError",
+    "Workspace",
+    "annotations",
+    "dataclass",
+    "dump_json",
+    "field",
+    "load_json",
+    "sha256_file"
+   ],
+   "parameters": {
+    "Workspace.checks": [
+     "self"
+    ],
+    "Workspace.registry_sha256": [
+     "self",
+     "name"
+    ],
+    "Workspace.rel": [
+     "self",
+     "p"
+    ],
+    "Workspace.requirements": [
+     "self"
+    ],
+    "Workspace.reviewers": [
+     "self"
+    ],
+    "Workspace.submission": [
+     "self",
+     "reviewer"
+    ],
+    "Workspace.submission_dir": [
+     "self",
+     "reviewer"
+    ]
+   }
+  },
+  "rlt_sdk": {
+   "dataclass_fields": {},
+   "names": [
+    "AUDIT_FORMAT",
+    "AuditResult",
+    "CLAIM_FORMAT",
+    "CheckResult",
+    "CompareResult",
+    "CorrespondenceResult",
+    "IdentityError",
+    "MissingDependency",
+    "RLT",
+    "RLT_COMMIT",
+    "SDKError",
+    "client",
+    "correspond",
+    "correspondence",
+    "discovery",
+    "results"
+   ],
+   "parameters": {}
+  },
+  "rlt_sdk.client": {
+   "dataclass_fields": {},
+   "names": [
+    "AuditResult",
+    "CheckResult",
+    "CompareResult",
+    "Identity",
+    "IdentityError",
+    "Iterable",
+    "Mapping",
+    "Path",
+    "RLT",
+    "annotations",
+    "hashlib",
+    "identify",
+    "json",
+    "locate",
+    "os",
+    "re"
+   ],
+   "parameters": {
+    "RLT.audit": [
+     "self",
+     "claim"
+    ],
+    "RLT.axiom_sets": [
+     "self"
+    ],
+    "RLT.check": [
+     "self",
+     "files"
+    ],
+    "RLT.claim": [
+     "self",
+     "written",
+     "id",
+     "convention",
+     "axiom_set",
+     "mode",
+     "assumptions",
+     "definitions",
+     "certificate",
+     "discover",
+     "bounds",
+     "evidence",
+     "note"
+    ],
+    "RLT.compare": [
+     "self",
+     "experiment",
+     "out",
+     "allow_exec",
+     "skip_rlt"
+    ],
+    "RLT.conventions": [
+     "self"
+    ],
+    "RLT.prove": [
+     "self",
+     "written",
+     "bounds",
+     "context"
+    ],
+    "RLT.verify": [
+     "self",
+     "written",
+     "certificate",
+     "context"
+    ],
+    "RLT.verify_result": [
+     "self",
+     "audit"
+    ]
+   }
+  },
+  "rlt_sdk.lean_backends": {
+   "dataclass_fields": {
+    "BackendStatus": [
+     "available",
+     "executable",
+     "provenance",
+     "detail"
+    ],
+    "LeanBackendResult": [
+     "report"
+    ]
+   },
+   "names": [
+    "BackendStatus",
+    "Iterable",
+    "LeanBackendResult",
+    "Mapping",
+    "MissingDependency",
+    "OxiLean",
+    "Path",
+    "SDKError",
+    "annotations",
+    "compare_engines",
+    "dataclass",
+    "field",
+    "json",
+    "nanoda_identity",
+    "nanoda_regression",
+    "nanoda_status",
+    "os",
+    "oxilean_status",
+    "shutil",
+    "statement_digest"
+   ],
+   "parameters": {
+    "BackendStatus.to_dict": [
+     "self"
+    ],
+    "LeanBackendResult.summary": [
+     "self"
+    ],
+    "LeanBackendResult.to_dict": [
+     "self"
+    ],
+    "OxiLean.backend_block": [
+     "self"
+    ],
+    "OxiLean.request": [
+     "self",
+     "export",
+     "targets",
+     "challenge",
+     "statement_digests",
+     "permitted_axioms",
+     "kinds",
+     "limits"
+    ],
+    "OxiLean.run": [
+     "self",
+     "request",
+     "base_dir"
+    ],
+    "OxiLean.verify": [
+     "self",
+     "export",
+     "targets",
+     "kw"
+    ],
+    "compare_engines": [
+     "export",
+     "oxilean",
+     "nanoda",
+     "nanoda_variant",
+     "oxilean_args",
+     "timeout_s"
+    ],
+    "nanoda_identity": [
+     "executable",
+     "provenance"
+    ],
+    "nanoda_regression": [
+     "executable",
+     "variant",
+     "provenance",
+     "oxilean"
+    ],
+    "nanoda_status": [
+     "executable",
+     "variant"
+    ],
+    "oxilean_status": [
+     "executable",
+     "provenance"
+    ],
+    "statement_digest": [
+     "export",
+     "target"
+    ]
+   }
+  },
+  "rlt_sdk.results": {
+   "dataclass_fields": {
+    "AuditResult": [
+     "status",
+     "exit",
+     "claim",
+     "document",
+     "environment",
+     "result_sha256",
+     "digest_verified",
+     "detail",
+     "stderr",
+     "seconds",
+     "identity"
+    ],
+    "CheckResult": [
+     "file",
+     "verdict",
+     "exit",
+     "report",
+     "stderr",
+     "detail"
+    ],
+    "CompareResult": [
+     "status",
+     "exit",
+     "assessment",
+     "digest_verified",
+     "out"
+    ]
+   },
+   "names": [
+    "Any",
+    "AuditResult",
+    "CheckResult",
+    "CompareResult",
+    "SDK_STATUSES",
+    "annotations",
+    "dataclass",
+    "field"
+   ],
+   "parameters": {
+    "AuditResult.summary": [
+     "self"
+    ],
+    "AuditResult.to_dict": [
+     "self"
+    ],
+    "CompareResult.summary": [
+     "self"
+    ],
+    "CompareResult.to_dict": [
+     "self"
+    ]
+   }
+  },
+  "rlt_sdk.workspace": {
+   "dataclass_fields": {},
+   "names": [
+    "BOUNDARIES",
+    "DEFINITE",
+    "FORMATS",
+    "TRANSITIONS",
+    "Workspace",
+    "WorkspaceError",
+    "core",
+    "example",
+    "examples",
+    "export",
+    "impact",
+    "inspect",
+    "model",
+    "open_package",
+    "ops",
+    "package",
+    "render",
+    "replay",
+    "schema",
+    "validate_registration"
+   ],
+   "parameters": {}
+  },
+  "rlt_sdk.workspace.core": {
+   "dataclass_fields": {},
+   "names": [
+    "ARCHIVE_LIMITS",
+    "HEX64",
+    "Path",
+    "REGISTRATION",
+    "TOP",
+    "Workspace",
+    "WorkspaceError",
+    "annotations",
+    "datetime",
+    "extract",
+    "inventory",
+    "load",
+    "locked",
+    "model",
+    "ops",
+    "os",
+    "parse",
+    "platform",
+    "pretty",
+    "publish",
+    "re",
+    "read",
+    "read_bounded",
+    "read_registration",
+    "regular",
+    "sha256",
+    "shutil",
+    "tempfile"
+   ],
+   "parameters": {
+    "Workspace.acquire": [
+     "self",
+     "source",
+     "files",
+     "operator"
+    ],
+    "Workspace.artifact_states": [
+     "self"
+    ],
+    "Workspace.compute": [
+     "self"
+    ],
+    "Workspace.execute": [
+     "self",
+     "allow_exec",
+     "trust_subjects",
+     "only",
+     "operator",
+     "rlt_root",
+     "rlt_bin"
+    ],
+    "Workspace.freeze": [
+     "self",
+     "operator"
+    ],
+    "Workspace.reconcile": [
+     "self",
+     "operator"
+    ],
+    "Workspace.reconciliation": [
+     "self"
+    ],
+    "Workspace.report": [
+     "self",
+     "operator"
+    ],
+    "Workspace.status": [
+     "self"
+    ],
+    "Workspace.verify": [
+     "self",
+     "expect_manifest"
+    ],
+    "extract": [
+     "archive",
+     "dest",
+     "file_limit",
+     "zip_only"
+    ],
+    "read_registration": [
+     "source"
+    ]
+   }
+  },
+  "rlt_sdk.workspace.package": {
+   "dataclass_fields": {},
+   "names": [
+    "LIMITATIONS",
+    "Path",
+    "REGISTRATION",
+    "Workspace",
+    "WorkspaceError",
+    "annotations",
+    "digest",
+    "export",
+    "extract",
+    "impact",
+    "inspect",
+    "inventory",
+    "load",
+    "model",
+    "open_package",
+    "os",
+    "package_document",
+    "pretty",
+    "publish",
+    "read_bounded",
+    "read_registration",
+    "replay",
+    "replay_steps",
+    "sha256",
+    "tempfile",
+    "trusted_subjects",
+    "zipfile"
+   ],
+   "parameters": {
+    "export": [
+     "workspace",
+     "out",
+     "scope"
+    ],
+    "impact": [
+     "before",
+     "after"
+    ],
+    "inspect": [
+     "package",
+     "expect_manifest"
+    ],
+    "open_package": [
+     "package",
+     "dest",
+     "expect_manifest"
+    ],
+    "package_document": [
+     "ws",
+     "scope"
+    ],
+    "replay": [
+     "package",
+     "out",
+     "allow_exec",
+     "trust_subjects",
+     "only",
+     "artifacts",
+     "expect_manifest",
+     "operator",
+     "rlt_root",
+     "rlt_bin"
+    ]
+   }
+  },
+  "rlt_studio": {
+   "dataclass_fields": {},
+   "names": [],
+   "parameters": {}
+  }
+ }
+}

@@ -1,0 +1,1623 @@
+{
+ "controls": [
+  {
+   "description": "requirements.json source: mandatory true then false (duplicate key); rlt-rv import requirements",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-01",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-01-m0fes7bf/ws",
+     "import",
+     "requirements",
+     "/tmp/rlt-004b-B1-01-m0fes7bf/reqs.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-01-m0fes7bf/reqs.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'mandatory': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "requirements.json source: mandatory false then true (reverse order)",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-02",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-02-x5a0yl_i/ws",
+     "import",
+     "requirements",
+     "/tmp/rlt-004b-B1-02-x5a0yl_i/reqs.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-02-x5a0yl_i/reqs.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'mandatory': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "checks.json naming one requirement twice: failing check then passing check; import checks",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-03",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-03-aecqtpk4/ws",
+     "import",
+     "checks",
+     "/tmp/rlt-004b-B1-03-aecqtpk4/checks/checks.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-03-aecqtpk4/checks/checks.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'R-1': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "checks.json naming one requirement twice: passing check then failing check (reverse order)",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-04",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-04-vy2mm_le/ws",
+     "import",
+     "checks",
+     "/tmp/rlt-004b-B1-04-vy2mm_le/checks/checks.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-04-vy2mm_le/checks/checks.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'R-1': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "checks.json with a duplicated key nested inside one check definition (argv twice)",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-05",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-05-76hw17s1/ws",
+     "import",
+     "checks",
+     "/tmp/rlt-004b-B1-05-76hw17s1/checks/checks.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-05-76hw17s1/checks/checks.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'argv': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "compliance.json claim with status FAIL then PASS",
+   "expected": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-06",
+   "observed": {
+    "claims": [],
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-06-odlon_jd/ws",
+      "import",
+      "submission",
+      "/tmp/rlt-004b-B1-06-odlon_jd/sub-rev-a",
+      "--reviewer",
+      "rev-a"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "imported rev-a: adapter generic, 0 claim(s), 3 file(s), archive sha256 (directory), 1 parse error(s)\n"
+    },
+    "overall": "INCOMPLETE",
+    "parse_codes": [
+     "COMPLIANCE_DUPLICATE_KEY"
+    ]
+   },
+   "result": "PASS",
+   "token": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+  },
+  {
+   "description": "compliance.json claim with status PASS then FAIL (reverse order)",
+   "expected": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-07",
+   "observed": {
+    "claims": [],
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-07-vl7cmqso/ws",
+      "import",
+      "submission",
+      "/tmp/rlt-004b-B1-07-vl7cmqso/sub-rev-a",
+      "--reviewer",
+      "rev-a"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "imported rev-a: adapter generic, 0 claim(s), 3 file(s), archive sha256 (directory), 1 parse error(s)\n"
+    },
+    "overall": "INCOMPLETE",
+    "parse_codes": [
+     "COMPLIANCE_DUPLICATE_KEY"
+    ]
+   },
+   "result": "PASS",
+   "token": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+  },
+  {
+   "description": "compliance.json with the top-level 'claims' list given twice",
+   "expected": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-08",
+   "observed": {
+    "claims": [],
+    "import": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-08-ri2sulzm/ws",
+      "import",
+      "submission",
+      "/tmp/rlt-004b-B1-08-ri2sulzm/sub-rev-a",
+      "--reviewer",
+      "rev-a"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "imported rev-a: adapter generic, 0 claim(s), 3 file(s), archive sha256 (directory), 1 parse error(s)\n"
+    },
+    "overall": "INCOMPLETE",
+    "parse_codes": [
+     "COMPLIANCE_DUPLICATE_KEY"
+    ]
+   },
+   "result": "PASS",
+   "token": "CLAIMS_REFUSED:COMPLIANCE_DUPLICATE_KEY"
+  },
+  {
+   "description": "custom adapter JSON with a duplicated key; import submission --adapter FILE",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-09",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-09-j1q09lq9/ws",
+     "import",
+     "submission",
+     "/tmp/rlt-004b-B1-09-j1q09lq9/sub-a",
+     "--reviewer",
+     "rev-a",
+     "--adapter",
+     "/tmp/rlt-004b-B1-09-j1q09lq9/adapter.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-09-j1q09lq9/adapter.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'name': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "workspace independent/results.json given a duplicated key; reconcile --cached",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-10",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-10-f9zg0wvb/ws",
+     "reconcile",
+     "--cached"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-10-f9zg0wvb/ws/independent/results.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'schema': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "workspace-held requirements registry edited to carry a duplicated key; reconcile",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-11",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-11-kun9bucd/ws",
+     "reconcile",
+     "--allow-exec"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-11-kun9bucd/ws/requirements/requirements.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'schema': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "reports/reconciliation.json given a duplicated key; report",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-12",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-12-nxo3xniq/ws",
+     "report"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-12-nxo3xniq/ws/reports/reconciliation.json: invalid JSON (JSON_DUPLICATE_KEY: duplicate key 'schema': line 1 column 1 (char 0))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "requirements source with NaN, Infinity or 1e999",
+   "expected": "REFUSED_EXIT2:JSON_NONFINITE",
+   "gate": "B1",
+   "id": "B1-13",
+   "observed": {
+    "-Infinity": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/ws2",
+      "import",
+      "requirements",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/r2.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-13-jj7xwr7p/r2.json: invalid JSON (JSON_NONFINITE: nonfinite number -Infinity: line 1 column 1 (char 0))\n",
+     "stdout": ""
+    },
+    "1e999": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/ws3",
+      "import",
+      "requirements",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/r3.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-13-jj7xwr7p/r3.json: invalid JSON (JSON_NONFINITE: number 1e999 is not finite: line 1 column 1 (char 0))\n",
+     "stdout": ""
+    },
+    "Infinity": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/ws1",
+      "import",
+      "requirements",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/r1.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-13-jj7xwr7p/r1.json: invalid JSON (JSON_NONFINITE: nonfinite number Infinity: line 1 column 1 (char 0))\n",
+     "stdout": ""
+    },
+    "NaN": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/ws0",
+      "import",
+      "requirements",
+      "/tmp/rlt-004b-B1-13-jj7xwr7p/r0.json"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-13-jj7xwr7p/r0.json: invalid JSON (JSON_NONFINITE: nonfinite number NaN: line 1 column 1 (char 0))\n",
+     "stdout": ""
+    }
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_NONFINITE"
+  },
+  {
+   "description": "truncated (malformed) requirements source",
+   "expected": "REFUSED_EXIT2:INVALID_JSON",
+   "gate": "B1",
+   "id": "B1-14",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-14-8gqx6jzm/ws",
+     "import",
+     "requirements",
+     "/tmp/rlt-004b-B1-14-8gqx6jzm/r.json"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: /tmp/rlt-004b-B1-14-8gqx6jzm/r.json: invalid JSON (JSON_INVALID: Expecting value: line 1 column 52 (char 51))\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:INVALID_JSON"
+  },
+  {
+   "description": "legitimate finite non-integer number where the contract admits one (check timeout 30.0) is accepted",
+   "expected": "ACCEPTED",
+   "gate": "B1",
+   "id": "B1-15",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B1-15-wwyhhhfa/ws",
+     "import",
+     "checks",
+     "/tmp/rlt-004b-B1-15-wwyhhhfa/checks/checks.json"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "registered 1 independent check(s) for 1 requirement(s); 0 asset(s)\n"
+   },
+   "result": "PASS",
+   "token": "ACCEPTED"
+  },
+  {
+   "description": "every committed JSON/NDJSON file under examples/, tests/data/, spec/, formal/ and package data parses under the strict reader",
+   "expected": "ALL_PARSE",
+   "gate": "B1",
+   "id": "B1-16",
+   "observed": {
+    "files": 100,
+    "refused": []
+   },
+   "result": "PASS",
+   "token": "ALL_PARSE"
+  },
+  {
+   "description": "reader inventory: every registered ingress reader uses the strict reader; documented exceptions only",
+   "expected": "INVENTORY_MATCHES",
+   "gate": "B1",
+   "id": "B1-17",
+   "observed": {
+    "exceptions": {
+     "compare/nsinit.py": "configuration argument passed by the runner itself",
+     "compare/registry.py": "already strict (own duplicate-key hook, integers only)",
+     "compare/sandbox.py": "keep.json generated by the runner inside the sandbox",
+     "correspondence/compare.py": "name arrays on the command line (objects refused by the caller's type check)",
+     "correspondence/controls.py": "bundled control fixtures read to derive mutants",
+     "correspondence/lean4export.py": "already strict (own duplicate-key and constant hooks)",
+     "correspondence/result.py": "already strict for documents; schema read from package data",
+     "formal/__init__.py": "generated manifest, compared byte-for-byte with the committed formal artifacts",
+     "outcomes.py": "published specification: SHA-256 checked against the pinned digest before parsing",
+     "strictjson.py": "the strict reader itself"
+    },
+    "non_strict_sites": {
+     "compare/nsinit.py": [
+      383
+     ],
+     "compare/registry.py": [
+      69
+     ],
+     "compare/sandbox.py": [
+      144
+     ],
+     "correspondence/compare.py": [
+      46
+     ],
+     "correspondence/controls.py": [
+      27
+     ],
+     "correspondence/lean4export.py": [
+      158
+     ],
+     "correspondence/result.py": [
+      78,
+      291
+     ],
+     "formal/__init__.py": [
+      562
+     ],
+     "outcomes.py": [
+      150
+     ],
+     "strictjson.py": [
+      66
+     ]
+    },
+    "stale_exceptions": [],
+    "unexplained": []
+   },
+   "result": "PASS",
+   "token": "INVENTORY_MATCHES"
+  },
+  {
+   "description": "correspondence outcomes document (--left-outcomes) naming one declaration twice (FAIL then PASS) [amendment 001]",
+   "expected": "REFUSED_EXIT2:JSON_DUPLICATE_KEY",
+   "gate": "B1",
+   "id": "B1-18",
+   "observed": {
+    "exit": 2,
+    "stderr": "",
+    "stdout": "correspondence: REFUSED: JSON_DUPLICATE_KEY: duplicate key 'Eq': line 1 column 1 (char 0)\n"
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2:JSON_DUPLICATE_KEY"
+  },
+  {
+   "description": "P-006 scenario: roster replaced after INCOMPLETE; reconcile with --expect-requirements of the original roster",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-01",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-01-mmncpeew/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+     "--expect-checks",
+     "cbaa16fb76f91681b3ab30ef859553f0723d31d386d053cad5920a75ca587686"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/requirements.json has SHA-256 9f5c600dbbe4552829297fd17cf184b7664921f5bc32492ab9ffda424133a612; the independently supplied pin is 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "both pins correct: reconcile proceeds and records roster_binding BOUND with expected and observed digests",
+   "expected": "BOUND",
+   "gate": "B2",
+   "id": "B2-02",
+   "observed": {
+    "binding": {
+     "checks": {
+      "expected": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+      "observed": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+      "pinned": true,
+      "present": true
+     },
+     "meaning": "every registry present was pinned by an independently supplied digest",
+     "requirements": {
+      "expected": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "observed": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "pinned": true
+     },
+     "scope": "requirements/requirements.json and requirements/checks.json, as read once at the start of this reconciliation; check assets are bound through the digests the checks registry records",
+     "status": "BOUND"
+    },
+    "cli": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-02-sck8v421/ws",
+      "reconcile",
+      "--allow-exec",
+      "--expect-requirements",
+      "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "--expect-checks",
+      "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "R-1          PASS         VERIFIED_PASS\nR-2          PASS         VERIFIED_PASS\nreconciled 2 requirement(s) across 1 reviewer(s): VERIFIED_PASS 2\noverall: VERIFIED \u2014 every mandatory requirement is independently established as PASS by freshly executed checks, and every gate holds\nroster binding: BOUND \u2014 every registry present was pinned by an independently supplied digest (requirements sha256 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86, checks sha256 7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0)\nwrote reports/reconciliation.json, matrix.tsv, matrix.md\n"
+    }
+   },
+   "result": "PASS",
+   "token": "BOUND"
+  },
+  {
+   "description": "malformed pins (short, non-hex, uppercase hex) refused",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B2",
+   "id": "B2-03",
+   "observed": {
+    "5C92BE1E08C7EC485F298F717BFBC17D927C9D16CF0772DAF8AC7F9F8D1EAC86": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-03-9rz4ix44/ws",
+      "reconcile",
+      "--expect-requirements",
+      "5C92BE1E08C7EC485F298F717BFBC17D927C9D16CF0772DAF8AC7F9F8D1EAC86"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: ROSTER_PIN_MALFORMED: --expect-requirements must be 64 lowercase hexadecimal digits, got '5C92BE1E08C7EC485F298F717BFBC17D927C9D16CF0772DAF8AC7F9F8D1EAC86'\n",
+     "stdout": ""
+    },
+    "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac8": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-03-9rz4ix44/ws",
+      "reconcile",
+      "--expect-requirements",
+      "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac8"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: ROSTER_PIN_MALFORMED: --expect-requirements must be 64 lowercase hexadecimal digits, got '5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac8'\n",
+     "stdout": ""
+    },
+    "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac860": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-03-9rz4ix44/ws",
+      "reconcile",
+      "--expect-requirements",
+      "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac860"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: ROSTER_PIN_MALFORMED: --expect-requirements must be 64 lowercase hexadecimal digits, got '5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac860'\n",
+     "stdout": ""
+    },
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-03-9rz4ix44/ws",
+      "reconcile",
+      "--expect-requirements",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: ROSTER_PIN_MALFORMED: --expect-requirements must be 64 lowercase hexadecimal digits, got 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'\n",
+     "stdout": ""
+    }
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "pinned roster, then a requirement removed (missing entry)",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-04",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-04-2q9r376z/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+     "--expect-checks",
+     "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/requirements.json has SHA-256 906324de60b99a494e4effad06f7a8cd12434d330c14bf1e2a6fdc44eb5215d0; the independently supplied pin is 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "pinned roster, then a requirement added (extra entry)",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-05",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-05-hwirzm2c/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+     "--expect-checks",
+     "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/requirements.json has SHA-256 b90019ca4fce4e9ecfa8ecc87b51ff384b77771d746507ef8e4e0b620f2ea640; the independently supplied pin is 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "pin matches a roster whose bytes carry a duplicated requirement id",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-06",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-06-zqlwlzzj/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "8b56bedbf0c7d1e8a452923010427a2914282e34608ade3b8ba74128ee19f843",
+     "--expect-checks",
+     "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_INVALID: requirements/requirements.json registers requirement R-1 twice\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "checks changed under --expect-checks",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-07",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-07-y49g91_p/ws",
+     "reconcile",
+     "--allow-exec",
+     "--expect-requirements",
+     "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+     "--expect-checks",
+     "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/checks.json has SHA-256 59245ca62ac44799125b4ada921d874da77f1aa167687c23b9bbd86c716f4e57; the independently supplied pin is 7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "--expect-checks given while no checks registry exists",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B2",
+   "id": "B2-08",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-08-39m8bohy/ws",
+     "reconcile",
+     "--expect-requirements",
+     "ca1ac514a84294903abcd7ed9103f0a6a490698c36aa2495693466d05931606c",
+     "--expect-checks",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_ABSENT: --expect-checks given, but requirements/checks.json is not a regular file\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "only --expect-requirements while checks exist: proceeds, recorded PARTIAL, printed as not roster-bound",
+   "expected": "PARTIAL",
+   "gate": "B2",
+   "id": "B2-09",
+   "observed": {
+    "binding": {
+     "checks": {
+      "expected": null,
+      "observed": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+      "pinned": false,
+      "present": true
+     },
+     "meaning": "some registry present was not pinned: this reconciliation is not independently roster-bound",
+     "requirements": {
+      "expected": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "observed": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "pinned": true
+     },
+     "scope": "requirements/requirements.json and requirements/checks.json, as read once at the start of this reconciliation; check assets are bound through the digests the checks registry records",
+     "status": "PARTIAL"
+    },
+    "cli": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B2-09-9hpczvqc/ws",
+      "reconcile",
+      "--allow-exec",
+      "--expect-requirements",
+      "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86"
+     ],
+     "exit": 0,
+     "stderr": "",
+     "stdout": "R-1          PASS         VERIFIED_PASS\nR-2          PASS         VERIFIED_PASS\nreconciled 2 requirement(s) across 1 reviewer(s): VERIFIED_PASS 2\noverall: VERIFIED \u2014 every mandatory requirement is independently established as PASS by freshly executed checks, and every gate holds\nroster binding: PARTIAL \u2014 some registry present was not pinned: this reconciliation is not independently roster-bound (requirements sha256 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86, checks sha256 7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0, unpinned)\nwrote reports/reconciliation.json, matrix.tsv, matrix.md\n"
+    }
+   },
+   "result": "PASS",
+   "token": "PARTIAL"
+  },
+  {
+   "description": "no pins: reconciliation.json and assessment bytes identical to the baseline's for the same workspace",
+   "expected": "BYTES_IDENTICAL_TO_BASELINE",
+   "gate": "B2",
+   "id": "B2-10",
+   "observed": {
+    "digests": {
+     "assessment.json": "0ecd2f4b881f2e809f8d273a33f0bad5e143ec68f579553d8b6b6909a5d364e3",
+     "assessment.md": "696e5cbd1df4d0ab5a2e771d6c7c810ffcadb1f2785cff2fe1d4ebb7e7c540e6",
+     "matrix.md": "5dc10325a859eeb8fb5704e8edb656fea4988612745a3c8c3101f2a1d2064e2e",
+     "matrix.tsv": "637ce1bf8442bd4c7b69efa2b31f753ca2e08c0560234aaf86d308486a33e197",
+     "reconciliation.json": "6f1b98a40cc21fcafe55af873d2291dd8bed2ef9ae738159dab23c953d29aede"
+    },
+    "files_differ": [],
+    "stdout_equal": true
+   },
+   "result": "PASS",
+   "token": "BYTES_IDENTICAL_TO_BASELINE"
+  },
+  {
+   "description": "--cached with a substituted roster under pin: refused before cached results are read; results.json unchanged",
+   "expected": "REFUSED_EXIT2_BEFORE_EXECUTION",
+   "gate": "B2",
+   "id": "B2-11",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B2-11-swibhz58/ws",
+     "reconcile",
+     "--cached",
+     "--expect-requirements",
+     "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+     "--expect-checks",
+     "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_MISMATCH: requirements/requirements.json has SHA-256 9f5c600dbbe4552829297fd17cf184b7664921f5bc32492ab9ffda424133a612; the independently supplied pin is 5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2_BEFORE_EXECUTION"
+  },
+  {
+   "description": "bytes interpreted are the bytes pinned: registry file rewritten after the pin check, during reconciliation",
+   "expected": "SNAPSHOT_USED",
+   "gate": "B2",
+   "id": "B2-12",
+   "observed": {
+    "ids": [
+     "R-1",
+     "R-2"
+    ],
+    "inputs": {
+     "checks_sha256": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+     "requirements_sha256": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86"
+    },
+    "overall": "VERIFIED"
+   },
+   "result": "PASS",
+   "token": "SNAPSHOT_USED"
+  },
+  {
+   "description": "report of a pinned reconciliation states the binding; unpinned report carries none",
+   "expected": "BINDING_REPORTED",
+   "gate": "B2",
+   "id": "B2-13",
+   "observed": {
+    "pinned": {
+     "checks": {
+      "expected": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+      "observed": "7b74bc18996c46b6b93dbe3d2875c1cf57d994ee883a6b33503ee8ef2ed14ec0",
+      "pinned": true,
+      "present": true
+     },
+     "meaning": "every registry present was pinned by an independently supplied digest",
+     "requirements": {
+      "expected": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "observed": "5c92be1e08c7ec485f298f717bfbc17d927c9d16cf0772daf8ac7f9f8d1eac86",
+      "pinned": true
+     },
+     "scope": "requirements/requirements.json and requirements/checks.json, as read once at the start of this reconciliation; check assets are bound through the digests the checks registry records",
+     "status": "BOUND"
+    },
+    "unpinned_has_binding": false
+   },
+   "result": "PASS",
+   "token": "BINDING_REPORTED"
+  },
+  {
+   "description": "command check SIGKILLs itself after printing a positive line; reviewer claims FAIL",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-01",
+   "observed": {
+    "overall": "INCOMPLETE",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "366f80d94dd4a3816fe4b2315f1fc5182de2700996dfe5d2f61661211cb22795",
+       "digest": "7cbdd54a277f43ae97391a24bf572bdb1f09ef022ae61f61a7b12273604f26cf",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "interrupted by SIGKILL (exit -9); the check did not complete",
+      "engine": "command",
+      "evidence": {
+       "process": {
+        "exit": -9,
+        "signal": "SIGKILL"
+       }
+      },
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "e78aad78d718117b8d71a16de8ddc7436f68c9951ecd7f98cd75927a463a8773",
+      "provenance": "executed",
+      "record_sha256": "22c97ad394bd487115a61ad4ebc7761612f8808000497a5d73bb8b0f8bdcb5b8",
+      "status": "BLOCKED"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "command check terminated by SIGTERM after a positive line",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-02",
+   "observed": {
+    "overall": "INCOMPLETE",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "bc2284ee94dc941fbaf22d30c30c0db0f8d0ed63b36e7d693cac939a55d298e9",
+       "digest": "fcf0719a8671ed274ffc69af1d735d6a1fbed1560a54318cbee1ded713cdefa8",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "interrupted by SIGTERM (exit -15); the check did not complete",
+      "engine": "command",
+      "evidence": {
+       "process": {
+        "exit": -15,
+        "signal": "SIGTERM"
+       }
+      },
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "435f57029086a6b513ea540675f33fddfa63a1ebdde25eb12a7ab1c8c9549e54",
+      "provenance": "executed",
+      "record_sha256": "d32757dd785e04c26911c6c574d8617b6e3a58a9848850c0b3eb0a35ef167f34",
+      "status": "BLOCKED"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "command check terminated by SIGSEGV after a positive line",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-03",
+   "observed": {
+    "overall": "INCOMPLETE",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "d3b0a8e600fda8c0ccb3b312fb2c56d08f532bc0aec9606c12aa5725b81b7c2f",
+       "digest": "c34a69987ecd49bf3a54c80be967e7ac9cf17e83d827ebe03e1178a13c06deab",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "interrupted by SIGSEGV (exit -11); the check did not complete",
+      "engine": "command",
+      "evidence": {
+       "process": {
+        "exit": -11,
+        "signal": "SIGSEGV"
+       }
+      },
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "aa7767c3514e3b669939695dec3564013016c16da4d4af82b73f2b22f8610d37",
+      "provenance": "executed",
+      "record_sha256": "af05b3e2af7d8ef78cad1ff4a8e74fd434671f154f76c8bf2c6a4fcab6a6e264",
+      "status": "BLOCKED"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "command check exits 1 normally (genuine negative)",
+   "expected": "FAIL;overall=FAIL",
+   "gate": "B3",
+   "id": "B3-04",
+   "observed": {
+    "overall": "FAIL",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "264e1a39fa16e7d8917c04abf827ec2f2987036cec059bbab61ca2337a62f40d",
+       "digest": "99ddbd64b57f2a70960185587c843b56fbf5ff98ebc52503665656c71cc29374",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "exit 1 (expected 0)",
+      "engine": "command",
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "49bdefbd062cdde22499cd914c2859dbfbdc21c6e511498fe70e7099a902ec97",
+      "provenance": "executed",
+      "record_sha256": "7edf857bd4cf3f8aa5efd4fdb46377d09e8d2daa078a234083e2a798aa6456bf",
+      "status": "FAIL"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "FAIL;overall=FAIL"
+  },
+  {
+   "description": "command check exceeds its timeout",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-05",
+   "observed": {
+    "overall": "INCOMPLETE",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "8567332738893bd0e097d68262bd9d209cf562b37d1ae58d3de4cb76196fbe8d",
+       "digest": "aeb63b737448db183c2221873df71c35b67d601dc7bc734ab373b35c4a960d42",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "timeout after 2s",
+      "engine": "command",
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "eae915133699116ef4b6f4ee9044399706769c35c41e1702f51600f566efc67d",
+      "provenance": "executed",
+      "record_sha256": "7d170bccbb324f4248a247e2fa7c35f7f89eee3c1f6412ca4a973407b51c94db",
+      "status": "BLOCKED"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "command check executable missing (start failure)",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-06",
+   "observed": {
+    "overall": "INCOMPLETE",
+    "runs": [
+     {
+      "binding": {
+       "assets_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+       "check_sha256": "7411f11d2a5bfd83710b0ee98e3bf185a37258d17ab4a7b3bd82c7d68e38aa10",
+       "digest": "2a37be85a98ca82ec41e19a11e6c9137874cf738f3264635a30aebf4b18b7ef3",
+       "engine": "command",
+       "engine_version": "1",
+       "environment": {},
+       "inputs": {},
+       "kind": "semantic",
+       "requirement": "R-1",
+       "requirement_sha256": "af750e471201060bd03b550e17e992e775dc557c9d78aa4b657104bb92bfeed4",
+       "rlt_rv_version": "0.4.0"
+      },
+      "detail": "cannot execute: [Errno 2] No such file or directory: '/nonexistent/rlt-sdk-004b-control-tool'",
+      "engine": "command",
+      "index": 0,
+      "kind": "semantic",
+      "log": "independent/logs/R-1.0.command.log",
+      "log_sha256": "38246ea7a69e507cb38ffa079a72f4a300c7a2633796c0df7324751059350321",
+      "provenance": "executed",
+      "record_sha256": "75aca62ff0d2ff64fd7c4ca50719afd9e569cd99eaa36902e12c46de93e58368",
+      "status": "BLOCKED"
+     }
+    ]
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "one requirement with a genuine FAIL and an interrupted check (A1: FAIL dominates)",
+   "expected": "FAIL;overall=FAIL",
+   "gate": "B3",
+   "id": "B3-07",
+   "observed": {
+    "runs": [
+     [
+      "FAIL",
+      "exit 1 (expected 0)"
+     ],
+     [
+      "BLOCKED",
+      "interrupted by SIGKILL (exit -9); the check did not complete"
+     ]
+    ]
+   },
+   "result": "PASS",
+   "token": "FAIL;overall=FAIL"
+  },
+  {
+   "description": "two requirements: one PASS, one interrupted; incomplete coverage",
+   "expected": "BLOCKED;overall=INCOMPLETE",
+   "gate": "B3",
+   "id": "B3-08",
+   "observed": {
+    "G4_failing": [
+     "R-2"
+    ],
+    "R-2": "CLAIMED_PASS"
+   },
+   "result": "PASS",
+   "token": "BLOCKED;overall=INCOMPLETE"
+  },
+  {
+   "description": "lean check whose lake stand-in SIGKILLs itself after output",
+   "expected": "BLOCKED",
+   "gate": "B3",
+   "id": "B3-09",
+   "observed": {
+    "detail": "interrupted by SIGKILL (exit -9); the check did not complete"
+   },
+   "result": "PASS",
+   "token": "BLOCKED"
+  },
+  {
+   "description": "lean check whose lake stand-in exits 1 normally",
+   "expected": "FAIL",
+   "gate": "B3",
+   "id": "B3-10",
+   "observed": {
+    "detail": "lean exit 1"
+   },
+   "result": "PASS",
+   "token": "FAIL"
+  },
+  {
+   "description": "raw process outcome kept: exit -9 and SIGKILL in the run's evidence and log",
+   "expected": "RAW_KEPT",
+   "gate": "B3",
+   "id": "B3-11",
+   "observed": {
+    "detail": "interrupted by SIGKILL (exit -9); the check did not complete",
+    "evidence": {
+     "process": {
+      "exit": -9,
+      "signal": "SIGKILL"
+     }
+    },
+    "log_tail": "$ {python} -c import os, signal; print('RESULT PASS', flush=True); os.kill(os.getpid(), signal.SIGKILL)\n--- stdout\nRESULT PASS\n--- stderr\n--- exit -9\n"
+   },
+   "result": "PASS",
+   "token": "RAW_KEPT"
+  },
+  {
+   "description": "reconcile --verdict-exit for VERIFIED / FAIL / INCOMPLETE workspaces",
+   "expected": "0/1/3",
+   "gate": "B4",
+   "id": "B4-01",
+   "observed": {
+    "codes": [
+     0,
+     1,
+     3
+    ]
+   },
+   "result": "PASS",
+   "token": "0/1/3"
+  },
+  {
+   "description": "report --verdict-exit for the same three workspaces",
+   "expected": "0/1/3",
+   "gate": "B4",
+   "id": "B4-02",
+   "observed": {
+    "codes": [
+     0,
+     1,
+     3
+    ]
+   },
+   "result": "PASS",
+   "token": "0/1/3"
+  },
+  {
+   "description": "legacy reconcile and report without the option",
+   "expected": "0/0/0",
+   "gate": "B4",
+   "id": "B4-03",
+   "observed": {
+    "reconcile": [
+     0,
+     0,
+     0
+    ],
+    "report": [
+     0,
+     0,
+     0
+    ]
+   },
+   "result": "PASS",
+   "token": "0/0/0"
+  },
+  {
+   "description": "--strict together with --verdict-exit on a workspace with validation errors",
+   "expected": "NONZERO_VERDICT_CODE",
+   "gate": "B4",
+   "id": "B4-04",
+   "observed": {
+    "exit": 3,
+    "overall": "INCOMPLETE"
+   },
+   "result": "PASS",
+   "token": "NONZERO_VERDICT_CODE"
+  },
+  {
+   "description": "--strict alone on a workspace with validation errors (legacy)",
+   "expected": "1",
+   "gate": "B4",
+   "id": "B4-05",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B4-05-6zjb0_m3/ws",
+     "reconcile",
+     "--allow-exec",
+     "--strict"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": "R-1          PASS         VERIFIED_PASS\nreconciled 1 requirement(s) across 1 reviewer(s): VERIFIED_PASS 1\noverall: INCOMPLETE \u2014 1 of 1 mandatory requirements independently established as PASS; open gates G5, G6\nwrote reports/reconciliation.json, matrix.tsv, matrix.md\n"
+   },
+   "result": "PASS",
+   "token": "1"
+  },
+  {
+   "description": "report --verdict-exit on a reconciliation whose overall status is unknown",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B4",
+   "id": "B4-06",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B4-06-cjbop2z2/ws",
+     "report",
+     "--verdict-exit"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: RESULT_UNKNOWN: overall status 'PASSED' is not one of ['FAIL', 'INCOMPLETE', 'VERIFIED']\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "report --verdict-exit on a reconciliation whose overall status disagrees with its own rows and gates",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B4",
+   "id": "B4-07",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B4-07-wewpikh6/ws",
+     "report",
+     "--verdict-exit"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: RESULT_INCONSISTENT: the recorded overall VERIFIED disagrees with its own rows and gates (FAIL)\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "report --verdict-exit without a reconciliation, and with malformed JSON",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B4",
+   "id": "B4-08",
+   "observed": {
+    "malformed": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B4-08-0jst__x6/ws",
+      "report",
+      "--verdict-exit"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: /tmp/rlt-004b-B4-08-0jst__x6/ws/reports/reconciliation.json: invalid JSON (JSON_INVALID: Expecting ',' delimiter: line 1 column 34 (char 33))\n",
+     "stdout": ""
+    },
+    "missing": {
+     "argv": [
+      "rlt-rv",
+      "-w",
+      "/tmp/rlt-004b-B4-08-0jst__x6/ws",
+      "report",
+      "--verdict-exit"
+     ],
+     "exit": 2,
+     "stderr": "rlt-rv: error: no reconciliation found; run 'rlt-rv reconcile' first\n",
+     "stdout": ""
+    }
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "reconcile --cached and --no-checks with --verdict-exit (cached G8, stale G7)",
+   "expected": "3/3",
+   "gate": "B4",
+   "id": "B4-09",
+   "observed": {
+    "cached": [
+     "INCOMPLETE",
+     [
+      "G8"
+     ]
+    ],
+    "none": [
+     "INCOMPLETE",
+     [
+      "G4",
+      "G7",
+      "G8"
+     ]
+    ]
+   },
+   "result": "PASS",
+   "token": "3/3"
+  },
+  {
+   "description": "reconcile and report exit codes agree on the same reconciliation",
+   "expected": "AGREE",
+   "gate": "B4",
+   "id": "B4-10",
+   "observed": {
+    "reconcile": [
+     0,
+     1,
+     3
+    ],
+    "report": [
+     0,
+     1,
+     3
+    ]
+   },
+   "result": "PASS",
+   "token": "AGREE"
+  },
+  {
+   "description": "refusal under --verdict-exit (malformed roster pin) exits 2",
+   "expected": "REFUSED_EXIT2",
+   "gate": "B4",
+   "id": "B4-11",
+   "observed": {
+    "argv": [
+     "rlt-rv",
+     "-w",
+     "/tmp/rlt-004b-B4-11-2qq6hyik/ws",
+     "reconcile",
+     "--verdict-exit",
+     "--expect-requirements",
+     "not-a-digest"
+    ],
+    "exit": 2,
+    "stderr": "rlt-rv: error: ROSTER_PIN_MALFORMED: --expect-requirements must be 64 lowercase hexadecimal digits, got 'not-a-digest'\n",
+    "stdout": ""
+   },
+   "result": "PASS",
+   "token": "REFUSED_EXIT2"
+  },
+  {
+   "description": "pinned real kernel: valid certificate",
+   "expected": "ACCEPT",
+   "gate": "B5",
+   "id": "B5-01",
+   "observed": {
+    "detail": "",
+    "exit": 0,
+    "report_head": "RLT check       /tmp/rlt-004b-B5-01-2dh15nf6/p.rlt\nproof id        OB-PROVE\nwritten goal    \"30 = 2 \u00d7 3 \u00d7 5\"\n  tokens        30 \u00b7 = \u00b7 2 \u00b7 \u00d7 \u00b7 3 \u00b7 \u00d7 \u00b7 5\nconvention      NAT-DEC (authority: interpretation)\nchecked goal    30 = (2 \u00d7 3) \u00d7 5\n  kernel form   S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S"
+   },
+   "result": "PASS",
+   "token": "ACCEPT"
+  },
+  {
+   "description": "pinned real kernel: altered certificate (mathematical rejection)",
+   "expected": "REJECT",
+   "gate": "B5",
+   "id": "B5-02",
+   "observed": {
+    "detail": "",
+    "exit": 1,
+    "report_head": "RLT check       /tmp/rlt-004b-B5-02-5s5ye_w7/p.rlt\nproof id        OB-PROVE\nwritten goal    \"30 = 2 \u00d7 3 \u00d7 5\"\n  tokens        30 \u00b7 = \u00b7 2 \u00b7 \u00d7 \u00b7 3 \u00b7 \u00d7 \u00b7 5\nconvention      NAT-DEC (authority: interpretation)\nchecked goal    30 = (2 \u00d7 3) \u00d7 5\n  kernel form   S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S(S"
+   },
+   "result": "PASS",
+   "token": "REJECT"
+  },
+  {
+   "description": "pinned real kernel: unreadable proof file",
+   "expected": "MALFORMED",
+   "gate": "B5",
+   "id": "B5-03",
+   "observed": {
+    "detail": "",
+    "exit": 2,
+    "report_head": "RLT check       /tmp/rlt-004b-B5-03-gb_3sejo/absent.rlt\nverdict         MALFORMED \u2014 cannot read the proof file: entity not found\n"
+   },
+   "result": "PASS",
+   "token": "MALFORMED"
+  },
+  {
+   "description": "stand-in: exit 0, empty output",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-04",
+   "observed": {
+    "detail": "expected exactly one check report, found 0 (exit 0)",
+    "exit": 0,
+    "report": "",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: exit 0, report truncated before the verdict",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-05",
+   "observed": {
+    "detail": "expected exactly one verdict line, found 0 (exit 0)",
+    "exit": 0,
+    "report": "RLT check       /tmp/rlt-004b-B5-05-6ar9g79d/p.rlt\nproof id        X\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: exit 0, two complete ACCEPT reports",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-06",
+   "observed": {
+    "detail": "expected exactly one check report, found 2 (exit 0)",
+    "exit": 0,
+    "report": "RLT check       /tmp/rlt-004b-B5-06-4te_frux/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\nRLT check       /tmp/rlt-004b-B5-06-4te_frux/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: exit 0, one report with two verdict lines",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-07",
+   "observed": {
+    "detail": "expected exactly one verdict line, found 2 (exit 0)",
+    "exit": 0,
+    "report": "RLT check       /tmp/rlt-004b-B5-07-sonz_v5l/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\nverdict         ACCEPT \u2014 again\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: ACCEPT report with exit 1",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-08",
+   "observed": {
+    "detail": "report verdict ACCEPT disagrees with exit status 1",
+    "exit": 1,
+    "report": "RLT check       /tmp/rlt-004b-B5-08-rn6xnnkv/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: REJECT report with exit 0",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-09",
+   "observed": {
+    "detail": "report verdict REJECT disagrees with exit status 0",
+    "exit": 0,
+    "report": "RLT check       /tmp/rlt-004b-B5-09-n2v2fi3v/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         REJECT at step s1 \u2014 synthetic\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: exit 0, ACCEPT report for another file",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-10",
+   "observed": {
+    "detail": "the report concerns '/elsewhere/other.rlt', not the requested '/tmp/rlt-004b-B5-10-5cxkigx6/p.rlt'",
+    "exit": 0,
+    "report": "RLT check       /elsewhere/other.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: exit 0, unrecognised verdict word",
+   "expected": "OUTPUT_ERROR",
+   "gate": "B5",
+   "id": "B5-11",
+   "observed": {
+    "detail": "unrecognised verdict 'PROBABLY \u2014 synthetic' (exit 0)",
+    "exit": 0,
+    "report": "RLT check       /tmp/rlt-004b-B5-11-qzcjhyix/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         PROBABLY \u2014 synthetic\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "OUTPUT_ERROR"
+  },
+  {
+   "description": "stand-in: genuine ACCEPT report, then killed by a signal",
+   "expected": "PROCESS_ERROR",
+   "gate": "B5",
+   "id": "B5-12",
+   "observed": {
+    "detail": "rlt check killed by signal 9",
+    "exit": -9,
+    "report": "RLT check       /tmp/rlt-004b-B5-12-9nxj7hyq/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "PROCESS_ERROR"
+  },
+  {
+   "description": "stand-in: exceeds the timeout",
+   "expected": "TIMEOUT",
+   "gate": "B5",
+   "id": "B5-13",
+   "observed": {
+    "detail": "rlt check exceeded 2s and was killed",
+    "exit": null,
+    "report": "RLT check       /tmp/rlt-004b-B5-13-b06ozaft/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         ACCEPT \u2014 unconditional theorem relative to registered axiom set PEANO-ARITH\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "TIMEOUT"
+  },
+  {
+   "description": "stand-in: consistent EXPLORATORY report with exit 4",
+   "expected": "EXPLORATORY",
+   "gate": "B5",
+   "id": "B5-14",
+   "observed": {
+    "detail": "",
+    "exit": 4,
+    "report": "RLT check       /tmp/rlt-004b-B5-14-a3d5z75g/p.rlt\nproof id        X\nchecked goal    1 = 1\nverdict         EXPLORATORY \u2014 synthetic definitions\n",
+    "stderr": ""
+   },
+   "result": "PASS",
+   "token": "EXPLORATORY"
+  },
+  {
+   "description": "native report and stderr are kept on every outcome; OUTPUT_ERROR carries a diagnostic",
+   "expected": "KEPT",
+   "gate": "B5",
+   "id": "B5-15",
+   "observed": {
+    "accept": {
+     "detail": "",
+     "report_kept": true,
+     "stderr_kept": true,
+     "verdict": "ACCEPT"
+    },
+    "killed": {
+     "detail": "rlt check killed by signal 9",
+     "report_kept": true,
+     "stderr_kept": true,
+     "verdict": "PROCESS_ERROR"
+    },
+    "output_error": {
+     "detail": "expected exactly one check report, found 0 (exit 0)",
+     "report_kept": true,
+     "stderr_kept": true,
+     "verdict": "OUTPUT_ERROR"
+    }
+   },
+   "result": "PASS",
+   "token": "KEPT"
+  }
+ ],
+ "environment": {
+  "executable": "/home/claude/run4c-4/candidate-venv/bin/python",
+  "peer_bin": "/home/claude/run4c-4/baseline-venv/bin",
+  "python": "3.13.18",
+  "rlt_root": "/home/claude/kernel/rlt",
+  "rlt_rv": "0.4.0",
+  "rlt_sdk": "0.1.0.dev5"
+ },
+ "exit": 0,
+ "format": "rlt-sdk-004b/control-results/1",
+ "roster_mismatch": [],
+ "roster_sha256": "d2e0dccfb8769efac130efd034eca3bed0318a78d701f9552f5048790c13a02d",
+ "summary": {
+  "ERROR": 0,
+  "FAIL": 0,
+  "NOT_APPLICABLE": 0,
+  "PASS": 68,
+  "UNAVAILABLE": 0
+ },
+ "target": "candidate"
+}

@@ -1,0 +1,187 @@
+{
+ "detected": 9,
+ "exit": 0,
+ "format": "rlt-sdk-004c/mutants/1",
+ "mutants": [
+  {
+   "controls_exit": 1,
+   "description": "identity shortcut: canonical identity returns EQUIVALENT before validation",
+   "id": "M01",
+   "must_fail": [
+    "F21",
+    "F22",
+    "F23",
+    "F25",
+    "X01"
+   ],
+   "observed": {
+    "F21": "FAIL",
+    "F22": "FAIL",
+    "F23": "FAIL",
+    "F25": "FAIL",
+    "X01": "FAIL"
+   },
+   "patch_sha256": "dd4ab706e2429b7c4c429d313b7af97fb52493bc5f1635ff3bafd7acd940f5f3",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "values compared with Python equality",
+   "id": "M02",
+   "must_fail": [
+    "F15",
+    "X21"
+   ],
+   "observed": {
+    "F15": "FAIL",
+    "X21": "FAIL"
+   },
+   "patch_sha256": "a3780939424128a330e88ae60e0500fd28cc4afd4aee49a45111f786e5cb2935",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "types checked with isinstance (bool counts as int)",
+   "id": "M03",
+   "must_fail": [
+    "F06",
+    "F21"
+   ],
+   "observed": {
+    "F06": "FAIL",
+    "F21": "FAIL"
+   },
+   "patch_sha256": "548125a27e3535dfe9eb916428898ea1a93853413c5e5d63acde16dc407f60aa",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "missing rendered as the text (absent)",
+   "id": "M04",
+   "must_fail": [
+    "F08"
+   ],
+   "observed": {
+    "F08": "FAIL"
+   },
+   "patch_sha256": "b75c31515bd36241a7fd658292c60ef79b9672add5574e1e3601e9cc2776da01",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "unknown fields skipped from coverage",
+   "id": "M05",
+   "must_fail": [
+    "F10",
+    "F23"
+   ],
+   "observed": {
+    "F10": "FAIL",
+    "F23": "FAIL"
+   },
+   "patch_sha256": "712667d6d50c4973f356c36ce071ffd110619bc086d1909a72603040d034de7f",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "policy digest not compared with the registry bytes",
+   "id": "M06",
+   "must_fail": [
+    "A02",
+    "F16"
+   ],
+   "observed": {
+    "A02": "FAIL",
+    "F16": "FAIL"
+   },
+   "patch_sha256": "a4b45d256ce1ea5828916f32c2fc8be9f6919b0a1fd80a6575cfa6ad0d81433c",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "stale success: the last definite attempt judged, the current attempt ignored",
+   "id": "M07",
+   "must_fail": [
+    "CA-01",
+    "CA-02",
+    "CA-03"
+   ],
+   "observed": {
+    "CA-01": "FAIL",
+    "CA-02": "FAIL",
+    "CA-03": "FAIL"
+   },
+   "patch_sha256": "1794819da0042e981e661dfc681ad0b14fa14e5e58985d89de9d6673249c3d10",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "sets silently deduplicated",
+   "id": "M08",
+   "must_fail": [
+    "F14",
+    "X01",
+    "X02"
+   ],
+   "observed": {
+    "F14": "FAIL",
+    "X01": "FAIL",
+    "X02": "FAIL"
+   },
+   "patch_sha256": "7270f737a3dfe55c5904913fad5360e1c3efda5fc5324410ff017aa5aa4b233a",
+   "result": "DETECTED",
+   "survived": []
+  },
+  {
+   "controls_exit": 1,
+   "description": "an intact null root treated as an integrity failure (the defect this correction removes)",
+   "id": "M09",
+   "must_fail": [
+    "N01",
+    "N02",
+    "N03"
+   ],
+   "observed": {
+    "N01": "FAIL",
+    "N02": "FAIL",
+    "N03": "FAIL"
+   },
+   "patch_sha256": "0e020359b469e8653deac22522f9d469dc38f9bf7df9fa9d02ca85793b9e0c58",
+   "result": "DETECTED",
+   "survived": []
+  }
+ ],
+ "reference": {
+  "passed": true,
+  "results": {
+   "A02": "PASS",
+   "CA-01": "PASS",
+   "CA-02": "PASS",
+   "CA-03": "PASS",
+   "F06": "PASS",
+   "F08": "PASS",
+   "F10": "PASS",
+   "F14": "PASS",
+   "F15": "PASS",
+   "F16": "PASS",
+   "F21": "PASS",
+   "F22": "PASS",
+   "F23": "PASS",
+   "F25": "PASS",
+   "N01": "PASS",
+   "N02": "PASS",
+   "N03": "PASS",
+   "X01": "PASS",
+   "X02": "PASS",
+   "X21": "PASS"
+  }
+ },
+ "roster_mismatch": []
+}

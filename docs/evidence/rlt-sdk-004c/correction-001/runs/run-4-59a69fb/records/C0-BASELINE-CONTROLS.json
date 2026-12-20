@@ -1,0 +1,24 @@
+{
+ "check": "controls",
+ "failures": [],
+ "legacy": {
+  "L-02": "rlt-ws/reconciliation/1 SATISFIED exit 0 reasons 0",
+  "L-03": "true~1 []; missing~(absent) []; missing~null [('note', '(absent)', None)]",
+  "L-04": "rlt-ws/reconciliation/1 SATISFIED",
+  "L-05": "f2aaccdd513db30a175338cc99841450711198d9f9b487a961873d238b75af0d",
+  "L-06": "f09194822c1dec9a5c43be5bfb84e2e5b29c5a814f7d0cb91248ce7ee0a4c6a2",
+  "L-07": "register:0:artifacts,frozen,id,next,obligations,registration_sha256,role,runs,state,title acquire:0:acquired,missing execute:0:executions,run reconcile:0:artifacts,boundaries,evidence,format,id,interrupted_runs,obligations,outcome_spec,overall,registration_sha256,role,runs"
+ },
+ "producer_exit": [
+  0
+ ],
+ "stage": "C0-BASELINE-CONTROLS",
+ "status": "PASS",
+ "summary": {
+  "ERROR": 0,
+  "FAIL": 0,
+  "PASS": 106,
+  "RECORDED": 6,
+  "UNAVAILABLE": 0
+ }
+}

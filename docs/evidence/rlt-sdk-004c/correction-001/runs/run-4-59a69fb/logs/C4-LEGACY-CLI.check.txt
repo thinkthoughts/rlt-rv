@@ -1,0 +1,5 @@
+ok    check legacy establishes stage C4-LEGACY-CLI
+ok    producer exit status(es) supplied
+ok    producer exit status(es) [0, 0] in [0]
+ok    legacy CLI records identical (exit codes, normalised stdout and report digests)
+legacy: PASSED (IDENTICAL)

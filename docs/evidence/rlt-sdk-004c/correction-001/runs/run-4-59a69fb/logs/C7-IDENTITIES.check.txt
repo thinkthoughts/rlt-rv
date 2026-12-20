@@ -1,0 +1,31 @@
+ok    check identities establishes stage C7-IDENTITIES
+ok    identity stage record present
+ok    candidate commit and tree equal the identity stage's (59a69fb58921a924491b4fefa4c448f4a4f4c8ed)
+ok    git --version -> exit 0
+ok    rustc --version -> exit 0
+ok    cargo --version -> exit 0
+ok    python3 -m pip -> exit 0
+ok    python3 --version -> exit 0
+ok    kernel record rlt
+ok    kernel rlt: verified commit and observed digest
+ok    kernel record rv
+ok    kernel rv: verified commit and observed digest
+ok    kernel record audit
+ok    kernel audit: verified commit and observed digest
+ok    C0-BASELINE-INSTALL record
+ok    baseline distributions recorded ({'rlt-rv': '0.4.0+sdk004b', 'rlt-sdk': '0.1.0.dev4', 'rlt-studio': '0.1.0.dev2'})
+ok    C6-OFFLINE-INSTALL record
+ok    candidate distributions recorded ({'rlt-rv': '0.4.0+sdk004c', 'rlt-sdk': '0.1.0.dev5', 'rlt-studio': '0.1.0.dev3'})
+ok    wheel record
+ok    three wheel digests (['rlt_rv-0.4.0+sdk004c-py3-none-any.whl', 'rlt_sdk-0.1.0.dev5-py3-none-any.whl', 'rlt_studio-0.1.0.dev3-py3-none-any.whl'])
+ok    backend oxilean_verify present
+ok    backend oxilean_provenance present
+ok    backend nanoda_pinned present
+ok    backend nanoda_patched present
+ok    nanoda_pinned provenance present
+ok    nanoda_patched provenance present
+ok    browser environment file
+ok    test browser executable
+ok    /tmp/pwtest/browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --version -> exit 0
+ok    every tool identity obtained
+identities: PASSED (COMPLETE)

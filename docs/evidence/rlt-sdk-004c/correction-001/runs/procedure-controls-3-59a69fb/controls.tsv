@@ -1,0 +1,47 @@
+id	description	expected	observed	result
+C-01	candidate control harness exits 1 while its records read all PASS	1	1	PASS
+C-02	baseline probe harness exits 2 (its exit 1 is the registered P-003 exception on this baseline)	1	1	PASS
+C-03	candidate probes exit 1 with only P-003 erroring, registered signature (partial run)	3	3	PASS
+C-04	candidate probes exit 1, P-003 error with another signature	1	1	PASS
+C-05	candidate probes exit 1, a further probe also errors	1	1	PASS
+C-06	candidate probe records hold the P-003 error, harness exits 0	1	1	PASS
+C-07	candidate probe harness exits 2	1	1	PASS
+C-08	candidate probes exit 1, records incomplete (a probe lacks a field)	1	1	PASS
+C-09	versioned probe harness exits 1 with records as registered	1	1	PASS
+C-10	workspace verification exits 1 while its record reads identical	1	1	PASS
+C-11	backend discovery exits 1	1	1	PASS
+C-12	mutation runner exits 1 while its record reads every mutant detected	1	1	PASS
+C-13	the 004B B1-B5 harness exits 1 while its records read PASS	1	1	PASS
+C-14	candidate controls replayed with their recorded results and exit 0 (partial run)	3	3	PASS
+R-01	no output directory (usage)	2	2	PASS
+R-02	non-empty output directory refused	2	2	PASS
+R-03	clean partial run is INCOMPLETE, never PASS	3	3	PASS
+R-04	uncommitted change in the candidate checkout	1	1	PASS
+R-05	a registered fixture expectation edited after registration	1	1	PASS
+R-06	a registered policy file edited after registration	1	1	PASS
+R-07	a registered-unchanged file altered (ops.py)	1	1	PASS
+R-08	a changed file outside the registered change boundary	1	1	PASS
+R-09	an SDK-004B correction file altered (src/rlt_rv)	1	1	PASS
+R-10	reused kernel at the wrong commit	1	1	PASS
+R-11	independently supplied executable digest differs	1	1	PASS
+S-01	summarizer: unknown status	1	1	PASS
+S-02	summarizer: three-field row	1	1	PASS
+S-03	summarizer: altered header	1	1	PASS
+S-04	summarizer: PASS with no record (-)	1	1	PASS
+S-05	summarizer: PASS whose record is absent	1	1	PASS
+S-06	summarizer: record of another check	1	1	PASS
+S-07	summarizer: record status not passing	1	1	PASS
+S-08	summarizer: record of another stage	1	1	PASS
+S-09	summarizer: record path outside the run	1	1	PASS
+S-10	summarizer: UNAVAILABLE for a non-optional stage	1	1	PASS
+S-11	summarizer: UNAVAILABLE for C6-BROWSER (registered optional) gives INCOMPLETE	3	3	PASS
+S-12	summarizer: every stage with an established PASS	0	0	PASS
+S-13	summarizer: C7-IDENTITIES absent gives INCOMPLETE	3	3	PASS
+I-01	identity stage run without kernel records (partial run)	1	1	PASS
+I-02	identities: candidate head differs from the identity stage's record	1	1	PASS
+E-01	finalize: a sealed file altered	1	1	PASS
+E-02	finalize: an unlisted file added	1	1	PASS
+E-03	finalize: manifest absent	1	1	PASS
+E-04	finalize: a stage record omitted from the manifest	1	1	PASS
+E-05	finalize: valid seal of a passing run	0	0	PASS
+E-06	finalize: summary edited (and resealed) to contradict the stage table	1	1	PASS

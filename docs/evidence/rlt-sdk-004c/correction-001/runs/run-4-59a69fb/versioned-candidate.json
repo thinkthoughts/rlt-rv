@@ -1,0 +1,127 @@
+{
+ "format": "rlt-sdk-004c/versioned-probes/1",
+ "probes": [
+  {
+   "id": "P-018/004C-1",
+   "maps_to": "P-018",
+   "observed": {
+    "after_ERROR": {
+     "current_attempt": {
+      "detail": "injected ERROR (probe fault injection)",
+      "execution": "ERROR",
+      "interrupted": false,
+      "native": null,
+      "run": "run-0002"
+     },
+     "exit": 3,
+     "last_definite": {
+      "comparison_verdict": "EQUIVALENT",
+      "native": "INVENTORY_COMPLETE",
+      "run": "run-0001",
+      "stable_sha256": "e976a0529821698838138175687a4d0562eaaa1bedd7821a8da6bcdf99213f6c"
+     },
+     "test_obligation": {
+      "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+      "reasons": [
+       "current attempt run-0002: execution ERROR: injected ERROR (probe fault injection)",
+       "last definite observation run-0001 (INVENTORY_COMPLETE) is retained; under the policy it was EQUIVALENT; it does not decide the present result"
+      ],
+      "status": "UNRESOLVED"
+     }
+    },
+    "after_TIMEOUT": {
+     "current_attempt": {
+      "detail": "injected TIMEOUT (probe fault injection)",
+      "execution": "TIMEOUT",
+      "interrupted": false,
+      "native": null,
+      "run": "run-0003"
+     },
+     "exit": 3,
+     "last_definite": {
+      "comparison_verdict": "EQUIVALENT",
+      "native": "INVENTORY_COMPLETE",
+      "run": "run-0001",
+      "stable_sha256": "e976a0529821698838138175687a4d0562eaaa1bedd7821a8da6bcdf99213f6c"
+     },
+     "test_obligation": {
+      "class": "CURRENT_ATTEMPT_UNSUCCESSFUL",
+      "reasons": [
+       "current attempt run-0003: execution TIMEOUT: injected TIMEOUT (probe fault injection)",
+       "last definite observation run-0001 (INVENTORY_COMPLETE) is retained; under the policy it was EQUIVALENT; it does not decide the present result"
+      ],
+      "status": "UNRESOLVED"
+     }
+    },
+    "after_run_0001": {
+     "exit": 0,
+     "status": "SATISFIED"
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-010"
+  },
+  {
+   "id": "P-021/004C-1",
+   "maps_to": "P-021",
+   "observed": {
+    "typed": {
+     "canonical_identical": false,
+     "row": "INVALID",
+     "verdict": "INVALID"
+    },
+    "untyped": {
+     "canonical_identical": false,
+     "row": "DIFFERS",
+     "verdict": "DIFFERENT"
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "id": "P-022/004C-1",
+   "maps_to": "P-022",
+   "observed": {
+    "missing_vs_null": {
+     "findings": [
+      [
+       "/native",
+       "EQUAL"
+      ],
+      [
+       "/note",
+       "MISSING_LEFT"
+      ]
+     ],
+     "row": "DIFFERS"
+    },
+    "missing_vs_text_absent": {
+     "findings": [
+      [
+       "/native",
+       "EQUAL"
+      ],
+      [
+       "/note",
+       "MISSING_LEFT"
+      ]
+     ],
+     "row": "DIFFERS"
+    }
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-006"
+  },
+  {
+   "id": "P-023/004C-1",
+   "maps_to": "P-023",
+   "observed": {
+    "false_for_int": "refused at registration: INVALID_EXPECTATION",
+    "zero": "SATISFIED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-006"
+  }
+ ]
+}

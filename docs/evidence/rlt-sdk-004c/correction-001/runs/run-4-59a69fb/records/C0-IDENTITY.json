@@ -1,0 +1,26 @@
+{
+ "check": "identity",
+ "failures": [],
+ "head": "59a69fb58921a924491b4fefa4c448f4a4f4c8ed",
+ "roster": {
+  "added": [
+   "N01",
+   "N02",
+   "N03",
+   "N04",
+   "N05",
+   "N06",
+   "N07",
+   "M09"
+  ],
+  "amended": [
+   "X08"
+  ],
+  "controls": 113,
+  "registered_sha256": "2a547435b36f3787fac67d59bff16ddbd86ca9a4fc276c70bf4ea039982a9b1e",
+  "sha256": "df6bd046a93160154e5c480490f292b0095faa90d5b1c7ed0e95a85900330639"
+ },
+ "stage": "C0-IDENTITY",
+ "status": "PASS",
+ "tree": "4d5fc6bd1f74619908379237ed48744566dda67e"
+}

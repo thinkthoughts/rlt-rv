@@ -1,0 +1,9 @@
+{
+ "check": "present",
+ "failures": [],
+ "producer_exit": [
+  0
+ ],
+ "stage": "C6-BACKENDS-PRESENT",
+ "status": "PASS"
+}

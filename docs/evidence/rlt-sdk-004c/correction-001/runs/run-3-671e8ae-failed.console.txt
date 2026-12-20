@@ -1,0 +1,46 @@
+== RLT-SDK-004C acceptance of 671e8ae694719957c7d560ad53094bfedd67a6cb into /home/claude/run4c-3
+C0-IDENTITY                  FAIL  
+C0-INVENTORIES               FAIL  
+C0-KERNELS                   FAIL  
+C0-BASELINE-INSTALL          FAIL  baseline installation (logs/baseline-*.txt, logs/C0-BASELINE-INSTALL.check.txt)
+C0-BASELINE-PROBES           FAIL  prerequisite failed (baseline installation or kernels)
+C0-BASELINE-CONTROLS         FAIL  prerequisite failed (baseline installation or kernels)
+C6-CHANGED-FILES             FAIL  
+C4-UNCHANGED                 FAIL  
+C6-WHEELS                    FAIL  
+C6-OFFLINE-INSTALL           FAIL  
+C6-CLI                       FAIL  prerequisite failed (candidate installation)
+C1-C4-CANDIDATE-CONTROLS     FAIL  prerequisite failed (candidate, baseline or kernels)
+C2-ORIGINAL-PROBES           FAIL  prerequisite failed (candidate or kernels)
+C3-VERSIONED-PROBES          FAIL  prerequisite failed (candidate or baseline)
+C4-REPLAY                    FAIL  prerequisite failed (kernels)
+C4-LEGACY-WORKSPACES         FAIL  prerequisite failed (candidate, baseline or kernels)
+C4-LEGACY-CLI                FAIL  prerequisite failed (candidate or baseline)
+C4-INTERFACES                FAIL  prerequisite failed (candidate or baseline)
+C0-REGISTERED-POLICIES       FAIL  prerequisite failed (candidate installation)
+C4-B1-B5                     FAIL  prerequisite failed (candidate, baseline or kernels)
+C5-MUTANTS                   FAIL  prerequisite failed (candidate or kernels)
+C6-RLTRV-SUITE               FAIL  prerequisite failed (candidate or kernels)
+C6-SDK-SUITE                 FAIL  prerequisite failed (candidate or kernels)
+C6-STUDIO-SUITES             FAIL  prerequisite failed (candidate or kernels)
+C6-BACKENDS-ABSENT           FAIL  prerequisite failed (candidate or kernels)
+C6-BACKENDS-PRESENT          FAIL  prerequisite failed (candidate or kernels)
+C6-BROWSER                   FAIL  prerequisite failed (candidate or kernels)
+C7-IDENTITIES                FAIL  
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/docs/evidence/rlt-sdk-004c/correction-001/check.py", line 29, in <module>
+    "a8bf9704cce5c975cdc159e36e2563a92dcd27cc", "3ae2396f5a3261c00d5b8eda68891d08f7cfc108", PREVIOUS_CANDIDATE, EVIDENCE_COMMIT,
+                                                                                            ^^^^^^^^^^^^^^^^^^
+NameError: name 'PREVIOUS_CANDIDATE' is not defined
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/docs/evidence/rlt-sdk-004c/correction-001/check.py", line 29, in <module>
+    "a8bf9704cce5c975cdc159e36e2563a92dcd27cc", "3ae2396f5a3261c00d5b8eda68891d08f7cfc108", PREVIOUS_CANDIDATE, EVIDENCE_COMMIT,
+                                                                                            ^^^^^^^^^^^^^^^^^^
+NameError: name 'PREVIOUS_CANDIDATE' is not defined
+Traceback (most recent call last):
+  File "/home/claude/rlt-rv/docs/evidence/rlt-sdk-004c/correction-001/check.py", line 29, in <module>
+    "a8bf9704cce5c975cdc159e36e2563a92dcd27cc", "3ae2396f5a3261c00d5b8eda68891d08f7cfc108", PREVIOUS_CANDIDATE, EVIDENCE_COMMIT,
+                                                                                            ^^^^^^^^^^^^^^^^^^
+NameError: name 'PREVIOUS_CANDIDATE' is not defined
+records: /home/claude/run4c-3/stages.tsv, /home/claude/run4c-3/summary.json, /home/claude/run4c-3/identities.json, /home/claude/run4c-3/SHA256SUMS, /home/claude/run4c-3/final.json (summary exit 1)
+EXIT 1

@@ -1,0 +1,6 @@
+{
+ "check": "policies",
+ "failures": [],
+ "stage": "C0-REGISTERED-POLICIES",
+ "status": "PASS"
+}

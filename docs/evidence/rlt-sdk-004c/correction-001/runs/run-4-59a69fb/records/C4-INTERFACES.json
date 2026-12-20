@@ -1,0 +1,70 @@
+{
+ "added": {
+  "rlt-sdk workspace acquire": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace example": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace execute": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace export": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace freeze": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace impact": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace inspect": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace reconcile": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace register": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace replay": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace report": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace status": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace validate": [
+   "--policy-registry"
+  ],
+  "rlt-sdk workspace verify": [
+   "--policy-registry"
+  ],
+  "rlt_sdk.workspace": [
+   "reevaluate",
+   "semantic"
+  ],
+  "rlt_sdk.workspace.core": [
+   "check_expectations",
+   "expectation",
+   "resolve_policies",
+   "semantic"
+  ],
+  "rlt_sdk.workspace.package": [
+   "REPLAY_STATUS",
+   "core_resolve",
+   "reevaluate",
+   "semantic"
+  ]
+ },
+ "check": "interfaces",
+ "failures": [],
+ "producer_exit": [
+  0,
+  0
+ ],
+ "stage": "C4-INTERFACES",
+ "status": "SUPERSET"
+}

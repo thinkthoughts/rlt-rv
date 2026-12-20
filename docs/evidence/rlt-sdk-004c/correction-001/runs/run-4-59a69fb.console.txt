@@ -1,0 +1,41 @@
+== RLT-SDK-004C acceptance of 59a69fb58921a924491b4fefa4c448f4a4f4c8ed into /home/claude/run4c-4
+C0-IDENTITY                  PASS  identity: PASSED (PASS)
+C0-INVENTORIES               PASS  inventories: PASSED (PASS)
+C0-KERNELS                   PASS  kernels: PASSED (PASS)
+C0-BASELINE-INSTALL          PASS  rlt-rv 0.4.0+sdk004b, rlt-sdk 0.1.0.dev4, rlt-studio 0.1.0.dev2 from d620b0badf15be5f614a8456dcaad881ba2bc4e8
+C0-BASELINE-PROBES           PASS  probes: PASSED (REFERENCE_CLASSES)
+C0-BASELINE-CONTROLS         PASS  controls: PASSED (PASS)
+C6-CHANGED-FILES             PASS  changed-files: PASSED (MATCHES_REGISTERED)
+C4-UNCHANGED                 PASS  unchanged: PASSED (UNCHANGED)
+C6-WHEELS                    PASS  wheels: PASSED (PASS)
+C6-OFFLINE-INSTALL           PASS  offline-install: PASSED (PASS)
+C6-CLI                       PASS  cli: PASSED (PASS)
+C1-C4-CANDIDATE-CONTROLS     PASS  controls: PASSED (PASS)
+C2-ORIGINAL-PROBES           PASS  probes: PASSED (REFERENCE_CLASSES)
+C3-VERSIONED-PROBES          PASS  versioned: PASSED (AS_REGISTERED)
+C4-REPLAY                    PASS  replay: PASSED (PASS)
+C4-LEGACY-WORKSPACES         PASS  workspaces: PASSED (RECOMPUTE_IDENTICAL)
+C4-LEGACY-CLI                PASS  legacy: PASSED (IDENTICAL)
+C4-INTERFACES                PASS  interfaces: PASSED (SUPERSET)
+C0-REGISTERED-POLICIES       PASS  policies: PASSED (PASS)
+C4-B1-B5                     PASS  b1b5: PASSED (PASS)
+C5-MUTANTS                   PASS  mutants: PASSED (ALL_DETECTED)
+C6-RLTRV-SUITE               PASS  suite: PASSED (PASS)
+C6-SDK-SUITE                 PASS  suite: PASSED (PASS)
+C6-STUDIO-SUITES             PASS  suite: PASSED (PASS)
+C6-BACKENDS-ABSENT           PASS  discovery: PASSED (PASS)
+C6-BACKENDS-PRESENT          PASS  present: PASSED (PASS)
+C6-BROWSER                   PASS  suite: PASSED (PASS)
+C7-IDENTITIES                PASS  identities: PASSED (COMPLETE)
+overall PASS (exit 0); failed []; open []; missing []
+ok    no symbolic link among the sealed files
+seal: PASSED (SEALED)
+ok    summary.json equals the summary recomputed from stages.tsv (PASS vs PASS)
+ok    SHA256SUMS present
+ok    every sealable file is sealed (unlisted [])
+ok    every sealed file is present (absent [])
+ok    sealed digests match ([])
+ok    stage table, summary, identities and every stage record sealed (missing [])
+final PASS (exit 0); seal VERIFIED
+records: /home/claude/run4c-4/stages.tsv, /home/claude/run4c-4/summary.json, /home/claude/run4c-4/identities.json, /home/claude/run4c-4/SHA256SUMS, /home/claude/run4c-4/final.json (summary exit 0)
+EXIT 0
