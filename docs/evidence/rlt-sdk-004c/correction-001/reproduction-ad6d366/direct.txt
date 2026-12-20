@@ -1,0 +1,4 @@
+null vs object           verdict=NOT_COMPARABLE rule=V1 integrity=MATCH/MATCH canon=None raw=False reason='integrity failed on the  input'
+null vs null             verdict=NOT_COMPARABLE rule=V1 integrity=MATCH/MATCH canon=None raw=True reason='integrity failed on the  input'
+null vs ' null\n'        verdict=NOT_COMPARABLE rule=V1 integrity=MATCH/MATCH canon=None raw=False reason='integrity failed on the  input'
+null, digest mismatch    verdict=NOT_COMPARABLE rule=V1 integrity=FAILED/MATCH canon=None raw=True reason='integrity failed on the left input'

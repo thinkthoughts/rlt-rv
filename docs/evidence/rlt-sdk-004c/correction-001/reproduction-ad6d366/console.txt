@@ -1,0 +1,114 @@
+A01      PASS         expected POLICY_UNREGISTERED
+A02      PASS         expected POLICY_DIGEST_MISMATCH
+A03      PASS         expected POLICY_CONFLICT
+A04      PASS         expected ACCEPTED
+A05      PASS         expected POLICY_NOT_INDEPENDENT
+A06      PASS         expected POLICY_NOT_INDEPENDENT
+A07      PASS         expected POLICY_UNREGISTERED
+A07B     PASS         expected ACCEPTED
+A08      PASS         expected POLICY_AMBIGUOUS
+A09      PASS         expected POLICY_MISSING
+A10      PASS         expected POLICY_NOT_APPLICABLE
+A11      PASS         expected INVALID_EXPECTATION
+A12      PASS         expected INVALID_EXPECTATION
+A13      PASS         expected INVALID_EXPECTATION
+A14      PASS         expected POLICY_MALFORMED
+A15      PASS         expected POLICY_REGISTRY_MALFORMED
+A16      PASS         expected POLICY_DIGEST_MISMATCH
+A17      PASS         expected SCHEMA
+A18      PASS         expected POLICY_REGISTRY_MALFORMED
+CA-01    PASS         expected AS_REGISTERED
+CA-02    PASS         expected AS_REGISTERED
+CA-03    PASS         expected AS_REGISTERED
+CA-04    PASS         expected AS_REGISTERED
+CA-05    PASS         expected AS_REGISTERED
+CA-06    PASS         expected AS_REGISTERED
+CA-07    PASS         expected AS_REGISTERED
+CA-08    PASS         expected AS_REGISTERED
+CA-09    PASS         expected AS_REGISTERED
+CA-10    PASS         expected AS_REGISTERED
+CA-11    PASS         expected AS_REGISTERED
+CA-12    PASS         expected AS_REGISTERED
+CA-13    PASS         expected AS_REGISTERED
+F01      PASS         expected AS_REGISTERED
+F02      PASS         expected AS_REGISTERED
+F03      PASS         expected AS_REGISTERED
+F04      PASS         expected AS_REGISTERED
+F05      PASS         expected AS_REGISTERED
+F06      PASS         expected AS_REGISTERED
+F07      PASS         expected AS_REGISTERED
+F08      PASS         expected AS_REGISTERED
+F09      PASS         expected AS_REGISTERED
+F10      PASS         expected AS_REGISTERED
+F11      PASS         expected AS_REGISTERED
+F12      PASS         expected AS_REGISTERED
+F13      PASS         expected AS_REGISTERED
+F14      PASS         expected AS_REGISTERED
+F15      PASS         expected AS_REGISTERED
+F16      PASS         expected POLICY_DIGEST_MISMATCH
+F18      PASS         expected AS_REGISTERED
+F19      PASS         expected AS_REGISTERED
+F20      PASS         expected AS_REGISTERED
+F21      PASS         expected AS_REGISTERED
+F22      PASS         expected AS_REGISTERED
+F23      PASS         expected AS_REGISTERED
+F24      PASS         expected AS_REGISTERED
+F25      PASS         expected AS_REGISTERED
+F26      PASS         expected AS_REGISTERED
+F27      PASS         expected AS_REGISTERED
+F28      PASS         expected POLICY_CANONICALIZATION_UNKNOWN
+F28B     PASS         expected POLICY_CANONICALIZATION_UNKNOWN
+I-01     PASS         expected AS_DESCRIBED
+I-02     PASS         expected AS_DESCRIBED
+I-03     PASS         expected AS_DESCRIBED
+I-04     PASS         expected AS_DESCRIBED
+I-05     PASS         expected AS_DESCRIBED
+I-06     PASS         expected AS_DESCRIBED
+I-07     PASS         expected AS_DESCRIBED
+I-08     PASS         expected AS_DESCRIBED
+I-09     PASS         expected AS_DESCRIBED
+L-02     RECORDED     expected BASELINE_EQUAL  observed rlt-ws/reconciliation/1 SATISFIED exit 0 reasons 0
+L-03     RECORDED     expected BASELINE_EQUAL  observed true~1 []; missing~(absent) []; missing~null [('note', '(absent)', None)]
+L-04     RECORDED     expected BASELINE_EQUAL  observed rlt-ws/reconciliation/1 SATISFIED
+L-05     RECORDED     expected BASELINE_EQUAL  observed f2aaccdd513db30a175338cc99841450711198d9f9b487a961873d238b75af0d
+L-06     RECORDED     expected BASELINE_EQUAL  observed f09194822c1dec9a5c43be5bfb84e2e5b29c5a814f7d0cb91248ce7ee0a4c6a2
+L-07     RECORDED     expected BASELINE_EQUAL  observed register:0:artifacts,frozen,id,next,obligations,registration_sha256,role,runs,state,title acquire:0:acquired,missing execute:0:executions,run reconcile:0:artifacts,boundaries,evidence,format,id,interrupted_runs,obligations,outcome_spec,overall,registration_sha256,role,runs
+N01      FAIL         expected AS_REGISTERED  observed UNEXPECTED: verdict NOT_COMPARABLE; canonical_identical None; validation left  TYPE_INVALID absent
+N02      FAIL         expected AS_REGISTERED  observed UNEXPECTED: verdict NOT_COMPARABLE; canonical_identical None; validation left  TYPE_INVALID absent; validation right  TYPE_INVALID absent
+N03      FAIL         expected AS_REGISTERED  observed UNEXPECTED: verdict NOT_COMPARABLE; canonical_identical None; validation left  TYPE_INVALID absent; validation right  TYPE_INVALID absent
+N04      PASS         expected AS_REGISTERED
+N05      PASS         expected AS_REGISTERED
+N06      PASS         expected AS_REGISTERED
+N07      PASS         expected AS_REGISTERED
+X01      PASS         expected AS_REGISTERED
+X02      PASS         expected AS_REGISTERED
+X03      PASS         expected AS_REGISTERED
+X04      PASS         expected AS_REGISTERED
+X05      PASS         expected AS_REGISTERED
+X06      PASS         expected AS_REGISTERED
+X07      PASS         expected AS_REGISTERED
+X08      PASS         expected AS_REGISTERED
+X09      PASS         expected POLICY_MALFORMED
+X09B     PASS         expected POLICY_MALFORMED
+X10      PASS         expected AS_REGISTERED
+X11      PASS         expected AS_REGISTERED
+X11B     PASS         expected AS_REGISTERED
+X12      PASS         expected POLICY_MALFORMED
+X12B     PASS         expected POLICY_MALFORMED
+X13      PASS         expected POLICY_MALFORMED
+X14      PASS         expected POLICY_MALFORMED
+X14B     PASS         expected POLICY_MALFORMED
+X15      PASS         expected POLICY_MALFORMED
+X16      PASS         expected POLICY_MALFORMED
+X16B     PASS         expected POLICY_MALFORMED
+X16C     PASS         expected POLICY_MALFORMED
+X16D     PASS         expected POLICY_MALFORMED
+X16E     PASS         expected POLICY_MALFORMED
+X17      PASS         expected POLICY_MALFORMED
+X18      PASS         expected AS_REGISTERED
+X20      PASS         expected AS_REGISTERED
+X21      PASS         expected AS_REGISTERED
+X22      PASS         expected AS_REGISTERED
+X23      PASS         expected AS_REGISTERED
+controls (candidate): {'PASS': 103, 'FAIL': 3, 'ERROR': 0, 'UNAVAILABLE': 0, 'RECORDED': 6}; exit 1
+exit 1
