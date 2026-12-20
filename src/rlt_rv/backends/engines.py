@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -118,6 +119,11 @@ def _inadmissible(engine: str, exp, problems: list[str], natives: dict, res: dic
     return EngineRun(engine, "failed", msg, out, res)
 
 
+def _duplicates(names) -> list[str]:
+    """The names occurring more than once, sorted; counted in one pass (O1-F01)."""
+    return sorted(n for n, c in Counter(names).items() if c > 1)
+
+
 def _oxilean_natives(doc) -> dict:
     natives: dict = {}
     for d in doc.get("decls") if isinstance(doc, dict) and isinstance(doc.get("decls"), list) else []:
@@ -144,7 +150,7 @@ def _oxilean_admission(doc, code: int, exp) -> list[str]:
     if sum(g["count"] for g in doc["unsupported_features"]) != counts["unsupported"]:
         p.append("unsupported_features counts do not sum to the unsupported total")
     names = [d["name"] for d in decls]
-    dup = sorted({n for n in names if names.count(n) > 1})
+    dup = _duplicates(names)
     if dup:
         p.append(f"records reported more than once: {dup[:10]}")
     order = {rec: i for i, (rec, _) in enumerate(exp.records)}
@@ -249,7 +255,7 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
             problems.append(f"line {i}: unknown native verdict {x['verdict']!r} for {x['name']}")
         entries.append(x)
     names = [x["name"] for x in entries]
-    dup = sorted({n for n in names if names.count(n) > 1})
+    dup = _duplicates(names)
     if dup:
         problems.append(f"declarations reported more than once: {dup[:10]}")
     if finished and r["exit_code"] == 0 and any(x["verdict"] in ("rejected", "error") for x in entries):
