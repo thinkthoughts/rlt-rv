@@ -1,0 +1,2 @@
+stage	expected	observed	status	detail
+S00-IDENTITY	0	0	PASS	HEAD = candidate, clean, registrations ancestors, code byte-identical to 593b31d

@@ -1,0 +1,41 @@
+== RLT-OXI-001 O2 VPS acceptance (pass 2) of 1ce59ddcb6811c83fde614ace26968620033bde8 into /tmp/vpsdry/out
+S00-IDENTITY             PASS     HEAD = candidate, clean, registrations ancestors, code byte-identical to 593b31d
+S01-INSTALL              PASS     No broken requirements found.
+S01-INSTALLED-FILES      PASS     problems []
+S01-KERNELS              FAIL     FAIL audit: HEAD None is not the O1-accepted 5b89f97a32f0628e5a810e3e47eb049352535107 FAIL audit: target/release/rlt SHA-256 None is not the O1-accepted cb55753f55e2eb73040e8b741b568f0334344d55300d331
+S02-PREFLIGHT            BLOCKED  prerequisite failed (S00 identity, installation, installed files or inherited RLT roots)
+S03-COMPARISON           BLOCKED  prerequisite failed (S00 identity, installation, installed files or inherited RLT roots) or preflight failed
+S04-VALIDATE             BLOCKED  no comparison evidence
+S05-NATIVE-SUPPLEMENT    BLOCKED  prerequisite failed (S00 identity, installation, installed files or inherited RLT roots)
+S06-NATIVE-OBSERVE       BLOCKED  prerequisite failed (S00 identity, installation, installed files or inherited RLT roots), preflight or native supplement not PASS
+S06-NATIVE-VALIDATE      BLOCKED  native observation not PASS
+S07-O2-CONTROLS          PASS     45/45 controls passed
+S07-PROCEDURE-CONTROLS   PASS     42/42 controls passed on 1ce59ddcb6811c83fde614ace26968620033bde8
+S08-O2-TESTS             PASS     OK
+S09-O1-CONTROLS          PASS     {"controls": 46, "engines_py_sha256": "8dbbacecc0c2ad506f2babf995b016858bcdf8e61903d35a1a2d2a6b8a0ac30f", "not_pass": [], "pass": 46, "roster_sha256": "46debfab
+S10-O1-M01-M10           PASS     {"reference_passed": true, "all_detected": true, "status": {"M01": "DETECTED", "M02": "DETECTED", "M03": "DETECTED", "M04": "DETECTED", "M05": "DETECTED", "M06"
+S11-O1-M11               PASS     {"mutant": "M11", "matches": 2, "reference": {"exit": 0, "tail": ["OK"]}, "mutated": {"exit": 1, "tail": ["FAILED (failures=2)"]}, "status": "DETECTED"}
+S12-F01-TESTS            PASS     OK
+S13-NANODA-CASES         FAIL     pinned REFUSED /tmp/vpsdry/fake/nanoda-pinned is unidentified, not pinned (no nanoda-provenance.json beside the executable) d6d3f8de69a5d0f47c5568d7ad6aaa242b4fa7c6579de67a682c7317b41f6f0b patched-can
+S14-RLTRV-SUITE          FAIL     FAIL: producer exit 1, ran 285, 13 skip(s) {'RLT_RV_AUDIT_ROOT does not name a built RLT checkout with rlt audit': 2, '/tmp/vpsdry/k/rv is not an RLT checkout (no kernel/)': 10, 'RLT_RV_EXTRA_PYTHONS 
+S15-SDK-SUITE            FAIL     FAIL: producer exit 1, ran 139, 15 skip(s) {'no pinned RLT available (RLT executable not found at /tmp/vpsdry/k/rlt/target/release/rlt. Build it in /tmp/vpsdry/k/rlt with `cargo build --release --lock
+S16-STUDIO-SUITE         FAIL     FAIL: producer exit 1, ran 54, 25 skip(s) {'no pinned RLT kernel': 25}; ['producer exit status 1 (expected 0)', 'ran 54, registered 60', "line after the summary 'FAILED (failures=1, errors=1, skipped=
+S17-SUMMARY              BLOCKED  comparison evidence not verified
+  S01-KERNELS: FAIL (FAIL audit: HEAD None is not the O1-accepted 5b89f97a32f0628e5a810e3e47eb049352535107 FAIL audit: target/release/rlt SHA-256 None is not the O1-accepted cb55753)
+  S02-PREFLIGHT: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots))
+  S03-COMPARISON: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots) or preflight failed)
+  S04-VALIDATE: BLOCKED (no comparison evidence)
+  S05-NATIVE-SUPPLEMENT: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots))
+  S06-NATIVE-OBSERVE: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots), preflight or native supplement not PASS)
+  S06-NATIVE-VALIDATE: BLOCKED (native observation not PASS)
+  S13-NANODA-CASES: FAIL (pinned REFUSED /tmp/vpsdry/fake/nanoda-pinned is unidentified, not pinned (no nanoda-provenance.json beside the executable) d6d3f8de69a5d0f47c5568d7ad6aaa242b4f)
+  S14-RLTRV-SUITE: FAIL (FAIL: producer exit 1, ran 285, 13 skip(s) {'RLT_RV_AUDIT_ROOT does not name a built RLT checkout with rlt audit': 2, '/tmp/vpsdry/k/rv is not an RLT checkout ()
+  S15-SDK-SUITE: FAIL (FAIL: producer exit 1, ran 139, 15 skip(s) {'no pinned RLT available (RLT executable not found at /tmp/vpsdry/k/rlt/target/release/rlt. Build it in /tmp/vpsdry/)
+  S16-STUDIO-SUITE: FAIL (FAIL: producer exit 1, ran 54, 25 skip(s) {'no pinned RLT kernel': 25}; ['producer exit status 1 (expected 0)', 'ran 54, registered 60', "line after the summary)
+  S17-SUMMARY: BLOCKED (comparison evidence not verified)
+procedure result: FAIL
+seal: VERIFIED (33 files)
+archive /tmp/vpsdry/rlt-oxi-001-o2-vps-pass2-20261220231228.tar.gz
+8e3e3b221b80301cb0fb5f98d39e74211453fb8e8fbc669c40e7910aec181e35  /tmp/vpsdry/rlt-oxi-001-o2-vps-pass2-20261220231228.tar.gz
+O2_ACCEPTANCE=FAIL
+PROCEDURE_EXIT=1

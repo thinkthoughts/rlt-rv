@@ -1,0 +1,7 @@
+test_large_input_one_pass (tests.test_o1_f01_duplicates.DuplicateScaling.test_large_input_one_pass) ... ok
+test_small_sequences_match_the_registered_expression (tests.test_o1_f01_duplicates.DuplicateSemantics.test_small_sequences_match_the_registered_expression) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.417s
+
+OK

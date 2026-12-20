@@ -1,0 +1,31 @@
+test_clean_synthetic_run_validates (test_o2.EndToEnd.test_clean_synthetic_run_validates) ... ok
+test_accepted_adapter_unchanged_in_checkout (test_o2.Registered.test_accepted_adapter_unchanged_in_checkout) ... ok
+test_constants_match_accepted_pins (test_o2.Registered.test_constants_match_accepted_pins) ... ok
+test_constants_match_registration_001 (test_o2.Registered.test_constants_match_registration_001) ... ok
+test_installed_adapter_is_accepted (test_o2.Registered.test_installed_adapter_is_accepted) ... ok
+test_frozen_corpus_loads (test_o2.Roster.test_frozen_corpus_loads) ... ok
+test_registered_cases_are_in_the_roster (test_o2.Roster.test_registered_cases_are_in_the_roster) ... ok
+test_random_cells (test_o2.Rules.test_random_cells) ... ok
+test_result_passes_through_unchanged (test_o2.Seam.test_result_passes_through_unchanged) ... ok
+test_worker_uses_the_accepted_run_backend (test_o2.Seam.test_worker_uses_the_accepted_run_backend) ... ok
+test_registered_roots_match_o1_acceptance (test_o2_correction001.Kernels.test_registered_roots_match_o1_acceptance) ... ok
+test_stand_in_roots_refused (test_o2_correction001.Kernels.test_stand_in_roots_refused) ... ok
+test_empty_and_partial_supplements (test_o2_correction001.NativeContract.test_empty_and_partial_supplements) ... ok
+test_limits_unchanged_and_qualified (test_o2_correction001.NativeContract.test_limits_unchanged_and_qualified) ... ok
+test_o1_records (test_o2_correction001.RealRecords.test_o1_records) ... ok
+test_defective_tables (test_o2_correction001.Stages.test_defective_tables) ... ok
+test_reference_and_pass1 (test_o2_correction001.Stages.test_reference_and_pass1) ... ok
+test_seal_refuses_symlink_and_lists_nested (test_o2_correction001.Stages.test_seal_refuses_symlink_and_lists_nested) ... seal: VERIFIED (2 files)
+  symlink in evidence: comparison/link
+seal: REFUSED
+ok
+test_accepted_o1_vps_logs_pass (test_o2_correction001.SuiteCheck.test_accepted_o1_vps_logs_pass) ... ok
+test_missing_log_cli (test_o2_correction001.SuiteCheck.test_missing_log_cli) ... ok
+test_producer_exit_is_bound (test_o2_correction001.SuiteCheck.test_producer_exit_is_bound) ... ok
+test_reviewer_reproductions_fail (test_o2_correction001.SuiteCheck.test_reviewer_reproductions_fail) ... ok
+test_skip_count_and_failures (test_o2_correction001.SuiteCheck.test_skip_count_and_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 23.158s
+
+OK

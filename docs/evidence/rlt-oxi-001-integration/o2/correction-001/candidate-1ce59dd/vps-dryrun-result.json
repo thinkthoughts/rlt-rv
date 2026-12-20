@@ -1,0 +1,21 @@
+{
+ "not_run": [],
+ "pass": 2,
+ "problems": [
+  "S01-KERNELS: FAIL (FAIL audit: HEAD None is not the O1-accepted 5b89f97a32f0628e5a810e3e47eb049352535107 FAIL audit: target/release/rlt SHA-256 None is not the O1-accepted cb55753)",
+  "S02-PREFLIGHT: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots))",
+  "S03-COMPARISON: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots) or preflight failed)",
+  "S04-VALIDATE: BLOCKED (no comparison evidence)",
+  "S05-NATIVE-SUPPLEMENT: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots))",
+  "S06-NATIVE-OBSERVE: BLOCKED (prerequisite failed (S00 identity, installation, installed files or inherited RLT roots), preflight or native supplement not PASS)",
+  "S06-NATIVE-VALIDATE: BLOCKED (native observation not PASS)",
+  "S13-NANODA-CASES: FAIL (pinned REFUSED /tmp/vpsdry/fake/nanoda-pinned is unidentified, not pinned (no nanoda-provenance.json beside the executable) d6d3f8de69a5d0f47c5568d7ad6aaa242b4f)",
+  "S14-RLTRV-SUITE: FAIL (FAIL: producer exit 1, ran 285, 13 skip(s) {'RLT_RV_AUDIT_ROOT does not name a built RLT checkout with rlt audit': 2, '/tmp/vpsdry/k/rv is not an RLT checkout ()",
+  "S15-SDK-SUITE: FAIL (FAIL: producer exit 1, ran 139, 15 skip(s) {'no pinned RLT available (RLT executable not found at /tmp/vpsdry/k/rlt/target/release/rlt. Build it in /tmp/vpsdry/)",
+  "S16-STUDIO-SUITE: FAIL (FAIL: producer exit 1, ran 54, 25 skip(s) {'no pinned RLT kernel': 25}; ['producer exit status 1 (expected 0)', 'ran 54, registered 60', \"line after the summary)",
+  "S17-SUMMARY: BLOCKED (comparison evidence not verified)"
+ ],
+ "registered_stages": 22,
+ "result": "FAIL",
+ "stages": 22
+}
