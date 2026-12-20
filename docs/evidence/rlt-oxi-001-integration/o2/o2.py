@@ -1,0 +1,118 @@
+"""RLT-OXI-001 O2: registered same-export comparison (docs/RLT-OXI-001-O2-REGISTRATION.md, -CONTROLS.md).
+
+    python3 -I o2.py preflight [--root CHECKOUT]                     identities and corpus only; executes nothing
+    python3 -I o2.py run --out DIR [--root CHECKOUT]                 the live comparison (backends from
+                                                                     RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE,
+                                                                     RLT_SDK_NANODA_PINNED, RLT_SDK_NANODA_PATCHED)
+    python3 -I o2.py validate DIR [--root CHECKOUT] [--synthetic]    independent evidence check
+    python3 -I o2.py native-supplement --out DIR --lean LEAN [--leanexport EXE] [--release-archive FILE] --rlt-root ROOT
+    python3 -I o2.py native-observe --out DIR --supplement FILE --supplement-sha256 HEX
+    python3 -I o2.py synthetic-run --out DIR --scenario clean|faults|deviation|mutate_input [--omit ENGINE]
+
+Exit status: 0 COMPLETE (validate: verified and COMPLETE); 1 INVALID or (validate) inconsistent evidence;
+2 usage or refusal; 3 INCOMPLETE or UNEXPECTED (validate: verified, not COMPLETE).
+The installed rlt-rv (and rlt-sdk) must be the accepted code; run with the venv's python.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+CHECKOUT = HERE.parents[3]
+
+from o2study import registration as R  # noqa: E402
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="o2.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("preflight"); p.add_argument("--root", default=str(CHECKOUT))
+    p = sub.add_parser("run"); p.add_argument("--out", required=True); p.add_argument("--root", default=str(CHECKOUT))
+    p = sub.add_parser("validate"); p.add_argument("dir"); p.add_argument("--root", default=str(CHECKOUT))
+    p.add_argument("--synthetic", action="store_true", help="accept labelled synthetic evidence (controls only)")
+    p.add_argument("--report", help="write the validation report (JSON) here")
+    p = sub.add_parser("worker"); p.add_argument("job")
+    p = sub.add_parser("native-supplement"); p.add_argument("--out", required=True); p.add_argument("--lean")
+    p.add_argument("--leanexport"); p.add_argument("--release-archive"); p.add_argument("--rlt-root")
+    p.add_argument("--root", default=str(CHECKOUT))
+    p = sub.add_parser("native-observe"); p.add_argument("--out", required=True); p.add_argument("--supplement", required=True)
+    p.add_argument("--supplement-sha256", required=True)
+    p = sub.add_parser("synthetic-run"); p.add_argument("--out", required=True); p.add_argument("--root", default=str(CHECKOUT))
+    p.add_argument("--scenario", default="clean"); p.add_argument("--omit", action="append", default=[])
+    p.add_argument("--timeout", type=int, default=2)
+    a = ap.parse_args(argv)
+
+    if a.cmd == "worker":
+        from o2study.capture import run_worker
+        from o2study.util import read_json
+        return run_worker(read_json(a.job))
+    if a.cmd == "preflight":
+        import os
+        from o2study.corpus import CorpusError, load
+        from o2study.identity import installed_files, preflight
+        problems = installed_files()[1]
+        try:
+            load(a.root)
+        except CorpusError as exc:
+            problems += exc.problems
+        b, bp = preflight(dict(os.environ))
+        problems += bp
+        print(json.dumps({"problems": problems, "backends": {k: {"available": v["available"], "executable_sha256": v["executable_sha256"],
+                                                                  "reason": v.get("reason")} for k, v in b.items()}}, indent=1))
+        return 1 if problems else 0
+    if a.cmd == "run":
+        from o2study.runner import UsageError, run
+        try:
+            doc = run(a.out, root=a.root)
+        except UsageError as exc:
+            print(f"o2: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps({"status": doc["status"], "manifest_sha256": doc["manifest_sha256"],
+                          "preflight": doc["preflight"]}, indent=1))
+        return R.EXIT[doc["status"]]
+    if a.cmd == "synthetic-run":
+        import tempfile
+        from o2study.corpus import load
+        from o2study.runner import run
+        from o2study.synthetic import prepare
+        _doc, entries = load(a.root)
+        sd = prepare(tempfile.mkdtemp(prefix="o2-synth-"), entries, scenario=a.scenario,
+                     engines=[e for e in R.ENGINES if e not in a.omit])
+        doc = run(a.out, root=a.root, synthetic_dir=sd, timeout_s=a.timeout)
+        print(json.dumps({"status": doc["status"], "manifest_sha256": doc["manifest_sha256"]}, indent=1))
+        return R.EXIT[doc["status"]]
+    if a.cmd == "validate":
+        from o2study.validate import validate
+        rep = validate(a.dir, root=a.root, synthetic=a.synthetic)
+        if a.report:
+            Path(a.report).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n")
+        for p in rep["problems"]:
+            print(f"FAIL {p}")
+        print(f"{rep['verdict']}: recorded status {rep.get('recorded_status')}, recomputed {rep.get('recomputed_status')}, "
+              f"{len(rep['problems'])} problem(s)")
+        return rep["exit"]
+    if a.cmd == "native-supplement":
+        from o2study.native import supplement
+        doc = supplement(a.out, lean=a.lean, leanexport=a.leanexport, release_archive=a.release_archive,
+                         rlt_root=a.rlt_root, checkout=a.root)
+        print(json.dumps({"status": doc["status"], "supplement_sha256": doc.get("supplement_sha256")}, indent=1))
+        return 0 if doc["status"] == "READY" else 3
+    if a.cmd == "native-observe":
+        from o2study.native import NativeRefusal, observe
+        try:
+            doc = observe(a.out, supplement=a.supplement, expect_sha256=a.supplement_sha256)
+        except NativeRefusal as exc:
+            print(f"o2 native: refused: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps({"status": doc["status"], "observations": {o["id"]: o.get("module_verdict") for o in doc["observations"]}}, indent=1))
+        return 0 if doc["status"] == "OBSERVED" else 3
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,233 @@
+{
+ "format": "rlt-rv/oxi-001-o2-controls-roster/1",
+ "registration": "docs/RLT-OXI-001-O2-CONTROLS.md",
+ "registration_commit": "78994f16ce1ffbb26d8a5c61d90b39fd3791c509",
+ "registration_sha256": "29d8c07f48822abe72e5c2639dbbebaef53c2cba417411fabceeee2ae89377ba",
+ "controls": [
+  {
+   "id": "O2-P01",
+   "setup": "clean synthetic run",
+   "required": "`COMPLETE`; 45 observations, raw streams kept; 263 + 263 rows; 789 local and 789 closure cells; validator exit 0; registered cases `AS_REGISTERED`"
+  },
+  {
+   "id": "O2-P02",
+   "setup": "synthetic timeout / refusal / error / rejection",
+   "required": "OxiLean exit 2 on one export → ERROR/export_incompatibility for all its records; pinned Nanoda past a 2 s synthetic deadline on another → TIMEOUT; patched Nanoda internal panic on one record → ERROR/execution_failure; OxiLean rejection of one record where Nanoda verifies → `kernel_disagreement` listed in the primary disagreement list; status `COMPLETE`, validator exit 0"
+  },
+  {
+   "id": "O2-P03",
+   "setup": "`RLT_SDK_NANODA_PATCHED` unset",
+   "required": "patched cells NOT_RUN/engine_unavailable; sensitivity rows kept (263); status `INCOMPLETE`; validator exit 3"
+  },
+  {
+   "id": "O2-P04",
+   "setup": "same captured process results through `engines.compare_engines`",
+   "required": "primary rows equal `compare_engines(export, {oxilean, nanoda})` rows; sensitivity rows equal those with `nanoda-patched-candidate`"
+  },
+  {
+   "id": "O2-P05",
+   "setup": "registered case deviates (pinned verifies `Idx.get` in `IndexedProj`)",
+   "required": "status `UNEXPECTED`; the case and record named; validator exit 3"
+  },
+  {
+   "id": "O2-F01",
+   "setup": "one byte appended to a corpus export (copied tree)",
+   "required": "preflight `INVALID`, names the path and SHA-256; zero executions"
+  },
+  {
+   "id": "O2-F02",
+   "setup": "`corpus.json` altered",
+   "required": "refused on roster digest; zero executions"
+  },
+  {
+   "id": "O2-F03",
+   "setup": "roster bundle member renamed (digest expectation overridden for the control)",
+   "required": "refused, names record and member"
+  },
+  {
+   "id": "O2-F04",
+   "setup": "duplicate export path; duplicate export digest; duplicate record",
+   "required": "each refused"
+  },
+  {
+   "id": "O2-F05",
+   "setup": "absolute path; `..` path; symlinked path",
+   "required": "each refused as unsafe"
+  },
+  {
+   "id": "O2-F06",
+   "setup": "one export removed from the roster (overridden digest)",
+   "required": "refused: 14 exports, omission"
+  },
+  {
+   "id": "O2-F07",
+   "setup": "OxiLean executable digest differs from registration",
+   "required": "preflight `INVALID`; zero executions"
+  },
+  {
+   "id": "O2-F08",
+   "setup": "backend variable unset, an `oxilean-verify` on PATH",
+   "required": "the PATH executable is never executed; engine unavailable"
+  },
+  {
+   "id": "O2-F09",
+   "setup": "live mode with a timeout override or a synthetic plan",
+   "required": "refused"
+  },
+  {
+   "id": "O2-R01",
+   "setup": "synthetic engine appends to its input (copied tree)",
+   "required": "observation input digest after ≠ before; status `INVALID`; validator exit 3"
+  },
+  {
+   "id": "O2-V01",
+   "setup": "observation input digest (before) altered",
+   "required": "validator 1: input digest"
+  },
+  {
+   "id": "O2-V02",
+   "setup": "evidence roster copy altered",
+   "required": "validator 1: roster digest"
+  },
+  {
+   "id": "O2-V03",
+   "setup": "a row's members differ from the roster",
+   "required": "validator 1: members"
+  },
+  {
+   "id": "O2-V04",
+   "setup": "duplicate row in the primary matrix",
+   "required": "validator 1: duplicate row"
+  },
+  {
+   "id": "O2-V05",
+   "setup": "row removed from the sensitivity matrix",
+   "required": "validator 1: missing row"
+  },
+  {
+   "id": "O2-V06",
+   "setup": "cell outcome `MAYBE`",
+   "required": "validator 1: unknown outcome"
+  },
+  {
+   "id": "O2-V07",
+   "setup": "observation executable SHA-256 altered",
+   "required": "validator 1: engine identity"
+  },
+  {
+   "id": "O2-V08",
+   "setup": "`stdout.bin` removed (and from the manifest)",
+   "required": "validator 1: missing raw report"
+  },
+  {
+   "id": "O2-V09",
+   "setup": "`stdout.bin` altered, recorded digest kept",
+   "required": "validator 1: raw report digest"
+  },
+  {
+   "id": "O2-V10",
+   "setup": "`stdout.bin` altered and its recorded digest updated",
+   "required": "validator 1: re-derived cells differ"
+  },
+  {
+   "id": "O2-V11",
+   "setup": "summary class count moved between classes",
+   "required": "validator 1: summary counts"
+  },
+  {
+   "id": "O2-V12",
+   "setup": "per-engine outcome total altered",
+   "required": "validator 1: engine totals"
+  },
+  {
+   "id": "O2-V13",
+   "setup": "OxiLean evidence basis `native_source` in a matrix",
+   "required": "validator 1: evidence basis"
+  },
+  {
+   "id": "O2-V14",
+   "setup": "sensitivity matrix engine renamed `nanoda`",
+   "required": "validator 1: pooled/misnamed engine"
+  },
+  {
+   "id": "O2-V15",
+   "setup": "sensitivity row cites another OxiLean observation",
+   "required": "validator 1: shared OxiLean observation"
+  },
+  {
+   "id": "O2-V16",
+   "setup": "summary carries pooled pinned+patched totals",
+   "required": "validator 1: pooled results"
+  },
+  {
+   "id": "O2-V17",
+   "setup": "a row's closure outcome altered",
+   "required": "validator 1: closure"
+  },
+  {
+   "id": "O2-V18",
+   "setup": "a row's class altered",
+   "required": "validator 1: row class"
+  },
+  {
+   "id": "O2-V19",
+   "setup": "disagreement removed from the list",
+   "required": "validator 1: disagreement list"
+  },
+  {
+   "id": "O2-V20",
+   "setup": "a transition removed",
+   "required": "validator 1: transitions"
+  },
+  {
+   "id": "O2-V21",
+   "setup": "O2-P03 evidence with status edited to `COMPLETE`",
+   "required": "validator 1: status"
+  },
+  {
+   "id": "O2-V22",
+   "setup": "registered-case judgement edited to `AS_REGISTERED` (O2-P05 evidence)",
+   "required": "validator 1: registered case"
+  },
+  {
+   "id": "O2-V23",
+   "setup": "synthetic evidence relabelled live",
+   "required": "validator 1: identity / synthetic label"
+  },
+  {
+   "id": "O2-V24",
+   "setup": "a `lean` engine added to a matrix",
+   "required": "validator 1: native source in replay matrix"
+  },
+  {
+   "id": "O2-V25",
+   "setup": "file present but unlisted; listed but absent; listed digest wrong",
+   "required": "validator 1: manifest (each)"
+  },
+  {
+   "id": "O2-N01",
+   "setup": "`native-observe` with a supplement whose SHA-256 differs from the supplied one",
+   "required": "refused before any source check"
+  },
+  {
+   "id": "O2-N02",
+   "setup": "Lean executable digest differs from the supplement",
+   "required": "refused before any source check"
+  },
+  {
+   "id": "O2-N03",
+   "setup": "a source digest differs from registration",
+   "required": "that source refused (NOT_RUN), gate open"
+  },
+  {
+   "id": "O2-N04",
+   "setup": "no Lean executable",
+   "required": "supplement records NOT_RUN; gate open"
+  },
+  {
+   "id": "O2-N05",
+   "setup": "stand-in Lean, verified supplement",
+   "required": "three module-scoped records, basis `native_source`, absent from both matrices"
+  }
+ ]
+}
