@@ -30,7 +30,7 @@ from pathlib import Path
 
 from .. import outcomes as _spec_mod
 from . import lean_export
-from .oxilean import run_backend
+from .oxilean import report_schema_errors, run_backend
 from ..strictjson import loads as strict_loads_json
 
 # What an engine's outcome is evidence of. Lean's native check reads the source; only the others
@@ -97,6 +97,82 @@ def _res(r) -> dict:
     return {k: r.get(k) for k in ("exit_code", "wall_s", "max_rss_kib_children", "timed_out")}
 
 
+# ---- report admission (RLT-OXI-001 O1, docs/RLT-OXI-001-O1-CONTROLS.md) ----------------------------
+# A report is evidence only once it is admitted: bound to the export RLT read, well formed, naming each
+# declaration at most once with a known native verdict, and consistent with the process exit. An
+# inadmissible report yields no verdict: every record is ERROR/execution_failure ("produced no usable
+# report", specification v1.0.0), keeping whatever native verdicts the report gave for it.
+ADMISSION = "report not admitted"
+_NANODA_KEYS = {"name", "verdict", "detail", "at"}  # and optionally "kind" (registration 002, amendment 001)
+_NANODA_VERDICTS = ("verified", "rejected", "error")
+
+
+def _inadmissible(engine: str, exp, problems: list[str], natives: dict, res: dict) -> EngineRun:
+    msg = f"{ADMISSION}: " + "; ".join(problems[:8]) + (f"; and {len(problems) - 8} more" if len(problems) > 8 else "")
+    out = {}
+    for rec, _ in exp.records:
+        ents = natives.get(rec, [])
+        native = " | ".join(v if isinstance(v, str) else json.dumps(v) for v, _ in ents) if ents else None
+        detail = ents[0][1] if len(ents) == 1 and isinstance(ents[0][1], str) and ents[0][1] else None
+        out[rec] = cell("ERROR", native, msg + (f"; native detail: {detail}" if detail else ""), "execution_failure")
+    return EngineRun(engine, "failed", msg, out, res)
+
+
+def _oxilean_natives(doc) -> dict:
+    natives: dict = {}
+    for d in doc.get("decls") if isinstance(doc, dict) and isinstance(doc.get("decls"), list) else []:
+        if isinstance(d, dict) and isinstance(d.get("name"), str) and "verdict" in d:
+            natives.setdefault(d["name"], []).append((d["verdict"], d.get("detail")))
+    return natives
+
+
+def _oxilean_admission(doc, code: int, exp) -> list[str]:
+    """Problems that keep a plain ``--json-full`` report from being evidence about `exp` (empty: admitted)."""
+    p = report_schema_errors(doc, expect_compare=False)
+    if p:
+        return p
+    if doc["input"]["sha256"] != exp.sha256:
+        p.append(f"input.sha256 {doc['input']['sha256']!r} is not the export read ({exp.sha256})")
+    if doc["input"]["size_bytes"] != exp.size_bytes:
+        p.append(f"input.size_bytes {doc['input']['size_bytes']!r} differs from the export read ({exp.size_bytes})")
+    decls = doc["decls"]
+    counts = {v: sum(1 for d in decls if d["verdict"] == v) for v in ("verified", "unsupported", "rejected")}
+    if any(doc["totals"][k] != counts[k] for k in counts):
+        p.append(f"totals {[doc['totals'][k] for k in counts]} disagree with the per-declaration list {list(counts.values())}")
+    if [r["name"] for r in doc["rejected"]] != [d["name"] for d in decls if d["verdict"] == "rejected"]:
+        p.append("rejected list differs from the rejected declarations")
+    if sum(g["count"] for g in doc["unsupported_features"]) != counts["unsupported"]:
+        p.append("unsupported_features counts do not sum to the unsupported total")
+    names = [d["name"] for d in decls]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        p.append(f"records reported more than once: {dup[:10]}")
+    order = {rec: i for i, (rec, _) in enumerate(exp.records)}
+    unknown = [n for n in names if n not in order]
+    if unknown:
+        p.append(f"names records the export does not hold: {unknown[:10]}")
+    known = [order[n] for n in names if n in order]
+    if known != sorted(known):
+        p.append("records are not in export file order")
+    expected = 1 if counts["rejected"] else 0
+    if code != expected:
+        p.append(f"exit status {code} inconsistent with the report (expected {expected})")
+    return p
+
+
+def _nanoda_shape(x) -> str | None:
+    if not isinstance(x, dict) or not _NANODA_KEYS <= set(x) <= _NANODA_KEYS | {"kind"}:
+        return "not a verdict record " + (f"(fields {sorted(x)})" if isinstance(x, dict) else "(not an object)")
+    if not (isinstance(x["name"], str) and isinstance(x.get("kind", ""), str) and isinstance(x["verdict"], str)
+            and _str_or_null(x["detail"]) and _str_or_null(x["at"])):
+        return "verdict record field types"
+    return None
+
+
+def _str_or_null(v) -> bool:
+    return v is None or isinstance(v, str)
+
+
 def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) -> EngineRun:
     r = run_backend([exe, "--no-color", "--quiet", "--json", "-", "--json-full", *args, export],
                     wall_timeout_s=timeout_s, memory_mib=memory_mib)
@@ -117,6 +193,9 @@ def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) ->
         c = cell("UNSUPPORTED", f"exit {r['exit_code']}", err, sub) if sub == "resource_limit" else \
             cell("ERROR", f"exit {r['exit_code']}", err or "no JSON report", sub)
         return EngineRun("oxilean", "aborted" if sub == "resource_limit" else "failed", err, _all(exp, c), res)
+    problems = _oxilean_admission(doc, r["exit_code"], exp)
+    if problems:
+        return _inadmissible("oxilean", exp, problems, _oxilean_natives(doc), res)
     seen = {}
     for d in decls:
         v, det = d["verdict"], d["detail"]
@@ -124,7 +203,7 @@ def run_oxilean(exe, export, exp, *, args=(), timeout_s=900, memory_mib=4096) ->
             seen[d["name"]] = cell("PASS", v, det)
         elif v == "rejected":
             seen[d["name"]] = cell("FAIL", v, det)
-        else:
+        else:  # "unsupported": the schema admits no other verdict
             sub = ("dependency" if "dependency on an unsupported declaration" in (det or "")
                    else "resource_limit" if any(w in (det or "") for w in _RESOURCE_WORDS) else "feature")
             seen[d["name"]] = cell("UNSUPPORTED", v, det, sub)
@@ -151,14 +230,40 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
     err = r["stderr"].decode(errors="replace").strip()[-300:]
     if r["exit_code"] == 2 and not r["timed_out"]:
         return EngineRun(name, "refused", err, _all(exp, cell("ERROR", "refused", err, "export_incompatibility")), res)
-    lines = {}
-    for line in r["stdout"].decode(errors="replace").splitlines():
-        try:
-            x = strict_loads_json(line)
-            lines[x["name"]] = x
-        except (json.JSONDecodeError, KeyError):
-            continue  # a torn last line after an abort carries no verdict
     finished = not r["timed_out"] and r["exit_code"] in (0, 1)
+    raw = r["stdout"].decode(errors="replace").splitlines()
+    problems, entries = [], []
+    for i, text in enumerate(raw, 1):
+        try:
+            x = strict_loads_json(text)
+        except json.JSONDecodeError:
+            if i == len(raw) and not finished:
+                continue  # a torn last line after an abort or a timeout carries no verdict
+            problems.append(f"line {i}: not a JSON verdict record")
+            continue
+        shape = _nanoda_shape(x)
+        if shape:
+            problems.append(f"line {i}: {shape}")
+            continue
+        if x["verdict"] not in _NANODA_VERDICTS:
+            problems.append(f"line {i}: unknown native verdict {x['verdict']!r} for {x['name']}")
+        entries.append(x)
+    names = [x["name"] for x in entries]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        problems.append(f"declarations reported more than once: {dup[:10]}")
+    if finished and r["exit_code"] == 0 and any(x["verdict"] in ("rejected", "error") for x in entries):
+        problems.append("exit status 0 inconsistent with rejected or error verdicts (expected 1)")
+    if finished and r["exit_code"] == 1 and set(exp.declarations) <= set(names) \
+            and all(x["verdict"] == "verified" for x in entries):
+        problems.append("exit status 1 although every declaration is reported verified (expected 0)")
+    if problems:
+        natives: dict = {}
+        for x in entries:
+            natives.setdefault(exp.record_of(x["name"]) if x["name"] in exp.declarations else x["name"], []).append(
+                (x["verdict"], x["detail"]))
+        return _inadmissible(name, exp, problems, natives, res)
+    lines = {x["name"]: x for x in entries}
     if finished:
         status, detail = "completed", f"exit {r['exit_code']}"
     elif r["timed_out"]:
@@ -180,8 +285,10 @@ def run_nanoda(exe, export, exp, *, timeout_s=900, memory_mib=4096, stack_bytes=
             elif err_line:
                 out[rec] = cell("ERROR", "error", f"{err_line['name']}: internal panic {err_line['detail']!r} at {err_line.get('at')}",
                                 "execution_failure")
-            else:
+            elif all(g["verdict"] == "verified" for g in got):
                 out[rec] = cell("PASS", "verified")
+            else:  # unreachable once admitted: only known verdicts reach here
+                out[rec] = cell("ERROR", None, "no admissible verdict", "execution_failure")
         elif finished:
             out[rec] = cell("ERROR", None, "no declaration-level verdict although the run finished", "missing_evidence")
         elif status == "timeout":
