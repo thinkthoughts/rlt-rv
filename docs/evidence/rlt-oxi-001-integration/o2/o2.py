@@ -108,6 +108,9 @@ def main(argv=None) -> int:
         if rep["problems"]:
             print(f"o2 report: evidence does not verify ({len(rep['problems'])} problems); no summary written", file=sys.stderr)
             return 1
+        if not (Path(a.dir) / "summary.json").is_file():
+            print(f"o2 report: no comparison was executed (status {rep['recomputed_status']}); no summary written", file=sys.stderr)
+            return 3
         native = read_json(Path(a.native) / "native.json") if a.native else None
         Path(a.out).write_text(render(a.dir, validation=rep, native=native), encoding="utf-8")
         print(f"wrote {a.out} ({rep['recomputed_status']})")
