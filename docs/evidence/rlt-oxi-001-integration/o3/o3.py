@@ -5,7 +5,7 @@
 
 Backends come only from RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE, RLT_SDK_NANODA_PINNED and
 RLT_SDK_NANODA_PATCHED, and must pass the accepted identity checks. Expected outcomes are the literal values in
-roster.json. results.json holds verdicts only; run.json holds host facts and times.
+roster.json and roster-amendment-001.json. results.json holds verdicts only; run.json holds host facts and times.
 Exit 0: every control as registered. 1: a deviation. 2: a prerequisite is missing, so nothing was concluded.
 """
 import argparse
@@ -28,6 +28,8 @@ sys.dont_write_bytecode = True
 import inject  # noqa: E402
 
 ROSTER = json.loads((HERE / "roster.json").read_text())
+AMENDMENT = json.loads((HERE / "roster-amendment-001.json").read_text())
+CONTROLS = ROSTER["controls"] + AMENDMENT["controls"]
 DEF = ROSTER["defaults"]
 SEAL = "SHA256SUMS"
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -333,8 +335,8 @@ MUTANTS = dict(
 
 def mutants(src):
     out = {}
-    for m in ROSTER["mutants"]:
-        f, a, b = MUTANTS[m["id"]]
+    for m in ROSTER["mutants"] + AMENDMENT["mutants"]:
+        f, a, b = MUTANTS[m.get("same_change_as", m["id"])]
         with tempfile.TemporaryDirectory() as d:
             shutil.copytree(src, Path(d) / "src")
             p = Path(d) / "src/rlt_rv/backends" / f
@@ -345,7 +347,7 @@ def mutants(src):
                                capture_output=True, text=True)
             res = json.loads((Path(d) / "out/results.json").read_text())["controls"] if r.returncode in (0, 1) else {}
         hit = [k for k, v in res.items() if v["status"] == "FAIL"]
-        out[m["id"]] = dict(change=m["change"], registered=m["detected_by"], detected_by=hit, status="PASS" if hit == m["detected_by"] else "FAIL")
+        out[m["id"]] = dict(change=m["change"], registered=m["detected_by"], detected_by=hit, status="PASS" if set(hit) == set(m["detected_by"]) else "FAIL")
         print(f"{m['id']}  {out[m['id']]['status']}  detected by {hit}", flush=True)
     return out
 
@@ -371,8 +373,9 @@ def main():
         sys.exit(f"{out} exists")
     out.mkdir(parents=True)
     t0, s = time.time(), Study(a)
-    chosen = [c for c in ROSTER["controls"] if not a.only or c["id"] in a.only]
-    res = dict(id=ROSTER["id"], roster_sha256=sha((HERE / "roster.json").read_bytes()), outcome_spec=ROSTER["outcome_spec"], controls={})
+    chosen = [c for c in CONTROLS if not a.only or c["id"] in a.only]
+    res = dict(id=ROSTER["id"], roster_sha256=sha((HERE / "roster.json").read_bytes()),
+               amendment_sha256=sha((HERE / "roster-amendment-001.json").read_bytes()), outcome_spec=ROSTER["outcome_spec"], controls={})
     for c in chosen:
         res["controls"][c["id"]] = x = s.control(c)
         print(f"{c['id']}  {x['status']}  {c['title']}" + "".join("\n      " + d for d in x["deviations"]), flush=True)
