@@ -1,0 +1,56 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.37.0-rc1",
+    "file_lean_githash": "0b77e12952ad39077d80d8bd6b66d601f225c321"
+  },
+  "input": {
+    "path": "/home/claude/w/o3/src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson",
+    "sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+    "size_bytes": 5925,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 2,
+    "unsupported": 0,
+    "rejected": 1,
+    "wall_ms": 0
+  },
+  "unsupported_features": [],
+  "rejected": [
+    {
+      "name": "Idx.get",
+      "reason": "Other(\"invalid projection: Nat has 2 constructors; a projection reads an inductive type with exactly one\")"
+    }
+  ],
+  "decls": [
+    {
+      "name": "Nat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 109,
+      "detail": null
+    },
+    {
+      "name": "Idx",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 70,
+      "detail": null
+    },
+    {
+      "name": "Idx.get",
+      "kind": "def",
+      "verdict": "rejected",
+      "micros": 0,
+      "detail": "Other(\"invalid projection: Nat has 2 constructors; a projection reads an inductive type with exactly one\")"
+    }
+  ]
+}

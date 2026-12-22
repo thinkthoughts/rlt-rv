@@ -1,0 +1,22 @@
+{
+ "commit": "bcd11377e79312e7045c115a73753ce78344deb0",
+ "tree": "bc1b1a17b9bfb938074e140ec89d21692e5d0aef",
+ "dirty": false,
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+ "backends": {
+  "oxilean": {
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "accepted_vps_executable": false
+  },
+  "nanoda": {
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "accepted_vps_executable": false
+  },
+  "nanoda-patched-candidate": {
+   "executable_sha256": "18b9e9ce85a9a9388ebd9f942ced38cfc090bf9e86d306bc1fa9f28eb878fb9d",
+   "accepted_vps_executable": false
+  }
+ },
+ "seconds": 38.7
+}

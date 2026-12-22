@@ -1,0 +1,89 @@
+{
+ "nanoda": {
+  "detail": "exit 0",
+  "records": {
+   "O3.N": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.Same": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.base": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.mid": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.side": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.top": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ },
+ "oxilean": {
+  "detail": "exit 0",
+  "records": {
+   "O3.N": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "O3.Same": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "O3.add": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.base": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.mid": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.side": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.top": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   }
+  }
+ }
+}

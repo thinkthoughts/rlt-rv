@@ -1,0 +1,92 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.35.0",
+    "file_lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "input": {
+    "path": "/home/claude/w/o3/docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/ChainBadProof.ndjson",
+    "sha256": "e9bde7dc7ac7547ef2d59d2b526d15ec9ef8b68d2543df0da3295d42678ba672",
+    "size_bytes": 8670,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 4,
+    "unsupported": 0,
+    "rejected": 3,
+    "wall_ms": 1
+  },
+  "unsupported_features": [],
+  "rejected": [
+    {
+      "name": "O3.base",
+      "reason": "TypeMismatch { expected: Pi(Default, Name(Str(Name(Anonymous), \"a\")), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), []), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"Same\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), [])), App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"add\")), []), BVar(0)), Const(Name(Str(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), \"z\")), []))), BVar(0))), got: Sort(Level(Zero)), context: \"checking (Π a : O3.N, (((O3.Same O3.N) ((O3.add #0) O3.N.z)) #0))\" }"
+    },
+    {
+      "name": "O3.mid",
+      "reason": "depends on rejected declaration 'O3.base'"
+    },
+    {
+      "name": "O3.top",
+      "reason": "depends on rejected declaration 'O3.mid'"
+    }
+  ],
+  "decls": [
+    {
+      "name": "O3.Same",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 221,
+      "detail": null
+    },
+    {
+      "name": "O3.N",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 121,
+      "detail": null
+    },
+    {
+      "name": "O3.add",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 76,
+      "detail": null
+    },
+    {
+      "name": "O3.base",
+      "kind": "thm",
+      "verdict": "rejected",
+      "micros": 0,
+      "detail": "TypeMismatch { expected: Pi(Default, Name(Str(Name(Anonymous), \"a\")), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), []), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"Same\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), [])), App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"add\")), []), BVar(0)), Const(Name(Str(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), \"z\")), []))), BVar(0))), got: Sort(Level(Zero)), context: \"checking (Π a : O3.N, (((O3.Same O3.N) ((O3.add #0) O3.N.z)) #0))\" }"
+    },
+    {
+      "name": "O3.mid",
+      "kind": "thm",
+      "verdict": "rejected",
+      "micros": 0,
+      "detail": "depends on rejected declaration 'O3.base'"
+    },
+    {
+      "name": "O3.top",
+      "kind": "thm",
+      "verdict": "rejected",
+      "micros": 0,
+      "detail": "depends on rejected declaration 'O3.mid'"
+    },
+    {
+      "name": "O3.side",
+      "kind": "thm",
+      "verdict": "verified",
+      "micros": 50,
+      "detail": null
+    }
+  ]
+}

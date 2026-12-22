@@ -1,0 +1,101 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.35.0",
+    "file_lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "input": {
+    "path": "/home/claude/w/o3/docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/Chain.ndjson",
+    "sha256": "ddfa3815c149b17401f6f33fc3b19a556b6e7a6c655bbd3e9a31ff0c5d67ba55",
+    "size_bytes": 8670,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 0,
+    "unsupported": 7,
+    "rejected": 0,
+    "wall_ms": 0
+  },
+  "unsupported_features": [
+    {
+      "feature": "resource limit exceeded: per-declaration clone-fuel budget",
+      "count": 2,
+      "decls_capped": false,
+      "decls": [
+        "O3.Same",
+        "O3.N"
+      ]
+    },
+    {
+      "feature": "dependency on an unsupported declaration",
+      "count": 5,
+      "decls_capped": false,
+      "decls": [
+        "O3.add",
+        "O3.base",
+        "O3.mid",
+        "O3.top",
+        "O3.side"
+      ]
+    }
+  ],
+  "rejected": [],
+  "decls": [
+    {
+      "name": "O3.Same",
+      "kind": "inductive",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "resource limit exceeded: per-declaration clone-fuel budget"
+    },
+    {
+      "name": "O3.N",
+      "kind": "inductive",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "resource limit exceeded: per-declaration clone-fuel budget"
+    },
+    {
+      "name": "O3.add",
+      "kind": "def",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "dependency on an unsupported declaration"
+    },
+    {
+      "name": "O3.base",
+      "kind": "thm",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "dependency on an unsupported declaration"
+    },
+    {
+      "name": "O3.mid",
+      "kind": "thm",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "dependency on an unsupported declaration"
+    },
+    {
+      "name": "O3.top",
+      "kind": "thm",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "dependency on an unsupported declaration"
+    },
+    {
+      "name": "O3.side",
+      "kind": "thm",
+      "verdict": "unsupported",
+      "micros": 0,
+      "detail": "dependency on an unsupported declaration"
+    }
+  ]
+}

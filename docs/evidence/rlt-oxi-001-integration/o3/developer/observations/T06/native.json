@@ -1,0 +1,82 @@
+{
+ "nanoda": {
+  "detail": "exit 0",
+  "records": {
+   "O3.N": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.Same": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.base": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.mid": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.side": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.top": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ },
+ "oxilean": {
+  "detail": "exit 1",
+  "records": {
+   "O3.N": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.Same": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.base": {
+    "diagnostic": "TypeMismatch { expected: Pi(Default, Name(Str(Name(Anonymous), \"a\")), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), []), App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"Same\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), [])), App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"add\")), []), BVar(0)), Const(Name(Str(Name(Str(Name(Str(Name(Anonymous), \"O3\")), \"N\")), \"z\")), []))), BVar(0))), got: Sort(Level(Zero)), context: \"checking (Π a : O3.N, (((O3.Same O3.N) ((O3.add #0) O3.N.z)) #0))\" }",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.mid": {
+    "diagnostic": "depends on rejected declaration 'O3.base'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.side": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.top": {
+    "diagnostic": "depends on rejected declaration 'O3.mid'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   }
+  }
+ }
+}

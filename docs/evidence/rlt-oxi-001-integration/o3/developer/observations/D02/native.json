@@ -1,0 +1,72 @@
+{
+ "nanoda": {
+  "detail": "exit 0",
+  "records": {
+   "O3.N": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.Same": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.mid": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.side": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.top": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ },
+ "oxilean": {
+  "detail": "exit 0",
+  "records": {
+   "O3.N": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.Same": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.mid": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.side": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.top": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ }
+}

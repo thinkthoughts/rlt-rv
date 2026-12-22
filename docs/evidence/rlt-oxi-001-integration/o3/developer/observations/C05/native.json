@@ -1,0 +1,43 @@
+{
+ "nanoda": {
+  "detail": "exit 1",
+  "records": {
+   "Idx": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Idx.get": {
+    "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at nanoda_lib/src/tc.rs:499",
+    "native_verdict": "error",
+    "outcome": "ERROR",
+    "subkind": "execution_failure"
+   },
+   "Nat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ },
+ "oxilean": {
+  "detail": "exit 1",
+  "records": {
+   "Idx": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Idx.get": {
+    "diagnostic": "Other(\"invalid projection: Nat has 2 constructors; a projection reads an inductive type with exactly one\")",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Nat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{"name": "O3.Same", "kind": "inductive", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.Same.rfl", "kind": "ctor", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.Same.rec", "kind": "recursor", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.N", "kind": "inductive", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.N.z", "kind": "ctor", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.N.s", "kind": "ctor", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.N.rec", "kind": "recursor", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.add", "kind": "def", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.mid", "kind": "thm", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.top", "kind": "thm", "verdict": "verified", "detail": null, "at": null}
+{"name": "O3.side", "kind": "thm", "verdict": "verified", "detail": null, "at": null}
