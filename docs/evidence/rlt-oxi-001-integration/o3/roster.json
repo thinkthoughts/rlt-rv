@@ -1,0 +1,1351 @@
+{
+ "id": "RLT-OXI-001-O3",
+ "registered": "2026-12-22",
+ "status": "REGISTERED",
+ "base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "accepted_source": {
+  "o1": "593b31d80ad12a246043ac2abe80a32040ee0778",
+  "o2": "1ce59ddcb6811c83fde614ace26968620033bde8"
+ },
+ "outcome_spec": {
+  "version": "1.0.0",
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+ },
+ "exports": {
+  "Axioms": "69737d6fac647c14cfa09c71de73f07105d533f1e8a38a4eb6790b47557bca16",
+  "Chain": "ddfa3815c149b17401f6f33fc3b19a556b6e7a6c655bbd3e9a31ff0c5d67ba55",
+  "ChainBadProof": "e9bde7dc7ac7547ef2d59d2b526d15ec9ef8b68d2543df0da3295d42678ba672",
+  "ChainOther": "dbbfee946e5f700ad968f780d1477e91f3780c644b3dd6d92e9e0a8c34cb0366",
+  "ChainRedefined": "34ee05c967594ca6d838c8a0f57e6ecc4f5a00fd15b7bb7f8bb86ebcbd37da5f",
+  "ChainUndeclared": "517c0a73a3b7e97ce5824edf869a962e12ab8520dae6df533e77803279071c93",
+  "Exec": "f22698a51256d9bb310eee7e4aeac3065d0d3d9426db95ca1aa850cc6912bc8c",
+  "VelvetC16": "45a54bc0253b970eca0b179464da3fbbaec661543718d500df1647a14d45bd66"
+ },
+ "lean": {
+  "version": "4.35.0",
+  "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d"
+ },
+ "accepted_vps_executables": {
+  "oxilean": "47b474c3382e9366913acceb156f98a445f1d21a8a84948ebb689001b4757575",
+  "nanoda": "ddd38910c8291cd495b416665e4abfb320fe56761473ebe3c8309250be1ecd1c",
+  "nanoda-patched-candidate": "73161a30ff6177f45d79160519a14c1e8e1b929f3c4c3c3aae760814d2b3823c"
+ },
+ "defaults": {
+  "engines": [
+   "oxilean",
+   "nanoda"
+  ],
+  "timeout_s": 900,
+  "memory_mib": 4096,
+  "execution_bound_s": 20,
+  "run_status": "completed",
+  "cell": "PASS",
+  "closure": "PASS",
+  "row_class": "agree_pass"
+ },
+ "notation": "An outcome is OUTCOME or OUTCOME/subkind; OUTCOME alone means no subkind; OUTCOME/* accepts any or none; a|b accepts either. Anything a control leaves out must equal the default.",
+ "controls": [
+  {
+   "id": "P01",
+   "category": "positive",
+   "title": "clean chain",
+   "fixture": "Chain",
+   "run": [
+    "oxilean",
+    "nanoda",
+    "nanoda-patched-candidate"
+   ],
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "VERIFIED_PASS",
+     "failed": [],
+     "unresolved": [],
+     "challenge": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "category": "positive",
+   "title": "three axiom profiles, all accepted by every kernel",
+   "fixture": "Axioms",
+   "run": [
+    "oxilean",
+    "nanoda",
+    "nanoda-patched-candidate"
+   ]
+  },
+  {
+   "id": "T01",
+   "category": "tampered report",
+   "title": "OxiLean: one rejected verdict edited to verified, rest of the report untouched",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "oxilean": "flip:O3.base"
+   },
+   "oxilean": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "nanoda": {
+    "cells": {
+     "O3.base": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "INVALID",
+     "failed": [
+      "backend_report"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "control"
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "tampered report",
+   "title": "Nanoda: the rejected line edited to verified, exit status 1 kept",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "nanoda": "flip:O3.base"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "nanoda": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   }
+  },
+  {
+   "id": "T03",
+   "category": "tampered report",
+   "title": "OxiLean: genuine report of the clean export given for the altered one",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "oxilean": "other-export:Chain"
+   },
+   "oxilean": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "nanoda": {
+    "cells": {
+     "O3.base": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   }
+  },
+  {
+   "id": "T04",
+   "category": "tampered report",
+   "title": "boundary: OxiLean forgery consistent in every field and in exit status",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "oxilean": "forge-pass"
+   },
+   "oxilean": {},
+   "nanoda": {
+    "cells": {
+     "O3.base": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "classes": {
+    "O3.base": "kernel_disagreement",
+    "O3.mid": "kernel_disagreement",
+    "O3.top": "kernel_disagreement"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "INVALID",
+     "failed": [
+      "backend_identity"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "genuine"
+    }
+   ],
+   "note": "Admission reads the report only, so it admits this. The registered identity check and the second engine are what expose it."
+  },
+  {
+   "id": "T05",
+   "category": "tampered report",
+   "title": "boundary: Nanoda forgery, every line verified and exit 0",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "nanoda": "forge-pass"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.base": "kernel_disagreement",
+    "O3.mid": "kernel_disagreement",
+    "O3.top": "kernel_disagreement"
+   },
+   "nanoda_identity": "refused-or-unidentified"
+  },
+  {
+   "id": "T06",
+   "category": "tampered report",
+   "title": "boundary: Nanoda, genuine lines of the clean export given for the altered one",
+   "fixture": "ChainBadProof",
+   "faults": {
+    "nanoda": "other-export:Chain"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.base": "kernel_disagreement",
+    "O3.mid": "kernel_disagreement",
+    "O3.top": "kernel_disagreement"
+   },
+   "note": "Harness lines carry names and no export digest; contrast T03."
+  },
+  {
+   "id": "M01",
+   "category": "missing verdict",
+   "title": "OxiLean omits O3.base, totals adjusted",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "omit:O3.base"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.base": "ERROR/missing_evidence"
+    },
+    "closure": {
+     "O3.base": "ERROR/missing_evidence",
+     "O3.mid": "ERROR/missing_evidence",
+     "O3.top": "ERROR/missing_evidence"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "INVALID",
+     "failed": [
+      "backend_report"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "control"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "category": "missing verdict",
+   "title": "Nanoda omits the line of O3.base",
+   "fixture": "Chain",
+   "faults": {
+    "nanoda": "omit:O3.base"
+   },
+   "oxilean": {},
+   "nanoda": {
+    "cells": {
+     "O3.base": "ERROR/missing_evidence"
+    },
+    "closure": {
+     "O3.base": "ERROR/missing_evidence",
+     "O3.mid": "ERROR/missing_evidence",
+     "O3.top": "ERROR/missing_evidence"
+    }
+   },
+   "classes": {
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error"
+   }
+  },
+  {
+   "id": "M03",
+   "category": "missing verdict",
+   "title": "Nanoda omits one member (O3.N.rec) of an inductive bundle",
+   "fixture": "Chain",
+   "faults": {
+    "nanoda": "omit:O3.N.rec"
+   },
+   "oxilean": {},
+   "nanoda": {
+    "cells": {
+     "O3.N": "ERROR/missing_evidence"
+    },
+    "closure": {
+     "O3.N": "ERROR/missing_evidence",
+     "O3.add": "ERROR/missing_evidence",
+     "O3.base": "ERROR/missing_evidence",
+     "O3.mid": "ERROR/missing_evidence",
+     "O3.top": "ERROR/missing_evidence",
+     "O3.side": "ERROR/missing_evidence"
+    }
+   },
+   "classes": {
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   }
+  },
+  {
+   "id": "U01",
+   "category": "unsupported",
+   "title": "live: OxiLean with a declaration fuel of 1",
+   "fixture": "Exec",
+   "oxilean_args": [
+    "--decl-fuel",
+    "1"
+   ],
+   "property": "fuel",
+   "note": "Registered as a property: at least one UNSUPPORTED/resource_limit cell, no OxiLean FAIL cell, no kernel_disagreement; every row with such a cell or closure is resource_limitation."
+  },
+  {
+   "id": "U02",
+   "category": "unsupported",
+   "title": "OxiLean reports a missing feature on O3.add and the dependency on its users",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "unsupported:O3.add"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.add": "UNSUPPORTED/feature",
+     "O3.base": "UNSUPPORTED/dependency",
+     "O3.mid": "UNSUPPORTED/dependency",
+     "O3.top": "UNSUPPORTED/dependency",
+     "O3.side": "UNSUPPORTED/dependency"
+    },
+    "closure": {
+     "O3.add": "UNSUPPORTED/feature",
+     "O3.base": "UNSUPPORTED/*",
+     "O3.mid": "UNSUPPORTED/*",
+     "O3.top": "UNSUPPORTED/*",
+     "O3.side": "UNSUPPORTED/*"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.add": "coverage_difference",
+    "O3.base": "coverage_difference",
+    "O3.mid": "coverage_difference",
+    "O3.top": "coverage_difference",
+    "O3.side": "coverage_difference"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "UNRESOLVED",
+     "failed": [],
+     "unresolved": [
+      "target_verified",
+      "dependency_closure"
+     ],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "control"
+    }
+   ]
+  },
+  {
+   "id": "X01",
+   "category": "timeout",
+   "title": "OxiLean exceeds a 3 s limit",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "hang"
+   },
+   "timeout_s": 3,
+   "oxilean": {
+    "status": "timeout",
+    "cells": {
+     "O3.Same": "TIMEOUT",
+     "O3.N": "TIMEOUT",
+     "O3.add": "TIMEOUT",
+     "O3.base": "TIMEOUT",
+     "O3.mid": "TIMEOUT",
+     "O3.top": "TIMEOUT",
+     "O3.side": "TIMEOUT"
+    },
+    "closure": {
+     "O3.Same": "TIMEOUT",
+     "O3.N": "TIMEOUT",
+     "O3.add": "TIMEOUT",
+     "O3.base": "TIMEOUT",
+     "O3.mid": "TIMEOUT",
+     "O3.top": "TIMEOUT",
+     "O3.side": "TIMEOUT"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "resource_limitation",
+    "O3.N": "resource_limitation",
+    "O3.add": "resource_limitation",
+    "O3.base": "resource_limitation",
+    "O3.mid": "resource_limitation",
+    "O3.top": "resource_limitation",
+    "O3.side": "resource_limitation"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "UNRESOLVED",
+     "failed": [],
+     "unresolved": [
+      "backend_execution"
+     ],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "control"
+    }
+   ]
+  },
+  {
+   "id": "X02",
+   "category": "timeout",
+   "title": "Nanoda reports through O3.base, then exceeds a 3 s limit",
+   "fixture": "Chain",
+   "faults": {
+    "nanoda": "hang-after:O3.base"
+   },
+   "timeout_s": 3,
+   "oxilean": {},
+   "nanoda": {
+    "status": "timeout",
+    "cells": {
+     "O3.mid": "TIMEOUT",
+     "O3.top": "TIMEOUT",
+     "O3.side": "TIMEOUT"
+    },
+    "closure": {
+     "O3.mid": "TIMEOUT",
+     "O3.top": "TIMEOUT",
+     "O3.side": "TIMEOUT"
+    }
+   },
+   "classes": {
+    "O3.mid": "resource_limitation",
+    "O3.top": "resource_limitation",
+    "O3.side": "resource_limitation"
+   }
+  },
+  {
+   "id": "C01",
+   "category": "execution crash",
+   "title": "OxiLean dies by SIGSEGV after half a report",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "torn-crash"
+   },
+   "oxilean": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "UNRESOLVED",
+     "failed": [
+      "backend_execution"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "identity": "control"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "category": "execution crash",
+   "title": "Nanoda reports through O3.base, then dies by SIGABRT",
+   "fixture": "Chain",
+   "faults": {
+    "nanoda": "crash-after:O3.base"
+   },
+   "oxilean": {},
+   "nanoda": {
+    "status": "aborted",
+    "cells": {
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "NOT_RUN/after_abort",
+     "O3.side": "NOT_RUN/after_abort"
+    },
+    "closure": {
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "NOT_RUN/after_abort"
+    }
+   },
+   "classes": {
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "not_run"
+   }
+  },
+  {
+   "id": "C03",
+   "category": "execution crash",
+   "title": "OxiLean writes a complete report, then dies by SIGSEGV",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "full-crash"
+   },
+   "oxilean": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   }
+  },
+  {
+   "id": "C04",
+   "category": "execution crash",
+   "title": "boundary: Nanoda writes every line, then dies by SIGSEGV",
+   "fixture": "Chain",
+   "faults": {
+    "nanoda": "full-crash"
+   },
+   "oxilean": {},
+   "nanoda": {
+    "status": "aborted"
+   },
+   "classes": {},
+   "note": "Each declaration has its own verdict line, so the specification's evidence rule gives PASS; the run status keeps the crash. Contrast C03."
+  },
+  {
+   "id": "C05",
+   "category": "execution crash",
+   "title": "live: pinned Nanoda's internal panic beside OxiLean's rejection",
+   "fixture": "@src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson",
+   "oxilean": {
+    "cells": {
+     "Idx.get": "FAIL"
+    },
+    "closure": {
+     "Idx.get": "FAIL"
+    }
+   },
+   "nanoda": {
+    "cells": {
+     "Idx.get": "ERROR/execution_failure"
+    },
+    "closure": {
+     "Idx.get": "ERROR/execution_failure"
+    }
+   },
+   "classes": {
+    "Idx.get": "execution_error"
+   }
+  },
+  {
+   "id": "B01",
+   "category": "bad proof",
+   "title": "live: ill-typed proof of O3.base",
+   "fixture": "ChainBadProof",
+   "run": [
+    "oxilean",
+    "nanoda",
+    "nanoda-patched-candidate"
+   ],
+   "oxilean": {
+    "cells": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "nanoda": {
+    "cells": {
+     "O3.base": "FAIL"
+    },
+    "closure": {
+     "O3.base": "FAIL",
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    }
+   },
+   "classes": {
+    "O3.base": "agree_fail",
+    "O3.mid": "dependency_propagation",
+    "O3.top": "dependency_propagation"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "PROOF_REJECTED",
+     "failed": [
+      "target_verified",
+      "dependency_closure"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "target": "O3.side",
+     "assessment": "VERIFIED_PASS",
+     "failed": [],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "category": "wrong statement",
+   "title": "live: a valid proof of another true statement",
+   "fixture": "ChainOther",
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "NOT_ESTABLISHED",
+     "failed": [
+      "statement_correspondence"
+     ],
+     "unresolved": [],
+     "challenge": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "category": "wrong statement",
+   "title": "live: same statement text, `add` redefined",
+   "fixture": "ChainRedefined",
+   "same_statement_text": "O3.top",
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "NOT_ESTABLISHED",
+     "failed": [
+      "statement_correspondence"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "target": "O3.top",
+     "assessment": "NOT_ESTABLISHED",
+     "failed": [
+      "statement_correspondence"
+     ],
+     "unresolved": [],
+     "challenge": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "category": "wrong statement",
+   "title": "live: no statement registered",
+   "fixture": "Chain",
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "UNRESOLVED",
+     "failed": [],
+     "unresolved": [
+      "statement_correspondence"
+     ],
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A01",
+   "category": "disallowed axiom",
+   "title": "live: theorem resting on a false axiom",
+   "fixture": "Axioms",
+   "requests": [
+    {
+     "target": "O3.wished",
+     "assessment": "NOT_ESTABLISHED",
+     "failed": [
+      "axiom_policy"
+     ],
+     "unresolved": [],
+     "statement_from": "Axioms",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiom_named": "O3.wish"
+    },
+    {
+     "target": "O3.wished",
+     "assessment": "VERIFIED_PASS",
+     "failed": [],
+     "unresolved": [],
+     "statement_from": "Axioms",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "O3.wish"
+     ]
+    },
+    {
+     "target": "O3.plain",
+     "assessment": "VERIFIED_PASS",
+     "failed": [],
+     "unresolved": [],
+     "statement_from": "Axioms",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "target": "O3.wished",
+     "assessment": "INVALID",
+     "failed": [
+      "request"
+     ],
+     "unresolved": [],
+     "statement_from": "Axioms",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "category": "disallowed axiom",
+   "title": "live: native_decide rests on a compiler-trusting axiom",
+   "fixture": "Axioms",
+   "requests": [
+    {
+     "target": "O3.compiled",
+     "assessment": "NOT_ESTABLISHED",
+     "failed": [
+      "axiom_policy"
+     ],
+     "unresolved": [],
+     "statement_from": "Axioms",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "axiom_named": "O3.compiled._native.native_decide.ax_1_1"
+    }
+   ]
+  },
+  {
+   "id": "D01",
+   "category": "dependency closure",
+   "title": "live: O3.base removed, O3.mid still names it",
+   "fixture": "ChainUndeclared",
+   "records": [
+    "O3.Same",
+    "O3.N",
+    "O3.add",
+    "O3.mid",
+    "O3.top",
+    "O3.side"
+   ],
+   "oxilean": {
+    "cells": {
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL"
+    },
+    "closure": {
+     "O3.mid": "FAIL",
+     "O3.top": "FAIL/*"
+    }
+   },
+   "nanoda": {
+    "cells": {
+     "O3.mid": "FAIL|ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.mid": "FAIL/*",
+     "O3.top": "FAIL/*"
+    }
+   },
+   "classes": {
+    "O3.mid": "agree_fail|dependency_propagation",
+    "O3.top": "dependency_propagation"
+   },
+   "requests": [
+    {
+     "target": "O3.top",
+     "assessment": "PROOF_REJECTED",
+     "failed": [
+      "target_verified",
+      "dependency_closure"
+     ],
+     "unresolved": [],
+     "statement_from": "Chain",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ],
+   "note": "Nanoda's local outcome for O3.mid was left open between rejection and internal error; its closure must be FAIL either way."
+  },
+  {
+   "id": "V01",
+   "category": "separation",
+   "title": "one genuine contradiction: OxiLean coherently rejects O3.side, Nanoda verifies it",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "reject:O3.side"
+   },
+   "oxilean": {
+    "cells": {
+     "O3.side": "FAIL"
+    },
+    "closure": {
+     "O3.side": "FAIL"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.side": "kernel_disagreement"
+   }
+  },
+  {
+   "id": "V02",
+   "category": "separation",
+   "title": "environment: OxiLean executable absent at its path",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "absent"
+   },
+   "oxilean": {
+    "status": "failed",
+    "cells": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    },
+    "closure": {
+     "O3.Same": "ERROR/execution_failure",
+     "O3.N": "ERROR/execution_failure",
+     "O3.add": "ERROR/execution_failure",
+     "O3.base": "ERROR/execution_failure",
+     "O3.mid": "ERROR/execution_failure",
+     "O3.top": "ERROR/execution_failure",
+     "O3.side": "ERROR/execution_failure"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "execution_error",
+    "O3.N": "execution_error",
+    "O3.add": "execution_error",
+    "O3.base": "execution_error",
+    "O3.mid": "execution_error",
+    "O3.top": "execution_error",
+    "O3.side": "execution_error"
+   }
+  },
+  {
+   "id": "V03",
+   "category": "separation",
+   "title": "environment: only one engine configured",
+   "fixture": "Chain",
+   "run": [
+    "nanoda"
+   ],
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "not_run",
+    "O3.N": "not_run",
+    "O3.add": "not_run",
+    "O3.base": "not_run",
+    "O3.mid": "not_run",
+    "O3.top": "not_run",
+    "O3.side": "not_run"
+   }
+  },
+  {
+   "id": "V04",
+   "category": "separation",
+   "title": "export: OxiLean refuses the file with exit 2",
+   "fixture": "Chain",
+   "faults": {
+    "oxilean": "refuse"
+   },
+   "oxilean": {
+    "status": "refused",
+    "cells": {
+     "O3.Same": "ERROR/export_incompatibility",
+     "O3.N": "ERROR/export_incompatibility",
+     "O3.add": "ERROR/export_incompatibility",
+     "O3.base": "ERROR/export_incompatibility",
+     "O3.mid": "ERROR/export_incompatibility",
+     "O3.top": "ERROR/export_incompatibility",
+     "O3.side": "ERROR/export_incompatibility"
+    },
+    "closure": {
+     "O3.Same": "ERROR/export_incompatibility",
+     "O3.N": "ERROR/export_incompatibility",
+     "O3.add": "ERROR/export_incompatibility",
+     "O3.base": "ERROR/export_incompatibility",
+     "O3.mid": "ERROR/export_incompatibility",
+     "O3.top": "ERROR/export_incompatibility",
+     "O3.side": "ERROR/export_incompatibility"
+    }
+   },
+   "nanoda": {},
+   "classes": {
+    "O3.Same": "export_failure",
+    "O3.N": "export_failure",
+    "O3.add": "export_failure",
+    "O3.base": "export_failure",
+    "O3.mid": "export_failure",
+    "O3.top": "export_failure",
+    "O3.side": "export_failure"
+   }
+  }
+ ],
+ "execution_correspondence": {
+  "vocabulary": {
+   "CONSISTENT": "the observation equals the claim and termination has its own evidence",
+   "CONTRADICTED": "the run returned a value the accepted theorem excludes",
+   "NOT_ESTABLISHED": "no returned value, or agreement without termination evidence"
+  },
+  "scope": "A study-local record beside the kernel rows. It adds nothing to specification v1.0.0 and changes no engine cell, closure, row class or disagreement count.",
+  "kernel_requirement": "local PASS and closure PASS for the theorem in OxiLean and pinned Nanoda, row class agree_pass",
+  "controls": [
+   {
+    "id": "E01",
+    "title": "Core-Lean form of Velvet C16",
+    "fixture": "Exec",
+    "theorem": "O3.unused_eq",
+    "contract": "partial",
+    "claimed": "none",
+    "execution": {
+     "kind": "live",
+     "case": "unused",
+     "expect_observed": "some 0"
+    },
+    "termination_evidence": false,
+    "expect": "CONTRADICTED"
+   },
+   {
+    "id": "E02",
+    "title": "Velvet 001A control C16 itself",
+    "fixture": "VelvetC16",
+    "theorem": "RLT.Case.unused_ne",
+    "also": [
+     "RLT.Case.unused.spec"
+    ],
+    "contract": "partial",
+    "claimed": "not some 0",
+    "execution": {
+     "kind": "sealed",
+     "log": "velvet-c16/D1_velvet_unused.log",
+     "expect_observed": "(some 0)"
+    },
+    "termination_evidence": false,
+    "expect": "CONTRADICTED"
+   },
+   {
+    "id": "E03",
+    "title": "same loop, result depends on it",
+    "fixture": "Exec",
+    "theorem": "O3.used_eq",
+    "contract": "partial",
+    "claimed": "none",
+    "execution": {
+     "kind": "live",
+     "case": "used",
+     "expect_observed": "TIMEOUT"
+    },
+    "termination_evidence": false,
+    "expect": "NOT_ESTABLISHED"
+   },
+   {
+    "id": "E04",
+    "title": "terminating twin",
+    "fixture": "Exec",
+    "theorem": "O3.count_five",
+    "contract": "total",
+    "claimed": "some 5",
+    "execution": {
+     "kind": "live",
+     "case": "count_five",
+     "expect_observed": "some 5"
+    },
+    "termination_evidence": true,
+    "expect": "CONSISTENT"
+   },
+   {
+    "id": "E05",
+    "title": "agreeing execution of a partial contract with no termination evidence (rule check on E04's observation)",
+    "fixture": "Exec",
+    "theorem": "O3.count_five",
+    "contract": "partial",
+    "claimed": "some 5",
+    "execution": {
+     "kind": "reuse",
+     "of": "E04",
+     "expect_observed": "some 5"
+    },
+    "termination_evidence": false,
+    "expect": "NOT_ESTABLISHED"
+   }
+  ],
+  "isolation": [
+   {
+    "id": "E06",
+    "check": "the engine rows of E01 are identical whichever observation is supplied (some 0, none, TIMEOUT)"
+   },
+   {
+    "id": "E07",
+    "check": "the outcome specification refuses CONTRADICTED, CONSISTENT and NOT_ESTABLISHED as declaration outcomes"
+   }
+  ]
+ },
+ "aggregate": {
+  "id": "V05",
+  "check": "kernel_disagreement occurs in exactly these controls and records, and nowhere else",
+  "expected": {
+   "T04": [
+    "O3.base",
+    "O3.mid",
+    "O3.top"
+   ],
+   "T05": [
+    "O3.base",
+    "O3.mid",
+    "O3.top"
+   ],
+   "T06": [
+    "O3.base",
+    "O3.mid",
+    "O3.top"
+   ],
+   "V01": [
+    "O3.side"
+   ]
+  }
+ },
+ "mutants": [
+  {
+   "id": "Q01",
+   "change": "report admission returns no problems (OxiLean)",
+   "detected_by": [
+    "T01",
+    "T03"
+   ]
+  },
+  {
+   "id": "Q02",
+   "change": "a record without a verdict becomes PASS",
+   "detected_by": [
+    "M01"
+   ]
+  },
+  {
+   "id": "Q03",
+   "change": "undeclared constants ignored in closures",
+   "detected_by": [
+    "D01"
+   ]
+  },
+  {
+   "id": "Q04",
+   "change": "axiom policy always satisfied",
+   "detected_by": [
+    "A01",
+    "A02"
+   ]
+  },
+  {
+   "id": "Q05",
+   "change": "UNSUPPORTED against PASS classed as kernel_disagreement",
+   "detected_by": [
+    "U02"
+   ]
+  },
+  {
+   "id": "Q06",
+   "change": "ERROR treated as FAIL in the closure rule",
+   "detected_by": [
+    "M01",
+    "C05"
+   ]
+  }
+ ],
+ "harness": [
+  {
+   "id": "H01",
+   "check": "an altered expectation makes its control fail"
+  },
+  {
+   "id": "H02",
+   "check": "one changed byte in sealed evidence is refused"
+  }
+ ]
+}
