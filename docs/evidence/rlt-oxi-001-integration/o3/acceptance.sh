@@ -5,7 +5,7 @@
 #
 # Also needs RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE, RLT_SDK_NANODA_PINNED, RLT_SDK_NANODA_PATCHED,
 # Rust 1.97.0 on PATH, git, Python 3.10+, and network for pip and the pinned kernels. Run as an ordinary user.
-# O3_KERNELS=DIR reuses kernels already built by `o2.py kernels`.
+# O3_KERNELS=DIR reuses the three pinned RLT kernels (rlt, rv, audit) of the O2 acceptance; otherwise they are built here.
 # The O3 study exits 1 by design: Q03, U01 and V05 are recorded deviations. S03 passes only on exactly those three
 # and on verdicts equal to the developer record.
 set -u
@@ -23,13 +23,24 @@ identity() {
   [ -z "$(git -C "$ROOT" diff --name-only --diff-filter=MDRT "$BASE" HEAD)" ] || { echo "an existing file changed"; return 1; }
   echo "candidate $O3_CANDIDATE, accepted source and O0-O2 evidence unchanged"; }
 install() { python3 -m venv "$OUT/venv" && "$V" -m pip install -q "$ROOT" "$ROOT/sdk" "$ROOT/studio" && "$V" -m pip check; }
+kernels() {  # the three pins the accepted gates use
+  mkdir -p "$K" || return 1
+  for row in rlt:06763c72114953a9b1f2251b8e7d993aae9674a6 rv:58f1d40b3e07fb0e2681e5208da319a1f388a7ce audit:5b89f97a32f0628e5a810e3e47eb049352535107; do
+    d=$K/${row%%:*}; c=${row#*:}
+    if [ ! -e "$d" ]; then
+      git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/thinkthoughts/rlt "$c" && git -C "$d" -c advice.detachedHead=false checkout -q FETCH_HEAD \
+        && (cd "$d" && cargo build -q --release --locked) || return 1
+    fi
+    [ "$(git -C "$d" rev-parse HEAD)" = "$c" ] && [ -x "$d/target/release/rlt" ] || { echo "$d is not a built $c"; return 1; }
+    echo "$d $c $(sha256sum "$d/target/release/rlt" | cut -c1-64)"
+  done; }
 study() {
   "$V" -I "$O3/o3.py" run --out "$OUT/study" --lean "$O3_LEAN"; [ $? = 1 ] || { echo "unexpected exit"; return 1; }
   "$V" -I "$O3/o3.py" verify "$OUT/study" && cmp "$OUT/study/results.json" "$O3/developer/results.json" && echo "verdicts equal the developer record"; }
 suite() { cd "$ROOT" && RLT_RV_RLT_ROOT=$K/rv RLT_RV_AUDIT_ROOT=$K/audit "$V" -m unittest discover -s tests -t .; }
 stage S00-IDENTITY identity
 stage S01-INSTALL install
-[ -n "${O3_KERNELS:-}" ] && stage S02-KERNELS test -d "$K/rlt" || stage S02-KERNELS "$V" -I "$O2/o2.py" kernels "$K"
+stage S02-KERNELS kernels
 stage S03-O3-STUDY study
 stage S04-O1-CONTROLS "$V" -I "$O1/controls.py" --src "$ROOT/src" --controls "$ROOT" --out "$OUT/logs/o1.jsonl"
 stage S05-O1-MUTANTS "$V" -I "$O1/mutants.py" --src "$ROOT/src" --controls "$ROOT" --out "$OUT/logs/o1-mutants.json"
