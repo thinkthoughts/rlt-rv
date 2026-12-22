@@ -47,3 +47,7 @@ Six single-line mutants (Q01–Q06) of a temporary copy of the accepted source m
 2. Incumbent gates on the same tree: O1 controls 46/46, O2 controls, the RLT-RV suite.
 3. Developer backends must pass the accepted identity checks. The independent run uses the executables accepted under O1 and O2.
 4. **Stop** at a pinned developer candidate for independent VPS acceptance. O4, SDK-004D, backend changes and a main merge need separate approval.
+
+## Amendment 001, 2026-12-22, after the first complete run
+
+[roster-amendment-001.json](evidence/rlt-oxi-001-integration/o3/roster-amendment-001.json) adds controls D02 and U03 and mutant Q07, registered before they were run. `roster.json` is unchanged, and U01, V05 and Q03 stay recorded as deviations. The harness compared detected mutants in list order; it now compares them as sets (Q06).

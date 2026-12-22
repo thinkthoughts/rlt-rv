@@ -1,0 +1,20 @@
+{
+ "id": "RLT-OXI-001-O3 amendment 001",
+ "registered": "2026-12-22",
+ "after": "the first complete run; roster.json and its expectations are unchanged",
+ "controls": [
+  {"id": "D02", "category": "dependency closure", "title": "both engines claim every record of the export that lacks O3.base; the closure rule alone must refuse", "fixture": "ChainUndeclared",
+   "faults": {"oxilean": "forge-pass", "nanoda": "forge-pass"}, "records": ["O3.Same", "O3.N", "O3.add", "O3.mid", "O3.top", "O3.side"],
+   "oxilean": {"closure": {"O3.mid": "FAIL/undeclared_constant", "O3.top": "FAIL/undeclared_constant"}},
+   "nanoda": {"closure": {"O3.mid": "FAIL/undeclared_constant", "O3.top": "FAIL/undeclared_constant"}},
+   "classes": {"O3.mid": "agree_fail", "O3.top": "agree_fail"}},
+  {"id": "U03", "category": "unsupported", "title": "live: OxiLean with a declaration fuel of 1 on an export without Eq or Quot", "fixture": "Chain", "oxilean_args": ["--decl-fuel", "1"], "property": "fuel"}
+ ],
+ "mutants": [{"id": "Q07", "same_change_as": "Q03", "change": "undeclared constants ignored in closures", "detected_by": ["D02"]}],
+ "notes": [
+  "D02 and U03 had not been run when this file was committed.",
+  "Q03 stays registered against D01 and stays a deviation: in D01 both engines reject O3.mid themselves, so the closure is FAIL with or without the undeclared-constant rule. D02 isolates that rule.",
+  "Q06 deviated through a harness defect: the detected list was compared in order. Both registered controls detected the mutant. The comparison becomes a set comparison; the expectation is unchanged.",
+  "U01 and V05 stay deviations. Their cause is a finding about OxiLean at very low fuel."
+ ]
+}
