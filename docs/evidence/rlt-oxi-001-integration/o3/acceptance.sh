@@ -6,10 +6,12 @@
 # Also needs RLT_SDK_OXILEAN_VERIFY, RLT_SDK_OXILEAN_PROVENANCE, RLT_SDK_NANODA_PINNED, RLT_SDK_NANODA_PATCHED,
 # Rust 1.97.0 on PATH, git, Python 3.10+, and network for pip and the pinned kernels. Run as an ordinary user.
 # O3_KERNELS=DIR reuses the three pinned RLT kernels (rlt, rv, audit) of the O2 acceptance; otherwise they are built here.
+# Keep OUT_DIR and the checkout outside /srv: the suite's sandbox tests mount over /srv and would hide them.
 # The O3 study exits 1 by design: Q03, U01 and V05 are recorded deviations. S03 passes only on exactly those three
 # and on verdicts equal to the developer record.
 set -u
-[ $# = 1 ] && [ ! -e "$1" ] || { sed -n '2,13p' "$0"; exit 64; }
+[ $# = 1 ] && [ ! -e "$1" ] || { sed -n '2,14p' "$0"; exit 64; }
+case $(realpath -m "$1") in /srv/*) echo "OUT_DIR must be outside /srv"; exit 64 ;; esac
 O3=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$O3/../../../.." && pwd); O1=$O3/../o1; O2=$O3/../o2
 mkdir -p "$1/logs"; OUT=$(cd "$1" && pwd); K=${O3_KERNELS:-$OUT/kernels}; T=$OUT/stages.tsv; : > "$T"
 V=$OUT/venv/bin/python; ACCEPTED="src sdk studio spec backends formal examples tests scripts"; BASE=5b8a95e3541be478cee18e3a52305681daa41641
