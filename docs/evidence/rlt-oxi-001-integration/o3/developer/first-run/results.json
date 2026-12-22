@@ -1,0 +1,2565 @@
+{
+ "aggregate": {
+  "V05": {
+   "in_execution_controls": 0,
+   "kernel_disagreement": {
+    "T04": [
+     "O3.base",
+     "O3.mid",
+     "O3.top"
+    ],
+    "T05": [
+     "O3.base",
+     "O3.mid",
+     "O3.top"
+    ],
+    "T06": [
+     "O3.base",
+     "O3.mid",
+     "O3.top"
+    ],
+    "U01": [
+     "Quot",
+     "Quot.mk",
+     "Quot.lift",
+     "Quot.ind",
+     "Quot.liftOn",
+     "Quot.sound",
+     "funext",
+     "Classical.em",
+     "Classical.propDecidable._proof_1",
+     "Classical.propDecidable",
+     "Lean.Order.chain_iterates",
+     "Lean.Order.fix",
+     "Lean.Order.instOrderPi._proof_3",
+     "Lean.Order.instOrderPi",
+     "Lean.Order.chain_apply",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1",
+     "Lean.Order.fun_csup",
+     "Lean.Order.fun_csup_is_sup",
+     "Lean.Order.instCCPOPi._proof_1",
+     "Lean.Order.instCCPOPi",
+     "Lean.Order.flat_csup",
+     "Classical.not_not",
+     "Lean.Order.flat_csup_is_sup",
+     "Lean.Order.FlatOrder.instCCPO._proof_1",
+     "Lean.Order.instCCPOOption._proof_1",
+     "Lean.Order.instCCPOOption",
+     "Lean.Order.monotone_of_monotone_apply",
+     "Lean.Order.monotone_ite",
+     "Lean.Order.monotone_apply",
+     "O3.stuck._proof_1",
+     "O3.stuck",
+     "O3.unused",
+     "Lean.Order.fix_induct",
+     "O3.stuck.fixpoint_induct",
+     "Lean.Order.fun_csup_eq",
+     "Lean.Order.admissible_apply",
+     "Lean.Order.admissible_pi_apply",
+     "Lean.Order.FlatOrder.instCCPO",
+     "Lean.Order.flat_csup_eq",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1",
+     "Lean.Order.admissible_flatOrder",
+     "Lean.Order.Option.admissible_eq_some",
+     "O3.stuck.partial_correctness",
+     "O3.stuck_eq",
+     "O3.unused_eq",
+     "O3.used",
+     "O3.used_eq"
+    ],
+    "V01": [
+     "O3.side"
+    ]
+   },
+   "status": "FAIL"
+  }
+ },
+ "controls": {
+  "A01": {
+   "category": "disallowed axiom",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 183,
+    "requests": [
+     {
+      "assessment": "NOT_ESTABLISHED",
+      "axiom_named": true,
+      "failed": [
+       "axiom_policy"
+      ],
+      "target": "O3.wished",
+      "unresolved": []
+     },
+     {
+      "assessment": "VERIFIED_PASS",
+      "failed": [],
+      "target": "O3.wished",
+      "unresolved": []
+     },
+     {
+      "assessment": "VERIFIED_PASS",
+      "failed": [],
+      "target": "O3.plain",
+      "unresolved": []
+     },
+     {
+      "assessment": "INVALID",
+      "failed": [
+       "request"
+      ],
+      "target": "O3.wished",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: theorem resting on a false axiom"
+  },
+  "A02": {
+   "category": "disallowed axiom",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 183,
+    "requests": [
+     {
+      "assessment": "NOT_ESTABLISHED",
+      "axiom_named": true,
+      "failed": [
+       "axiom_policy"
+      ],
+      "target": "O3.compiled",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: native_decide rests on a compiler-trusting axiom"
+  },
+  "B01": {
+   "category": "bad proof",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "agree_fail",
+     "O3.mid": "dependency_propagation",
+     "O3.top": "dependency_propagation"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.base": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "nanoda-patched-candidate": {
+      "cells": {
+       "O3.base": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "PROOF_REJECTED",
+      "failed": [
+       "dependency_closure",
+       "target_verified"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     },
+     {
+      "assessment": "VERIFIED_PASS",
+      "failed": [],
+      "target": "O3.side",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: ill-typed proof of O3.base"
+  },
+  "C01": {
+   "category": "execution crash",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "UNRESOLVED",
+      "failed": [
+       "backend_execution"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "OxiLean dies by SIGSEGV after half a report"
+  },
+  "C02": {
+   "category": "execution crash",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.mid": "execution_error",
+     "O3.side": "not_run",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "NOT_RUN/after_abort",
+       "O3.top": "NOT_RUN/after_abort"
+      },
+      "closure": {
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "NOT_RUN/after_abort",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "aborted"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "Nanoda reports through O3.base, then dies by SIGABRT"
+  },
+  "C03": {
+   "category": "execution crash",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "OxiLean writes a complete report, then dies by SIGSEGV"
+  },
+  "C04": {
+   "category": "execution crash",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "aborted"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "boundary: Nanoda writes every line, then dies by SIGSEGV"
+  },
+  "C05": {
+   "category": "execution crash",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "Idx.get": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "Idx.get": "ERROR/execution_failure"
+      },
+      "closure": {
+       "Idx.get": "ERROR/execution_failure"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "Idx.get": "FAIL"
+      },
+      "closure": {
+       "Idx.get": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 3,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "live: pinned Nanoda's internal panic beside OxiLean's rejection"
+  },
+  "D01": {
+   "category": "dependency closure",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.mid": "agree_fail",
+     "O3.top": "dependency_propagation"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.mid": "FAIL"
+      },
+      "closure": {
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "closure": {
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 6,
+    "requests": [
+     {
+      "assessment": "PROOF_REJECTED",
+      "failed": [
+       "dependency_closure",
+       "target_verified"
+      ],
+      "target": "O3.top",
+      "unresolved": [
+       "axiom_policy"
+      ]
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: O3.base removed, O3.mid still names it"
+  },
+  "M01": {
+   "category": "missing verdict",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.base": "ERROR/missing_evidence"
+      },
+      "closure": {
+       "O3.base": "ERROR/missing_evidence",
+       "O3.mid": "ERROR/missing_evidence",
+       "O3.top": "ERROR/missing_evidence"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "INVALID",
+      "failed": [
+       "backend_report"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "OxiLean omits O3.base, totals adjusted"
+  },
+  "M02": {
+   "category": "missing verdict",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.base": "ERROR/missing_evidence"
+      },
+      "closure": {
+       "O3.base": "ERROR/missing_evidence",
+       "O3.mid": "ERROR/missing_evidence",
+       "O3.top": "ERROR/missing_evidence"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "Nanoda omits the line of O3.base"
+  },
+  "M03": {
+   "category": "missing verdict",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.N": "ERROR/missing_evidence"
+      },
+      "closure": {
+       "O3.N": "ERROR/missing_evidence",
+       "O3.add": "ERROR/missing_evidence",
+       "O3.base": "ERROR/missing_evidence",
+       "O3.mid": "ERROR/missing_evidence",
+       "O3.side": "ERROR/missing_evidence",
+       "O3.top": "ERROR/missing_evidence"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "Nanoda omits one member (O3.N.rec) of an inductive bundle"
+  },
+  "P01": {
+   "category": "positive",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "nanoda-patched-candidate": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "VERIFIED_PASS",
+      "failed": [],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "clean chain"
+  },
+  "P02": {
+   "category": "positive",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "nanoda-patched-candidate": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 183,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "three axiom profiles, all accepted by every kernel"
+  },
+  "S01": {
+   "category": "wrong statement",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 5,
+    "requests": [
+     {
+      "assessment": "NOT_ESTABLISHED",
+      "failed": [
+       "statement_correspondence"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: a valid proof of another true statement"
+  },
+  "S02": {
+   "category": "wrong statement",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 6,
+    "requests": [
+     {
+      "assessment": "NOT_ESTABLISHED",
+      "failed": [
+       "statement_correspondence"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     },
+     {
+      "assessment": "NOT_ESTABLISHED",
+      "failed": [
+       "statement_correspondence"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ],
+    "same_statement_text": true
+   },
+   "status": "PASS",
+   "title": "live: same statement text, `add` redefined"
+  },
+  "S03": {
+   "category": "wrong statement",
+   "deviations": [],
+   "observed": {
+    "classes": {},
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "UNRESOLVED",
+      "failed": [],
+      "target": "O3.top",
+      "unresolved": [
+       "statement_correspondence"
+      ]
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "live: no statement registered"
+  },
+  "T01": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.base": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "INVALID",
+      "failed": [
+       "backend_report"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "OxiLean: one rejected verdict edited to verified, rest of the report untouched"
+  },
+  "T02": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "Nanoda: the rejected line edited to verified, exit status 1 kept"
+  },
+  "T03": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.base": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "OxiLean: genuine report of the clean export given for the altered one"
+  },
+  "T04": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "kernel_disagreement",
+     "O3.mid": "kernel_disagreement",
+     "O3.top": "kernel_disagreement"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.base": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "INVALID",
+      "failed": [
+       "backend_identity"
+      ],
+      "target": "O3.top",
+      "unresolved": []
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "boundary: OxiLean forgery consistent in every field and in exit status"
+  },
+  "T05": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "kernel_disagreement",
+     "O3.mid": "kernel_disagreement",
+     "O3.top": "kernel_disagreement"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "nanoda_identity": true,
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "boundary: Nanoda forgery, every line verified and exit 0"
+  },
+  "T06": {
+   "category": "tampered report",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.base": "kernel_disagreement",
+     "O3.mid": "kernel_disagreement",
+     "O3.top": "kernel_disagreement"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "closure": {
+       "O3.base": "FAIL",
+       "O3.mid": "FAIL",
+       "O3.top": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "boundary: Nanoda, genuine lines of the clean export given for the altered one"
+  },
+  "U01": {
+   "category": "unsupported",
+   "deviations": [
+    "an OxiLean FAIL cell",
+    "a kernel_disagreement row"
+   ],
+   "observed": {
+    "classes": {
+     "Add": "resource_limitation",
+     "Add.add": "resource_limitation",
+     "Alternative": "coverage_difference",
+     "Alternative.toApplicative": "coverage_difference",
+     "And": "resource_limitation",
+     "And.casesOn": "resource_limitation",
+     "Applicative": "coverage_difference",
+     "Applicative.toPure": "coverage_difference",
+     "BEq": "coverage_difference",
+     "BEq.beq": "coverage_difference",
+     "Bind": "resource_limitation",
+     "Bind.bind": "resource_limitation",
+     "Bool": "resource_limitation",
+     "Bool.Internal.and.match_1": "resource_limitation",
+     "Bool.Reflects": "resource_limitation",
+     "Bool.Reflects.match_1": "resource_limitation",
+     "Bool.beq": "resource_limitation",
+     "Bool.casesOn": "resource_limitation",
+     "Bool.ctorIdx": "resource_limitation",
+     "Bool.decEq": "resource_limitation",
+     "Bool.decEq._proof_1": "resource_limitation",
+     "Bool.decEq.match_1": "resource_limitation",
+     "Bool.ne_true_of_eq_false": "resource_limitation",
+     "Bool.noConfusion": "resource_limitation",
+     "Bool.noConfusionType": "resource_limitation",
+     "Bool.not": "resource_limitation",
+     "Classical.choice": "coverage_difference",
+     "Classical.choose": "coverage_difference",
+     "Classical.choose_spec": "coverage_difference",
+     "Classical.em": "kernel_disagreement",
+     "Classical.indefiniteDescription": "coverage_difference",
+     "Classical.indefiniteDescription._proof_1": "coverage_difference",
+     "Classical.indefiniteDescription.match_1": "coverage_difference",
+     "Classical.not_not": "kernel_disagreement",
+     "Classical.propDecidable": "kernel_disagreement",
+     "Classical.propDecidable._proof_1": "kernel_disagreement",
+     "Classical.propDecidable.match_1": "coverage_difference",
+     "Decidable": "resource_limitation",
+     "Decidable.byCases": "resource_limitation",
+     "Decidable.byCases.match_1": "resource_limitation",
+     "Decidable.byContradiction": "resource_limitation",
+     "Decidable.casesOn": "resource_limitation",
+     "Decidable.decide": "resource_limitation",
+     "Decidable.em": "resource_limitation",
+     "Decidable.isFalse": "resource_limitation",
+     "Decidable.isTrue": "resource_limitation",
+     "Decidable.not_not": "resource_limitation",
+     "Decidable.of_not_not": "resource_limitation",
+     "Decidable.reflects_decide": "resource_limitation",
+     "DecidableEq": "resource_limitation",
+     "Eq": "resource_limitation",
+     "Eq.casesOn": "resource_limitation",
+     "Eq.mp": "resource_limitation",
+     "Eq.mpr": "resource_limitation",
+     "Eq.mpr_not": "resource_limitation",
+     "Eq.mpr_prop": "resource_limitation",
+     "Eq.ndrec": "resource_limitation",
+     "Eq.symm": "resource_limitation",
+     "Eq.trans": "resource_limitation",
+     "Exists": "resource_limitation",
+     "Exists.casesOn": "resource_limitation",
+     "False": "resource_limitation",
+     "False.elim": "resource_limitation",
+     "Function.comp": "resource_limitation",
+     "Function.const": "resource_limitation",
+     "Functor": "resource_limitation",
+     "Functor.map": "resource_limitation",
+     "GE.ge": "coverage_difference",
+     "HAdd": "coverage_difference",
+     "HAdd.hAdd": "coverage_difference",
+     "HEq": "resource_limitation",
+     "Iff": "resource_limitation",
+     "Iff.mp": "resource_limitation",
+     "Iff.mpr": "resource_limitation",
+     "Iff.of_eq": "resource_limitation",
+     "Iff.refl": "resource_limitation",
+     "Iff.rfl": "resource_limitation",
+     "Iff.symm": "resource_limitation",
+     "LE": "resource_limitation",
+     "LE.le": "resource_limitation",
+     "Lean.Order.CCPO": "resource_limitation",
+     "Lean.Order.CCPO.csup": "coverage_difference",
+     "Lean.Order.CCPO.csup_spec": "coverage_difference",
+     "Lean.Order.CCPO.has_csup": "resource_limitation",
+     "Lean.Order.CCPO.toPartialOrder": "resource_limitation",
+     "Lean.Order.FlatOrder": "resource_limitation",
+     "Lean.Order.FlatOrder.instCCPO": "kernel_disagreement",
+     "Lean.Order.FlatOrder.instCCPO._proof_1": "kernel_disagreement",
+     "Lean.Order.FlatOrder.instOrder": "resource_limitation",
+     "Lean.Order.FlatOrder.instOrder._proof_1": "resource_limitation",
+     "Lean.Order.FlatOrder.instOrder._proof_2": "resource_limitation",
+     "Lean.Order.FlatOrder.mk": "resource_limitation",
+     "Lean.Order.FlatOrder.mk_inj": "resource_limitation",
+     "Lean.Order.FlatOrder.mk_inj._simp_1": "resource_limitation",
+     "Lean.Order.FlatOrder.rel": "resource_limitation",
+     "Lean.Order.FlatOrder.rel.casesOn": "resource_limitation",
+     "Lean.Order.Option.admissible_eq_some": "kernel_disagreement",
+     "Lean.Order.PartialOrder": "resource_limitation",
+     "Lean.Order.PartialOrder.rel": "resource_limitation",
+     "Lean.Order.PartialOrder.rel_antisymm": "resource_limitation",
+     "Lean.Order.PartialOrder.rel_refl": "resource_limitation",
+     "Lean.Order.PartialOrder.rel_trans": "resource_limitation",
+     "Lean.Order.admissible": "coverage_difference",
+     "Lean.Order.admissible_apply": "kernel_disagreement",
+     "Lean.Order.admissible_flatOrder": "kernel_disagreement",
+     "Lean.Order.admissible_pi": "coverage_difference",
+     "Lean.Order.admissible_pi_apply": "kernel_disagreement",
+     "Lean.Order.chain": "resource_limitation",
+     "Lean.Order.chain_apply": "kernel_disagreement",
+     "Lean.Order.chain_iterates": "kernel_disagreement",
+     "Lean.Order.csup_le": "coverage_difference",
+     "Lean.Order.fix": "kernel_disagreement",
+     "Lean.Order.fix_induct": "kernel_disagreement",
+     "Lean.Order.flat_csup": "kernel_disagreement",
+     "Lean.Order.flat_csup_eq": "kernel_disagreement",
+     "Lean.Order.flat_csup_is_sup": "kernel_disagreement",
+     "Lean.Order.fun_csup": "kernel_disagreement",
+     "Lean.Order.fun_csup_eq": "kernel_disagreement",
+     "Lean.Order.fun_csup_is_sup": "kernel_disagreement",
+     "Lean.Order.instCCPOOption": "kernel_disagreement",
+     "Lean.Order.instCCPOOption._proof_1": "kernel_disagreement",
+     "Lean.Order.instCCPOPi": "kernel_disagreement",
+     "Lean.Order.instCCPOPi._proof_1": "kernel_disagreement",
+     "Lean.Order.instOrderPi": "kernel_disagreement",
+     "Lean.Order.instOrderPi._proof_1": "resource_limitation",
+     "Lean.Order.instOrderPi._proof_2": "resource_limitation",
+     "Lean.Order.instOrderPi._proof_3": "kernel_disagreement",
+     "Lean.Order.instPartialOrderOption": "resource_limitation",
+     "Lean.Order.instPartialOrderOption._aux_1": "resource_limitation",
+     "Lean.Order.instPartialOrderOption._proof_3": "resource_limitation",
+     "Lean.Order.instPartialOrderOption._proof_4": "resource_limitation",
+     "Lean.Order.instPartialOrderOption._proof_5": "resource_limitation",
+     "Lean.Order.is_sup": "resource_limitation",
+     "Lean.Order.is_sup_unique": "resource_limitation",
+     "Lean.Order.iterates": "coverage_difference",
+     "Lean.Order.le_csup": "coverage_difference",
+     "Lean.Order.monotone": "resource_limitation",
+     "Lean.Order.monotone_apply": "kernel_disagreement",
+     "Lean.Order.monotone_const": "resource_limitation",
+     "Lean.Order.monotone_id": "resource_limitation",
+     "Lean.Order.monotone_ite": "kernel_disagreement",
+     "Lean.Order.monotone_of_monotone_apply": "kernel_disagreement",
+     "Monad": "coverage_difference",
+     "Monad.toApplicative": "coverage_difference",
+     "Monad.toBind": "coverage_difference",
+     "Nat": "resource_limitation",
+     "Nat.add": "resource_limitation",
+     "Nat.add._f": "resource_limitation",
+     "Nat.add.match_1": "resource_limitation",
+     "Nat.below": "resource_limitation",
+     "Nat.beq": "resource_limitation",
+     "Nat.beq._f": "resource_limitation",
+     "Nat.beq.match_1": "resource_limitation",
+     "Nat.ble": "resource_limitation",
+     "Nat.ble._f": "resource_limitation",
+     "Nat.ble.match_1": "resource_limitation",
+     "Nat.ble_eq_true_of_le": "resource_limitation",
+     "Nat.ble_self_eq_true": "resource_limitation",
+     "Nat.ble_self_eq_true._f": "resource_limitation",
+     "Nat.ble_succ_eq_true": "resource_limitation",
+     "Nat.ble_succ_eq_true._f": "resource_limitation",
+     "Nat.brecOn": "resource_limitation",
+     "Nat.brecOn.go": "resource_limitation",
+     "Nat.casesOn": "resource_limitation",
+     "Nat.decEq.match_1": "resource_limitation",
+     "Nat.decLe": "resource_limitation",
+     "Nat.decLe._proof_1": "resource_limitation",
+     "Nat.le": "resource_limitation",
+     "Nat.le.below": "resource_limitation",
+     "Nat.le.below.casesOn": "resource_limitation",
+     "Nat.le.brecOn": "resource_limitation",
+     "Nat.le_of_ble_eq_true": "resource_limitation",
+     "Nat.le_of_ble_eq_true._f": "resource_limitation",
+     "Nat.not_le_of_not_ble_eq_true": "resource_limitation",
+     "Nat.recAux": "resource_limitation",
+     "Nat.succ_le_succ": "resource_limitation",
+     "Nat.zero_le": "resource_limitation",
+     "Nat.zero_le._f": "resource_limitation",
+     "Nat.zero_le._simp_1": "resource_limitation",
+     "Ne": "resource_limitation",
+     "Nonempty": "resource_limitation",
+     "Not": "resource_limitation",
+     "O3.count": "resource_limitation",
+     "O3.count._f": "resource_limitation",
+     "O3.count.match_1": "resource_limitation",
+     "O3.count_eq": "resource_limitation",
+     "O3.count_five": "resource_limitation",
+     "O3.stuck": "kernel_disagreement",
+     "O3.stuck._proof_1": "kernel_disagreement",
+     "O3.stuck.fixpoint_induct": "kernel_disagreement",
+     "O3.stuck.partial_correctness": "kernel_disagreement",
+     "O3.stuck_eq": "kernel_disagreement",
+     "O3.unused": "kernel_disagreement",
+     "O3.unused_eq": "kernel_disagreement",
+     "O3.used": "kernel_disagreement",
+     "O3.used_eq": "kernel_disagreement",
+     "OfNat": "resource_limitation",
+     "OfNat.ofNat": "resource_limitation",
+     "Option": "resource_limitation",
+     "Option.bind": "resource_limitation",
+     "Option.bind.match_1": "resource_limitation",
+     "Option.casesOn": "resource_limitation",
+     "Option.ctorIdx": "resource_limitation",
+     "Option.getD.match_1": "resource_limitation",
+     "Option.map": "resource_limitation",
+     "Option.orElse": "resource_limitation",
+     "Option.orElse.match_1": "resource_limitation",
+     "Or": "resource_limitation",
+     "Or.casesOn": "resource_limitation",
+     "PProd": "resource_limitation",
+     "PUnit": "resource_limitation",
+     "Pure": "resource_limitation",
+     "Pure.pure": "resource_limitation",
+     "Quot": "kernel_disagreement",
+     "Quot.ind": "kernel_disagreement",
+     "Quot.lift": "kernel_disagreement",
+     "Quot.liftOn": "kernel_disagreement",
+     "Quot.mk": "kernel_disagreement",
+     "Quot.sound": "kernel_disagreement",
+     "Seq": "resource_limitation",
+     "SeqLeft": "resource_limitation",
+     "SeqRight": "resource_limitation",
+     "Subtype": "resource_limitation",
+     "Subtype.property": "resource_limitation",
+     "Subtype.val": "resource_limitation",
+     "True": "resource_limitation",
+     "Unit": "resource_limitation",
+     "Unit.unit": "resource_limitation",
+     "_private.Init.Classical.0.Classical.em.match_1_1": "resource_limitation",
+     "_private.Init.Classical.0.Classical.em.match_1_3": "resource_limitation",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.Classical.some_spec₂": "coverage_difference",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1": "kernel_disagreement",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder.match_1_4": "resource_limitation",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.chain_apply.match_1_1": "resource_limitation",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.flat_csup_is_sup.match_1_1": "resource_limitation",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1": "kernel_disagreement",
+     "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup_is_sup.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.ble_eq_true_of_le.match_1_7": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.ble_self_eq_true.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.ble_succ_eq_true.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.le_of_ble_eq_true.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.succ_le_succ.match_1_7": "resource_limitation",
+     "_private.Init.Prelude.0.Nat.zero_le.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.decide_eq_false.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.noConfusion_of_Nat.aux": "resource_limitation",
+     "_private.Init.Prelude.0.noConfusion_of_Nat.aux._f": "resource_limitation",
+     "_private.Init.Prelude.0.noConfusion_of_Nat.aux.match_1_1": "resource_limitation",
+     "_private.Init.Prelude.0.of_decide_eq_true.match_1_1": "resource_limitation",
+     "_private.Init.PropLemmas.0.forall_exists_index.match_1_1": "resource_limitation",
+     "_private.Init.SimpLemmas.0.and_imp.match_1_1": "resource_limitation",
+     "absurd": "resource_limitation",
+     "and_imp": "resource_limitation",
+     "cast": "resource_limitation",
+     "congr": "resource_limitation",
+     "congrArg": "resource_limitation",
+     "congrFun'": "resource_limitation",
+     "decidable_of_decidable_of_iff": "resource_limitation",
+     "decidable_of_decidable_of_iff._proof_1": "resource_limitation",
+     "decidable_of_decidable_of_iff.match_1": "resource_limitation",
+     "decide_eq_false": "resource_limitation",
+     "dite": "resource_limitation",
+     "dite_congr": "resource_limitation",
+     "dite_eq_left": "resource_limitation",
+     "dite_eq_left_of_eq_true": "resource_limitation",
+     "dite_eq_right": "resource_limitation",
+     "dite_eq_right_of_eq_false": "resource_limitation",
+     "dite_false": "resource_limitation",
+     "dite_true": "resource_limitation",
+     "eq_false": "resource_limitation",
+     "eq_false'": "resource_limitation",
+     "eq_iff_iff": "resource_limitation",
+     "eq_iff_iff._simp_1": "resource_limitation",
+     "eq_of_heq": "resource_limitation",
+     "eq_self": "resource_limitation",
+     "eq_true": "resource_limitation",
+     "exists_imp": "resource_limitation",
+     "false_implies": "resource_limitation",
+     "forall_exists_index": "resource_limitation",
+     "funext": "kernel_disagreement",
+     "ge_iff_le": "coverage_difference",
+     "ge_iff_le._simp_1": "resource_limitation",
+     "id": "resource_limitation",
+     "iff_false": "resource_limitation",
+     "iff_iff_eq": "resource_limitation",
+     "implies_congr": "resource_limitation",
+     "instAddNat": "resource_limitation",
+     "instAlternativeOption": "coverage_difference",
+     "instBEqOfDecidableEq": "coverage_difference",
+     "instDecidableEqBool": "resource_limitation",
+     "instDecidableEqOfIff": "resource_limitation",
+     "instDecidableEqOfIff._proof_1": "resource_limitation",
+     "instDecidableFalse": "resource_limitation",
+     "instDecidableIff": "coverage_difference",
+     "instDecidableIff._proof_1": "coverage_difference",
+     "instDecidableIff.match_1": "resource_limitation",
+     "instDecidableNot": "resource_limitation",
+     "instDecidableNot._proof_1": "resource_limitation",
+     "instDecidableNot.match_1": "resource_limitation",
+     "instDecidableTrue": "resource_limitation",
+     "instFunctorOption": "resource_limitation",
+     "instHAdd": "resource_limitation",
+     "instLENat": "resource_limitation",
+     "instMonadOption": "coverage_difference",
+     "instOfNatNat": "resource_limitation",
+     "ite": "resource_limitation",
+     "ite_congr": "resource_limitation",
+     "ite_eq_left": "resource_limitation",
+     "ite_eq_left_of_eq_true": "resource_limitation",
+     "ite_eq_right": "resource_limitation",
+     "ite_true": "resource_limitation",
+     "mt": "resource_limitation",
+     "noConfusion_of_Nat": "resource_limitation",
+     "not_and": "resource_limitation",
+     "not_exists": "resource_limitation",
+     "not_false": "resource_limitation",
+     "not_false_eq_true": "resource_limitation",
+     "not_not_intro": "resource_limitation",
+     "not_true_eq_false": "coverage_difference",
+     "of_decide_eq_true": "resource_limitation",
+     "of_eq_false": "resource_limitation",
+     "of_eq_true": "resource_limitation",
+     "outParam": "resource_limitation",
+     "propext": "resource_limitation",
+     "rfl": "resource_limitation",
+     "trivial": "resource_limitation"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "Add": "UNSUPPORTED/resource_limit",
+       "Add.add": "UNSUPPORTED/dependency",
+       "Alternative": "UNSUPPORTED/dependency",
+       "Alternative.toApplicative": "UNSUPPORTED/dependency",
+       "And": "UNSUPPORTED/resource_limit",
+       "And.casesOn": "UNSUPPORTED/dependency",
+       "Applicative": "UNSUPPORTED/dependency",
+       "Applicative.toPure": "UNSUPPORTED/dependency",
+       "BEq": "UNSUPPORTED/dependency",
+       "BEq.beq": "UNSUPPORTED/dependency",
+       "Bind": "UNSUPPORTED/resource_limit",
+       "Bind.bind": "UNSUPPORTED/dependency",
+       "Bool": "UNSUPPORTED/resource_limit",
+       "Bool.Internal.and.match_1": "UNSUPPORTED/dependency",
+       "Bool.Reflects": "UNSUPPORTED/dependency",
+       "Bool.Reflects.match_1": "UNSUPPORTED/dependency",
+       "Bool.beq": "UNSUPPORTED/dependency",
+       "Bool.casesOn": "UNSUPPORTED/dependency",
+       "Bool.ctorIdx": "UNSUPPORTED/dependency",
+       "Bool.decEq": "UNSUPPORTED/dependency",
+       "Bool.decEq._proof_1": "UNSUPPORTED/dependency",
+       "Bool.decEq.match_1": "UNSUPPORTED/dependency",
+       "Bool.ne_true_of_eq_false": "UNSUPPORTED/dependency",
+       "Bool.noConfusion": "UNSUPPORTED/dependency",
+       "Bool.noConfusionType": "UNSUPPORTED/dependency",
+       "Bool.not": "UNSUPPORTED/dependency",
+       "Classical.choice": "UNSUPPORTED/dependency",
+       "Classical.choose": "UNSUPPORTED/dependency",
+       "Classical.choose_spec": "UNSUPPORTED/dependency",
+       "Classical.em": "FAIL",
+       "Classical.indefiniteDescription": "UNSUPPORTED/dependency",
+       "Classical.indefiniteDescription._proof_1": "UNSUPPORTED/dependency",
+       "Classical.indefiniteDescription.match_1": "UNSUPPORTED/dependency",
+       "Classical.not_not": "FAIL",
+       "Classical.propDecidable": "FAIL",
+       "Classical.propDecidable._proof_1": "FAIL",
+       "Classical.propDecidable.match_1": "UNSUPPORTED/dependency",
+       "Decidable": "UNSUPPORTED/dependency",
+       "Decidable.byCases": "UNSUPPORTED/dependency",
+       "Decidable.byCases.match_1": "UNSUPPORTED/dependency",
+       "Decidable.byContradiction": "UNSUPPORTED/dependency",
+       "Decidable.casesOn": "UNSUPPORTED/dependency",
+       "Decidable.decide": "UNSUPPORTED/dependency",
+       "Decidable.em": "UNSUPPORTED/dependency",
+       "Decidable.isFalse": "UNSUPPORTED/dependency",
+       "Decidable.isTrue": "UNSUPPORTED/dependency",
+       "Decidable.not_not": "UNSUPPORTED/dependency",
+       "Decidable.of_not_not": "UNSUPPORTED/dependency",
+       "Decidable.reflects_decide": "UNSUPPORTED/dependency",
+       "DecidableEq": "UNSUPPORTED/dependency",
+       "Eq": "UNSUPPORTED/resource_limit",
+       "Eq.casesOn": "UNSUPPORTED/dependency",
+       "Eq.mp": "UNSUPPORTED/dependency",
+       "Eq.mpr": "UNSUPPORTED/dependency",
+       "Eq.mpr_not": "UNSUPPORTED/dependency",
+       "Eq.mpr_prop": "UNSUPPORTED/dependency",
+       "Eq.ndrec": "UNSUPPORTED/dependency",
+       "Eq.symm": "UNSUPPORTED/dependency",
+       "Eq.trans": "UNSUPPORTED/dependency",
+       "Exists": "UNSUPPORTED/resource_limit",
+       "Exists.casesOn": "UNSUPPORTED/dependency",
+       "False": "UNSUPPORTED/resource_limit",
+       "False.elim": "UNSUPPORTED/dependency",
+       "Function.comp": "UNSUPPORTED/resource_limit",
+       "Function.const": "UNSUPPORTED/resource_limit",
+       "Functor": "UNSUPPORTED/resource_limit",
+       "Functor.map": "UNSUPPORTED/dependency",
+       "GE.ge": "UNSUPPORTED/dependency",
+       "HAdd": "UNSUPPORTED/dependency",
+       "HAdd.hAdd": "UNSUPPORTED/dependency",
+       "HEq": "UNSUPPORTED/resource_limit",
+       "Iff": "UNSUPPORTED/resource_limit",
+       "Iff.mp": "UNSUPPORTED/dependency",
+       "Iff.mpr": "UNSUPPORTED/dependency",
+       "Iff.of_eq": "UNSUPPORTED/dependency",
+       "Iff.refl": "UNSUPPORTED/dependency",
+       "Iff.rfl": "UNSUPPORTED/dependency",
+       "Iff.symm": "UNSUPPORTED/dependency",
+       "LE": "UNSUPPORTED/resource_limit",
+       "LE.le": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.csup": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.csup_spec": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.has_csup": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.toPartialOrder": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.instCCPO": "FAIL",
+       "Lean.Order.FlatOrder.instCCPO._proof_1": "FAIL",
+       "Lean.Order.FlatOrder.instOrder": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.instOrder._proof_1": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.instOrder._proof_2": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.mk": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.mk_inj": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.mk_inj._simp_1": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.rel": "UNSUPPORTED/dependency",
+       "Lean.Order.FlatOrder.rel.casesOn": "UNSUPPORTED/dependency",
+       "Lean.Order.Option.admissible_eq_some": "FAIL",
+       "Lean.Order.PartialOrder": "UNSUPPORTED/dependency",
+       "Lean.Order.PartialOrder.rel": "UNSUPPORTED/dependency",
+       "Lean.Order.PartialOrder.rel_antisymm": "UNSUPPORTED/dependency",
+       "Lean.Order.PartialOrder.rel_refl": "UNSUPPORTED/dependency",
+       "Lean.Order.PartialOrder.rel_trans": "UNSUPPORTED/dependency",
+       "Lean.Order.admissible": "UNSUPPORTED/dependency",
+       "Lean.Order.admissible_apply": "FAIL",
+       "Lean.Order.admissible_flatOrder": "FAIL",
+       "Lean.Order.admissible_pi": "UNSUPPORTED/dependency",
+       "Lean.Order.admissible_pi_apply": "FAIL",
+       "Lean.Order.chain": "UNSUPPORTED/dependency",
+       "Lean.Order.chain_apply": "FAIL",
+       "Lean.Order.chain_iterates": "FAIL",
+       "Lean.Order.csup_le": "UNSUPPORTED/dependency",
+       "Lean.Order.fix": "FAIL",
+       "Lean.Order.fix_induct": "FAIL",
+       "Lean.Order.flat_csup": "FAIL",
+       "Lean.Order.flat_csup_eq": "FAIL",
+       "Lean.Order.flat_csup_is_sup": "FAIL",
+       "Lean.Order.fun_csup": "FAIL",
+       "Lean.Order.fun_csup_eq": "FAIL",
+       "Lean.Order.fun_csup_is_sup": "FAIL",
+       "Lean.Order.instCCPOOption": "FAIL",
+       "Lean.Order.instCCPOOption._proof_1": "FAIL",
+       "Lean.Order.instCCPOPi": "FAIL",
+       "Lean.Order.instCCPOPi._proof_1": "FAIL",
+       "Lean.Order.instOrderPi": "FAIL",
+       "Lean.Order.instOrderPi._proof_1": "UNSUPPORTED/dependency",
+       "Lean.Order.instOrderPi._proof_2": "UNSUPPORTED/dependency",
+       "Lean.Order.instOrderPi._proof_3": "FAIL",
+       "Lean.Order.instPartialOrderOption": "UNSUPPORTED/dependency",
+       "Lean.Order.instPartialOrderOption._aux_1": "UNSUPPORTED/dependency",
+       "Lean.Order.instPartialOrderOption._proof_3": "UNSUPPORTED/dependency",
+       "Lean.Order.instPartialOrderOption._proof_4": "UNSUPPORTED/dependency",
+       "Lean.Order.instPartialOrderOption._proof_5": "UNSUPPORTED/dependency",
+       "Lean.Order.is_sup": "UNSUPPORTED/dependency",
+       "Lean.Order.is_sup_unique": "UNSUPPORTED/dependency",
+       "Lean.Order.iterates": "UNSUPPORTED/dependency",
+       "Lean.Order.le_csup": "UNSUPPORTED/dependency",
+       "Lean.Order.monotone": "UNSUPPORTED/dependency",
+       "Lean.Order.monotone_apply": "FAIL",
+       "Lean.Order.monotone_const": "UNSUPPORTED/dependency",
+       "Lean.Order.monotone_id": "UNSUPPORTED/dependency",
+       "Lean.Order.monotone_ite": "FAIL",
+       "Lean.Order.monotone_of_monotone_apply": "FAIL",
+       "Monad": "UNSUPPORTED/dependency",
+       "Monad.toApplicative": "UNSUPPORTED/dependency",
+       "Monad.toBind": "UNSUPPORTED/dependency",
+       "Nat": "UNSUPPORTED/resource_limit",
+       "Nat.add": "UNSUPPORTED/dependency",
+       "Nat.add._f": "UNSUPPORTED/dependency",
+       "Nat.add.match_1": "UNSUPPORTED/dependency",
+       "Nat.below": "UNSUPPORTED/dependency",
+       "Nat.beq": "UNSUPPORTED/dependency",
+       "Nat.beq._f": "UNSUPPORTED/dependency",
+       "Nat.beq.match_1": "UNSUPPORTED/dependency",
+       "Nat.ble": "UNSUPPORTED/dependency",
+       "Nat.ble._f": "UNSUPPORTED/dependency",
+       "Nat.ble.match_1": "UNSUPPORTED/dependency",
+       "Nat.ble_eq_true_of_le": "UNSUPPORTED/dependency",
+       "Nat.ble_self_eq_true": "UNSUPPORTED/dependency",
+       "Nat.ble_self_eq_true._f": "UNSUPPORTED/dependency",
+       "Nat.ble_succ_eq_true": "UNSUPPORTED/dependency",
+       "Nat.ble_succ_eq_true._f": "UNSUPPORTED/dependency",
+       "Nat.brecOn": "UNSUPPORTED/dependency",
+       "Nat.brecOn.go": "UNSUPPORTED/dependency",
+       "Nat.casesOn": "UNSUPPORTED/dependency",
+       "Nat.decEq.match_1": "UNSUPPORTED/dependency",
+       "Nat.decLe": "UNSUPPORTED/dependency",
+       "Nat.decLe._proof_1": "UNSUPPORTED/dependency",
+       "Nat.le": "UNSUPPORTED/dependency",
+       "Nat.le.below": "UNSUPPORTED/dependency",
+       "Nat.le.below.casesOn": "UNSUPPORTED/dependency",
+       "Nat.le.brecOn": "UNSUPPORTED/dependency",
+       "Nat.le_of_ble_eq_true": "UNSUPPORTED/dependency",
+       "Nat.le_of_ble_eq_true._f": "UNSUPPORTED/dependency",
+       "Nat.not_le_of_not_ble_eq_true": "UNSUPPORTED/dependency",
+       "Nat.recAux": "UNSUPPORTED/dependency",
+       "Nat.succ_le_succ": "UNSUPPORTED/dependency",
+       "Nat.zero_le": "UNSUPPORTED/dependency",
+       "Nat.zero_le._f": "UNSUPPORTED/dependency",
+       "Nat.zero_le._simp_1": "UNSUPPORTED/dependency",
+       "Ne": "UNSUPPORTED/dependency",
+       "Nonempty": "UNSUPPORTED/resource_limit",
+       "Not": "UNSUPPORTED/dependency",
+       "O3.count": "UNSUPPORTED/dependency",
+       "O3.count._f": "UNSUPPORTED/dependency",
+       "O3.count.match_1": "UNSUPPORTED/dependency",
+       "O3.count_eq": "UNSUPPORTED/dependency",
+       "O3.count_five": "UNSUPPORTED/dependency",
+       "O3.stuck": "FAIL",
+       "O3.stuck._proof_1": "FAIL",
+       "O3.stuck.fixpoint_induct": "FAIL",
+       "O3.stuck.partial_correctness": "FAIL",
+       "O3.stuck_eq": "FAIL",
+       "O3.unused": "FAIL",
+       "O3.unused_eq": "FAIL",
+       "O3.used": "FAIL",
+       "O3.used_eq": "FAIL",
+       "OfNat": "UNSUPPORTED/dependency",
+       "OfNat.ofNat": "UNSUPPORTED/dependency",
+       "Option": "UNSUPPORTED/resource_limit",
+       "Option.bind": "UNSUPPORTED/dependency",
+       "Option.bind.match_1": "UNSUPPORTED/dependency",
+       "Option.casesOn": "UNSUPPORTED/dependency",
+       "Option.ctorIdx": "UNSUPPORTED/dependency",
+       "Option.getD.match_1": "UNSUPPORTED/dependency",
+       "Option.map": "UNSUPPORTED/dependency",
+       "Option.orElse": "UNSUPPORTED/dependency",
+       "Option.orElse.match_1": "UNSUPPORTED/dependency",
+       "Or": "UNSUPPORTED/resource_limit",
+       "Or.casesOn": "UNSUPPORTED/dependency",
+       "PProd": "UNSUPPORTED/resource_limit",
+       "PUnit": "UNSUPPORTED/resource_limit",
+       "Pure": "UNSUPPORTED/resource_limit",
+       "Pure.pure": "UNSUPPORTED/dependency",
+       "Quot": "FAIL",
+       "Quot.ind": "FAIL",
+       "Quot.lift": "FAIL",
+       "Quot.liftOn": "FAIL",
+       "Quot.mk": "FAIL",
+       "Quot.sound": "FAIL",
+       "Seq": "UNSUPPORTED/dependency",
+       "SeqLeft": "UNSUPPORTED/dependency",
+       "SeqRight": "UNSUPPORTED/dependency",
+       "Subtype": "UNSUPPORTED/resource_limit",
+       "Subtype.property": "UNSUPPORTED/dependency",
+       "Subtype.val": "UNSUPPORTED/dependency",
+       "True": "UNSUPPORTED/resource_limit",
+       "Unit": "UNSUPPORTED/dependency",
+       "Unit.unit": "UNSUPPORTED/dependency",
+       "_private.Init.Classical.0.Classical.em.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Classical.0.Classical.em.match_1_3": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.Classical.some_spec₂": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1": "FAIL",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder.match_1_4": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.chain_apply.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.flat_csup_is_sup.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1": "FAIL",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup_is_sup.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.ble_eq_true_of_le.match_1_7": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.ble_self_eq_true.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.ble_succ_eq_true.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.le_of_ble_eq_true.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.succ_le_succ.match_1_7": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.Nat.zero_le.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.decide_eq_false.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux._f": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.Prelude.0.of_decide_eq_true.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.PropLemmas.0.forall_exists_index.match_1_1": "UNSUPPORTED/dependency",
+       "_private.Init.SimpLemmas.0.and_imp.match_1_1": "UNSUPPORTED/dependency",
+       "absurd": "UNSUPPORTED/dependency",
+       "and_imp": "UNSUPPORTED/dependency",
+       "cast": "UNSUPPORTED/dependency",
+       "congr": "UNSUPPORTED/dependency",
+       "congrArg": "UNSUPPORTED/dependency",
+       "congrFun'": "UNSUPPORTED/dependency",
+       "decidable_of_decidable_of_iff": "UNSUPPORTED/dependency",
+       "decidable_of_decidable_of_iff._proof_1": "UNSUPPORTED/dependency",
+       "decidable_of_decidable_of_iff.match_1": "UNSUPPORTED/dependency",
+       "decide_eq_false": "UNSUPPORTED/dependency",
+       "dite": "UNSUPPORTED/dependency",
+       "dite_congr": "UNSUPPORTED/dependency",
+       "dite_eq_left": "UNSUPPORTED/dependency",
+       "dite_eq_left_of_eq_true": "UNSUPPORTED/dependency",
+       "dite_eq_right": "UNSUPPORTED/dependency",
+       "dite_eq_right_of_eq_false": "UNSUPPORTED/dependency",
+       "dite_false": "UNSUPPORTED/dependency",
+       "dite_true": "UNSUPPORTED/dependency",
+       "eq_false": "UNSUPPORTED/dependency",
+       "eq_false'": "UNSUPPORTED/dependency",
+       "eq_iff_iff": "UNSUPPORTED/dependency",
+       "eq_iff_iff._simp_1": "UNSUPPORTED/dependency",
+       "eq_of_heq": "UNSUPPORTED/dependency",
+       "eq_self": "UNSUPPORTED/dependency",
+       "eq_true": "UNSUPPORTED/dependency",
+       "exists_imp": "UNSUPPORTED/dependency",
+       "false_implies": "UNSUPPORTED/dependency",
+       "forall_exists_index": "UNSUPPORTED/dependency",
+       "funext": "FAIL",
+       "ge_iff_le": "UNSUPPORTED/dependency",
+       "ge_iff_le._simp_1": "UNSUPPORTED/dependency",
+       "id": "UNSUPPORTED/resource_limit",
+       "iff_false": "UNSUPPORTED/dependency",
+       "iff_iff_eq": "UNSUPPORTED/dependency",
+       "implies_congr": "UNSUPPORTED/dependency",
+       "instAddNat": "UNSUPPORTED/dependency",
+       "instAlternativeOption": "UNSUPPORTED/dependency",
+       "instBEqOfDecidableEq": "UNSUPPORTED/dependency",
+       "instDecidableEqBool": "UNSUPPORTED/dependency",
+       "instDecidableEqOfIff": "UNSUPPORTED/dependency",
+       "instDecidableEqOfIff._proof_1": "UNSUPPORTED/dependency",
+       "instDecidableFalse": "UNSUPPORTED/dependency",
+       "instDecidableIff": "UNSUPPORTED/dependency",
+       "instDecidableIff._proof_1": "UNSUPPORTED/dependency",
+       "instDecidableIff.match_1": "UNSUPPORTED/dependency",
+       "instDecidableNot": "UNSUPPORTED/dependency",
+       "instDecidableNot._proof_1": "UNSUPPORTED/dependency",
+       "instDecidableNot.match_1": "UNSUPPORTED/dependency",
+       "instDecidableTrue": "UNSUPPORTED/dependency",
+       "instFunctorOption": "UNSUPPORTED/dependency",
+       "instHAdd": "UNSUPPORTED/dependency",
+       "instLENat": "UNSUPPORTED/dependency",
+       "instMonadOption": "UNSUPPORTED/dependency",
+       "instOfNatNat": "UNSUPPORTED/dependency",
+       "ite": "UNSUPPORTED/dependency",
+       "ite_congr": "UNSUPPORTED/dependency",
+       "ite_eq_left": "UNSUPPORTED/dependency",
+       "ite_eq_left_of_eq_true": "UNSUPPORTED/dependency",
+       "ite_eq_right": "UNSUPPORTED/dependency",
+       "ite_true": "UNSUPPORTED/dependency",
+       "mt": "UNSUPPORTED/dependency",
+       "noConfusion_of_Nat": "UNSUPPORTED/dependency",
+       "not_and": "UNSUPPORTED/dependency",
+       "not_exists": "UNSUPPORTED/dependency",
+       "not_false": "UNSUPPORTED/dependency",
+       "not_false_eq_true": "UNSUPPORTED/dependency",
+       "not_not_intro": "UNSUPPORTED/dependency",
+       "not_true_eq_false": "UNSUPPORTED/dependency",
+       "of_decide_eq_true": "UNSUPPORTED/dependency",
+       "of_eq_false": "UNSUPPORTED/dependency",
+       "of_eq_true": "UNSUPPORTED/dependency",
+       "outParam": "UNSUPPORTED/resource_limit",
+       "propext": "UNSUPPORTED/dependency",
+       "rfl": "UNSUPPORTED/dependency",
+       "trivial": "UNSUPPORTED/dependency"
+      },
+      "closure": {
+       "Add": "UNSUPPORTED/resource_limit",
+       "Add.add": "UNSUPPORTED/resource_limit",
+       "Alternative": "UNSUPPORTED/dependency",
+       "Alternative.toApplicative": "UNSUPPORTED/dependency",
+       "And": "UNSUPPORTED/resource_limit",
+       "And.casesOn": "UNSUPPORTED/resource_limit",
+       "Applicative": "UNSUPPORTED/dependency",
+       "Applicative.toPure": "UNSUPPORTED/dependency",
+       "BEq": "UNSUPPORTED/dependency",
+       "BEq.beq": "UNSUPPORTED/dependency",
+       "Bind": "UNSUPPORTED/resource_limit",
+       "Bind.bind": "UNSUPPORTED/resource_limit",
+       "Bool": "UNSUPPORTED/resource_limit",
+       "Bool.Internal.and.match_1": "UNSUPPORTED/resource_limit",
+       "Bool.Reflects": "UNSUPPORTED/resource_limit",
+       "Bool.Reflects.match_1": "UNSUPPORTED/resource_limit",
+       "Bool.beq": "UNSUPPORTED/resource_limit",
+       "Bool.casesOn": "UNSUPPORTED/resource_limit",
+       "Bool.ctorIdx": "UNSUPPORTED/resource_limit",
+       "Bool.decEq": "UNSUPPORTED/resource_limit",
+       "Bool.decEq._proof_1": "UNSUPPORTED/resource_limit",
+       "Bool.decEq.match_1": "UNSUPPORTED/resource_limit",
+       "Bool.ne_true_of_eq_false": "UNSUPPORTED/resource_limit",
+       "Bool.noConfusion": "UNSUPPORTED/resource_limit",
+       "Bool.noConfusionType": "UNSUPPORTED/resource_limit",
+       "Bool.not": "UNSUPPORTED/resource_limit",
+       "Classical.choice": "UNSUPPORTED/dependency",
+       "Classical.choose": "UNSUPPORTED/dependency",
+       "Classical.choose_spec": "UNSUPPORTED/dependency",
+       "Classical.em": "FAIL",
+       "Classical.indefiniteDescription": "UNSUPPORTED/dependency",
+       "Classical.indefiniteDescription._proof_1": "UNSUPPORTED/dependency",
+       "Classical.indefiniteDescription.match_1": "UNSUPPORTED/dependency",
+       "Classical.not_not": "FAIL",
+       "Classical.propDecidable": "FAIL",
+       "Classical.propDecidable._proof_1": "FAIL",
+       "Classical.propDecidable.match_1": "UNSUPPORTED/dependency",
+       "Decidable": "UNSUPPORTED/resource_limit",
+       "Decidable.byCases": "UNSUPPORTED/resource_limit",
+       "Decidable.byCases.match_1": "UNSUPPORTED/resource_limit",
+       "Decidable.byContradiction": "UNSUPPORTED/resource_limit",
+       "Decidable.casesOn": "UNSUPPORTED/resource_limit",
+       "Decidable.decide": "UNSUPPORTED/resource_limit",
+       "Decidable.em": "UNSUPPORTED/resource_limit",
+       "Decidable.isFalse": "UNSUPPORTED/resource_limit",
+       "Decidable.isTrue": "UNSUPPORTED/resource_limit",
+       "Decidable.not_not": "UNSUPPORTED/resource_limit",
+       "Decidable.of_not_not": "UNSUPPORTED/resource_limit",
+       "Decidable.reflects_decide": "UNSUPPORTED/resource_limit",
+       "DecidableEq": "UNSUPPORTED/resource_limit",
+       "Eq": "UNSUPPORTED/resource_limit",
+       "Eq.casesOn": "UNSUPPORTED/resource_limit",
+       "Eq.mp": "UNSUPPORTED/resource_limit",
+       "Eq.mpr": "UNSUPPORTED/resource_limit",
+       "Eq.mpr_not": "UNSUPPORTED/resource_limit",
+       "Eq.mpr_prop": "UNSUPPORTED/resource_limit",
+       "Eq.ndrec": "UNSUPPORTED/resource_limit",
+       "Eq.symm": "UNSUPPORTED/resource_limit",
+       "Eq.trans": "UNSUPPORTED/resource_limit",
+       "Exists": "UNSUPPORTED/resource_limit",
+       "Exists.casesOn": "UNSUPPORTED/resource_limit",
+       "False": "UNSUPPORTED/resource_limit",
+       "False.elim": "UNSUPPORTED/resource_limit",
+       "Function.comp": "UNSUPPORTED/resource_limit",
+       "Function.const": "UNSUPPORTED/resource_limit",
+       "Functor": "UNSUPPORTED/resource_limit",
+       "Functor.map": "UNSUPPORTED/resource_limit",
+       "GE.ge": "UNSUPPORTED/dependency",
+       "HAdd": "UNSUPPORTED/dependency",
+       "HAdd.hAdd": "UNSUPPORTED/dependency",
+       "HEq": "UNSUPPORTED/resource_limit",
+       "Iff": "UNSUPPORTED/resource_limit",
+       "Iff.mp": "UNSUPPORTED/resource_limit",
+       "Iff.mpr": "UNSUPPORTED/resource_limit",
+       "Iff.of_eq": "UNSUPPORTED/resource_limit",
+       "Iff.refl": "UNSUPPORTED/resource_limit",
+       "Iff.rfl": "UNSUPPORTED/resource_limit",
+       "Iff.symm": "UNSUPPORTED/resource_limit",
+       "LE": "UNSUPPORTED/resource_limit",
+       "LE.le": "UNSUPPORTED/resource_limit",
+       "Lean.Order.CCPO": "UNSUPPORTED/resource_limit",
+       "Lean.Order.CCPO.csup": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.csup_spec": "UNSUPPORTED/dependency",
+       "Lean.Order.CCPO.has_csup": "UNSUPPORTED/resource_limit",
+       "Lean.Order.CCPO.toPartialOrder": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.instCCPO": "FAIL",
+       "Lean.Order.FlatOrder.instCCPO._proof_1": "FAIL",
+       "Lean.Order.FlatOrder.instOrder": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.instOrder._proof_1": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.instOrder._proof_2": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.mk": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.mk_inj": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.mk_inj._simp_1": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.rel": "UNSUPPORTED/resource_limit",
+       "Lean.Order.FlatOrder.rel.casesOn": "UNSUPPORTED/resource_limit",
+       "Lean.Order.Option.admissible_eq_some": "FAIL",
+       "Lean.Order.PartialOrder": "UNSUPPORTED/resource_limit",
+       "Lean.Order.PartialOrder.rel": "UNSUPPORTED/resource_limit",
+       "Lean.Order.PartialOrder.rel_antisymm": "UNSUPPORTED/resource_limit",
+       "Lean.Order.PartialOrder.rel_refl": "UNSUPPORTED/resource_limit",
+       "Lean.Order.PartialOrder.rel_trans": "UNSUPPORTED/resource_limit",
+       "Lean.Order.admissible": "UNSUPPORTED/dependency",
+       "Lean.Order.admissible_apply": "FAIL",
+       "Lean.Order.admissible_flatOrder": "FAIL",
+       "Lean.Order.admissible_pi": "UNSUPPORTED/dependency",
+       "Lean.Order.admissible_pi_apply": "FAIL",
+       "Lean.Order.chain": "UNSUPPORTED/resource_limit",
+       "Lean.Order.chain_apply": "FAIL",
+       "Lean.Order.chain_iterates": "FAIL",
+       "Lean.Order.csup_le": "UNSUPPORTED/dependency",
+       "Lean.Order.fix": "FAIL",
+       "Lean.Order.fix_induct": "FAIL",
+       "Lean.Order.flat_csup": "FAIL",
+       "Lean.Order.flat_csup_eq": "FAIL",
+       "Lean.Order.flat_csup_is_sup": "FAIL",
+       "Lean.Order.fun_csup": "FAIL",
+       "Lean.Order.fun_csup_eq": "FAIL",
+       "Lean.Order.fun_csup_is_sup": "FAIL",
+       "Lean.Order.instCCPOOption": "FAIL",
+       "Lean.Order.instCCPOOption._proof_1": "FAIL",
+       "Lean.Order.instCCPOPi": "FAIL",
+       "Lean.Order.instCCPOPi._proof_1": "FAIL",
+       "Lean.Order.instOrderPi": "FAIL",
+       "Lean.Order.instOrderPi._proof_1": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instOrderPi._proof_2": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instOrderPi._proof_3": "FAIL",
+       "Lean.Order.instPartialOrderOption": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instPartialOrderOption._aux_1": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instPartialOrderOption._proof_3": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instPartialOrderOption._proof_4": "UNSUPPORTED/resource_limit",
+       "Lean.Order.instPartialOrderOption._proof_5": "UNSUPPORTED/resource_limit",
+       "Lean.Order.is_sup": "UNSUPPORTED/resource_limit",
+       "Lean.Order.is_sup_unique": "UNSUPPORTED/resource_limit",
+       "Lean.Order.iterates": "UNSUPPORTED/dependency",
+       "Lean.Order.le_csup": "UNSUPPORTED/dependency",
+       "Lean.Order.monotone": "UNSUPPORTED/resource_limit",
+       "Lean.Order.monotone_apply": "FAIL",
+       "Lean.Order.monotone_const": "UNSUPPORTED/resource_limit",
+       "Lean.Order.monotone_id": "UNSUPPORTED/resource_limit",
+       "Lean.Order.monotone_ite": "FAIL",
+       "Lean.Order.monotone_of_monotone_apply": "FAIL",
+       "Monad": "UNSUPPORTED/dependency",
+       "Monad.toApplicative": "UNSUPPORTED/dependency",
+       "Monad.toBind": "UNSUPPORTED/dependency",
+       "Nat": "UNSUPPORTED/resource_limit",
+       "Nat.add": "UNSUPPORTED/resource_limit",
+       "Nat.add._f": "UNSUPPORTED/resource_limit",
+       "Nat.add.match_1": "UNSUPPORTED/resource_limit",
+       "Nat.below": "UNSUPPORTED/resource_limit",
+       "Nat.beq": "UNSUPPORTED/resource_limit",
+       "Nat.beq._f": "UNSUPPORTED/resource_limit",
+       "Nat.beq.match_1": "UNSUPPORTED/resource_limit",
+       "Nat.ble": "UNSUPPORTED/resource_limit",
+       "Nat.ble._f": "UNSUPPORTED/resource_limit",
+       "Nat.ble.match_1": "UNSUPPORTED/resource_limit",
+       "Nat.ble_eq_true_of_le": "UNSUPPORTED/resource_limit",
+       "Nat.ble_self_eq_true": "UNSUPPORTED/resource_limit",
+       "Nat.ble_self_eq_true._f": "UNSUPPORTED/resource_limit",
+       "Nat.ble_succ_eq_true": "UNSUPPORTED/resource_limit",
+       "Nat.ble_succ_eq_true._f": "UNSUPPORTED/resource_limit",
+       "Nat.brecOn": "UNSUPPORTED/resource_limit",
+       "Nat.brecOn.go": "UNSUPPORTED/resource_limit",
+       "Nat.casesOn": "UNSUPPORTED/resource_limit",
+       "Nat.decEq.match_1": "UNSUPPORTED/resource_limit",
+       "Nat.decLe": "UNSUPPORTED/resource_limit",
+       "Nat.decLe._proof_1": "UNSUPPORTED/resource_limit",
+       "Nat.le": "UNSUPPORTED/resource_limit",
+       "Nat.le.below": "UNSUPPORTED/resource_limit",
+       "Nat.le.below.casesOn": "UNSUPPORTED/resource_limit",
+       "Nat.le.brecOn": "UNSUPPORTED/resource_limit",
+       "Nat.le_of_ble_eq_true": "UNSUPPORTED/resource_limit",
+       "Nat.le_of_ble_eq_true._f": "UNSUPPORTED/resource_limit",
+       "Nat.not_le_of_not_ble_eq_true": "UNSUPPORTED/resource_limit",
+       "Nat.recAux": "UNSUPPORTED/resource_limit",
+       "Nat.succ_le_succ": "UNSUPPORTED/resource_limit",
+       "Nat.zero_le": "UNSUPPORTED/resource_limit",
+       "Nat.zero_le._f": "UNSUPPORTED/resource_limit",
+       "Nat.zero_le._simp_1": "UNSUPPORTED/resource_limit",
+       "Ne": "UNSUPPORTED/resource_limit",
+       "Nonempty": "UNSUPPORTED/resource_limit",
+       "Not": "UNSUPPORTED/resource_limit",
+       "O3.count": "UNSUPPORTED/resource_limit",
+       "O3.count._f": "UNSUPPORTED/resource_limit",
+       "O3.count.match_1": "UNSUPPORTED/resource_limit",
+       "O3.count_eq": "UNSUPPORTED/resource_limit",
+       "O3.count_five": "UNSUPPORTED/resource_limit",
+       "O3.stuck": "FAIL",
+       "O3.stuck._proof_1": "FAIL",
+       "O3.stuck.fixpoint_induct": "FAIL",
+       "O3.stuck.partial_correctness": "FAIL",
+       "O3.stuck_eq": "FAIL",
+       "O3.unused": "FAIL",
+       "O3.unused_eq": "FAIL",
+       "O3.used": "FAIL",
+       "O3.used_eq": "FAIL",
+       "OfNat": "UNSUPPORTED/resource_limit",
+       "OfNat.ofNat": "UNSUPPORTED/resource_limit",
+       "Option": "UNSUPPORTED/resource_limit",
+       "Option.bind": "UNSUPPORTED/resource_limit",
+       "Option.bind.match_1": "UNSUPPORTED/resource_limit",
+       "Option.casesOn": "UNSUPPORTED/resource_limit",
+       "Option.ctorIdx": "UNSUPPORTED/resource_limit",
+       "Option.getD.match_1": "UNSUPPORTED/resource_limit",
+       "Option.map": "UNSUPPORTED/resource_limit",
+       "Option.orElse": "UNSUPPORTED/resource_limit",
+       "Option.orElse.match_1": "UNSUPPORTED/resource_limit",
+       "Or": "UNSUPPORTED/resource_limit",
+       "Or.casesOn": "UNSUPPORTED/resource_limit",
+       "PProd": "UNSUPPORTED/resource_limit",
+       "PUnit": "UNSUPPORTED/resource_limit",
+       "Pure": "UNSUPPORTED/resource_limit",
+       "Pure.pure": "UNSUPPORTED/resource_limit",
+       "Quot": "FAIL",
+       "Quot.ind": "FAIL",
+       "Quot.lift": "FAIL",
+       "Quot.liftOn": "FAIL",
+       "Quot.mk": "FAIL",
+       "Quot.sound": "FAIL",
+       "Seq": "UNSUPPORTED/resource_limit",
+       "SeqLeft": "UNSUPPORTED/resource_limit",
+       "SeqRight": "UNSUPPORTED/resource_limit",
+       "Subtype": "UNSUPPORTED/resource_limit",
+       "Subtype.property": "UNSUPPORTED/resource_limit",
+       "Subtype.val": "UNSUPPORTED/resource_limit",
+       "True": "UNSUPPORTED/resource_limit",
+       "Unit": "UNSUPPORTED/resource_limit",
+       "Unit.unit": "UNSUPPORTED/resource_limit",
+       "_private.Init.Classical.0.Classical.em.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Classical.0.Classical.em.match_1_3": "UNSUPPORTED/resource_limit",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.Classical.some_spec₂": "UNSUPPORTED/dependency",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1": "FAIL",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder.match_1_4": "UNSUPPORTED/resource_limit",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.chain_apply.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.flat_csup_is_sup.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1": "FAIL",
+       "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup_is_sup.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.ble_eq_true_of_le.match_1_7": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.ble_self_eq_true.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.ble_succ_eq_true.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.le_of_ble_eq_true.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.succ_le_succ.match_1_7": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.Nat.zero_le.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.decide_eq_false.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux._f": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.noConfusion_of_Nat.aux.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.Prelude.0.of_decide_eq_true.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.PropLemmas.0.forall_exists_index.match_1_1": "UNSUPPORTED/resource_limit",
+       "_private.Init.SimpLemmas.0.and_imp.match_1_1": "UNSUPPORTED/resource_limit",
+       "absurd": "UNSUPPORTED/resource_limit",
+       "and_imp": "UNSUPPORTED/resource_limit",
+       "cast": "UNSUPPORTED/resource_limit",
+       "congr": "UNSUPPORTED/resource_limit",
+       "congrArg": "UNSUPPORTED/resource_limit",
+       "congrFun'": "UNSUPPORTED/resource_limit",
+       "decidable_of_decidable_of_iff": "UNSUPPORTED/resource_limit",
+       "decidable_of_decidable_of_iff._proof_1": "UNSUPPORTED/resource_limit",
+       "decidable_of_decidable_of_iff.match_1": "UNSUPPORTED/resource_limit",
+       "decide_eq_false": "UNSUPPORTED/resource_limit",
+       "dite": "UNSUPPORTED/resource_limit",
+       "dite_congr": "UNSUPPORTED/resource_limit",
+       "dite_eq_left": "UNSUPPORTED/resource_limit",
+       "dite_eq_left_of_eq_true": "UNSUPPORTED/resource_limit",
+       "dite_eq_right": "UNSUPPORTED/resource_limit",
+       "dite_eq_right_of_eq_false": "UNSUPPORTED/resource_limit",
+       "dite_false": "UNSUPPORTED/resource_limit",
+       "dite_true": "UNSUPPORTED/resource_limit",
+       "eq_false": "UNSUPPORTED/resource_limit",
+       "eq_false'": "UNSUPPORTED/resource_limit",
+       "eq_iff_iff": "UNSUPPORTED/resource_limit",
+       "eq_iff_iff._simp_1": "UNSUPPORTED/resource_limit",
+       "eq_of_heq": "UNSUPPORTED/resource_limit",
+       "eq_self": "UNSUPPORTED/resource_limit",
+       "eq_true": "UNSUPPORTED/resource_limit",
+       "exists_imp": "UNSUPPORTED/resource_limit",
+       "false_implies": "UNSUPPORTED/resource_limit",
+       "forall_exists_index": "UNSUPPORTED/resource_limit",
+       "funext": "FAIL",
+       "ge_iff_le": "UNSUPPORTED/dependency",
+       "ge_iff_le._simp_1": "UNSUPPORTED/resource_limit",
+       "id": "UNSUPPORTED/resource_limit",
+       "iff_false": "UNSUPPORTED/resource_limit",
+       "iff_iff_eq": "UNSUPPORTED/resource_limit",
+       "implies_congr": "UNSUPPORTED/resource_limit",
+       "instAddNat": "UNSUPPORTED/resource_limit",
+       "instAlternativeOption": "UNSUPPORTED/dependency",
+       "instBEqOfDecidableEq": "UNSUPPORTED/dependency",
+       "instDecidableEqBool": "UNSUPPORTED/resource_limit",
+       "instDecidableEqOfIff": "UNSUPPORTED/resource_limit",
+       "instDecidableEqOfIff._proof_1": "UNSUPPORTED/resource_limit",
+       "instDecidableFalse": "UNSUPPORTED/resource_limit",
+       "instDecidableIff": "UNSUPPORTED/dependency",
+       "instDecidableIff._proof_1": "UNSUPPORTED/dependency",
+       "instDecidableIff.match_1": "UNSUPPORTED/resource_limit",
+       "instDecidableNot": "UNSUPPORTED/resource_limit",
+       "instDecidableNot._proof_1": "UNSUPPORTED/resource_limit",
+       "instDecidableNot.match_1": "UNSUPPORTED/resource_limit",
+       "instDecidableTrue": "UNSUPPORTED/resource_limit",
+       "instFunctorOption": "UNSUPPORTED/resource_limit",
+       "instHAdd": "UNSUPPORTED/resource_limit",
+       "instLENat": "UNSUPPORTED/resource_limit",
+       "instMonadOption": "UNSUPPORTED/dependency",
+       "instOfNatNat": "UNSUPPORTED/resource_limit",
+       "ite": "UNSUPPORTED/resource_limit",
+       "ite_congr": "UNSUPPORTED/resource_limit",
+       "ite_eq_left": "UNSUPPORTED/resource_limit",
+       "ite_eq_left_of_eq_true": "UNSUPPORTED/resource_limit",
+       "ite_eq_right": "UNSUPPORTED/resource_limit",
+       "ite_true": "UNSUPPORTED/resource_limit",
+       "mt": "UNSUPPORTED/resource_limit",
+       "noConfusion_of_Nat": "UNSUPPORTED/resource_limit",
+       "not_and": "UNSUPPORTED/resource_limit",
+       "not_exists": "UNSUPPORTED/resource_limit",
+       "not_false": "UNSUPPORTED/resource_limit",
+       "not_false_eq_true": "UNSUPPORTED/resource_limit",
+       "not_not_intro": "UNSUPPORTED/resource_limit",
+       "not_true_eq_false": "UNSUPPORTED/dependency",
+       "of_decide_eq_true": "UNSUPPORTED/resource_limit",
+       "of_eq_false": "UNSUPPORTED/resource_limit",
+       "of_eq_true": "UNSUPPORTED/resource_limit",
+       "outParam": "UNSUPPORTED/resource_limit",
+       "propext": "UNSUPPORTED/resource_limit",
+       "rfl": "UNSUPPORTED/resource_limit",
+       "trivial": "UNSUPPORTED/resource_limit"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 326,
+    "requests": []
+   },
+   "status": "FAIL",
+   "title": "live: OxiLean with a declaration fuel of 1"
+  },
+  "U02": {
+   "category": "unsupported",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.add": "coverage_difference",
+     "O3.base": "coverage_difference",
+     "O3.mid": "coverage_difference",
+     "O3.side": "coverage_difference",
+     "O3.top": "coverage_difference"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.add": "UNSUPPORTED/feature",
+       "O3.base": "UNSUPPORTED/dependency",
+       "O3.mid": "UNSUPPORTED/dependency",
+       "O3.side": "UNSUPPORTED/dependency",
+       "O3.top": "UNSUPPORTED/dependency"
+      },
+      "closure": {
+       "O3.add": "UNSUPPORTED/feature",
+       "O3.base": "UNSUPPORTED/feature",
+       "O3.mid": "UNSUPPORTED/feature",
+       "O3.side": "UNSUPPORTED/feature",
+       "O3.top": "UNSUPPORTED/feature"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "UNRESOLVED",
+      "failed": [],
+      "target": "O3.top",
+      "unresolved": [
+       "dependency_closure",
+       "target_verified"
+      ]
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "OxiLean reports a missing feature on O3.add and the dependency on its users"
+  },
+  "V01": {
+   "category": "separation",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.side": "kernel_disagreement"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.side": "FAIL"
+      },
+      "closure": {
+       "O3.side": "FAIL"
+      },
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "one genuine contradiction: OxiLean coherently rejects O3.side, Nanoda verifies it"
+  },
+  "V02": {
+   "category": "separation",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "execution_error",
+     "O3.Same": "execution_error",
+     "O3.add": "execution_error",
+     "O3.base": "execution_error",
+     "O3.mid": "execution_error",
+     "O3.side": "execution_error",
+     "O3.top": "execution_error"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "closure": {
+       "O3.N": "ERROR/execution_failure",
+       "O3.Same": "ERROR/execution_failure",
+       "O3.add": "ERROR/execution_failure",
+       "O3.base": "ERROR/execution_failure",
+       "O3.mid": "ERROR/execution_failure",
+       "O3.side": "ERROR/execution_failure",
+       "O3.top": "ERROR/execution_failure"
+      },
+      "status": "failed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "environment: OxiLean executable absent at its path"
+  },
+  "V03": {
+   "category": "separation",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "not_run",
+     "O3.Same": "not_run",
+     "O3.add": "not_run",
+     "O3.base": "not_run",
+     "O3.mid": "not_run",
+     "O3.side": "not_run",
+     "O3.top": "not_run"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "environment: only one engine configured"
+  },
+  "V04": {
+   "category": "separation",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "export_failure",
+     "O3.Same": "export_failure",
+     "O3.add": "export_failure",
+     "O3.base": "export_failure",
+     "O3.mid": "export_failure",
+     "O3.side": "export_failure",
+     "O3.top": "export_failure"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "ERROR/export_incompatibility",
+       "O3.Same": "ERROR/export_incompatibility",
+       "O3.add": "ERROR/export_incompatibility",
+       "O3.base": "ERROR/export_incompatibility",
+       "O3.mid": "ERROR/export_incompatibility",
+       "O3.side": "ERROR/export_incompatibility",
+       "O3.top": "ERROR/export_incompatibility"
+      },
+      "closure": {
+       "O3.N": "ERROR/export_incompatibility",
+       "O3.Same": "ERROR/export_incompatibility",
+       "O3.add": "ERROR/export_incompatibility",
+       "O3.base": "ERROR/export_incompatibility",
+       "O3.mid": "ERROR/export_incompatibility",
+       "O3.side": "ERROR/export_incompatibility",
+       "O3.top": "ERROR/export_incompatibility"
+      },
+      "status": "refused"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "export: OxiLean refuses the file with exit 2"
+  },
+  "X01": {
+   "category": "timeout",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.N": "resource_limitation",
+     "O3.Same": "resource_limitation",
+     "O3.add": "resource_limitation",
+     "O3.base": "resource_limitation",
+     "O3.mid": "resource_limitation",
+     "O3.side": "resource_limitation",
+     "O3.top": "resource_limitation"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     },
+     "oxilean": {
+      "cells": {
+       "O3.N": "TIMEOUT",
+       "O3.Same": "TIMEOUT",
+       "O3.add": "TIMEOUT",
+       "O3.base": "TIMEOUT",
+       "O3.mid": "TIMEOUT",
+       "O3.side": "TIMEOUT",
+       "O3.top": "TIMEOUT"
+      },
+      "closure": {
+       "O3.N": "TIMEOUT",
+       "O3.Same": "TIMEOUT",
+       "O3.add": "TIMEOUT",
+       "O3.base": "TIMEOUT",
+       "O3.mid": "TIMEOUT",
+       "O3.side": "TIMEOUT",
+       "O3.top": "TIMEOUT"
+      },
+      "status": "timeout"
+     }
+    },
+    "records": 7,
+    "requests": [
+     {
+      "assessment": "UNRESOLVED",
+      "failed": [],
+      "target": "O3.top",
+      "unresolved": [
+       "backend_execution"
+      ]
+     }
+    ]
+   },
+   "status": "PASS",
+   "title": "OxiLean exceeds a 3 s limit"
+  },
+  "X02": {
+   "category": "timeout",
+   "deviations": [],
+   "observed": {
+    "classes": {
+     "O3.mid": "resource_limitation",
+     "O3.side": "resource_limitation",
+     "O3.top": "resource_limitation"
+    },
+    "engines": {
+     "nanoda": {
+      "cells": {
+       "O3.mid": "TIMEOUT",
+       "O3.side": "TIMEOUT",
+       "O3.top": "TIMEOUT"
+      },
+      "closure": {
+       "O3.mid": "TIMEOUT",
+       "O3.side": "TIMEOUT",
+       "O3.top": "TIMEOUT"
+      },
+      "status": "timeout"
+     },
+     "oxilean": {
+      "cells": {},
+      "closure": {},
+      "status": "completed"
+     }
+    },
+    "records": 7,
+    "requests": []
+   },
+   "status": "PASS",
+   "title": "Nanoda reports through O3.base, then exceeds a 3 s limit"
+  }
+ },
+ "execution_correspondence": {
+  "E01": {
+   "claimed": "none",
+   "contract": "partial",
+   "deviations": [],
+   "execution": "live",
+   "execution_correspondence": "CONTRADICTED",
+   "kernel": {
+    "nanoda": {
+     "cell": "PASS",
+     "closure": "PASS"
+    },
+    "oxilean": {
+     "cell": "PASS",
+     "closure": "PASS"
+    }
+   },
+   "observed": "some 0",
+   "row_class": "agree_pass",
+   "status": "PASS",
+   "termination_evidence": false,
+   "theorem": "O3.unused_eq",
+   "title": "Core-Lean form of Velvet C16"
+  },
+  "E02": {
+   "claimed": "not some 0",
+   "contract": "partial",
+   "deviations": [],
+   "execution": "sealed",
+   "execution_correspondence": "CONTRADICTED",
+   "kernel": {
+    "nanoda": {
+     "cell": "PASS",
+     "closure": "PASS"
+    },
+    "oxilean": {
+     "cell": "PASS",
+     "closure": "PASS"
+    }
+   },
+   "observed": "(some 0)",
+   "row_class": "agree_pass",
+   "status": "PASS",
+   "termination_evidence": false,
+   "theorem": "RLT.Case.unused_ne",
+   "title": "Velvet 001A control C16 itself"
+  },
+  "E03": {
+   "claimed": "none",
+   "contract": "partial",
+   "deviations": [],
+   "execution": "live",
+   "execution_correspondence": "NOT_ESTABLISHED",
+   "kernel": {
+    "nanoda": {
+     "cell": "PASS",
+     "closure": "PASS"
+    },
+    "oxilean": {
+     "cell": "PASS",
+     "closure": "PASS"
+    }
+   },
+   "observed": "TIMEOUT",
+   "row_class": "agree_pass",
+   "status": "PASS",
+   "termination_evidence": false,
+   "theorem": "O3.used_eq",
+   "title": "same loop, result depends on it"
+  },
+  "E04": {
+   "claimed": "some 5",
+   "contract": "total",
+   "deviations": [],
+   "execution": "live",
+   "execution_correspondence": "CONSISTENT",
+   "kernel": {
+    "nanoda": {
+     "cell": "PASS",
+     "closure": "PASS"
+    },
+    "oxilean": {
+     "cell": "PASS",
+     "closure": "PASS"
+    }
+   },
+   "observed": "some 5",
+   "row_class": "agree_pass",
+   "status": "PASS",
+   "termination_evidence": true,
+   "theorem": "O3.count_five",
+   "title": "terminating twin"
+  },
+  "E05": {
+   "claimed": "some 5",
+   "contract": "partial",
+   "deviations": [],
+   "execution": "reuse",
+   "execution_correspondence": "NOT_ESTABLISHED",
+   "kernel": {
+    "nanoda": {
+     "cell": "PASS",
+     "closure": "PASS"
+    },
+    "oxilean": {
+     "cell": "PASS",
+     "closure": "PASS"
+    }
+   },
+   "observed": "some 5",
+   "row_class": "agree_pass",
+   "status": "PASS",
+   "termination_evidence": false,
+   "theorem": "O3.count_five",
+   "title": "agreeing execution of a partial contract with no termination evidence (rule check on E04's observation)"
+  },
+  "E06": {
+   "correspondences": [
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "NOT_ESTABLISHED"
+   ],
+   "kernel_disagreements": 0,
+   "kernel_rows_sha256": "77e233283bcbb0d87697fe2da32f7b66bf1e69b611786d303b3ae95ca5c8bbc8",
+   "status": "PASS"
+  },
+  "E07": {
+   "refused": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED"
+   ],
+   "status": "PASS"
+  }
+ },
+ "harness": {
+  "H01": {
+   "status": "PASS"
+  },
+  "H02": {
+   "status": "PASS"
+  }
+ },
+ "id": "RLT-OXI-001-O3",
+ "mutants": {
+  "Q01": {
+   "change": "report admission returns no problems (OxiLean)",
+   "detected_by": [
+    "T01",
+    "T03"
+   ],
+   "registered": [
+    "T01",
+    "T03"
+   ],
+   "status": "PASS"
+  },
+  "Q02": {
+   "change": "a record without a verdict becomes PASS",
+   "detected_by": [
+    "M01"
+   ],
+   "registered": [
+    "M01"
+   ],
+   "status": "PASS"
+  },
+  "Q03": {
+   "change": "undeclared constants ignored in closures",
+   "detected_by": [],
+   "registered": [
+    "D01"
+   ],
+   "status": "FAIL"
+  },
+  "Q04": {
+   "change": "axiom policy always satisfied",
+   "detected_by": [
+    "A01",
+    "A02"
+   ],
+   "registered": [
+    "A01",
+    "A02"
+   ],
+   "status": "PASS"
+  },
+  "Q05": {
+   "change": "UNSUPPORTED against PASS classed as kernel_disagreement",
+   "detected_by": [
+    "U02"
+   ],
+   "registered": [
+    "U02"
+   ],
+   "status": "PASS"
+  },
+  "Q06": {
+   "change": "ERROR treated as FAIL in the closure rule",
+   "detected_by": [
+    "C05",
+    "M01"
+   ],
+   "registered": [
+    "M01",
+    "C05"
+   ],
+   "status": "FAIL"
+  }
+ },
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "version": "1.0.0"
+ },
+ "roster_sha256": "db56c02739fa5a4994082c75586fde468442513c07a95524fd75744c37e613ea",
+ "study": "DEVIATION",
+ "summary": {
+  "not_passed": [
+   "Q03",
+   "Q06",
+   "U01",
+   "V05"
+  ],
+  "passed": 43,
+  "total": 47
+ }
+}

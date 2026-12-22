@@ -1,0 +1,3551 @@
+{
+ "nanoda": {
+  "detail": "exit 0",
+  "records": {
+   "Add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Add.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Alternative": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Alternative.toApplicative": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "And": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "And.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Applicative": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Applicative.toPure": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "BEq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "BEq.beq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bind": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bind.bind": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.Internal.and.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.Reflects": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.Reflects.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.beq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.ctorIdx": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.decEq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.decEq._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.decEq.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.ne_true_of_eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.noConfusion": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.noConfusionType": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Bool.not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.choice": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.choose": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.choose_spec": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.em": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.indefiniteDescription": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.indefiniteDescription._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.indefiniteDescription.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.not_not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.propDecidable": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.propDecidable._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Classical.propDecidable.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.byCases": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.byCases.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.byContradiction": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.decide": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.em": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.isFalse": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.isTrue": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.not_not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.of_not_not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Decidable.reflects_decide": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "DecidableEq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.mp": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.mpr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.mpr_not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.mpr_prop": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.ndrec": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.symm": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Eq.trans": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Exists": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Exists.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "False": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "False.elim": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Function.comp": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Function.const": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Functor": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Functor.map": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "GE.ge": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "HAdd": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "HAdd.hAdd": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "HEq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.mp": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.mpr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.of_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.refl": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.rfl": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Iff.symm": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "LE": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "LE.le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.CCPO": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.CCPO.csup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.CCPO.csup_spec": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.CCPO.has_csup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.CCPO.toPartialOrder": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.instCCPO": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.instCCPO._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.instOrder": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.instOrder._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.instOrder._proof_2": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.mk": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.mk_inj": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.mk_inj._simp_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.rel": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.FlatOrder.rel.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.Option.admissible_eq_some": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.PartialOrder": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.PartialOrder.rel": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.PartialOrder.rel_antisymm": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.PartialOrder.rel_refl": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.PartialOrder.rel_trans": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.admissible": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.admissible_apply": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.admissible_flatOrder": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.admissible_pi": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.admissible_pi_apply": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.chain": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.chain_apply": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.chain_iterates": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.csup_le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.fix": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.fix_induct": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.flat_csup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.flat_csup_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.flat_csup_is_sup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.fun_csup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.fun_csup_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.fun_csup_is_sup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instCCPOOption": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instCCPOOption._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instCCPOPi": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instCCPOPi._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instOrderPi": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instOrderPi._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instOrderPi._proof_2": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instOrderPi._proof_3": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instPartialOrderOption": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instPartialOrderOption._aux_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instPartialOrderOption._proof_3": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instPartialOrderOption._proof_4": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.instPartialOrderOption._proof_5": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.is_sup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.is_sup_unique": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.iterates": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.le_csup": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone_apply": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone_const": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone_id": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone_ite": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Lean.Order.monotone_of_monotone_apply": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Monad": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Monad.toApplicative": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Monad.toBind": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.add": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.add._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.add.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.below": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.beq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.beq._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.beq.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble_eq_true_of_le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble_self_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble_self_eq_true._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble_succ_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.ble_succ_eq_true._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.brecOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.brecOn.go": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.decEq.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.decLe": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.decLe._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le.below": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le.below.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le.brecOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le_of_ble_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.le_of_ble_eq_true._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.not_le_of_not_ble_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.recAux": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.succ_le_succ": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.zero_le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.zero_le._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nat.zero_le._simp_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Ne": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Nonempty": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Not": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.count": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.count._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.count.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.count_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.count_five": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.stuck": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.stuck._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.stuck.fixpoint_induct": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.stuck.partial_correctness": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.stuck_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.unused": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.unused_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.used": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "O3.used_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "OfNat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "OfNat.ofNat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.bind": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.bind.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.ctorIdx": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.getD.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.map": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.orElse": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Option.orElse.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Or": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Or.casesOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "PProd": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "PUnit": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Pure": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Pure.pure": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot.ind": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot.lift": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot.liftOn": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot.mk": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Quot.sound": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Seq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "SeqLeft": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "SeqRight": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Subtype": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Subtype.property": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Subtype.val": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "True": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Unit": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "Unit.unit": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Classical.0.Classical.em.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Classical.0.Classical.em.match_1_3": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.Classical.some_spec₂": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder.match_1_4": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.chain_apply.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.flat_csup_is_sup.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup_is_sup.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.ble_eq_true_of_le.match_1_7": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.ble_self_eq_true.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.ble_succ_eq_true.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.le_of_ble_eq_true.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.succ_le_succ.match_1_7": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.Nat.zero_le.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.decide_eq_false.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux._f": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.Prelude.0.of_decide_eq_true.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.PropLemmas.0.forall_exists_index.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "_private.Init.SimpLemmas.0.and_imp.match_1_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "absurd": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "and_imp": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "cast": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "congr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "congrArg": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "congrFun'": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "decidable_of_decidable_of_iff": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "decidable_of_decidable_of_iff._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "decidable_of_decidable_of_iff.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "decide_eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_congr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_eq_left": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_eq_left_of_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_eq_right": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_eq_right_of_eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "dite_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_false'": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_iff_iff": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_iff_iff._simp_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_of_heq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_self": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "exists_imp": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "false_implies": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "forall_exists_index": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "funext": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ge_iff_le": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ge_iff_le._simp_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "id": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "iff_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "iff_iff_eq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "implies_congr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instAddNat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instAlternativeOption": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instBEqOfDecidableEq": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableEqBool": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableEqOfIff": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableEqOfIff._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableFalse": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableIff": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableIff._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableIff.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableNot": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableNot._proof_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableNot.match_1": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instDecidableTrue": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instFunctorOption": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instHAdd": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instLENat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instMonadOption": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "instOfNatNat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite_congr": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite_eq_left": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite_eq_left_of_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite_eq_right": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "ite_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "mt": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "noConfusion_of_Nat": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_and": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_exists": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_false_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_not_intro": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "not_true_eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "of_decide_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "of_eq_false": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "of_eq_true": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "outParam": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "propext": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "rfl": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   },
+   "trivial": {
+    "diagnostic": null,
+    "native_verdict": "verified",
+    "outcome": "PASS"
+   }
+  }
+ },
+ "oxilean": {
+  "detail": "exit 1",
+  "records": {
+   "Add": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Add.add": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Alternative": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Alternative.toApplicative": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "And": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "And.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Applicative": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Applicative.toPure": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "BEq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "BEq.beq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bind": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Bind.bind": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Bool.Internal.and.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.Reflects": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.Reflects.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.beq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.ctorIdx": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.decEq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.decEq._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.decEq.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.ne_true_of_eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.noConfusion": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.noConfusionType": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Bool.not": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.choice": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.choose": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.choose_spec": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.em": {
+    "diagnostic": "depends on rejected declaration 'funext'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Classical.indefiniteDescription": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.indefiniteDescription._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.indefiniteDescription.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Classical.not_not": {
+    "diagnostic": "depends on rejected declaration 'Classical.propDecidable'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Classical.propDecidable": {
+    "diagnostic": "depends on rejected declaration 'Classical.propDecidable._proof_1'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Classical.propDecidable._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Classical.em'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Classical.propDecidable.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.byCases": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.byCases.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.byContradiction": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.decide": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.em": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.isFalse": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.isTrue": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.not_not": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.of_not_not": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Decidable.reflects_decide": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "DecidableEq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Eq.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.mp": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.mpr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.mpr_not": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.mpr_prop": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.ndrec": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.symm": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Eq.trans": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Exists": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Exists.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "False": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "False.elim": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Function.comp": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Function.const": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Functor": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Functor.map": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "GE.ge": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "HAdd": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "HAdd.hAdd": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "HEq": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Iff": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Iff.mp": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Iff.mpr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Iff.of_eq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Iff.refl": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Iff.rfl": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Iff.symm": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "LE": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "LE.le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.CCPO": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.CCPO.csup": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.CCPO.csup_spec": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.CCPO.has_csup": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.CCPO.toPartialOrder": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Lean.Order.FlatOrder.instCCPO": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.FlatOrder.instCCPO._proof_1'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.FlatOrder.instCCPO._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.flat_csup'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.FlatOrder.instOrder": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.instOrder._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.instOrder._proof_2": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.mk": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.mk_inj": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.mk_inj._simp_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.rel": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.FlatOrder.rel.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.Option.admissible_eq_some": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOOption'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.PartialOrder": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.PartialOrder.rel": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.PartialOrder.rel_antisymm": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.PartialOrder.rel_refl": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.PartialOrder.rel_trans": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.admissible": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.admissible_apply": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.admissible_flatOrder": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.FlatOrder.instCCPO'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.admissible_pi": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.admissible_pi_apply": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.chain": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.chain_apply": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.chain_iterates": {
+    "diagnostic": "depends on rejected declaration 'Classical.propDecidable'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.csup_le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.fix": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.chain_iterates'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.fix_induct": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.fix'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.flat_csup": {
+    "diagnostic": "depends on rejected declaration 'Classical.propDecidable'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.flat_csup_eq": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.flat_csup'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.flat_csup_is_sup": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.flat_csup'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.fun_csup": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.fun_csup_eq": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.fun_csup_is_sup": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instCCPOOption": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOOption._proof_1'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instCCPOOption._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.FlatOrder.instCCPO._proof_1'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instCCPOPi": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instCCPOPi._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instOrderPi": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi._proof_3'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instOrderPi._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instOrderPi._proof_2": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instOrderPi._proof_3": {
+    "diagnostic": "depends on rejected declaration 'funext'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.instPartialOrderOption": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instPartialOrderOption._aux_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instPartialOrderOption._proof_3": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instPartialOrderOption._proof_4": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.instPartialOrderOption._proof_5": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.is_sup": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.is_sup_unique": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.iterates": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.le_csup": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.monotone": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.monotone_apply": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.monotone_const": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.monotone_id": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Lean.Order.monotone_ite": {
+    "diagnostic": "depends on rejected declaration 'funext'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Lean.Order.monotone_of_monotone_apply": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Monad": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Monad.toApplicative": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Monad.toBind": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Nat.add": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.add._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.add.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.below": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.beq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.beq._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.beq.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble_eq_true_of_le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble_self_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble_self_eq_true._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble_succ_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.ble_succ_eq_true._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.brecOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.brecOn.go": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.decEq.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.decLe": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.decLe._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le.below": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le.below.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le.brecOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le_of_ble_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.le_of_ble_eq_true._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.not_le_of_not_ble_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.recAux": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.succ_le_succ": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.zero_le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.zero_le._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nat.zero_le._simp_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Ne": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Nonempty": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Not": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.count": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.count._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.count.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.count_eq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.count_five": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "O3.stuck": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.fix'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.stuck._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.stuck.fixpoint_induct": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instCCPOPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.stuck.partial_correctness": {
+    "diagnostic": "depends on rejected declaration 'O3.stuck'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.stuck_eq": {
+    "diagnostic": "depends on rejected declaration 'O3.stuck'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.unused": {
+    "diagnostic": "depends on rejected declaration 'O3.stuck'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.unused_eq": {
+    "diagnostic": "depends on rejected declaration 'O3.unused'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.used": {
+    "diagnostic": "depends on rejected declaration 'O3.stuck'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "O3.used_eq": {
+    "diagnostic": "depends on rejected declaration 'O3.used'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "OfNat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "OfNat.ofNat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Option.bind": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.bind.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.ctorIdx": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.getD.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.map": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.orElse": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Option.orElse.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Or": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Or.casesOn": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "PProd": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "PUnit": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Pure": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Pure.pure": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Quot": {
+    "diagnostic": "cannot initialize quotients: invalid quotient: `Eq` must be declared (as an inductive type) before quotients",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Quot.ind": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Quot.lift": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Quot.liftOn": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Quot.mk": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Quot.sound": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "Seq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "SeqLeft": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "SeqRight": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Subtype": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Subtype.property": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Subtype.val": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "True": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "Unit": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "Unit.unit": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Classical.0.Classical.em.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Classical.0.Classical.em.match_1_3": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.Classical.some_spec₂": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder._simp_1_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.FlatOrder.instCCPO'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.admissible_flatOrder.match_1_4": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.chain_apply.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.flat_csup_is_sup.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup._proof_1": {
+    "diagnostic": "depends on rejected declaration 'Lean.Order.instOrderPi'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "_private.Init.Internal.Order.Basic.0.Lean.Order.fun_csup_is_sup.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Bool.ne_true_of_eq_false.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.ble_eq_true_of_le.match_1_7": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.ble_self_eq_true.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.ble_succ_eq_true.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.le_of_ble_eq_true.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.succ_le_succ.match_1_7": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.Nat.zero_le.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.decide_eq_false.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux._f": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.noConfusion_of_Nat.aux.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.Prelude.0.of_decide_eq_true.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.PropLemmas.0.forall_exists_index.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "_private.Init.SimpLemmas.0.and_imp.match_1_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "absurd": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "and_imp": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "cast": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "congr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "congrArg": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "congrFun'": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "decidable_of_decidable_of_iff": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "decidable_of_decidable_of_iff._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "decidable_of_decidable_of_iff.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "decide_eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_congr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_eq_left": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_eq_left_of_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_eq_right": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_eq_right_of_eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "dite_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_false'": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_iff_iff": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_iff_iff._simp_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_of_heq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_self": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "exists_imp": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "false_implies": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "forall_exists_index": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "funext": {
+    "diagnostic": "depends on rejected declaration 'Quot'",
+    "native_verdict": "rejected",
+    "outcome": "FAIL"
+   },
+   "ge_iff_le": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ge_iff_le._simp_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "id": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "iff_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "iff_iff_eq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "implies_congr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instAddNat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instAlternativeOption": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instBEqOfDecidableEq": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableEqBool": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableEqOfIff": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableEqOfIff._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableFalse": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableIff": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableIff._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableIff.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableNot": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableNot._proof_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableNot.match_1": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instDecidableTrue": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instFunctorOption": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instHAdd": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instLENat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instMonadOption": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "instOfNatNat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite_congr": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite_eq_left": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite_eq_left_of_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite_eq_right": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "ite_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "mt": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "noConfusion_of_Nat": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_and": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_exists": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_false_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_not_intro": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "not_true_eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "of_decide_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "of_eq_false": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "of_eq_true": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "outParam": {
+    "diagnostic": "resource limit exceeded: per-declaration clone-fuel budget",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "resource_limit"
+   },
+   "propext": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "rfl": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   },
+   "trivial": {
+    "diagnostic": "dependency on an unsupported declaration",
+    "native_verdict": "unsupported",
+    "outcome": "UNSUPPORTED",
+    "subkind": "dependency"
+   }
+  }
+ }
+}
