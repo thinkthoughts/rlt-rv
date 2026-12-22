@@ -16,6 +16,7 @@ Established 2026-12-18. This is the canonical intake and prioritization queue fo
 | RV-DEV-010 | Consistent FAIL/INCONCLUSIVE propagation | High | Intake | Registered exit/verdict mapping and end-to-end regression coverage for missing prerequisites and failures |
 | RV-DEV-011 | Source-to-formal-statement correspondence | High | Intake | Pinned source anchors, statement identities, correspondence scope and explicit unresolved mappings |
 | RV-DEV-012 | Explicit verification scope and coverage | High | Intake | Separate claimed and independently verified requirements; incomplete coverage cannot yield full verification |
+| RV-DEV-013 | Contract and compiled-execution correspondence | High | Intake | Proof verdict and execution observation stay separate; contract mode (partial, total, unstated) recorded; execution supports a partial or unstated contract only with separate termination evidence; an execution contradicting an accepted theorem gives a correspondence FAIL with both artifacts kept; compiler-trusting axioms listed apart. Source: [Velvet 001A C16](https://github.com/thinkthoughts/velvet/blob/rlt-velvet-001a/research/rlt-velvet-001a/REPORT.md), 2026-12-22 |
 
 ## Maintenance protocol
 
