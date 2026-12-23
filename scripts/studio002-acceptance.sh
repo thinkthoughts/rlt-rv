@@ -248,6 +248,7 @@ else step S08 screenshots NOT_RUN "$BR"; fi
 # ---- S07 again: the SDK that was tested, after the tests --------------------------------------------------------
 suite S07 sdk004c-in-studio "$IPY" test_sdk004c
 check S07 sdk-pin-after-tests "the installed SDK is still the accepted one" pin --python "$IPY"
+check S07 sdk-pin-controls "the SDK pin check accepts the accepted SDK and refuses 14 altered ones" "$PY" docs/evidence/rlt-studio-002/pin-controls.py "$W" "$IPY" "$OUT/pin-controls.json"
 
 # ---- S08: leave nothing behind ------------------------------------------------------------------------------
 uninstall() { sh "$I/uninstall.sh"; [ ! -e "$I" ]; [ -z "$(ls -A "$B")" ]; }
