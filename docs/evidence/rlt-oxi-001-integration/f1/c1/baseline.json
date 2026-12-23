@@ -1,0 +1,39 @@
+{
+ "C2": {
+  "file": "DupEq.ndjson",
+  "fuel": "default",
+  "exit": 1,
+  "output": [
+   "✓  Eq",
+   "✗  Eq                                          rejected: Other(\"duplicate declaration: Eq\")",
+   "✓  Quot",
+   "2 verified · 0 unsupported · 1 rejected"
+  ]
+ },
+ "C3": {
+  "file": "DupEq.ndjson",
+  "fuel": 837,
+  "exit": 1,
+  "output": [
+   "⊘  Eq                                          unsupported: resource limit exceeded: per-declaration clone-fuel budget",
+   "✗  Eq                                          rejected: declares 'Eq' again: an earlier record of this file declared it and was not accepted",
+   "✗  Quot                                        rejected: cannot initialize quotients: invalid quotient: `Eq` must be declared (as an inductive type) before quotients",
+   "0 verified · 1 unsupported · 2 rejected"
+  ]
+ },
+ "C4": {
+  "file": "IllFormedEq.ndjson",
+  "fuel": "default",
+  "exit": 1,
+  "output": [
+   "✗  Eq                                          rejected: InvalidInductive(\"constructor 'Eq.refl' must return 'Eq' applied to exactly the family parameters followed by index terms that do not mention the family\")",
+   "✗  Quot                                        rejected: cannot initialize quotients: invalid quotient: `Eq` must be declared (as an inductive type) before quotients",
+   "✗  Quot.mk                                     rejected: depends on rejected declaration 'Quot'",
+   "✗  Quot.lift                                   rejected: depends on rejected declaration 'Eq'",
+   "✗  Quot.ind                                    rejected: depends on rejected declaration 'Quot'",
+   "✗  Quot.sound                                  rejected: depends on rejected declaration 'Eq'",
+   "✗  O3.q                                        rejected: depends on rejected declaration 'Eq'",
+   "0 verified · 0 unsupported · 7 rejected"
+  ]
+ }
+}

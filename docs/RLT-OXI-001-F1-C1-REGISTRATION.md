@@ -70,3 +70,20 @@ Any verdict that moves in a direction other than `rejected` to `unsupported` sto
 ## Stop line
 
 This registration and its baseline on the unmodified build. Implementation, an issue or pull request upstream, a change of accepted backend, O4 and SDK-004D are outside it.
+
+## Baseline, 2026-12-22, after the registration was committed
+
+Unmodified OxiLean, [recorded output](evidence/rlt-oxi-001-integration/f1/c1/baseline.json). **The three predictions that can be measured without building anything held:**
+
+| Id | `Eq`, second `Eq`, `Quot` | |
+|---|---|---|
+| C2 | verified, rejected, verified | so the variant refused above would withdraw a verified result |
+| C3 | unsupported, rejected, rejected | |
+| C4 | `Eq` rejected, `Quot` rejected with "`Eq` must be declared …" | from the N3 file, where `Eq` is ill-formed |
+
+C1 needs a Rust test and is unmeasured. K1 to K4 and N1 to N7 are measured in F1.
+
+## Amendment 001, 2026-12-22
+
+- **C5:** OxiLean prints the time each declaration took, so raw output differs between any two runs. C5 compares the output with those times removed.
+- **C7:** Q03 is expected to deviate again. Its cause is a mutant that D01 cannot detect, and it is unrelated to quotients.
