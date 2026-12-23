@@ -31,7 +31,7 @@ oxilean-verify --decl-fuel 838 Min.ndjson   # both verified, exit 0
 | Id | Result | Evidence |
 |---|---|---|
 | H1 unnamed dependency on `Eq` | Held | false rejection at all 12 tested levels below 838, at none from 838 up |
-| H2 `Quot` is the only root | Held on nine exports, 25 fuel levels each | four contain `Quot`-based proofs; string literals gave no second root |
+| H2 `Quot` is the only root | Held on nine exports, 25 fuel levels each | three contain `Quot` and all three show it; the string-literal export gave no second root |
 | H3 RLT-RV carries it to its assessment | Held | `O3.q` at fuel 256: `PROOF_REJECTED`; at the default: `VERIFIED_PASS` |
 | H4 default-fuel results are free of it | Held | 23 exports (15 from O2, 8 from O3): zero resource-limited records, `Eq` verified in all 13 that contain it |
 
@@ -40,7 +40,7 @@ X1 was added after H1 to H4 were decided.
 ## Consequences
 
 - **Severity:** a valid proof can be reported as `PROOF_REJECTED`, and can appear as a `kernel_disagreement` beside another engine. The error runs in one direction, from "no verdict" to "rejected". No false acceptance was seen.
-- **Reach:** any cause that leaves `Eq` unsupported is enough. Fuel is the one demonstrated. The `corpus` preset's 30 s deadline is a possible route in principle; `Eq` is far too small to meet it in practice.
+- **Reach:** by this code path, any cause that leaves `Eq` unsupported should be enough. Fuel is the one demonstrated. The `corpus` preset's 30 s deadline is a possible route in principle; `Eq` is far too small to meet it in practice.
 - **Accepted results:** O1 and O2 ran at the default fuel and stand.
 - **Where the information is lost:** inside OxiLean, at step 4. The RLT-RV adapter receives an ordinary `rejected` verdict and maps it as registered.
 

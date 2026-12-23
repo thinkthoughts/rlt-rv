@@ -1,0 +1,31 @@
+{
+ "id": "RLT-OXI-001-F1 registration 002",
+ "registered": "2026-12-22",
+ "levels": "2^0 to 2^24 in powers of two, plus 837 and 838",
+ "default_fuel": 16777216,
+ "criteria": {
+  "K1": {"check": "Min and QuotMin at every level below 838: Eq, Quot and every record resting on them are unsupported; exit status 0", "uncorrected": "FAIL"},
+  "K2": {"check": "the nine exports of H2, all verified at the default fuel: zero rejected records at every level", "uncorrected": "FAIL"},
+  "K3": {"check": "RLT-RV request for O3.q in QuotMin at fuel 256 is UNRESOLVED; at the default it is VERIFIED_PASS", "uncorrected": "FAIL"},
+  "K4": {"check": "against the uncorrected build, over every fixture and level: a verdict may change only from rejected to unsupported; at the default fuel nothing changes", "uncorrected": "BASELINE_RECORDED"},
+  "K5": {"check": "upstream TCB gates and the tests of oxilean-kernel, oxilean-export and oxilean-verify pass; O1 controls, O2 controls and the RLT-RV suite pass with the corrected build", "uncorrected": "NOT_RUN"}
+ },
+ "negative_controls": {
+  "N1": {"fixture": "NoEq", "why": "Eq is truly absent from the file", "default": {"Eqq": "verified", "*": "rejected"}, "fuel_1": {"Eqq": "unsupported", "Quot": "rejected"}},
+  "N2": {"fixture": "WrongEq", "why": "Eq is accepted and has the wrong shape", "default": {"Eq": "verified", "*": "rejected"}},
+  "N3": {"fixture": "IllFormedEq", "why": "Eq itself is genuinely rejected", "default": {"*": "rejected"}},
+  "N4": {"fixture": "WrongQuot", "why": "a quotient record differs from the canonical one", "default": {"Eq": "verified", "Quot": "verified", "Quot.lift": "verified", "*": "rejected"}},
+  "N5": {"fixture": "BadProof", "why": "an ill-typed proof resting on quotients", "default": {"O3.q": "rejected", "*": "verified"}},
+  "N6": {"fixture": "simple_add.invalid-term", "why": "an ill-typed proof that has nothing to do with quotients", "default": {"simple_add": "rejected", "*": "verified"}},
+  "N7": {"fixture": "EqAfterQuot", "why": "Eq is declared too late", "default": {"Eq": "verified", "*": "rejected"}}
+ },
+ "never_verified": "in every negative control, a record rejected at the default fuel is verified at no level",
+ "discrimination": {
+  "about": "Rules applied to recorded verdicts only. They test whether the criteria can tell a sound correction from a careless one. They are not implementations and propose none.",
+  "W0": {"rule": "ideal: the quotient failure becomes unsupported only when Eq is declared before it in the file and was itself unsupported; dependents follow", "expected": "meets K1, K2 and N1 to N7"},
+  "W1": {"rule": "every quotient-setup failure becomes unsupported", "expected_caught_by": ["N1", "N2", "N3", "N7"]},
+  "W2": {"rule": "every rejection becomes unsupported whenever any record is unsupported", "expected_caught_by": ["N1"]},
+  "W3": {"rule": "a record whose rejection rests on quotient setup is taken as verified", "expected_caught_by": ["K1", "N1", "N2", "N3", "N7"]},
+  "W4": {"rule": "only Quot itself is changed to unsupported; its dependents stay rejected", "expected_caught_by": ["K1", "K2"]}
+ }
+}
