@@ -127,7 +127,8 @@ dev1() { # the first procedure and its result, by the identities they had when r
 check S07 dev1-record-preserved "the dev1 procedure, acceptance record and sealed evidence are as they were" dev1
 records() { # what later acceptance rests on
   E=docs/evidence
-  for d in rlt-sdk-004c rlt-sdk-004c/correction-001 rlt-oxi-001-integration/o1 rlt-oxi-001-integration/o1/f01 rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd; do
+  for d in rlt-sdk-004c rlt-sdk-004c/correction-001; do sha256sum -c --quiet $E/$d/SHA256SUMS; echo "seal verified: $d"; done   # paths from the root
+  for d in rlt-oxi-001-integration/o1 rlt-oxi-001-integration/o1/f01 rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd; do
     (cd $E/$d && sha256sum -c --quiet SHA256SUMS); echo "seal verified: $d"
   done
   A=$(cat $E/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.part-0[0-4].b64 | base64 -d | sha256sum | cut -c1-64)
