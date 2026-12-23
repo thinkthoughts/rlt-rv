@@ -1,0 +1,181 @@
+{
+ "K1": {
+  "failures": 99,
+  "first": [
+   "Min fuel 1 Quot: rejected",
+   "Min fuel 2 Quot: rejected",
+   "Min fuel 4 Quot: rejected",
+   "Min fuel 8 Quot: rejected"
+  ],
+  "registered_for_uncorrected": "FAIL",
+  "status": "FAIL"
+ },
+ "K2": {
+  "failures": 33,
+  "first": [
+   "QuotMin fuel 1: 6 rejected",
+   "QuotMin fuel 2: 6 rejected",
+   "QuotMin fuel 4: 6 rejected",
+   "QuotMin fuel 8: 6 rejected"
+  ],
+  "registered_for_uncorrected": "FAIL",
+  "status": "FAIL"
+ },
+ "K3": {
+  "default": "VERIFIED_PASS",
+  "fuel_256": "PROOF_REJECTED",
+  "registered_for_uncorrected": "FAIL",
+  "status": "FAIL"
+ },
+ "K4": {
+  "baseline_sha256": {
+   "Axioms": "46c4fbc101a6c6ec9faefb985a38b4c52affa42aefbb0f244303e9eeecdb3a59",
+   "BadProof": "1fdea9c7a676b297481c5278cbd14128ef45ec4c43177fe9aa95badca77fba19",
+   "Chain": "3e834a9a881b86c7dcd17840b29158382b14902d210614e80be31f8305db1f5a",
+   "ChainRedefined": "aaabc44d51ea463c4dc96e699000fe2e544de1728dbe6f834c0a6eea9eccb079",
+   "EqAfterQuot": "0abf145b6bc8c6fb7218ee68bf6280453287061fd780928c0f4df15c0765c8b5",
+   "Exec": "d35c1db362ad338bea234019182423dfe4c18ad7e82d6f3f18d53dfc92745223",
+   "IllFormedEq": "6dcd39eccefc34ee520daf1ec44d871badfd0c56bcbb55d02a56f19f98bf913c",
+   "Min": "2ac1bb6c79713d71e17fcfef460654ddd662e7c95d76390aba66a085b861cfa1",
+   "NoEq": "32928bd17a248e4be48540287756ae74561439af8e386f87d77632706b3e8521",
+   "QuotMin": "fc0e4e39c287ac5267cd94da5b311ba4e2b7f19516ba46d37b710ad3fff66d5e",
+   "RLT001": "1723afd2e989edc16204996a09fef94d5ec33c0e68542967f99e85d3f3859c86",
+   "Strings": "7b9b39ee2fa04965a123c452fef7eda430c1d85959d490596262d6fe1ad91302",
+   "VelvetC16": "dce41808937d6dbbb8c17d97d2a102e85166bcf8a9765d1dd0a66ff56259941f",
+   "WrongEq": "6ca2975528c553935a6b9326ea83fe9363e761b47da110d6d0c49b2981ffd320",
+   "WrongQuot": "a379c57431c705d5857a2e153f36d537ad888c4851bf7af2927130c5072f48b1",
+   "simple_add.invalid-term": "3e8bd367be9ce355b566560cff80c8763cbebc8dfad00c011ae47238ed1bd83f",
+   "simple_add.solution": "90a96dfe3de2cfb6db9e418fc59f1286027d970a51af20cb90d22d0a6cf178ff"
+  },
+  "runs": 459,
+  "status": "BASELINE_RECORDED"
+ },
+ "K5": {
+  "status": "NOT_RUN"
+ },
+ "N1": {
+  "failures": [],
+  "fixture": "NoEq",
+  "status": "PASS"
+ },
+ "N2": {
+  "failures": [],
+  "fixture": "WrongEq",
+  "status": "PASS"
+ },
+ "N3": {
+  "failures": [],
+  "fixture": "IllFormedEq",
+  "status": "PASS"
+ },
+ "N4": {
+  "failures": [],
+  "fixture": "WrongQuot",
+  "status": "PASS"
+ },
+ "N5": {
+  "failures": [],
+  "fixture": "BadProof",
+  "status": "PASS"
+ },
+ "N6": {
+  "failures": [],
+  "fixture": "simple_add.invalid-term",
+  "status": "PASS"
+ },
+ "N7": {
+  "failures": [],
+  "fixture": "EqAfterQuot",
+  "status": "PASS"
+ },
+ "W0": {
+  "caught_by": [],
+  "first": {},
+  "registered": [],
+  "status": "PASS"
+ },
+ "W1": {
+  "caught_by": [
+   "N1",
+   "N2",
+   "N3",
+   "N7"
+  ],
+  "first": {
+   "N1": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N2": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N3": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N7": "fuel 16777216 Quot: unsupported, registered rejected"
+  },
+  "registered": [
+   "N1",
+   "N2",
+   "N3",
+   "N7"
+  ],
+  "status": "PASS"
+ },
+ "W2": {
+  "caught_by": [
+   "N1"
+  ],
+  "first": {
+   "N1": "fuel 1 Quot: unsupported, registered rejected"
+  },
+  "registered": [
+   "N1"
+  ],
+  "status": "PASS"
+ },
+ "W3": {
+  "caught_by": [
+   "K1",
+   "N1",
+   "N2",
+   "N3",
+   "N4",
+   "N5",
+   "N7"
+  ],
+  "first": {
+   "K1": "Min fuel 1 Quot: verified",
+   "N1": "fuel 16777216 Quot: verified, registered rejected",
+   "N2": "fuel 16777216 Quot: verified, registered rejected",
+   "N3": "fuel 16777216 Quot: verified, registered rejected",
+   "N4": "fuel 1 Quot.mk verified",
+   "N5": "fuel 1 O3.q verified",
+   "N7": "fuel 16777216 Quot: verified, registered rejected"
+  },
+  "registered": [
+   "K1",
+   "N1",
+   "N2",
+   "N3",
+   "N7"
+  ],
+  "status": "PASS"
+ },
+ "W4": {
+  "caught_by": [
+   "K1",
+   "K2",
+   "N1",
+   "N2",
+   "N3",
+   "N7"
+  ],
+  "first": {
+   "K1": "QuotMin fuel 1 Quot.mk: rejected",
+   "K2": "QuotMin fuel 1: 5 rejected",
+   "N1": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N2": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N3": "fuel 16777216 Quot: unsupported, registered rejected",
+   "N7": "fuel 16777216 Quot: unsupported, registered rejected"
+  },
+  "registered": [
+   "K1",
+   "K2"
+  ],
+  "status": "PASS"
+ }
+}
