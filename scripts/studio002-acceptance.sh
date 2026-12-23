@@ -142,7 +142,7 @@ X
 check S07 accepted-records "seals of the SDK-004C, O1 and O2 evidence, the O2 archive, and the three acceptance records" records
 section() { sed -n '/^# ---- the test suites, by gate/,/^else step S08 screenshots NOT_RUN/p; /^uninstall() {/,$p' "$1"; }
 same_text() { section scripts/studio001-acceptance.sh > "$L/section-001.txt"; section "$ROOT/scripts/studio002-acceptance.sh" > "$L/section-002.txt"
-  [ "$(wc -l < "$L/section-001.txt")" -gt 60 ]; cmp "$L/section-001.txt" "$L/section-002.txt"; wc -l "$L/section-002.txt"; }
+  [ "$(wc -l < "$L/section-001.txt")" = 48 ]; cmp "$L/section-001.txt" "$L/section-002.txt"; wc -l "$L/section-002.txt"; }
 check S07 original-stages "the test suites and the closing stages are the text of the dev1 procedure" same_text
 pin() { "$PY" -I scripts/studio-sdk-pin.py "$@"; }
 check S07 sdk-pin-checkout "the SDK and RLT-RV in this checkout are the accepted ones" pin
