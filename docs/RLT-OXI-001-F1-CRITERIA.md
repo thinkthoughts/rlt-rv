@@ -37,3 +37,12 @@ Five rules are applied to the recorded verdicts. The ideal rule W0 must meet eve
 - Two places are possible: OxiLean's replayer, where the information is lost, or an RLT-RV adapter rule. The second would have to infer the cause from a message text, and would need its own outcome-rule registration.
 - Specification v1.0.0 already assigns this case to UNSUPPORTED and stays unchanged.
 - O3's U01 and V05 stay recorded as deviations of the uncorrected build. A corrected build would be a new subject with its own run.
+
+## Amendment 001, 2026-12-22, after the first measurement
+
+The first measurement had two defects of its own. `criteria.json` is unchanged.
+
+- **N2 was unmeasured.** The generated `WrongEq.ndjson` had name indices off by one, and OxiLean refused the file with exit 2. The script read the refusal as an empty result. The fixture is regenerated, and a refused file now stops the run.
+- **W0 to W4 misread one name.** The rules took `LawfulMonad.mk'` as `LawfulMonad.mk`, leaving one dependent behind.
+
+The text above requires each careless rule to be caught by the checks *named*. The script had demanded exactly those checks; being caught by further ones is now accepted and listed. W0 must still be caught by none.

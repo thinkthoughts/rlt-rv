@@ -35,7 +35,8 @@ write("EqAfterQuot", L[:eq] + L[eq + 1:quot + 1] + [L[eq]] + L[quot + 1:])
 
 # WrongEq: the quotient part of QuotMin with every index shifted behind WrongEqOnly's
 W = (D / "WrongEqOnly.ndjson").read_text().splitlines()
-top = {k: max([json.loads(x).get(k, 0) for x in W] + [0]) + 1 for k in ("in", "il", "ie")}
+top = {k: max([json.loads(x).get(k, 0) for x in W] + [0]) for k in ("in", "il", "ie")}
+top["ie"] += 1  # expressions count from 0; name 0 and level 0 are reserved and never shifted
 n = lambda i: i and i + top["in"]
 lv = lambda i: i and i + top["il"]
 e = lambda i: i + top["ie"]

@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "sdk/src")]
+sys.path[:0] = [str(HERE), str(ROOT / "src"), str(ROOT / "sdk/src")]
 sys.dont_write_bytecode = True
 from rlt_rv.backends import lean_export, oxilean  # noqa: E402
 from rlt_sdk import lean_backends  # noqa: E402
@@ -38,7 +38,7 @@ def replay(exe, path, fuel):
     """[(record, verdict, detail)] at one fuel level."""
     r = subprocess.run([exe, "--no-color", "--quiet", "--json", "-", "--json-full", "--decl-fuel", str(fuel), str(path)], capture_output=True)
     if r.returncode not in (0, 1):
-        return dict(exit=r.returncode, decls=[])
+        sys.exit(f"{path}: refused with exit {r.returncode}: {r.stderr.decode()[:300]}")  # never read as an empty result
     return dict(exit=r.returncode, decls=[(d["name"], d["verdict"], d["detail"] or "") for d in json.loads(r.stdout)["decls"]])
 
 
