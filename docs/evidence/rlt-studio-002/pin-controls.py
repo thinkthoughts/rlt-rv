@@ -44,7 +44,7 @@ clone("repo")
 run("checkout, wheels and installation as accepted", True, wheels=wheels, python=python)
 run("copied installation, unaltered", True, python=installed("i0", lambda s: None))
 d = clone("r1"); flip(d / "sdk/src" / CORE); run("one byte in the checkout, uncommitted", False, "workspace/core.py is changed", repo=d)
-d = clone("r2"); flip(d / "sdk/src" / CORE); subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qam", "x"], check=True); run("one byte in the checkout, committed", False, "sdk/: tree at HEAD", repo=d)
+d = clone("r2"); flip(d / "sdk/src" / CORE); subprocess.run(["git", "-C", d, "-c", "commit.gpgsign=false", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qam", "x"], check=True); run("one byte in the checkout, committed", False, "sdk/: tree at HEAD", repo=d)
 d = clone("r3"); (d / "sdk/src/rlt_sdk/extra.py").write_text("x = 1\n"); run("an added SDK file", False, "extra.py is added", repo=d)
 d = clone("r4"); (d / "src/rlt_rv/outcome_report.py").unlink(); run("a missing RLT-RV file", False, "outcome_report.py is missing", repo=d)
 for n, new in [("r5", '["rlt-sdk>=0.1.0.dev5"]'), ("r6", '["rlt-sdk==0.1.0.dev5", "requests"]')]:
