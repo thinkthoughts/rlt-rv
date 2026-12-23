@@ -1,0 +1,132 @@
+{
+ "result": "PASS",
+ "cases": [
+  {
+   "case": "checkout, wheels and installation as accepted",
+   "expected": "accepted",
+   "result": "PASS",
+   "said": ""
+  },
+  {
+   "case": "copied installation, unaltered",
+   "expected": "accepted",
+   "result": "PASS",
+   "said": ""
+  },
+  {
+   "case": "one byte in the checkout, uncommitted",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT checkout sdk/: src/rlt_sdk/workspace/core.py is changed"
+   ]
+  },
+  {
+   "case": "one byte in the checkout, committed",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT sdk/: tree at HEAD differs from the accepted tree",
+    "DIFFERENT checkout sdk/: src/rlt_sdk/workspace/core.py is changed"
+   ]
+  },
+  {
+   "case": "an added SDK file",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT checkout sdk/: src/rlt_sdk/extra.py is added"
+   ]
+  },
+  {
+   "case": "a missing RLT-RV file",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT checkout src/: rlt_rv/outcome_report.py is missing"
+   ]
+  },
+  {
+   "case": "Studio's dependency line: [\"rlt-sdk>=0.1.0.dev5\"]",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT studio/pyproject.toml: the dependency line differs from dependencies = [\"rlt-sdk==0.1.0.dev5\"]"
+   ]
+  },
+  {
+   "case": "Studio's dependency line: [\"rlt-sdk==0.1.0.dev5\", \"requests\"]",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT studio/pyproject.toml: the dependency line differs from dependencies = [\"rlt-sdk==0.1.0.dev5\"]"
+   ]
+  },
+  {
+   "case": "one byte in the wheel",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT wheel rlt_sdk-0.1.0.dev5-py3-none-any.whl: workspace/core.py is changed"
+   ]
+  },
+  {
+   "case": "an added file in the wheel",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT wheel rlt_sdk-0.1.0.dev5-py3-none-any.whl: extra.py is added"
+   ]
+  },
+  {
+   "case": "a second package in the wheel",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT rlt_sdk-0.1.0.dev5-py3-none-any.whl: files outside the package: ['rlt_other/__init__.py']"
+   ]
+  },
+  {
+   "case": "one byte in the installation",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT installation rlt_sdk: workspace/core.py is changed"
+   ]
+  },
+  {
+   "case": "an added file in the installation",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT installation rlt_sdk: extra.py is added"
+   ]
+  },
+  {
+   "case": "a path file that would load another SDK",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT installation: other.pth can change what is loaded"
+   ]
+  },
+  {
+   "case": "the installed SDK replaced by a link",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT installation rlt_sdk: __init__.py is missing",
+    "DIFFERENT installation rlt_sdk: __main__.py is missing",
+    "DIFFERENT installation rlt_sdk: _pins.py is missing"
+   ]
+  },
+  {
+   "case": "another installed version",
+   "expected": "refused",
+   "result": "PASS",
+   "said": [
+    "DIFFERENT installation: rlt_sdk records ['rlt_sdk-0.1.0.dev6.dist-info']"
+   ]
+  }
+ ]
+}

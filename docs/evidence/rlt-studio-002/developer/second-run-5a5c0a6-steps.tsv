@@ -1,0 +1,37 @@
+gate	stage	status	detail
+S08	candidate	PASS	clean checkout of 5a5c0a69912565d49999e97ff99b24627850b1ce
+S08	storage-preflight	PASS	49522 MiB free, 3072 MiB wanted
+S07	ancestry	PASS	descends from Studio dev1 241163b, SDK-004C 59a69fb, O2 1ce59dd and the base 5b8a95e
+S07	accepted-files-unchanged	PASS	every file of 5b8a95e is byte-identical: Studio, SDK, RLT-RV, schemas, pins, outcome specification, records
+S07	dev1-record-preserved	PASS	the dev1 procedure, acceptance record and sealed evidence are as they were
+S07	accepted-records	PASS	seals of the SDK-004C, O1 and O2 evidence, the O2 archive, and the three acceptance records
+S07	original-stages	PASS	the test suites and the closing stages are the text of the dev1 procedure
+S07	sdk-pin-checkout	PASS	the SDK and RLT-RV in this checkout are the accepted ones
+S01	wheels	PASS	rlt-studio built from this commit, beside the accepted rlt-sdk and rlt-rv
+S07	sdk-pin-wheels	PASS	every file inside the rlt-sdk and rlt-rv wheels is the accepted one
+S04	nanoda-builds	PASS	pinned and patched Nanoda, supplied
+S01	kernel-source	PASS	the RLT repository holds the pinned kernel commit 06763c7
+S01	clean-install	PASS	SDK by its accepted installer, Studio from its wheel with no package index: three distributions and nothing else
+S07	sdk-pin-installed	PASS	every installed file of rlt-sdk and rlt-rv is the accepted one
+S01	network-removed	PASS	every Studio check below runs with only a private loopback interface
+S01	start-and-stop	PASS	the installed command starts, answers on loopback and stops
+S01	server-process	PASS	9 ran, 0 skipped
+S02	proof-cases	PASS	8 ran, 0 skipped
+S03	workspace-cycle	PASS	9 ran, 0 skipped
+S04	backend-controls	PASS	13 ran, 0 skipped
+S05	requests-paths-archives	PASS	11 ran, 0 skipped
+S05	consent	PASS	5 ran, 0 skipped
+S06	reading-records	PASS	3 ran, 0 skipped
+S08	browser-ready	PASS	browser ready: 159.0.8154.112
+S02	browser-proofs	PASS	1 ran, 0 skipped
+S03	browser-study	PASS	1 ran, 0 skipped
+S04	browser-checkers	PASS	1 ran, 0 skipped
+S05	browser-subject-trust	PASS	1 ran, 0 skipped
+S06	browser-views	PASS	7 ran, 0 skipped
+S08	screenshots	PASS	screenshots of the views, taken by these runs
+S07	sdk004c-in-studio	PASS	2 ran, 0 skipped
+S07	sdk-pin-after-tests	PASS	the installed SDK is still the accepted one
+S07	sdk-pin-controls	FAIL	exit 1; see logs/sdk-pin-controls.log
+S08	uninstall	PASS	the temporary installation is removed by the accepted uninstaller, Studio with it
+S08	no-process-left	PASS	no Studio process is left
+S08	permanent-installations	PASS	0 installed files and links below ~/.local unchanged: names, sizes, times, targets

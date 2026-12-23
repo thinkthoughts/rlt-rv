@@ -1,0 +1,26 @@
+gate	stage	status	detail
+S08	candidate	PASS	clean checkout of 5b8a95e3541be478cee18e3a52305681daa41641
+S08	storage-preflight	PASS	49654 MiB free, 2048 MiB wanted
+S07	ancestry	PASS	descends from candidate 2fb24b8, acceptance 39de61b, installation 9556eed and registration d432ab1
+S07	accepted-files-unchanged	FAIL	exit 1; see logs/accepted-files-unchanged.log
+S07	sdk002-procedure	NOT_RUN	skipped on request
+S01	wheels	PASS	rlt-studio built from this commit, beside the accepted rlt-sdk and rlt-rv
+S01	clean-install	PASS	SDK by its accepted installer, Studio from its wheel with no package index: three distributions and nothing else
+S01	network-removed	PASS	every Studio check below runs with only a private loopback interface
+S01	start-and-stop	PASS	the installed command starts, answers on loopback and stops
+S01	server-process	PASS	9 ran, 0 skipped
+S02	proof-cases	PASS	8 ran, 0 skipped
+S03	workspace-cycle	PASS	9 ran, 0 skipped
+S04	backend-controls	PASS	13 ran, 0 skipped
+S05	requests-paths-archives	PASS	11 ran, 0 skipped
+S05	consent	PASS	5 ran, 0 skipped
+S06	reading-records	PASS	3 ran, 0 skipped
+S02	browser-proofs	NOT_RUN	skipped on request
+S03	browser-study	NOT_RUN	skipped on request
+S04	browser-checkers	NOT_RUN	skipped on request
+S05	browser-subject-trust	NOT_RUN	skipped on request
+S06	browser-views	NOT_RUN	skipped on request
+S08	screenshots	NOT_RUN	skipped on request
+S08	uninstall	PASS	the temporary installation is removed by the accepted uninstaller, Studio with it
+S08	no-process-left	PASS	no Studio process is left
+S08	permanent-installations	PASS	0 installed files and links below ~/.local unchanged: names, sizes, times, targets

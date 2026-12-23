@@ -1,0 +1,239 @@
+{
+ "format": "rlt-studio-002/acceptance/1",
+ "candidate": "78e52864ec61d0bf45e0f7bacd9468aaa9ee1903",
+ "result": "PASS",
+ "gates": {
+  "S01": "PASS",
+  "S02": "PASS",
+  "S03": "PASS",
+  "S04": "PASS",
+  "S05": "PASS",
+  "S06": "PASS",
+  "S07": "PASS",
+  "S08": "PASS"
+ },
+ "stages": [
+  {
+   "gate": "S08",
+   "stage": "candidate",
+   "status": "PASS",
+   "detail": "clean checkout of 78e52864ec61d0bf45e0f7bacd9468aaa9ee1903"
+  },
+  {
+   "gate": "S08",
+   "stage": "storage-preflight",
+   "status": "PASS",
+   "detail": "48879 MiB free, 3072 MiB wanted"
+  },
+  {
+   "gate": "S07",
+   "stage": "ancestry",
+   "status": "PASS",
+   "detail": "descends from Studio dev1 241163b, SDK-004C 59a69fb, O2 1ce59dd and the base 5b8a95e"
+  },
+  {
+   "gate": "S07",
+   "stage": "accepted-files-unchanged",
+   "status": "PASS",
+   "detail": "every file of 5b8a95e is byte-identical: Studio, SDK, RLT-RV, schemas, pins, outcome specification, records"
+  },
+  {
+   "gate": "S07",
+   "stage": "dev1-record-preserved",
+   "status": "PASS",
+   "detail": "the dev1 procedure, acceptance record and sealed evidence are as they were"
+  },
+  {
+   "gate": "S07",
+   "stage": "accepted-records",
+   "status": "PASS",
+   "detail": "seals of the SDK-004C, O1 and O2 evidence, the O2 archive, and the three acceptance records"
+  },
+  {
+   "gate": "S07",
+   "stage": "original-stages",
+   "status": "PASS",
+   "detail": "the test suites and the closing stages are the text of the dev1 procedure"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk-pin-checkout",
+   "status": "PASS",
+   "detail": "the SDK and RLT-RV in this checkout are the accepted ones"
+  },
+  {
+   "gate": "S01",
+   "stage": "wheels",
+   "status": "PASS",
+   "detail": "rlt-studio built from this commit, beside the accepted rlt-sdk and rlt-rv"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk-pin-wheels",
+   "status": "PASS",
+   "detail": "every file inside the rlt-sdk and rlt-rv wheels is the accepted one"
+  },
+  {
+   "gate": "S04",
+   "stage": "nanoda-builds",
+   "status": "PASS",
+   "detail": "pinned and patched Nanoda, supplied"
+  },
+  {
+   "gate": "S01",
+   "stage": "kernel-source",
+   "status": "PASS",
+   "detail": "the RLT repository holds the pinned kernel commit 06763c7"
+  },
+  {
+   "gate": "S01",
+   "stage": "clean-install",
+   "status": "PASS",
+   "detail": "SDK by its accepted installer, Studio from its wheel with no package index: three distributions and nothing else"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk-pin-installed",
+   "status": "PASS",
+   "detail": "every installed file of rlt-sdk and rlt-rv is the accepted one"
+  },
+  {
+   "gate": "S01",
+   "stage": "network-removed",
+   "status": "PASS",
+   "detail": "every Studio check below runs with only a private loopback interface"
+  },
+  {
+   "gate": "S01",
+   "stage": "start-and-stop",
+   "status": "PASS",
+   "detail": "the installed command starts, answers on loopback and stops"
+  },
+  {
+   "gate": "S01",
+   "stage": "server-process",
+   "status": "PASS",
+   "detail": "9 ran, 0 skipped"
+  },
+  {
+   "gate": "S02",
+   "stage": "proof-cases",
+   "status": "PASS",
+   "detail": "8 ran, 0 skipped"
+  },
+  {
+   "gate": "S03",
+   "stage": "workspace-cycle",
+   "status": "PASS",
+   "detail": "9 ran, 0 skipped"
+  },
+  {
+   "gate": "S04",
+   "stage": "backend-controls",
+   "status": "PASS",
+   "detail": "13 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "requests-paths-archives",
+   "status": "PASS",
+   "detail": "11 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "consent",
+   "status": "PASS",
+   "detail": "5 ran, 0 skipped"
+  },
+  {
+   "gate": "S06",
+   "stage": "reading-records",
+   "status": "PASS",
+   "detail": "3 ran, 0 skipped"
+  },
+  {
+   "gate": "S08",
+   "stage": "browser-ready",
+   "status": "PASS",
+   "detail": "browser ready: 159.0.8154.112"
+  },
+  {
+   "gate": "S02",
+   "stage": "browser-proofs",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S03",
+   "stage": "browser-study",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S04",
+   "stage": "browser-checkers",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S05",
+   "stage": "browser-subject-trust",
+   "status": "PASS",
+   "detail": "1 ran, 0 skipped"
+  },
+  {
+   "gate": "S06",
+   "stage": "browser-views",
+   "status": "PASS",
+   "detail": "7 ran, 0 skipped"
+  },
+  {
+   "gate": "S08",
+   "stage": "screenshots",
+   "status": "PASS",
+   "detail": "screenshots of the views, taken by these runs"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk004c-in-studio",
+   "status": "PASS",
+   "detail": "2 ran, 0 skipped"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk-pin-after-tests",
+   "status": "PASS",
+   "detail": "the installed SDK is still the accepted one"
+  },
+  {
+   "gate": "S07",
+   "stage": "sdk-pin-controls",
+   "status": "PASS",
+   "detail": "the SDK pin check accepts the accepted SDK and refuses 14 altered ones"
+  },
+  {
+   "gate": "S08",
+   "stage": "uninstall",
+   "status": "PASS",
+   "detail": "the temporary installation is removed by the accepted uninstaller, Studio with it"
+  },
+  {
+   "gate": "S08",
+   "stage": "no-process-left",
+   "status": "PASS",
+   "detail": "no Studio process is left"
+  },
+  {
+   "gate": "S08",
+   "stage": "permanent-installations",
+   "status": "PASS",
+   "detail": "0 installed files and links below ~/.local unchanged: names, sizes, times, targets"
+  }
+ ],
+ "skipped_tests": [],
+ "counts": {
+  "PASS": 36,
+  "FAIL": 0,
+  "NOT_RUN": 0
+ }
+}
