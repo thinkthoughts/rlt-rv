@@ -1,0 +1,409 @@
+{
+ "H1": {
+  "at_threshold": {
+   "Eq": "verified",
+   "Quot": "verified"
+  },
+  "at_threshold_minus_1": {
+   "Eq": "unsupported (resource limit exceeded: per-declaration clone-fuel budget)",
+   "Quot": "rejected (cannot initialize quotients: invalid quotient: `Eq` must be declared (as an inductive type) before quotients)"
+  },
+  "holds": true,
+  "least_fuel_verifying_Eq": 838,
+  "levels_with_false_rejection": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   836,
+   837
+  ]
+ },
+ "H2": {
+  "exports": {
+   "Axioms": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 183,
+    "roots": []
+   },
+   "Chain": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 7,
+    "roots": []
+   },
+   "ChainRedefined": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 6,
+    "roots": []
+   },
+   "Exec": {
+    "has_Quot": true,
+    "levels": {
+     "1": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 279,
+      "verified": 0
+     },
+     "128": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 275,
+      "verified": 4
+     },
+     "16": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 279,
+      "verified": 0
+     },
+     "2": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 279,
+      "verified": 0
+     },
+     "256": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 263,
+      "verified": 16
+     },
+     "32": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 278,
+      "verified": 1
+     },
+     "4": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 279,
+      "verified": 0
+     },
+     "512": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 253,
+      "verified": 26
+     },
+     "64": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 276,
+      "verified": 3
+     },
+     "8": {
+      "Eq": "unsupported",
+      "rejected": 47,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 279,
+      "verified": 0
+     }
+    },
+    "records": 326,
+    "roots": [
+     "Quot"
+    ]
+   },
+   "QuotMin": {
+    "has_Quot": true,
+    "levels": {
+     "1": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "128": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "16": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "2": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "256": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "32": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "4": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "512": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "64": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     },
+     "8": {
+      "Eq": "unsupported",
+      "rejected": 6,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 1,
+      "verified": 0
+     }
+    },
+    "records": 7,
+    "roots": [
+     "Quot"
+    ]
+   },
+   "RLT001": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 81,
+    "roots": []
+   },
+   "Strings": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 414,
+    "roots": []
+   },
+   "VelvetC16": {
+    "has_Quot": true,
+    "levels": {
+     "1": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 609,
+      "verified": 0
+     },
+     "128": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 600,
+      "verified": 9
+     },
+     "16": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 609,
+      "verified": 0
+     },
+     "2": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 609,
+      "verified": 0
+     },
+     "256": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 590,
+      "verified": 19
+     },
+     "32": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 608,
+      "verified": 1
+     },
+     "4": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 609,
+      "verified": 0
+     },
+     "512": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 568,
+      "verified": 41
+     },
+     "64": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 604,
+      "verified": 5
+     },
+     "8": {
+      "Eq": "unsupported",
+      "rejected": 86,
+      "roots": [
+       "Quot"
+      ],
+      "unsupported": 609,
+      "verified": 0
+     }
+    },
+    "records": 695,
+    "roots": [
+     "Quot"
+    ]
+   },
+   "simple_add.solution": {
+    "has_Quot": false,
+    "levels": {},
+    "records": 23,
+    "roots": []
+   }
+  },
+  "holds": true
+ },
+ "H3": {
+  "default": {
+   "assessment": "VERIFIED_PASS",
+   "failed": [],
+   "unresolved": []
+  },
+  "fuel_256": {
+   "assessment": "PROOF_REJECTED",
+   "failed": [
+    "O3.q:dependency_closure",
+    "O3.q:target_verified"
+   ],
+   "unresolved": []
+  },
+  "holds": true
+ },
+ "H4": {
+  "exceptions": [],
+  "exports": 23,
+  "exports_with_Eq": 13,
+  "holds": true
+ },
+ "X1": {
+  "holds": true,
+  "levels": {
+   "1": {
+    "Eq": "unsupported (resource limit exceeded: per-declaration clone-fuel budget)",
+    "Quot.lift": "unsupported (dependency on an unsupported declaration)"
+   },
+   "837": {
+    "Eq": "unsupported (resource limit exceeded: per-declaration clone-fuel budget)",
+    "Quot.lift": "unsupported (dependency on an unsupported declaration)"
+   },
+   "838": {
+    "Eq": "verified",
+    "Quot.lift": "verified"
+   },
+   "16777216": {
+    "Eq": "verified",
+    "Quot.lift": "verified"
+   }
+  }
+ }
+}
