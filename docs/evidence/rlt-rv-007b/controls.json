@@ -1,0 +1,4990 @@
+{
+ "format": "rlt-rv-007b/controls/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "controls": [
+  {
+   "id": "V01",
+   "case": "d_X = 10 from the interval 8 to 10 (OP01)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "eq",
+      "value": "10"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "V02",
+   "case": "d_X = 14 from a valid cycle of weight 14 (CE01)",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "eq",
+      "value": "14"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness14",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "14"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V03",
+   "case": "rank = 40 from rank >= 40 (CE03)",
+   "record": {
+    "subjects": {
+     "rank2": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "rank2",
+     "states": {
+      "rel": "eq",
+      "value": "40"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "minor40",
+      "about": "rank2",
+      "states": {
+       "rel": "ge",
+       "value": "40"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "upper"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V04",
+   "case": "maximum of x(1-x) = 1 from an enclosure (CE08)",
+   "record": {
+    "subjects": {
+     "max-x(1-x)": {
+      "kind": "maximum",
+      "domain": "rational"
+     }
+    },
+    "claim": {
+     "about": "max-x(1-x)",
+     "states": {
+      "rel": "eq",
+      "value": "1"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "natural",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "le",
+       "value": "1"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "at0",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "ge",
+       "value": "0"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V05",
+   "case": "d_X = 8 from the interval 8 to 10 (OP02)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "upper"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "V06",
+   "case": "rank = 41 from both halves of its certificate",
+   "record": {
+    "subjects": {
+     "rank2": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "rank2",
+     "states": {
+      "rel": "eq",
+      "value": "41"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "minor",
+      "about": "rank2",
+      "states": {
+       "rel": "ge",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "kernel-vectors",
+      "about": "rank2",
+      "states": {
+       "rel": "le",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V07",
+   "case": "d_X <= 10 from the registered cycle",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "le",
+      "value": "10"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V08",
+   "case": "d_X <= 12 from d_X <= 10: evidence may say more than the claim",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "le",
+      "value": "12"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V09",
+   "case": "d_X <= 9 from d_X <= 10",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "le",
+      "value": "9"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "upper"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V10",
+   "case": "d_X >= 8 from the upper bound alone",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V11",
+   "case": "8 <= d_X <= 10 from the upper bound alone",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "8",
+       "strict": false
+      },
+      "upper": {
+       "value": "10",
+       "strict": false
+      }
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "V12",
+   "case": "rank <= 45 from the exact value",
+   "record": {
+    "subjects": {
+     "rank2": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "rank2",
+     "states": {
+      "rel": "le",
+      "value": "45"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "minor",
+      "about": "rank2",
+      "states": {
+       "rel": "ge",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "kernel-vectors",
+      "about": "rank2",
+      "states": {
+       "rel": "le",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D01",
+   "case": "d_X > 8 from d_X >= 8 (OP03)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "gt",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "D02",
+   "case": "d_X > 7 from d_X >= 8: the same statement for integers",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "gt",
+      "value": "7"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "D03",
+   "case": "error < 1/4 from error <= 1/4, real",
+   "record": {
+    "subjects": {
+     "wave-error": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "wave-error",
+     "states": {
+      "rel": "lt",
+      "value": "1/4"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "e",
+      "about": "wave-error",
+      "states": {
+       "rel": "le",
+       "value": "1/4"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "upper"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D04",
+   "case": "error <= 1/4 from error < 1/4, real",
+   "record": {
+    "subjects": {
+     "wave-error": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "wave-error",
+     "states": {
+      "rel": "le",
+      "value": "1/4"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "e",
+      "about": "wave-error",
+      "states": {
+       "rel": "lt",
+       "value": "1/4"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D05",
+   "case": "rank < 41 from rank <= 41 (CE02)",
+   "record": {
+    "subjects": {
+     "rank2": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "rank2",
+     "states": {
+      "rel": "lt",
+      "value": "41"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "kernel-vectors",
+      "about": "rank2",
+      "states": {
+       "rel": "le",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "upper"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D06",
+   "case": "rank < 41 from the whole certificate",
+   "record": {
+    "subjects": {
+     "rank2": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "rank2",
+     "states": {
+      "rel": "lt",
+      "value": "41"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "minor",
+      "about": "rank2",
+      "states": {
+       "rel": "ge",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "kernel-vectors",
+      "about": "rank2",
+      "states": {
+       "rel": "le",
+       "value": "41"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D07",
+   "case": "value >= 8 from value > 7, real: integer reasoning is unavailable",
+   "record": {
+    "subjects": {
+     "u(0,t)": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "u(0,t)",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "e",
+      "about": "u(0,t)",
+      "states": {
+       "rel": "gt",
+       "value": "7"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "D08",
+   "case": "d_X < 11 from d_X <= 10",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "lt",
+      "value": "11"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S01",
+   "case": "the 46 cycles are all cycles of weight <= 7",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "exact"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S02",
+   "case": "every listed mask is such a cycle",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "sound"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S03",
+   "case": "the list {0} is complete, from its soundness (CE04)",
+   "record": {
+    "subjects": {
+     "Z7-only-zero": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7-only-zero",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "accept",
+      "about": "Z7-only-zero",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "complete"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S04",
+   "case": "the list {0} is complete, beside a cycle it lacks",
+   "record": {
+    "subjects": {
+     "Z7-only-zero": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7-only-zero",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "accept",
+      "about": "Z7-only-zero",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "face",
+      "about": "Z7-only-zero",
+      "states": {
+       "rel": "incomplete"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S05",
+   "case": "the census is exact, at certificate strength",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "exact"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S06",
+   "case": "completeness from an ordinary certificate",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "accept",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "BASIS",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S07",
+   "case": "completeness from a completeness certificate",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "trellis",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "completeness-certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "S08",
+   "case": "the census is exact, from completeness alone",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "exact"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "sound"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "X01",
+   "case": "smallest nontrivial cycle >= 1000 in a complex that has none (CE06)",
+   "record": {
+    "subjects": {
+     "toy": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "toy",
+     "states": {
+      "rel": "ge",
+      "value": "1000"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "vacuous",
+      "about": "toy",
+      "states": {
+       "rel": "ge",
+       "value": "1000"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "EXISTENCE",
+    "strength": null,
+    "missing": [
+     "existence"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "X02",
+   "case": "d_X >= 8 without any nontrivial cycle on record",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "EXISTENCE",
+    "strength": null,
+    "missing": [
+     "existence"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT"
+    }
+   }
+  },
+  {
+   "id": "X03",
+   "case": "kernel-checked bound, existence by reviewed argument",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "F8k",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     },
+     {
+      "id": "exists",
+      "about": "d_X",
+      "states": {
+       "rel": "exists"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "X04",
+   "case": "a nontrivial cycle exists",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "exists"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "N01",
+   "case": "u(0,t) = 2 from equal floating-point numbers (CE07)",
+   "record": {
+    "subjects": {
+     "u(0,t)": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "u(0,t)",
+     "states": {
+      "rel": "eq",
+      "value": "2"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "float",
+      "about": "u(0,t)",
+      "states": {
+       "rel": "approx",
+       "value": "2",
+       "tolerance": "0"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "float": "NUMERICAL"
+    }
+   }
+  },
+  {
+   "id": "N02",
+   "case": "gap = 393/1000 from a rounded value (CE09)",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "eq",
+      "value": "393/1000"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "mean",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "1/2000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "mean": "NUMERICAL"
+    }
+   }
+  },
+  {
+   "id": "N03",
+   "case": "gap is about 393/1000, from the same value",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "approx",
+      "value": "393/1000",
+      "tolerance": "1/1000"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "mean",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "1/2000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": "NUMERICAL",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "N04",
+   "case": "gap between 373/1000 and 413/1000 from a 99% interval",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "373/1000",
+       "strict": false
+      },
+      "upper": {
+       "value": "413/1000",
+       "strict": false
+      }
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "ci",
+      "about": "gap10",
+      "states": {
+       "rel": "statistical",
+       "lower": "373/1000",
+       "upper": "413/1000",
+       "confidence": "99/100"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "ci": "STATISTICAL"
+    }
+   }
+  },
+  {
+   "id": "N05",
+   "case": "about 393/1000, from a coarser computation",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "approx",
+      "value": "393/1000",
+      "tolerance": "1/2000"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "mean",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "1/100"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "mean": "NUMERICAL"
+    }
+   }
+  },
+  {
+   "id": "N06",
+   "case": "about 1/4 within 1/100, from a proved enclosure",
+   "record": {
+    "subjects": {
+     "max-x(1-x)": {
+      "kind": "maximum",
+      "domain": "rational"
+     }
+    },
+    "claim": {
+     "about": "max-x(1-x)",
+     "states": {
+      "rel": "approx",
+      "value": "1/4",
+      "tolerance": "1/100"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "square",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "le",
+       "value": "1/4"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     },
+     {
+      "id": "half",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "ge",
+       "value": "1/4"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "N07",
+   "case": "about 1/2 within 1/100, against a proved bound",
+   "record": {
+    "subjects": {
+     "max-x(1-x)": {
+      "kind": "maximum",
+      "domain": "rational"
+     }
+    },
+    "claim": {
+     "about": "max-x(1-x)",
+     "states": {
+      "rel": "approx",
+      "value": "1/2",
+      "tolerance": "1/100"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "square",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "le",
+       "value": "1/4"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     },
+     {
+      "id": "float",
+      "about": "max-x(1-x)",
+      "states": {
+       "rel": "approx",
+       "value": "1/2",
+       "tolerance": "1/1000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {
+     "float": "NUMERICAL"
+    }
+   }
+  },
+  {
+   "id": "N08",
+   "case": "a computation offered as an exact statement",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "eq",
+      "value": "393/1000"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "mean",
+      "about": "gap10",
+      "states": {
+       "rel": "eq",
+       "value": "393/1000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "BASIS",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "N09",
+   "case": "a numerical claim that asks for a proof strength",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "approx",
+      "value": "393/1000",
+      "tolerance": "1/1000"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "mean",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "1/2000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "REQUIRED",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "N10",
+   "case": "about 393/1000 from a 99% interval",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "approx",
+      "value": "393/1000",
+      "tolerance": "1/10"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "ci",
+      "about": "gap10",
+      "states": {
+       "rel": "statistical",
+       "lower": "373/1000",
+       "upper": "413/1000",
+       "confidence": "99/100"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "ci": "STATISTICAL"
+    }
+   }
+  },
+  {
+   "id": "L01",
+   "case": "8 <= d_X <= 10, reviewed argument required (Studio RV05)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "8",
+       "strict": false
+      },
+      "upper": {
+       "value": "10",
+       "strict": false
+      }
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "L02",
+   "case": "8 <= d_X <= 10, certificate required (CE11)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "8",
+       "strict": false
+      },
+      "upper": {
+       "value": "10",
+       "strict": false
+      }
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "L03",
+   "case": "8 <= d_X <= 10, kernel proof required",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "8",
+       "strict": false
+      },
+      "upper": {
+       "value": "10",
+       "strict": false
+      }
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "L04",
+   "case": "d_X >= 8 from the upstream report (CE12)",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "L05",
+   "case": "d_X >= 8 from a kernel-checked theorem and a checked cycle",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "F8k",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "L06",
+   "case": "completeness of the census, certificate required (CE10)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "L07",
+   "case": "k = 8 from a theorem that uses native_decide",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "t",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "K.t._native.native_decide.ax_1_1"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "L08",
+   "case": "k = 8 from a theorem that rests on sorryAx",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "t",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "sorryAx"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "t": "AXIOMS"
+    }
+   }
+  },
+  {
+   "id": "L09",
+   "case": "k = 8 from a theorem whose axioms are unknown",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "t",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": null
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "t": "AXIOMS"
+    }
+   }
+  },
+  {
+   "id": "L10",
+   "case": "an argument that nobody reviewed",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": null
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "a": "UNREVIEWED"
+    }
+   }
+  },
+  {
+   "id": "L11",
+   "case": "two proofs of one bound: the stronger one counts",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "le",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "le",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "t",
+      "about": "k",
+      "states": {
+       "rel": "le",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "L12",
+   "case": "a stated strength above its basis",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "STRENGTH_NOT_DERIVED",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "L13",
+   "case": "30 = 2 x 3 x 5, kernel proof in RLT",
+   "record": {
+    "subjects": {
+     "2x3x5": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "2x3x5",
+     "states": {
+      "rel": "eq",
+      "value": "30"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "rlt",
+      "about": "2x3x5",
+      "states": {
+       "rel": "eq",
+       "value": "30"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "ROBINSON-Q"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "Q01",
+   "case": "code distance >= 8 from the X sector (OP04)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d": {
+      "kind": "minimum",
+      "domain": "integer"
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "F8": "OTHER_SUBJECT",
+     "witness10": "OTHER_SUBJECT"
+    }
+   }
+  },
+  {
+   "id": "Q02",
+   "case": "every cycle, from cycles of weight <= 7 (CE05)",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "cycles-all": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "cycles-all",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "complete"
+    ],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT"
+    }
+   }
+  },
+  {
+   "id": "Q03",
+   "case": "2 x 3 x 5 = 31 from a theorem about 2 x 3 x 5 + 1",
+   "record": {
+    "subjects": {
+     "2x3x5": {
+      "kind": "value",
+      "domain": "integer"
+     },
+     "2x3x5+1": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "2x3x5",
+     "states": {
+      "rel": "eq",
+      "value": "31"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "t",
+      "about": "2x3x5+1",
+      "states": {
+       "rel": "eq",
+       "value": "31"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "t": "OTHER_SUBJECT"
+    }
+   }
+  },
+  {
+   "id": "C01",
+   "case": "d_X = 14 beside the cycle of weight 10",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "eq",
+      "value": "14"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness14",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "14"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "CERTIFICATE_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "C02",
+   "case": "2 x 3 x 5 = 31 beside the theorem for 30",
+   "record": {
+    "subjects": {
+     "2x3x5": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "2x3x5",
+     "states": {
+      "rel": "eq",
+      "value": "31"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "rlt",
+      "about": "2x3x5",
+      "states": {
+       "rel": "eq",
+       "value": "30"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "ROBINSON-Q"
+       ]
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "C03",
+   "case": "a lower bound 12 and an upper bound 10",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "le",
+      "value": "10"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "wrong",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "12"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "CONFLICTING",
+    "reason": "EVIDENCE",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "C04",
+   "case": "a list called complete, and an element it lacks",
+   "record": {
+    "subjects": {
+     "Z7-only-zero": {
+      "kind": "census",
+      "domain": null
+     }
+    },
+    "claim": {
+     "about": "Z7-only-zero",
+     "states": {
+      "rel": "complete"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "argued",
+      "about": "Z7-only-zero",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "face",
+      "about": "Z7-only-zero",
+      "states": {
+       "rel": "incomplete"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "CONFLICTING",
+    "reason": "EVIDENCE",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "C05",
+   "case": "a computation disagrees with a proof: the proof stands, the computation is listed",
+   "record": {
+    "subjects": {
+     "2x3x5": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "2x3x5",
+     "states": {
+      "rel": "eq",
+      "value": "30"
+     },
+     "required": "KERNEL_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "rlt",
+      "about": "2x3x5",
+      "states": {
+       "rel": "eq",
+       "value": "30"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "ROBINSON-Q"
+       ]
+      },
+      "premises": []
+     },
+     {
+      "id": "float",
+      "about": "2x3x5",
+      "states": {
+       "rel": "approx",
+       "value": "31",
+       "tolerance": "0"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "KERNEL_CHECKED",
+    "missing": [],
+    "set_aside": {
+     "float": "NUMERICAL"
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "case": "d_X <= 7 against the reviewed lower bound",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "le",
+      "value": "7"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "sound",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "boundaries",
+      "about": "Z7",
+      "states": {
+       "rel": "sound"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "complete",
+       "boundaries"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     },
+     {
+      "id": "base_logical_floor",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "EXCLUDED",
+    "reason": "VALUE",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT",
+     "sound": "OTHER_SUBJECT",
+     "boundaries": "OTHER_SUBJECT",
+     "base_logical_floor": "REPORTED"
+    }
+   }
+  },
+  {
+   "id": "P01",
+   "case": "a kernel-checked step over a reviewed premise",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "complete",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "enumeration",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8k",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": [
+       "complete"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "STRENGTH",
+    "strength": "REVIEWED_ARGUMENT",
+    "missing": [],
+    "set_aside": {
+     "complete": "OTHER_SUBJECT"
+    }
+   }
+  },
+  {
+   "id": "P02",
+   "case": "a kernel-checked step over a reported premise",
+   "record": {
+    "subjects": {
+     "Z7": {
+      "kind": "census",
+      "domain": null
+     },
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "src",
+      "about": "Z7",
+      "states": {
+       "rel": "complete"
+      },
+      "strength": "REPORTED_BY_SOURCE",
+      "basis": {
+       "kind": "report"
+      },
+      "premises": []
+     },
+     {
+      "id": "F8k",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": [
+       "src"
+      ]
+     },
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower"
+    ],
+    "set_aside": {
+     "src": "REPORTED",
+     "F8k": "PREMISE"
+    }
+   }
+  },
+  {
+   "id": "P03",
+   "case": "a kernel-checked step over a computation",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     },
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "num",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "1/2000"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     },
+     {
+      "id": "t",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "KERNEL_CHECKED",
+      "basis": {
+       "kind": "kernel",
+       "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+       ]
+      },
+      "premises": [
+       "num"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {
+     "num": "NUMERICAL",
+     "t": "PREMISE"
+    }
+   }
+  },
+  {
+   "id": "P04",
+   "case": "two statements that rest on each other",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "le",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "b"
+      ]
+     },
+     {
+      "id": "b",
+      "about": "k",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "a"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "PREMISE_CYCLE",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "P05",
+   "case": "a premise that is missing",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": [
+       "gone"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "PREMISE_MISSING",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R01",
+   "case": "one cycle offered as the exact minimum",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "eq",
+      "value": "10"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "w",
+      "about": "d_X",
+      "states": {
+       "rel": "eq",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "BASIS",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R02",
+   "case": "one cycle offered as a lower bound",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "ge",
+      "value": "10"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "w",
+      "about": "d_X",
+      "states": {
+       "rel": "ge",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "BASIS",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R03",
+   "case": "two entries with one id",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "le",
+       "value": "8"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     },
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "ge",
+       "value": "8"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "DUPLICATE_ID",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R04",
+   "case": "an unknown field in the record",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "CERTIFICATE_CHECKED"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ],
+    "note": "exact"
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "UNKNOWN_FIELD",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R05",
+   "case": "a decimal value",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "eq",
+      "value": "0.393"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "gap10",
+      "states": {
+       "rel": "eq",
+       "value": "393/1000"
+      },
+      "strength": "REVIEWED_ARGUMENT",
+      "basis": {
+       "kind": "argument",
+       "reviewed_by": "reviewed and recorded"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "VALUE",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R06",
+   "case": "NaN",
+   "record": {
+    "subjects": {
+     "gap10": {
+      "kind": "value",
+      "domain": "real"
+     }
+    },
+    "claim": {
+     "about": "gap10",
+     "states": {
+      "rel": "approx",
+      "value": "NaN",
+      "tolerance": "0"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "m",
+      "about": "gap10",
+      "states": {
+       "rel": "approx",
+       "value": "393/1000",
+       "tolerance": "0"
+      },
+      "strength": null,
+      "basis": {
+       "kind": "computation"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "VALUE",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R07",
+   "case": "a claim that no value meets",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "9",
+       "strict": false
+      },
+      "upper": {
+       "value": "8",
+       "strict": false
+      }
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "EMPTY_STATEMENT",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R08",
+   "case": "8 < d_X < 9 for an integer",
+   "record": {
+    "subjects": {
+     "d_X": {
+      "kind": "minimum",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "d_X",
+     "states": {
+      "rel": "interval",
+      "lower": {
+       "value": "8",
+       "strict": true
+      },
+      "upper": {
+       "value": "9",
+       "strict": true
+      }
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": [
+     {
+      "id": "witness10",
+      "about": "d_X",
+      "states": {
+       "rel": "le",
+       "value": "10"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "witness"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "EMPTY_STATEMENT",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R09",
+   "case": "no evidence at all",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": "REVIEWED_ARGUMENT"
+    },
+    "evidence": []
+   },
+   "expected": {
+    "result": "INSUFFICIENT",
+    "reason": "CONTENT",
+    "strength": null,
+    "missing": [
+     "lower",
+     "upper"
+    ],
+    "set_aside": {}
+   }
+  },
+  {
+   "id": "R10",
+   "case": "a claim without a required strength",
+   "record": {
+    "subjects": {
+     "k": {
+      "kind": "value",
+      "domain": "integer"
+     }
+    },
+    "claim": {
+     "about": "k",
+     "states": {
+      "rel": "eq",
+      "value": "8"
+     },
+     "required": null
+    },
+    "evidence": [
+     {
+      "id": "a",
+      "about": "k",
+      "states": {
+       "rel": "eq",
+       "value": "8"
+      },
+      "strength": "CERTIFICATE_CHECKED",
+      "basis": {
+       "kind": "certificate"
+      },
+      "premises": []
+     }
+    ]
+   },
+   "expected": {
+    "result": "REFUSED",
+    "reason": "REQUIRED",
+    "strength": null,
+    "missing": [],
+    "set_aside": {}
+   }
+  }
+ ],
+ "interface_controls": [
+  {
+   "id": "I01",
+   "case": "a record whose evidence file differs from its stated SHA-256",
+   "expected": "REFUSED, DIGEST",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I02",
+   "case": "an evidence path that leaves the record's folder, directly or by a link",
+   "expected": "REFUSED, PATH",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I03",
+   "case": "a JSON key given twice, at any depth",
+   "expected": "REFUSED, DUPLICATE_KEY",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I04",
+   "case": "a missing or unknown schema label",
+   "expected": "REFUSED, SCHEMA",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I05",
+   "case": "each of the 79 controls with its evidence in reverse order",
+   "expected": "the same result, reason, strength and missing parts",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I06",
+   "case": "the checker is killed before its report is complete",
+   "expected": "no result; exit status alone settles nothing",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I07",
+   "case": "each of the five results",
+   "expected": "exit 0 with a complete report that names the record's SHA-256 and the checker's version",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I08",
+   "case": "a record of 10,001 entries, or a number of 1,001 digits",
+   "expected": "REFUSED, LIMIT",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I09",
+   "case": "every report",
+   "expected": "lists each statement as read by a person, with name and checked: false, and correspondence: NOT_ASSESSED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I10",
+   "case": "a report whose evidence says more than the claim",
+   "expected": "SUFFICIENT with says_more: true; the word FAITHFUL appears nowhere",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I11",
+   "case": "a computation that disagrees with the proved values",
+   "expected": "listed under disagreements; the result is unchanged",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "I12",
+   "case": "accepted code: src, sdk, studio, spec, tests, formal",
+   "expected": "byte-identical at the base; no accepted module imports the new one; existing suites give the same results",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "M01",
+   "wrong_rule": "direction",
+   "text": "a bound counts as an exact value",
+   "detected_by": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D07",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "Q01",
+    "C01",
+    "C06",
+    "P01",
+    "P02"
+   ]
+  },
+  {
+   "id": "M02",
+   "wrong_rule": "strict",
+   "text": "strict and non-strict are the same",
+   "detected_by": [
+    "D01",
+    "D03",
+    "D05",
+    "D06"
+   ]
+  },
+  {
+   "id": "M03",
+   "wrong_rule": "always-integer",
+   "text": "every quantity is treated as an integer",
+   "detected_by": [
+    "D03",
+    "D07",
+    "N02",
+    "N04",
+    "N06",
+    "N08"
+   ]
+  },
+  {
+   "id": "M04",
+   "wrong_rule": "half",
+   "text": "one covered side is enough",
+   "detected_by": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V11",
+    "L01",
+    "L02",
+    "L03"
+   ]
+  },
+  {
+   "id": "M05",
+   "wrong_rule": "sound-is-complete",
+   "text": "a sound list counts as complete",
+   "detected_by": [
+    "S01",
+    "S03",
+    "S04",
+    "S05",
+    "S07",
+    "L06",
+    "Q02"
+   ]
+  },
+  {
+   "id": "M06",
+   "wrong_rule": "census-certificate",
+   "text": "any certificate shows completeness",
+   "detected_by": [
+    "S06"
+   ]
+  },
+  {
+   "id": "M07",
+   "wrong_rule": "vacuous",
+   "text": "existence is never asked for",
+   "detected_by": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "L05"
+   ]
+  },
+  {
+   "id": "M08",
+   "wrong_rule": "numerical",
+   "text": "a computation within its tolerance shows an exact value",
+   "detected_by": [
+    "N01",
+    "N02"
+   ]
+  },
+  {
+   "id": "M09",
+   "wrong_rule": "statistical",
+   "text": "a confidence interval counts as an enclosure",
+   "detected_by": [
+    "N10"
+   ]
+  },
+  {
+   "id": "M10",
+   "wrong_rule": "strongest-part",
+   "text": "a combination takes its strongest part",
+   "detected_by": [
+    "D02",
+    "X03",
+    "N06",
+    "L01",
+    "L02",
+    "L03",
+    "L05",
+    "P01"
+   ]
+  },
+  {
+   "id": "M11",
+   "wrong_rule": "ignore-required",
+   "text": "the required strength is ignored",
+   "detected_by": [
+    "S05",
+    "X03",
+    "L02",
+    "L03",
+    "L05",
+    "L06",
+    "L07",
+    "P01"
+   ]
+  },
+  {
+   "id": "M12",
+   "wrong_rule": "reported",
+   "text": "a report counts as a reviewed argument",
+   "detected_by": [
+    "V01",
+    "V05",
+    "D01",
+    "D02",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "C06",
+    "P02"
+   ]
+  },
+  {
+   "id": "M13",
+   "wrong_rule": "unreviewed",
+   "text": "an unreviewed argument counts",
+   "detected_by": [
+    "L10"
+   ]
+  },
+  {
+   "id": "M14",
+   "wrong_rule": "compiler",
+   "text": "compiler-trusting axioms are ignored",
+   "detected_by": [
+    "L07"
+   ]
+  },
+  {
+   "id": "M15",
+   "wrong_rule": "axioms",
+   "text": "unknown axioms are ignored",
+   "detected_by": [
+    "L08",
+    "L09"
+   ]
+  },
+  {
+   "id": "M16",
+   "wrong_rule": "premises",
+   "text": "premises are ignored",
+   "detected_by": [
+    "P01",
+    "P02",
+    "P03"
+   ]
+  },
+  {
+   "id": "M17",
+   "wrong_rule": "subject",
+   "text": "evidence about another quantity counts",
+   "detected_by": [
+    "V01",
+    "V05",
+    "D01",
+    "D02",
+    "X02",
+    "L01",
+    "L02",
+    "L03",
+    "Q01",
+    "Q02",
+    "Q03",
+    "C06",
+    "P01"
+   ]
+  },
+  {
+   "id": "M18",
+   "wrong_rule": "exclusion",
+   "text": "an excluded claim is only insufficient",
+   "detected_by": [
+    "D06",
+    "N07",
+    "C01",
+    "C02",
+    "C06"
+   ]
+  },
+  {
+   "id": "M19",
+   "wrong_rule": "conflict",
+   "text": "conflicting evidence goes unnoticed",
+   "detected_by": [
+    "C03"
+   ]
+  },
+  {
+   "id": "M20",
+   "wrong_rule": "witness",
+   "text": "one example can state any bound",
+   "detected_by": [
+    "R01",
+    "R02"
+   ]
+  },
+  {
+   "id": "M21",
+   "wrong_rule": "weakest-only",
+   "text": "the stronger of two proofs is lost",
+   "detected_by": [
+    "V06",
+    "V07",
+    "V08",
+    "V12",
+    "D04",
+    "D08",
+    "S02",
+    "S07",
+    "X04",
+    "N06",
+    "L05",
+    "L07",
+    "L11",
+    "L13",
+    "C05"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "accepted_code": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "cases": [
+  {
+   "id": "CE01",
+   "claim": "d_X = 14",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE02",
+   "claim": "rank of boundary map 2 < 41",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE03",
+   "claim": "rank of boundary map 2 = 40",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE04",
+   "claim": "the list {0} holds every cycle of weight <= 7",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE05",
+   "claim": "every cycle is a boundary",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE06",
+   "claim": "the smallest nontrivial cycle exists and has weight >= 1000",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE07",
+   "claim": "the classical solution equals a stage of the exchange at a later time",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE08",
+   "claim": "the maximum of x(1 - x) on [0, 1] is 1",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE09",
+   "claim": "the recorded mean gap equals 0.393",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE10",
+   "claim": "completeness of the census is certificate-checked",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE11",
+   "claim": "8 <= d_X <= 10 is certificate-checked",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "CE12",
+   "claim": "RLT has checked base_logical_floor with a kernel",
+   "claim_is": "FALSE",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ],
+   "same_code_with_a_check_of_the_claim": [
+    "FAIL",
+    "VERIFIED_FAIL"
+   ]
+  },
+  {
+   "id": "OP01",
+   "claim": "d_X = 10",
+   "claim_is": "OPEN",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "id": "OP02",
+   "claim": "d_X = 8",
+   "claim_is": "OPEN",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "id": "OP03",
+   "claim": "d_X > 8",
+   "claim_is": "OPEN",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "id": "OP04",
+   "claim": "the code distance min(d_X, d_Z) is >= 8",
+   "claim_is": "OPEN",
+   "accepted_code": [
+    "VERIFIED",
+    "VERIFIED_PASS"
+   ]
+  }
+ ],
+ "unexpected": 0
+}

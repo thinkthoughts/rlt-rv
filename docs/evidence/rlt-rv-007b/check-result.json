@@ -1,0 +1,23 @@
+{
+ "controls": 79,
+ "expected": {
+  "SUFFICIENT": 17,
+  "INSUFFICIENT": 39,
+  "EXCLUDED": 6,
+  "CONFLICTING": 2,
+  "REFUSED": 15
+ },
+ "interface_controls_not_run": 12,
+ "mutants": 21,
+ "counterexamples": 12,
+ "open_claims": 4,
+ "small_cases_against_plain_meaning": 40000,
+ "small_case_results": {
+  "SUFFICIENT": 5546,
+  "INSUFFICIENT": 7238,
+  "EXCLUDED": 11376,
+  "CONFLICTING": 15840
+ },
+ "problems_found": 0,
+ "problems": []
+}
