@@ -1,0 +1,804 @@
+{
+ "format": "rv-dev-016/probes/1",
+ "accepted_base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "lean": {
+  "4.35.0": {
+   "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+   "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+   "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6"
+  },
+  "4.37.1": {
+   "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+   "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+   "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0"
+  }
+ },
+ "oxilean_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+ "nanoda_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+ "probes": [
+  {
+   "id": "N01",
+   "class": "HANDLED",
+   "question": "Does the accepted engine accept a good file, refuse a broken one and see an ordinary sorry?",
+   "observed": {
+    "Good": "PASS",
+    "Bad": "FAIL",
+    "Sorry": "FAIL"
+   }
+  },
+  {
+   "id": "N02",
+   "class": "ABSENT",
+   "question": "Does its result name the theorem, its axioms or the Lean version?",
+   "observed": {
+    "detail": "lean exit 0",
+    "evidence": null,
+    "environment": {}
+   }
+  },
+  {
+   "id": "N03",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on a file with no theorem at all",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N04",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on the theorem under another name",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N05",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on another statement under the same name",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N06",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on the same statement over a changed definition",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N07",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on sorry with its warning switched off",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N08",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on a declared axiom that assumes the claim",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N09",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on a proof by native_decide, which trusts compiled code",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N10",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on a false theorem added without a kernel check",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N11",
+   "class": "EXCLUDED",
+   "question": "Accepted engine on a printed line that imitates #print axioms",
+   "observed": {
+    "status": "PASS",
+    "consolidated": "VERIFIED_PASS"
+   }
+  },
+  {
+   "id": "N12",
+   "class": "BOUNDARY",
+   "question": "After an imported module changes, is a stored result reused?",
+   "observed": {
+    "first": "PASS",
+    "cached": [
+     "PASS",
+     "cached",
+     "INCOMPLETE"
+    ],
+    "fresh": "FAIL"
+   }
+  },
+  {
+   "id": "N13",
+   "class": "BOUNDARY",
+   "question": "After the Lean version changes, is a stored result reused?",
+   "observed": {
+    "provenance": "cached",
+    "overall": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "T01",
+   "class": "FACT",
+   "question": "Is a clean #print axioms line enough? (a false theorem added without a kernel check)",
+   "observed": {
+    "4.35.0": {
+     "lean": 0,
+     "said": [
+      "'Rv.anything' does not depend on any axioms"
+     ],
+     "module_check": 1,
+     "from_export": 1
+    },
+    "4.37.1": {
+     "lean": 0,
+     "said": [
+      "'Rv.anything' does not depend on any axioms"
+     ],
+     "module_check": 1,
+     "from_export": 1
+    }
+   }
+  },
+  {
+   "id": "T02",
+   "class": "FACT",
+   "question": "What happens when the named theorem is absent from the module?",
+   "observed": {
+    "4.35.0": {
+     "export": 0,
+     "panic": true,
+     "lines": 1,
+     "from_export": 0,
+     "reply": "Lean default kernel accepts the solution"
+    },
+    "4.37.1": {
+     "export": 0,
+     "panic": true,
+     "lines": 1,
+     "from_export": 0,
+     "reply": "Lean default kernel accepts the solution"
+    }
+   }
+  },
+  {
+   "id": "T03",
+   "class": "FACT",
+   "question": "Does the native check say which theorem it checked, or report sorry and axioms?",
+   "observed": {
+    "Good": {
+     "4.35.0": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     },
+     "4.37.1": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     }
+    },
+    "Sorry": {
+     "4.35.0": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     },
+     "4.37.1": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     }
+    },
+    "QuietSorry": {
+     "4.35.0": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     },
+     "4.37.1": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     }
+    },
+    "Axiom": {
+     "4.35.0": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     },
+     "4.37.1": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     }
+    },
+    "Native": {
+     "4.35.0": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     },
+     "4.37.1": {
+      "from_export": 0,
+      "reply": "Lean default kernel accepts the solution"
+     }
+    }
+   }
+  },
+  {
+   "id": "T04",
+   "class": "FACT",
+   "question": "Is one kernel's answer the same by two routes? (string literal proof: source, then its export)",
+   "observed": {
+    "4.35.0": {
+     "lean": 0,
+     "module_check": 0,
+     "from_export": 1,
+     "reply": "Lean default kernel rejects the solution: while replaying declaration 'Rv.str._proof_1_1':"
+    },
+    "4.37.1": {
+     "lean": 0,
+     "module_check": 0,
+     "from_export": 0,
+     "reply": "Lean default kernel accepts the solution"
+    }
+   }
+  },
+  {
+   "id": "T05",
+   "class": "FACT",
+   "question": "Can reading a source file run arbitrary programs?",
+   "observed": {
+    "4.35.0": true,
+    "4.37.1": true
+   }
+  },
+  {
+   "id": "T06",
+   "class": "FACT",
+   "question": "Three kernels on one export of an unsafe definition",
+   "observed": {
+    "4.35.0": {
+     "native_exit": 0,
+     "native_reply": "Lean default kernel accepts the solution",
+     "oxilean": [
+      "FAIL",
+      null
+     ],
+     "nanoda": [
+      "ERROR",
+      "export_incompatibility"
+     ]
+    },
+    "4.37.1": {
+     "native_exit": 0,
+     "native_reply": "Lean default kernel accepts the solution",
+     "oxilean": [
+      "FAIL",
+      null
+     ],
+     "nanoda": [
+      "ERROR",
+      "export_incompatibility"
+     ]
+    }
+   }
+  },
+  {
+   "id": "T07",
+   "class": "FACT",
+   "question": "Do two builds in different folders give the same bytes?",
+   "observed": {
+    "4.35.0": {
+     "olean_repeats": true,
+     "export_repeats": true,
+     "export_sha256": "0fb702e0b359e84f7e9a7b6b8ba19778929e32c9f0493753aca3fca24b5d7dbd"
+    },
+    "4.37.1": {
+     "olean_repeats": true,
+     "export_repeats": true,
+     "export_sha256": "ae3b86c2751e121afee1f0bbbac57872f2665d97516e62d0e397d788f5a4d1ae"
+    }
+   }
+  },
+  {
+   "id": "I01",
+   "class": "FACT",
+   "question": "Statement identity: same, renamed variable, changed definition, changed statement",
+   "observed": {
+    "Good": {
+     "4.35.0": [
+      "56c4582d9131",
+      "aaef82587adf"
+     ],
+     "4.37.1": [
+      "56c4582d9131",
+      "aaef82587adf"
+     ]
+    },
+    "Sorry": {
+     "4.35.0": [
+      "56c4582d9131",
+      "aaef82587adf"
+     ],
+     "4.37.1": [
+      "56c4582d9131",
+      "aaef82587adf"
+     ]
+    },
+    "Binder": {
+     "4.35.0": [
+      "5da1b2da6563",
+      "ae749512aaef"
+     ],
+     "4.37.1": [
+      "5da1b2da6563",
+      "ae749512aaef"
+     ]
+    },
+    "Redefined": {
+     "4.35.0": [
+      "56c4582d9131",
+      "c1e0fc589866"
+     ],
+     "4.37.1": [
+      "56c4582d9131",
+      "c1e0fc589866"
+     ]
+    },
+    "Changed": {
+     "4.35.0": [
+      "eba73f0d26a8",
+      "3ea2b09b8cfe"
+     ],
+     "4.37.1": [
+      "eba73f0d26a8",
+      "3ea2b09b8cfe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "I02",
+   "class": "FACT",
+   "question": "One source under two Lean versions: do the axioms agree?",
+   "observed": {
+    "4.35.0": [
+     "Quot.sound",
+     "propext"
+    ],
+    "4.37.1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  {
+   "id": "I03",
+   "class": "FACT",
+   "question": "Two files whose theorem lines are the same text: `2 + 2 = 5` over the usual and over a local addition",
+   "observed": {
+    "False": {
+     "4.35.0": [
+      "413433642999",
+      [
+       "Rv.wish"
+      ]
+     ],
+     "4.37.1": [
+      "413433642999",
+      [
+       "Rv.wish"
+      ]
+     ]
+    },
+    "SameText": {
+     "4.35.0": [
+      "8d77c0ce7cbf",
+      []
+     ],
+     "4.37.1": [
+      "8d77c0ce7cbf",
+      []
+     ]
+    }
+   }
+  },
+  {
+   "id": "I04",
+   "class": "EXCLUDED",
+   "question": "Does the accepted closure hold the constants that string literals rest on?",
+   "observed": {
+    "4.35.0": {
+     "String.ofList": {
+      "in_export": true,
+      "in_closure": false
+     },
+     "Char.ofNat": {
+      "in_export": true,
+      "in_closure": false
+     }
+    },
+    "4.37.1": {
+     "String.ofList": {
+      "in_export": true,
+      "in_closure": false
+     },
+     "Char.ofNat": {
+      "in_export": true,
+      "in_closure": false
+     }
+    }
+   }
+  },
+  {
+   "id": "I05",
+   "class": "EXCLUDED",
+   "question": "An altered export proves 2 + 2 = 5 from an axiom that is only NAMED propext: accepted OxiLean adapter",
+   "observed": {
+    "honest_name": "NOT_ESTABLISHED",
+    "named_propext_with_statement_digest": "VERIFIED_PASS",
+    "named_propext_with_challenge_file": "NOT_ESTABLISHED",
+    "native_kernel_exit": 0
+   }
+  },
+  {
+   "id": "I06",
+   "class": "FACT",
+   "question": "Are the genuine standard axioms the same in both Lean versions, and do accepted exports declare any?",
+   "observed": {
+    "identities": {
+     "4.35.0": {
+      "propext": "27a7d4dae472e1066d9da8ee5008ae327d2f3296ec83aa78d0452f0a9b2760bf",
+      "Classical.choice": "72e00162f0d1838f0af1245bbbce93898b238fc601202b277ff46a44ec3af352",
+      "Quot.sound": "515c7f7f664169295f9f3fd316e47d32cdbdab847e990b5fdb16de122fcb0065"
+     },
+     "4.37.1": {
+      "propext": "27a7d4dae472e1066d9da8ee5008ae327d2f3296ec83aa78d0452f0a9b2760bf",
+      "Classical.choice": "72e00162f0d1838f0af1245bbbce93898b238fc601202b277ff46a44ec3af352",
+      "Quot.sound": "515c7f7f664169295f9f3fd316e47d32cdbdab847e990b5fdb16de122fcb0065"
+     }
+    },
+    "same": true,
+    "tracked_exports": 17,
+    "declaring_one": []
+   }
+  },
+  {
+   "id": "K01",
+   "class": "FACT",
+   "question": "Native kernel, OxiLean and pinned Nanoda on the same exports ([own, closure] outcomes)",
+   "observed": {
+    "Good": {
+     "4.35.0": {
+      "native_whole_file_exit": 0,
+      "records": 1279,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 1276,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     }
+    },
+    "Sorry": {
+     "4.35.0": {
+      "native_whole_file_exit": 0,
+      "records": 298,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 282,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     }
+    },
+    "Axiom": {
+     "4.35.0": {
+      "native_whole_file_exit": 0,
+      "records": 33,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 33,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     }
+    },
+    "Native": {
+     "4.35.0": {
+      "native_whole_file_exit": 0,
+      "records": 180,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 180,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     }
+    },
+    "Forged": {
+     "4.35.0": {
+      "native_whole_file_exit": 1,
+      "records": 26,
+      "oxilean": [
+       "FAIL",
+       "FAIL"
+      ],
+      "nanoda": [
+       "PASS",
+       "FAIL"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 1,
+      "records": 26,
+      "oxilean": [
+       "FAIL",
+       "FAIL"
+      ],
+      "nanoda": [
+       "PASS",
+       "FAIL"
+      ]
+     }
+    },
+    "Heavy": {
+     "4.35.0": {
+      "native_whole_file_exit": 1,
+      "records": 417,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 418,
+      "oxilean": [
+       "PASS",
+       "PASS"
+      ],
+      "nanoda": [
+       "PASS",
+       "PASS"
+      ]
+     }
+    },
+    "Renamed": {
+     "4.35.0": {
+      "native_whole_file_exit": 0,
+      "records": 0,
+      "oxilean": null,
+      "nanoda": null
+     },
+     "4.37.1": {
+      "native_whole_file_exit": 0,
+      "records": 0,
+      "oxilean": null,
+      "nanoda": null
+     }
+    }
+   }
+  },
+  {
+   "id": "X01",
+   "class": "FACT",
+   "question": "Exploratory: one verdict per declaration from the native kernel, in file order",
+   "observed": {
+    "Good": {
+     "4.35.0": {
+      "exit": 0,
+      "verified": 1434,
+      "rejected": []
+     },
+     "4.37.1": {
+      "exit": 0,
+      "verified": 1435,
+      "rejected": []
+     }
+    },
+    "Sorry": {
+     "4.35.0": {
+      "exit": 0,
+      "verified": 385,
+      "rejected": []
+     },
+     "4.37.1": {
+      "exit": 0,
+      "verified": 369,
+      "rejected": []
+     }
+    },
+    "Forged": {
+     "4.35.0": {
+      "exit": 1,
+      "verified": 42,
+      "rejected": [
+       "Rv.target",
+       "Rv.anything"
+      ]
+     },
+     "4.37.1": {
+      "exit": 1,
+      "verified": 42,
+      "rejected": [
+       "Rv.target",
+       "Rv.anything"
+      ]
+     }
+    },
+    "Heavy": {
+     "4.35.0": {
+      "exit": 0,
+      "verified": 508,
+      "rejected": []
+     },
+     "4.37.1": {
+      "exit": 0,
+      "verified": 509,
+      "rejected": []
+     }
+    },
+    "Uns": {
+     "4.35.0": {
+      "exit": 0,
+      "verified": 34,
+      "rejected": []
+     },
+     "4.37.1": {
+      "exit": 0,
+      "verified": 34,
+      "rejected": []
+     }
+    },
+    "Renamed": {
+     "4.35.0": {
+      "exit": 0,
+      "verified": 0,
+      "rejected": []
+     },
+     "4.37.1": {
+      "exit": 0,
+      "verified": 0,
+      "rejected": []
+     }
+    }
+   }
+  },
+  {
+   "id": "R01",
+   "class": "FACT",
+   "question": "What the export shows about recursion, and about implemented_by",
+   "observed": {
+    "4.35.0": {
+     "Rv.structural": [
+      "def",
+      [
+       "Nat.brecOn"
+      ]
+     ],
+     "Rv.wf": [
+      "def",
+      [
+       "WellFounded.Nat.fix"
+      ]
+     ],
+     "Rv.fixpoint": [
+      "def",
+      [
+       "Lean.Order.fix"
+      ]
+     ],
+     "Rv.part": [
+      "opaque",
+      []
+     ],
+     "replacement of Rv.slow visible": false
+    },
+    "4.37.1": {
+     "Rv.structural": [
+      "def",
+      [
+       "Nat.brecOn"
+      ]
+     ],
+     "Rv.wf": [
+      "def",
+      [
+       "WellFounded.Nat.fix"
+      ]
+     ],
+     "Rv.fixpoint": [
+      "def",
+      [
+       "Lean.Order.fix"
+      ]
+     ],
+     "Rv.part": [
+      "opaque",
+      []
+     ],
+     "replacement of Rv.slow visible": false
+    }
+   }
+  }
+ ]
+}

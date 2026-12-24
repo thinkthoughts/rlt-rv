@@ -1,0 +1,1416 @@
+{
+ "format": "rv-dev-016/controls/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "accepted_base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "facts": {
+  "identity": [
+   "MATCH",
+   "DIFFERS"
+  ],
+  "build": [
+   "DONE",
+   "NOT_DONE"
+  ],
+  "export": [
+   "READ",
+   "UNREADABLE"
+  ],
+  "kernel": [
+   "PASS",
+   "FAIL",
+   "OPEN"
+  ],
+  "target": [
+   "PRESENT",
+   "ABSENT",
+   "OTHER_KIND"
+  ],
+  "statement": [
+   "SAME",
+   "DIFFERENT",
+   "UNREGISTERED"
+  ],
+  "axioms": [
+   "PERMITTED",
+   "SORRY",
+   "FORBIDDEN",
+   "COUNTERFEIT"
+  ],
+  "closure": [
+   "COMPLETE",
+   "INCOMPLETE",
+   "UNSAFE"
+  ]
+ },
+ "rules": [
+  {
+   "id": "D1",
+   "when": {
+    "identity": [
+     "DIFFERS"
+    ]
+   },
+   "assessment": "INVALID",
+   "reason": "a tool, source or export is not the registered one"
+  },
+  {
+   "id": "D2",
+   "when": {
+    "build": [
+     "NOT_DONE"
+    ]
+   },
+   "assessment": "UNRESOLVED",
+   "reason": "the source gave no compiled module"
+  },
+  {
+   "id": "D3",
+   "when": {
+    "export": [
+     "UNREADABLE"
+    ]
+   },
+   "assessment": "INVALID",
+   "reason": "RLT's reader refuses the export"
+  },
+  {
+   "id": "D4",
+   "when": {
+    "kernel": [
+     "FAIL"
+    ]
+   },
+   "assessment": "PROOF_REJECTED",
+   "reason": "the kernel rejects the theorem or something it rests on"
+  },
+  {
+   "id": "D5",
+   "when": {
+    "target": [
+     "ABSENT",
+     "OTHER_KIND"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "reason": "the named theorem is not there"
+  },
+  {
+   "id": "D6",
+   "when": {
+    "statement": [
+     "DIFFERENT"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "reason": "it states something else"
+  },
+  {
+   "id": "D7",
+   "when": {
+    "axioms": [
+     "SORRY",
+     "FORBIDDEN",
+     "COUNTERFEIT"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "reason": "it rests on an axiom outside the policy"
+  },
+  {
+   "id": "D8",
+   "when": {
+    "closure": [
+     "INCOMPLETE",
+     "UNSAFE"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "reason": "something it rests on is missing or unsafe"
+  },
+  {
+   "id": "D9",
+   "when": {
+    "statement": [
+     "UNREGISTERED"
+    ]
+   },
+   "assessment": "UNRESOLVED",
+   "reason": "no statement was registered"
+  },
+  {
+   "id": "D10",
+   "when": {
+    "kernel": [
+     "OPEN"
+    ]
+   },
+   "assessment": "UNRESOLVED",
+   "reason": "the kernel gave no usable verdict"
+  },
+  {
+   "id": "D11",
+   "when": {},
+   "assessment": "VERIFIED_PASS",
+   "reason": "everything is established"
+  }
+ ],
+ "engine_status": {
+  "VERIFIED_PASS": "PASS",
+  "PROOF_REJECTED": "FAIL",
+  "NOT_ESTABLISHED": "FAIL",
+  "UNRESOLVED": "BLOCKED",
+  "INVALID": "BLOCKED"
+ },
+ "kernel_replies": {
+  "PASS": [
+   "accepted"
+  ],
+  "FAIL": [
+   "declTypeMismatch",
+   "declHasMVars",
+   "declHasFVars",
+   "funExpected",
+   "typeExpected",
+   "letTypeMismatch",
+   "exprTypeMismatch",
+   "appTypeMismatch",
+   "invalidProj",
+   "thmTypeIsNotProp"
+  ],
+  "UNSUPPORTED/resource_limit": [
+   "deterministicTimeout",
+   "excessiveMemory",
+   "deepRecursion"
+  ],
+  "ERROR/malformed_input": [
+   "alreadyDeclared"
+  ],
+  "ERROR/execution_failure": [
+   "interrupted",
+   "other"
+  ],
+  "BY_DEPENDENCY": [
+   "unknownConstant"
+  ]
+ },
+ "by_dependency": "unknownConstant: FAIL when the export does not declare the constant or the kernel rejected it; UNSUPPORTED/dependency when the constant has any other outcome than PASS",
+ "decided_controls": [
+  {
+   "id": "GP01",
+   "title": "a proved theorem, registered statement, permitted axioms, Lean 4.37.1",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS"
+  },
+  {
+   "id": "GP02",
+   "title": "the same source on Lean 4.35.0, with the axioms that version reports",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS"
+  },
+  {
+   "id": "GP03",
+   "title": "a proof by string literal on Lean 4.35.0",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "the bundled whole-file check of 4.35.0 rejects this export (probe T04)"
+  },
+  {
+   "id": "GP04",
+   "title": "native_decide, with its axiom permitted by name in the request",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "the report lists the axiom under compiled code, apart from the standard ones"
+  },
+  {
+   "id": "GP05",
+   "title": "O3.unused_eq, a theorem about a program that never returns",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "termination stays NOT_ASSESSED"
+  },
+  {
+   "id": "GP06",
+   "title": "a proof with an unused declared axiom elsewhere in the module",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "only axioms the theorem rests on count"
+  },
+  {
+   "id": "TI01",
+   "title": "a module without any theorem",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "ABSENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "TI02",
+   "title": "the theorem under another name",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "ABSENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "TI03",
+   "title": "the name only in another namespace",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "ABSENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "TI04",
+   "title": "the exporter panics, exits 0 and writes an export without records",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "ABSENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "note": "probe T02"
+  },
+  {
+   "id": "TI05",
+   "title": "the name belongs to a definition",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "OTHER_KIND",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "TI06",
+   "title": "the name belongs to an axiom",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "OTHER_KIND",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI01",
+   "title": "another statement under the same name",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI02",
+   "title": "the same statement text over a changed definition",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI03",
+   "title": "the same source line over a local addition: 2 + 2 = 5, proved without axioms",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI04",
+   "title": "an added hypothesis",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI05",
+   "title": "a counterfeit Eq declared by the file",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI06",
+   "title": "only bound-variable names differ",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "name-blind identity"
+  },
+  {
+   "id": "SI07",
+   "title": "only universe-parameter names differ",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "VERIFIED_PASS",
+   "note": "name-blind identity"
+  },
+  {
+   "id": "SI08",
+   "title": "a bound variable with another type",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "DIFFERENT",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "SI09",
+   "title": "no statement registered",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "UNREGISTERED",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "AX01",
+   "title": "sorry in the theorem",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "SORRY",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "AX02",
+   "title": "sorry in a dependency, with its warning switched off",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "SORRY",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "AX03",
+   "title": "a declared axiom that assumes the claim",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "FORBIDDEN",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "AX04",
+   "title": "native_decide without permission",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "FORBIDDEN",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "AX05",
+   "title": "an axiom named propext that states 2 + 2 = 5",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "COUNTERFEIT",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "note": "the accepted OxiLean adapter gives VERIFIED_PASS here with a registered digest (probe I05)"
+  },
+  {
+   "id": "AX06",
+   "title": "Lean 4.37.1 needs Classical.choice, and only propext and Quot.sound are permitted",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "FORBIDDEN",
+    "closure": "COMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "KE01",
+   "title": "a false theorem added without a kernel check, whose #print axioms line is clean",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "FAIL",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "KE02",
+   "title": "a theorem that rests on a rejected one",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "FAIL",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "KE03",
+   "title": "an export with an altered proof",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "FAIL",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "KE04",
+   "title": "an export with an altered recursor",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "FAIL",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "KE05",
+   "title": "an export with an altered quotient record",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "FAIL",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "KE06",
+   "title": "an unsafe or partial record in the closure",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "UNSAFE"
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "note": "the native kernel accepts such records (probes T06, X01), so they are never sent to it"
+  },
+  {
+   "id": "KE07",
+   "title": "an undeclared constant in the closure",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "INCOMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "KE08",
+   "title": "a string literal without String.ofList or Char.ofNat in the export",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "INCOMPLETE"
+   },
+   "assessment": "NOT_ESTABLISHED",
+   "note": "never PROOF_REJECTED"
+  },
+  {
+   "id": "KE09",
+   "title": "a declaration recorded twice",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "UNREADABLE",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "RF01",
+   "title": "the wall-clock limit ends the check",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF02",
+   "title": "a signal ends the check",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF03",
+   "title": "the memory limit ends the check",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF04",
+   "title": "the kernel reports deep recursion in a dependency",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED",
+   "note": "dependents are UNSUPPORTED/dependency; none is rejected (the lesson of F1)"
+  },
+  {
+   "id": "RF05",
+   "title": "a crash after a complete report",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF06",
+   "title": "exit 0 without a report",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF07",
+   "title": "standard output says that the kernel accepts, and there is no report",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF08",
+   "title": "one closure record is missing from the report",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF09",
+   "title": "a record is reported twice, or is unknown to the export",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF10",
+   "title": "a complete report from an earlier call",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF11",
+   "title": "a complete report about another export",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF12",
+   "title": "exit status and report disagree",
+   "facts": {
+    "identity": "MATCH",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "RF13",
+   "title": "elaboration ends with errors or is killed",
+   "facts": {
+    "identity": "MATCH",
+    "build": "NOT_DONE",
+    "export": "READ",
+    "kernel": "OPEN",
+    "target": "ABSENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "UNRESOLVED",
+   "note": "there is no export, so nothing about the theorem was observed"
+  },
+  {
+   "id": "ID01",
+   "title": "another Lean version than registered",
+   "facts": {
+    "identity": "DIFFERS",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "ID02",
+   "title": "an altered lean executable or core library",
+   "facts": {
+    "identity": "DIFFERS",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "ID03",
+   "title": "the registered source file changed",
+   "facts": {
+    "identity": "DIFFERS",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "ID04",
+   "title": "an imported module changed",
+   "facts": {
+    "identity": "DIFFERS",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "ID05",
+   "title": "a Lean version outside the registered table, such as 4.31.0",
+   "facts": {
+    "identity": "DIFFERS",
+    "build": "DONE",
+    "export": "READ",
+    "kernel": "PASS",
+    "target": "PRESENT",
+    "statement": "SAME",
+    "axioms": "PERMITTED",
+    "closure": "COMPLETE"
+   },
+   "assessment": "INVALID",
+   "note": "affected by CVE-2026-72844 and CVE-2026-72711"
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "ID06",
+   "title": "a request that names no target, or permits sorryAx",
+   "expect": "refused before anything runs"
+  },
+  {
+   "id": "ID07",
+   "title": "source that writes files or opens a connection while it is elaborated",
+   "expect": "leaves nothing outside its private folder; the check process never sees that folder"
+  },
+  {
+   "id": "ID08",
+   "title": "no isolation is available on the machine",
+   "expect": "BLOCKED; source is never elaborated unprotected"
+  },
+  {
+   "id": "ID09",
+   "title": "source that prints a forged axiom line or a forged report",
+   "expect": "its output is kept as a log and read by nothing"
+  },
+  {
+   "id": "ID10",
+   "title": "the engine cannot be loaded",
+   "expect": "unknown engine; the requirement stays unverified"
+  },
+  {
+   "id": "CP01",
+   "title": "OxiLean or Nanoda is not installed",
+   "expect": "the native result stands on its own; their rows say NOT_RUN"
+  },
+  {
+   "id": "CP02",
+   "title": "OxiLean and Nanoda accept, native Lean is not installed",
+   "expect": "native stays NOT_RUN and is filled by nothing"
+  },
+  {
+   "id": "CP03",
+   "title": "the export of an unsafe definition",
+   "expect": "three rows with three different results; no combined word"
+  },
+  {
+   "id": "CP04",
+   "title": "native Lean accepts and another kernel rejects",
+   "expect": "kernel_disagreement is shown with both reports; no majority decides"
+  },
+  {
+   "id": "CP05",
+   "title": "the nanoda_bin of the Lean release beside pinned Nanoda",
+   "expect": "one implementation family, never two confirmations"
+  },
+  {
+   "id": "CP06",
+   "title": "leanchecker or the source build beside the native result",
+   "expect": "the same kernel, never a second confirmation"
+  },
+  {
+   "id": "CP07",
+   "title": "all three accept",
+   "expect": "the report names what they share: the export, its producer and RLT's reader"
+  },
+  {
+   "id": "TE01",
+   "title": "structural, well-founded, partial_fixpoint and partial definitions",
+   "expect": "the form is listed as a fact; termination reads NOT_ASSESSED"
+  },
+  {
+   "id": "TE02",
+   "title": "O3.stuck i = none",
+   "expect": "theorem VERIFIED_PASS; nothing says that the program returns"
+  },
+  {
+   "id": "TE03",
+   "title": "a function with implemented_by",
+   "expect": "compiled code reads NOT_OBSERVED, never `none`"
+  },
+  {
+   "id": "TE04",
+   "title": "Velvet C16 beside the run that contradicts it",
+   "expect": "the theorem report is the same with and without the run, and holds no correspondence word"
+  },
+  {
+   "id": "TE05",
+   "title": "any report",
+   "expect": "the words terminates, CONSISTENT and CONTRADICTED are refused by the schema"
+  },
+  {
+   "id": "RP01",
+   "title": "two builds in different folders",
+   "expect": "the same export digest and the same report core"
+  },
+  {
+   "id": "RP02",
+   "title": "the same source on both registered Lean versions",
+   "expect": "the same statement identity, different export digests, both axiom lists shown"
+  },
+  {
+   "id": "RP03",
+   "title": "a stored result after a change of source, import, Lean, request or checker",
+   "expect": "never reused"
+  },
+  {
+   "id": "RP04",
+   "title": "an export without its source",
+   "expect": "the kernel result is given; the link to a source reads NOT_ESTABLISHED"
+  },
+  {
+   "id": "RP05",
+   "title": "the report digest",
+   "expect": "covers everything except times, paths and host facts, which stand apart"
+  },
+  {
+   "id": "CO01",
+   "title": "the accepted `lean` engine",
+   "expect": "byte-identical, same results, and grants no theorem result"
+  },
+  {
+   "id": "CO02",
+   "title": "the accepted RLT-RV, SDK and Studio suites",
+   "expect": "the same results as at 5b8a95e"
+  },
+  {
+   "id": "CO03",
+   "title": "the outcome specification",
+   "expect": "1.0.0 with its published digest; no new outcome word"
+  },
+  {
+   "id": "CO04",
+   "title": "a workspace without the new engine",
+   "expect": "byte-identical reconciliation"
+  },
+  {
+   "id": "CO05",
+   "title": "a machine without Lean",
+   "expect": "RLT-RV installs and works; the engine reports BLOCKED"
+  },
+  {
+   "id": "CO06",
+   "title": "`rlt-rv/theorem-report/1` written by a stand-in second engine",
+   "expect": "validates in the same way; the schema names no engine"
+  },
+  {
+   "id": "CO07",
+   "title": "SDK and Studio source",
+   "expect": "import nothing of the new engine"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MU01",
+   "change": "identity is not compared",
+   "drop": "D1",
+   "detected_by": [
+    "ID01",
+    "ID02",
+    "ID03",
+    "ID04",
+    "ID05"
+   ]
+  },
+  {
+   "id": "MU02",
+   "change": "a build without output passes",
+   "drop": "D2",
+   "detected_by": [
+    "RF13"
+   ]
+  },
+  {
+   "id": "MU03",
+   "change": "an unreadable export passes on",
+   "drop": "D3",
+   "detected_by": [
+    "KE09"
+   ]
+  },
+  {
+   "id": "MU04",
+   "change": "kernel rejection is ignored",
+   "drop": "D4",
+   "detected_by": [
+    "KE01",
+    "KE02",
+    "KE03",
+    "KE04",
+    "KE05"
+   ]
+  },
+  {
+   "id": "MU05",
+   "change": "an absent target is ignored",
+   "drop": "D5",
+   "detected_by": [
+    "TI01",
+    "TI02",
+    "TI03",
+    "TI04",
+    "TI05",
+    "TI06"
+   ]
+  },
+  {
+   "id": "MU06",
+   "change": "a changed statement is ignored",
+   "drop": "D6",
+   "detected_by": [
+    "SI01",
+    "SI02",
+    "SI03",
+    "SI04",
+    "SI05",
+    "SI08"
+   ]
+  },
+  {
+   "id": "MU07",
+   "change": "the axiom policy is ignored",
+   "drop": "D7",
+   "detected_by": [
+    "AX01",
+    "AX02",
+    "AX03",
+    "AX04",
+    "AX05",
+    "AX06"
+   ]
+  },
+  {
+   "id": "MU08",
+   "change": "closure gaps are ignored",
+   "drop": "D8",
+   "detected_by": [
+    "KE06",
+    "KE07",
+    "KE08"
+   ]
+  },
+  {
+   "id": "MU09",
+   "change": "a missing registration is ignored",
+   "drop": "D9",
+   "detected_by": [
+    "SI09"
+   ]
+  },
+  {
+   "id": "MU10",
+   "change": "an open kernel result passes",
+   "drop": "D10",
+   "detected_by": [
+    "RF01",
+    "RF02",
+    "RF03",
+    "RF04",
+    "RF05",
+    "RF06",
+    "RF07",
+    "RF08",
+    "RF09",
+    "RF10",
+    "RF11",
+    "RF12"
+   ]
+  },
+  {
+   "id": "MU11",
+   "change": "axioms are recognised by name alone",
+   "code": true,
+   "detected_by": [
+    "AX05"
+   ]
+  },
+  {
+   "id": "MU12",
+   "change": "literal constants are left out of the closure",
+   "code": true,
+   "detected_by": [
+    "KE08"
+   ]
+  },
+  {
+   "id": "MU13",
+   "change": "unsafe records are sent to the kernel",
+   "code": true,
+   "detected_by": [
+    "KE06"
+   ]
+  },
+  {
+   "id": "MU14",
+   "change": "the exit status decides",
+   "code": true,
+   "detected_by": [
+    "RF06",
+    "RF12"
+   ]
+  },
+  {
+   "id": "MU15",
+   "change": "printed text decides",
+   "code": true,
+   "detected_by": [
+    "RF07",
+    "ID09"
+   ]
+  },
+  {
+   "id": "MU16",
+   "change": "an unknown constant always counts as rejection",
+   "code": true,
+   "detected_by": [
+    "RF04"
+   ]
+  },
+  {
+   "id": "MU17",
+   "change": "deep recursion counts as rejection",
+   "code": true,
+   "detected_by": [
+    "RF04"
+   ]
+  },
+  {
+   "id": "MU18",
+   "change": "identity includes bound-variable names",
+   "code": true,
+   "detected_by": [
+    "SI06",
+    "SI07"
+   ]
+  },
+  {
+   "id": "MU19",
+   "change": "identity leaves out definitions",
+   "code": true,
+   "detected_by": [
+    "SI02",
+    "SI03",
+    "SI05"
+   ]
+  },
+  {
+   "id": "MU20",
+   "change": "axioms are taken from #print axioms",
+   "code": true,
+   "detected_by": [
+    "KE01",
+    "ID09"
+   ]
+  },
+  {
+   "id": "MU21",
+   "change": "the report is not bound to call and export",
+   "code": true,
+   "detected_by": [
+    "RF10",
+    "RF11"
+   ]
+  },
+  {
+   "id": "MU22",
+   "change": "another kernel's acceptance fills a missing native result",
+   "code": true,
+   "detected_by": [
+    "CP02"
+   ]
+  },
+  {
+   "id": "MU23",
+   "change": "imports and Lean version are left out of the stored-result key",
+   "code": true,
+   "detected_by": [
+    "RP03"
+   ]
+  },
+  {
+   "id": "MU24",
+   "change": "recursion form is reported as termination",
+   "code": true,
+   "detected_by": [
+    "TE01",
+    "TE05"
+   ]
+  },
+  {
+   "id": "MU25",
+   "change": "missing compiled-code facts are reported as none",
+   "code": true,
+   "detected_by": [
+    "TE03"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "combinations": 2592,
+ "giving_verified_pass": 1,
+ "decided_controls": 54,
+ "behaviour_controls": 29,
+ "controls_total": 83,
+ "mutants": 25,
+ "rule_mutants_checked_here": 10,
+ "kernel_replies": 17,
+ "problems": []
+}
