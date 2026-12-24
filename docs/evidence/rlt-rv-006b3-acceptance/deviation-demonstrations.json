@@ -1,0 +1,82 @@
+{
+ "candidate": "ddc92bc129598c18226c4cfd149d57b24615c6d5",
+ "A07": {
+  "three_events_named_TIMEOUT": {
+   "the checker itself ran out of time": {
+    "kind": "EXECUTION_FAILURE",
+    "verdict": null,
+    "code": "TIMEOUT"
+   },
+   "a kernel engine ran out of time on the theorem": {
+    "kind": "VERDICT",
+    "verdict": "NOT_ESTABLISHED",
+    "code": null,
+    "closure_outcomes": {
+     "nanoda": "TIMEOUT",
+     "oxilean": "TIMEOUT"
+    },
+    "rule": "X2"
+   },
+   "the recorded program run was out of time": {
+    "kind": "VERDICT",
+    "verdict": "NOT_ESTABLISHED",
+    "code": null,
+    "run_status": "TIMEOUT",
+    "rule": "X3"
+   }
+  },
+  "the_whole_outcome_given_to_accepted_code": {
+   "specification.check_outcome rejects it": true,
+   "engines.cell rejects it": true,
+   "accepted schemas tried with its JSON form": 28,
+   "schemas that accept it": []
+  },
+  "the_bare_word_given_to_accepted_code": {
+   "specification.check_outcome rejects 'TIMEOUT'": false
+  },
+  "specification_text": "the execution exceeds its registered wall-clock limit"
+ },
+ "D10": {
+  "observed": {
+   "kind": "EXECUTION_FAILURE",
+   "verdict": null,
+   "code": "MALFORMED_REPORT",
+   "detail": "ResultError: correspondence-2.reading.checked: expected False"
+  },
+  "with the inner schema check left out": {
+   "kind": "EXECUTION_FAILURE",
+   "verdict": null,
+   "code": "CONTRADICTORY_REPORT",
+   "detail": "the result disagrees with itself, with the rules or with the record"
+  },
+  "for comparison, a schema-valid change of the reading's text": {
+   "kind": "EXECUTION_FAILURE",
+   "verdict": null,
+   "code": "CONTRADICTORY_REPORT",
+   "detail": "the result disagrees with itself, with the rules or with the record"
+  }
+ },
+ "K03": {
+  "older command killed while writing": {
+   "signal": 9,
+   "bytes left": 1395
+  },
+  "that partial file at the report path": {
+   "kind": "EXECUTION_FAILURE",
+   "verdict": null,
+   "code": "MALFORMED_REPORT"
+  },
+  "a complete file of the older command at the report path": {
+   "kind": "EXECUTION_FAILURE",
+   "verdict": null,
+   "code": "MALFORMED_REPORT"
+  },
+  "a report of the new command cut at every length": {
+   "MALFORMED_REPORT": 3351,
+   "complete JSON document, cut by 0 byte(s)": 1,
+   "complete JSON document, cut by 1 byte(s)": 1
+  },
+  "the new command killed while writing leaves a file": false,
+  "nothing in src, sdk or studio starts the checker or reads its status, apart from the caller": true
+ }
+}

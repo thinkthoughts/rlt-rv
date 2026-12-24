@@ -1,0 +1,15 @@
+{
+ "format": "rlt-rv-006b3/adjudication/1",
+ "candidate": "ddc92bc129598c18226c4cfd149d57b24615c6d5",
+ "registered_control_result": {"as_registered": 116, "of": 119, "note": "The original result. No adjudication changes it."},
+ "adjudicated_by": "Dan, 2026-12-24",
+ "deviations": [
+  {"id": "A07", "status": "CONDITIONALLY_ACCEPTED", "conditions": [
+    {"text": "the failure code TIMEOUT and the specification outcome TIMEOUT are structurally distinguishable", "state": "demonstrated by the developer, confirmation pending"},
+    {"text": "downstream interpretation cannot confuse them", "state": "demonstrated for the accepted code of the candidate when it receives the whole outcome; open for 006C, which is unimplemented"}]},
+  {"id": "D10", "status": "PENDING", "conditions": []},
+  {"id": "K03", "status": "CONDITIONALLY_ACCEPTED", "as": "documented legacy compatibility limitation", "conditions": [
+    {"text": "the new caller rejects partial reports", "state": "demonstrated by the developer, confirmation pending"},
+    {"text": "006C cannot bypass that caller", "state": "open: controls XC01 to XC16 are registered, 006C is unimplemented"}]}
+ ]
+}
