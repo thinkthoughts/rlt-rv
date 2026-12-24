@@ -1,0 +1,165 @@
+{
+ "part": "sdk",
+ "rows": [
+  {
+   "class": "GAP",
+   "id": "S01",
+   "observed": {
+    "freeze_report_verify_export_inspect_replay": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reconcile": 0,
+    "replay": "REPRODUCED",
+    "reviewer": "OBLIGATIONS_SATISFIED"
+   },
+   "target": "A run that contradicts a theorem holds back a successful result"
+  },
+  {
+   "class": "GAP",
+   "id": "S02",
+   "observed": {
+    "exit": 0,
+    "optional": "CONTRADICTED",
+    "overall": "OBLIGATIONS_SATISFIED"
+   },
+   "target": "A contradicted optional entry holds back a successful result"
+  },
+  {
+   "class": "FACT",
+   "id": "S03",
+   "observed": {
+    "exit": 0,
+    "native": "DIFFERS",
+    "obligation": "SATISFIED"
+   },
+   "target": "An expectation cannot turn a negative result into success for a correspondence entry"
+  },
+  {
+   "class": "HANDLED",
+   "id": "S04",
+   "observed": {
+    "field `execution`": "SCHEMA",
+    "format registration/3": "SCHEMA",
+    "registration/3 with entries": "SCHEMA",
+    "workflow RLT-OP-006": "SCHEMA"
+   },
+   "target": "This SDK refuses registrations that carry execution entries"
+  },
+  {
+   "class": "GAP",
+   "id": "S05",
+   "observed": {
+    "exit": 0,
+    "mentions_contradiction": false,
+    "overall": "OBLIGATIONS_SATISFIED"
+   },
+   "target": "A checker report placed in a workspace is never read as success"
+  },
+  {
+   "class": "FACT",
+   "id": "S06",
+   "observed": {
+    "consequence": "the caller belongs in `execute`; reconcile reads the recorded outcome back",
+    "recomputations": {
+     "export": 3,
+     "freeze": 1,
+     "inspect": 3,
+     "reconcile": 1,
+     "report": 1,
+     "verify": 2
+    }
+   },
+   "target": "Reconciliation is a pure recomputation, so it leaves no room for a process start"
+  },
+  {
+   "class": "FACT",
+   "id": "S07",
+   "observed": {
+    "exit": {
+     "export": 0,
+     "freeze": 0,
+     "inspect": 0,
+     "reconcile": 1,
+     "replay": 1,
+     "report": 1,
+     "verify": 0
+    },
+    "replay_status": "REPRODUCED",
+    "verify_names_the_contradiction": false
+   },
+   "target": "Each command that shows a result reports a contradiction in its exit status"
+  },
+  {
+   "class": "GAP",
+   "id": "S08",
+   "observed": {
+    "consents": [
+     "trusted subject digest"
+    ],
+    "hidden": [
+     "/home",
+     "/root",
+     "/tmp",
+     "/var/tmp",
+     "/run/user"
+    ],
+    "toolchain_in_home_folder_seen_from_sandbox": "not reachable (exit 127)",
+    "workflow_that_keeps_a_program_value": null,
+    "workflows": [
+     "RLT-OP-001",
+     "RLT-OP-002",
+     "RLT-OP-003-compare",
+     "RLT-OP-003-correspond",
+     "RLT-OP-003-verify",
+     "RLT-OP-004",
+     "RLT-OP-005"
+    ]
+   },
+   "target": "The SDK can run a registered program on a registered input and keep its output"
+  },
+  {
+   "class": "FACT",
+   "id": "S09",
+   "observed": {
+    "006B3 caller code": true,
+    "SDK execution status": true,
+    "SDK turns its own TIMEOUT into a kernel outcome": true,
+    "kernel outcome": true,
+    "recorded program run": true
+   },
+   "target": "The word TIMEOUT has one meaning per place"
+  },
+  {
+   "class": "FACT",
+   "id": "S10",
+   "observed": {
+    "has_checker": false,
+    "rlt-rv": "0.4.0+sdk004c",
+    "rlt-sdk": "0.1.0.dev5",
+    "sdk_requires": [
+     "rlt-rv==0.4.0+sdk004c"
+    ]
+   },
+   "target": "The installed label tells apart an RLT-RV with and without the checker"
+  },
+  {
+   "class": "FACT",
+   "id": "S11",
+   "observed": {
+    "lean": "4.35.0",
+    "runs": {
+     "16384 MB address space": "returned (some 5)",
+     "4096 MB address space": "exit 1, no output",
+     "512 MB address space": "exit -11, no output",
+     "8192 MB address space": "returned (some 5)"
+    }
+   },
+   "target": "The accepted sandbox can run a Lean program without a change"
+  }
+ ]
+}

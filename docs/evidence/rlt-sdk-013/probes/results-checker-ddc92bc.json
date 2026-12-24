@@ -1,0 +1,122 @@
+{
+ "part": "checker",
+ "rows": [
+  {
+   "class": "GAP",
+   "id": "B01",
+   "observed": {
+    "checker_source_sha256": "b6ca62dfcd488f7e8849618907d631566844797bcf3d3640673e42dd100a8d62",
+    "checker_version": "0.4.0",
+    "has_checker": true,
+    "rlt-rv": "0.4.0+sdk004c"
+   },
+   "target": "The installed label tells apart an RLT-RV with and without the checker"
+  },
+  {
+   "class": "HANDLED",
+   "id": "B02",
+   "observed": {
+    "code": null,
+    "kind": "VERDICT",
+    "verdict": "CONTRADICTED"
+   },
+   "target": "The caller classifies Velvet C16 as CONTRADICTED"
+  },
+  {
+   "class": "GAP",
+   "id": "B03",
+   "observed": {
+    "altered checker, default call": [
+     "VERDICT",
+     "CONSISTENT",
+     null
+    ],
+    "altered checker, registered identity": [
+     "EXECUTION_FAILURE",
+     null,
+     "OTHER_CHECKER"
+    ],
+    "record": "Velvet C16, a contradiction"
+   },
+   "target": "The default call notices that the installed checker was altered"
+  },
+  {
+   "class": "FACT",
+   "id": "B04",
+   "observed": {
+    "checkout_equals_installation": true,
+    "consequence": "006C and any later release give a new identity, so the pin belongs to the accepted SDK build",
+    "unchanged_by_a_new_file_elsewhere_in_rlt_rv": false
+   },
+   "target": "The identity is the same for a checkout and an installation"
+  },
+  {
+   "class": "GAP",
+   "id": "B05",
+   "observed": {
+    "edited_outcome_passes_the_public_digest_check": true,
+    "edited_outcome_says": "CONSISTENT",
+    "private_rebuild_says": "CONTRADICTED",
+    "public_functions": [
+     "classify",
+     "digest",
+     "identity"
+    ]
+   },
+   "target": "006B3 offers a public way to judge a stored outcome again without a process"
+  },
+  {
+   "class": "HANDLED",
+   "id": "B06",
+   "observed": {
+    "at 5, run at 7": "NOT_ESTABLISHED",
+    "for every input": "CONSISTENT",
+    "for this input": "CONSISTENT",
+    "never returns": "NOT_ESTABLISHED",
+    "no termination evidence": "NOT_ESTABLISHED",
+    "only names the program": "NOT_ESTABLISHED"
+   },
+   "target": "Theorems of nontermination, and theorems about another input, give no support"
+  },
+  {
+   "class": "GAP",
+   "id": "B07",
+   "observed": {
+    "ofnat-listed-first, B2.count_all": [
+     "NOT_ESTABLISHED",
+     "core: Option differs from the definition pinned for Lean 4.35.0"
+    ],
+    "ofnat-listed-first, B2.count_five": [
+     "NOT_ESTABLISHED",
+     "core: OfNat.ofNat differs from the definition pinned for Lean 4.35.0"
+    ],
+    "theorem-only, B2.count_all": [
+     "CONSISTENT",
+     null
+    ],
+    "theorem-only, B2.count_five": [
+     "CONSISTENT",
+     null
+    ]
+   },
+   "target": "A supported termination theorem is recognised in every genuine export of it"
+  },
+  {
+   "class": "FACT",
+   "id": "B08",
+   "observed": {
+    "consequence": "these stay out of the stable fields that a replay compares",
+    "fields_that_differ": [
+     "invocation",
+     "process",
+     "report"
+    ],
+    "report_fields_that_differ": [
+     "invocation",
+     "report_sha256"
+    ]
+   },
+   "target": "Two calls on one record give the same outcome apart from the invocation"
+  }
+ ]
+}

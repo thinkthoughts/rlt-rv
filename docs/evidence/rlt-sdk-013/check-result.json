@@ -1,0 +1,34 @@
+{
+ "table_controls": 31,
+ "behaviour_controls": 55,
+ "controls": 86,
+ "mutants": 28,
+ "table_mutants_checked_here": 18,
+ "entry_inputs": 432,
+ "single_entry_cases": 5184,
+ "of_them_exit_0": 17,
+ "cases_with_up_to_3_entries": 6660,
+ "inputs_compared_with_006c": 168,
+ "counterexamples": 14,
+ "probes": {
+  "FACT": 8,
+  "GAP": 8,
+  "HANDLED": 3
+ },
+ "order": [
+  "D01",
+  "D03",
+  "D05",
+  "D06",
+  "D07",
+  "D08",
+  "D09",
+  "D02",
+  "D04",
+  "SDK-013",
+  "SDK-013-ACCEPT",
+  "RV-DEV-013",
+  "STUDIO-005"
+ ],
+ "problems": []
+}

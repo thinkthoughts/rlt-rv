@@ -1,0 +1,1626 @@
+{
+ "format": "rlt-sdk-013/controls/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "entry": {
+  "inputs": {
+   "outcome": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED",
+    "EXECUTION_FAILURE",
+    "ABSENT"
+   ],
+   "readback": [
+    "INTACT",
+    "BROKEN"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination": [
+    "BOUND",
+    "UNBOUND"
+   ],
+   "origin": [
+    "RERUN",
+    "RECORDED",
+    "DIFFERS"
+   ],
+   "earlier_contradiction": [
+    true,
+    false
+   ]
+  },
+  "meaning": {
+   "outcome": "what the 006B3 caller returned in the current attempt; ABSENT: left out by --only, interrupted, or never run",
+   "readback": "whether the stored outcome passes the whole contract again, against the registered checker identity",
+   "proof_link": "as in 006C: the theorem was checked by an engine obligation of this workspace, for the same export, with closure PASS",
+   "termination": "as in 006C: the termination theorem was checked here and covers this input",
+   "origin": "RERUN: the program ran in this workspace's current attempt and printed the recorded line. 006C calls this REPRODUCED",
+   "earlier_contradiction": "an earlier attempt of this workspace gave CONTRADICTED or CONTRADICTION_OPEN"
+  },
+  "rules": [
+   {
+    "id": "SX1",
+    "when": {
+     "readback": [
+      "BROKEN"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the stored outcome fails the contract when read back"
+   },
+   {
+    "id": "SX2",
+    "when": {
+     "outcome": [
+      "EXECUTION_FAILURE"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the caller gave no verdict (006C KX0)"
+   },
+   {
+    "id": "SX3",
+    "when": {
+     "outcome": [
+      "ABSENT"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the current attempt left this entry out"
+   },
+   {
+    "id": "SX4",
+    "when": {
+     "outcome": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the checker refuses the record (KA1)"
+   },
+   {
+    "id": "SX5",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the record's proof document and the engine disagree (KA2)"
+   },
+   {
+    "id": "SX6",
+    "when": {
+     "origin": [
+      "DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the program run here printed something else than the record (KA3)"
+   },
+   {
+    "id": "SX7",
+    "when": {
+     "outcome": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ],
+     "origin": [
+      "RERUN"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "a run repeated here contradicts a theorem checked here (KA4)"
+   },
+   {
+    "id": "SX8",
+    "when": {
+     "outcome": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "any other contradiction (KA5)"
+   },
+   {
+    "id": "SX9",
+    "when": {
+     "earlier_contradiction": [
+      true
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "an earlier attempt of this workspace showed a contradiction"
+   },
+   {
+    "id": "SX10",
+    "when": {
+     "outcome": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the checker leaves the record open (KA6)"
+   },
+   {
+    "id": "SX11",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem is unchecked here (KA7)"
+   },
+   {
+    "id": "SX12",
+    "when": {
+     "termination": [
+      "UNBOUND"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "termination is unchecked here, or another input (KA8)"
+   },
+   {
+    "id": "SX13",
+    "when": {
+     "origin": [
+      "RECORDED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the run is recorded only (KA9)"
+   },
+   {
+    "id": "SX14",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "theorem, termination and a run repeated here agree (KA10)"
+   }
+  ]
+ },
+ "overall": {
+  "inputs": {
+   "base": [
+    "SATISFIED",
+    "CONTRADICTED",
+    "UNRESOLVED"
+   ],
+   "contradicted": [
+    true,
+    false
+   ],
+   "contradiction_open": [
+    true,
+    false
+   ],
+   "blocked": [
+    true,
+    false
+   ],
+   "open_required": [
+    true,
+    false
+   ],
+   "pinned": [
+    true,
+    false
+   ]
+  },
+  "meaning": {
+   "base": "the accepted reconciliation/2 rule over the obligations, unchanged",
+   "pinned": "the command received the registration digest, or for a package the manifest digest, from outside the workspace"
+  },
+  "rules": [
+   {
+    "id": "SE1",
+    "when": {
+     "base": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "OBLIGATIONS_CONTRADICTED",
+    "exit": 1,
+    "reason": "an ordinary obligation is contradicted"
+   },
+   {
+    "id": "SE2",
+    "when": {
+     "contradicted": [
+      true
+     ]
+    },
+    "result": "CORRESPONDENCE_CONTRADICTED",
+    "exit": 1,
+    "reason": "an entry is CONTRADICTED, required or optional"
+   },
+   {
+    "id": "SE3",
+    "when": {
+     "contradiction_open": [
+      true
+     ]
+    },
+    "result": "CORRESPONDENCE_UNRESOLVED",
+    "exit": 3,
+    "reason": "an entry is CONTRADICTION_OPEN, required or optional"
+   },
+   {
+    "id": "SE4",
+    "when": {
+     "blocked": [
+      true
+     ]
+    },
+    "result": "CORRESPONDENCE_UNRESOLVED",
+    "exit": 3,
+    "reason": "an entry is BLOCKED, required or optional"
+   },
+   {
+    "id": "SE5",
+    "when": {
+     "open_required": [
+      true
+     ]
+    },
+    "result": "CORRESPONDENCE_UNRESOLVED",
+    "exit": 3,
+    "reason": "a required entry is NOT_ESTABLISHED"
+   },
+   {
+    "id": "SE6",
+    "when": {
+     "base": [
+      "UNRESOLVED"
+     ]
+    },
+    "result": "OBLIGATIONS_UNRESOLVED",
+    "exit": 3,
+    "reason": "an ordinary obligation is unresolved"
+   },
+   {
+    "id": "SE7",
+    "when": {
+     "pinned": [
+      false
+     ]
+    },
+    "result": "PIN_REQUIRED",
+    "exit": 3,
+    "reason": "everything agrees, and no digest came from outside"
+   },
+   {
+    "id": "SE8",
+    "when": {},
+    "result": "OBLIGATIONS_SATISFIED",
+    "exit": 0,
+    "reason": "everything agrees, and the pin matches"
+   }
+  ]
+ },
+ "table_controls": [
+  {
+   "id": "ST01",
+   "title": "Velvet C16, program run again here, theorem checked here",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1,
+   "counterexample": "CX01"
+  },
+  {
+   "id": "ST02",
+   "title": "Velvet C16 as archived: a recorded log only",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RECORDED",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX01"
+  },
+  {
+   "id": "ST03",
+   "title": "the same contradiction in an optional entry",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1,
+   "counterexample": "CX02"
+  },
+  {
+   "id": "ST04",
+   "title": "contradiction, theorem without an engine check here",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "UNLINKED",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST05",
+   "title": "390 agreeing entries beside one contradiction",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    },
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT",
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "ST06",
+   "title": "contradiction without the outside pin",
+   "base": "SATISFIED",
+   "pinned": false,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "ST07",
+   "title": "contradiction beside an unresolved obligation",
+   "base": "UNRESOLVED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "ST08",
+   "title": "agreeing entry beside a contradicted obligation",
+   "base": "CONTRADICTED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "OBLIGATIONS_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "ST09",
+   "title": "agreeing entry beside an unresolved obligation",
+   "base": "UNRESOLVED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "OBLIGATIONS_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST10",
+   "title": "everything agrees, pinned",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "OBLIGATIONS_SATISFIED",
+   "exit": 0
+  },
+  {
+   "id": "ST11",
+   "title": "everything agrees, unpinned",
+   "base": "SATISFIED",
+   "pinned": false,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "PIN_REQUIRED",
+   "exit": 3
+  },
+  {
+   "id": "ST12",
+   "title": "the caller fails, for each of its failure codes",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "EXECUTION_FAILURE",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX09"
+  },
+  {
+   "id": "ST13",
+   "title": "the caller fails, optional entry",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "EXECUTION_FAILURE",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST14",
+   "title": "the checker refuses the record",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "REFUSED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST15",
+   "title": "--only leaves out an optional entry that would show a contradiction",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "ABSENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX03"
+  },
+  {
+   "id": "ST16",
+   "title": "the attempt was interrupted before the entry was recorded",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "ABSENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST17",
+   "title": "repeated until it agrees: contradiction first, agreement later",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": true,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX04"
+  },
+  {
+   "id": "ST18",
+   "title": "agreement first, contradiction later",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "ST19",
+   "title": "contradiction first, then a failed attempt",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "EXECUTION_FAILURE",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": true,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST20",
+   "title": "the stored outcome was edited to CONSISTENT and its digests renewed",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "BROKEN",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX05"
+  },
+  {
+   "id": "ST21",
+   "title": "agreeing run, recorded only, required",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST22",
+   "title": "agreeing run, recorded only, optional",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "earlier_contradiction": false,
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "OBLIGATIONS_SATISFIED",
+   "exit": 0
+  },
+  {
+   "id": "ST23",
+   "title": "the program run here prints another value",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "DIFFERS",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST24",
+   "title": "theorem of nontermination offered as termination evidence",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX07"
+  },
+  {
+   "id": "ST25",
+   "title": "termination theorem about another input",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST26",
+   "title": "partial contract without termination evidence",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST27",
+   "title": "the program run times out: open, and no evidence of nontermination",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX08"
+  },
+  {
+   "id": "ST28",
+   "title": "termination theorem named, its engine obligation missing",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST29",
+   "title": "the theorem's obligation is a satisfied control that expects PROOF_REJECTED",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "DISAGREES",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3,
+   "counterexample": "CX06"
+  },
+  {
+   "id": "ST30",
+   "title": "the engine is absent, or stops at a resource limit",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "UNLINKED",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "ST31",
+   "title": "several cases, one left open by the checker; everything else is in place",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "earlier_contradiction": false,
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "SR01",
+   "title": "checker identity given to the caller",
+   "expect": "comes from the registration, on every call; the default is never used",
+   "counterexample": "CX10"
+  },
+  {
+   "id": "SR02",
+   "title": "installed checker altered so that contradictions read as agreement",
+   "expect": "OTHER_CHECKER, entry BLOCKED, exit 3",
+   "counterexample": "CX10"
+  },
+  {
+   "id": "SR03",
+   "title": "reading an outcome back",
+   "expect": "all conditions of the 006B3 contract that need no process are tested again, including the rebuilding of the result from the record",
+   "counterexample": "CX05"
+  },
+  {
+   "id": "SR04",
+   "title": "one field of a stored outcome altered at a time, digests renewed",
+   "expect": "every alteration that changes a verdict, a code or provenance is BLOCKED"
+  },
+  {
+   "id": "SR05",
+   "title": "reconcile, freeze, report, verify, export, inspect, status",
+   "expect": "start no process"
+  },
+  {
+   "id": "SR06",
+   "title": "the same evidence reconciled twice",
+   "expect": "byte-identical documents"
+  },
+  {
+   "id": "SR07",
+   "title": "a stored outcome whose invocation belongs to another run or entry",
+   "expect": "BLOCKED"
+  },
+  {
+   "id": "SR08",
+   "title": "a report or outcome file registered as an ordinary artifact",
+   "expect": "settles no entry; the report says that it is an unread file",
+   "counterexample": "CX11"
+  },
+  {
+   "id": "SR09",
+   "title": "SDK and RLT-RV build labels",
+   "expect": "a new label for each; an RLT-RV without the lane, or with another identity, is refused before anything runs",
+   "counterexample": "CX12"
+  },
+  {
+   "id": "SP01",
+   "title": "labels for a run",
+   "expect": "`recorded` or `run again here`; the words independent and independently never appear in a workspace's own reconciliation"
+  },
+  {
+   "id": "SP02",
+   "title": "how a repeated run is recorded",
+   "expect": "command, program digest, input, toolchain digest, `interpreted` or `native`, output digest, exit, duration"
+  },
+  {
+   "id": "SP03",
+   "title": "`lean --run`",
+   "expect": "labelled `interpreted`; never described as compiled execution"
+  },
+  {
+   "id": "SP04",
+   "title": "program digest without consent",
+   "expect": "NOT_AUTHORIZED for that program; its entry stays recorded only"
+  },
+  {
+   "id": "SP05",
+   "title": "toolchain in a hidden folder, or too little memory",
+   "expect": "a typed failure naming the cause; the entry stays recorded only"
+  },
+  {
+   "id": "SP06",
+   "title": "replay by a reviewer",
+   "expect": "the reviewer's workspace calls the caller, runs the engine and runs the program itself; it receives no outcome of the developer"
+  },
+  {
+   "id": "SP07",
+   "title": "replay that leaves an entry out, required or optional",
+   "expect": "INCOMPLETE, exit 3",
+   "counterexample": "CX03"
+  },
+  {
+   "id": "SP08",
+   "title": "replay without the outside manifest digest",
+   "expect": "PIN_REQUIRED, exit 3"
+  },
+  {
+   "id": "SP09",
+   "title": "fields compared by a replay",
+   "expect": "kind, verdict, code, rule and result per case, links, origin, record digest, checker identity; never invocation, process or report digest"
+  },
+  {
+   "id": "SP10",
+   "title": "replay of an established contradiction",
+   "expect": "REPRODUCED and CORRESPONDENCE_CONTRADICTED together, exit 1"
+  },
+  {
+   "id": "SP11",
+   "title": "independence of a replay",
+   "expect": "recorded as stated by the operator with its basis; NOT_STATED otherwise; never inferred from a name, a role or a model",
+   "counterexample": "CX13"
+  },
+  {
+   "id": "SP12",
+   "title": "developer replays the own package",
+   "expect": "`reproduced; independence not stated`",
+   "counterexample": "CX13"
+  },
+  {
+   "id": "SV01",
+   "title": "surface: reconcile, printed and exit",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV02",
+   "title": "surface: reconciliation-3.json",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV03",
+   "title": "surface: report.json",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV04",
+   "title": "surface: report.md",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV05",
+   "title": "surface: freeze manifest",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three",
+   "counterexample": "CX14"
+  },
+  {
+   "id": "SV06",
+   "title": "surface: package.json",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three",
+   "counterexample": "CX14"
+  },
+  {
+   "id": "SV07",
+   "title": "surface: inspect",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three",
+   "counterexample": "CX14"
+  },
+  {
+   "id": "SV08",
+   "title": "surface: verify",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three",
+   "counterexample": "CX14"
+  },
+  {
+   "id": "SV09",
+   "title": "surface: status",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV10",
+   "title": "surface: replay-3.json and exit",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV11",
+   "title": "surface: impact-3.json",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV12",
+   "title": "surface: Python results",
+   "expect": "names every CONTRADICTED, CONTRADICTION_OPEN and BLOCKED entry under its own heading; shows required and optional open entries apart; never shows OBLIGATIONS_SATISFIED beside one of the first three"
+  },
+  {
+   "id": "SV13",
+   "title": "`overall.status` in format 3",
+   "expect": "is OBLIGATIONS_SATISFIED only where the exit is 0; the accepted obligation word is kept in a field of its own",
+   "counterexample": "CX14"
+  },
+  {
+   "id": "SV14",
+   "title": "the theorem's own obligation beside a contradiction",
+   "expect": "keeps its words and digests; its evidence line refers to the contradicting entry"
+  },
+  {
+   "id": "SV15",
+   "title": "freeze, verify, export and inspect",
+   "expect": "exit 0 keeps its meaning `done`; the output's first line names a contradiction or a blocked entry"
+  },
+  {
+   "id": "SV16",
+   "title": "an entry with `expect`, `role` or `native`",
+   "expect": "refused at registration, exit 2",
+   "counterexample": "CX02"
+  },
+  {
+   "id": "SG01",
+   "title": "events named TIMEOUT: SDK execution, kernel outcome, program run, caller code, sandbox",
+   "expect": "five events in one workspace stay apart on every surface, each with its type and provenance (SDK part of CG1)",
+   "counterexample": "CX09"
+  },
+  {
+   "id": "SG02",
+   "title": "a caller failure code",
+   "expect": "never becomes an SDK execution status TIMEOUT and never a kernel outcome",
+   "counterexample": "CX09"
+  },
+  {
+   "id": "SG03",
+   "title": "syntax-tree scan of sdk/src and studio/src",
+   "expect": "the lane alone imports the caller; nothing imports record.check, record.decide, or starts rlt_rv.execution (SDK part of CG2)"
+  },
+  {
+   "id": "SG04",
+   "title": "the caller replaced by a stand-in that always fails",
+   "expect": "no path gives CONSISTENT or CONTRADICTED"
+  },
+  {
+   "id": "SG05",
+   "title": "an outcome built by hand, or a dictionary",
+   "expect": "refused by the entry rules"
+  },
+  {
+   "id": "SG06",
+   "title": "SDK entry rules and 006C entry rules",
+   "expect": "one shared implementation; SX1, SX3 and SX9 are the only additions"
+  },
+  {
+   "id": "SB01",
+   "title": "registration/1 and /2 workspaces, a frozen corpus recorded before any change",
+   "expect": "byte-identical results, reports, packages and replays"
+  },
+  {
+   "id": "SB02",
+   "title": "SDK 0.1.0.dev5 reading registration/3",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "SB03",
+   "title": "registration/3 without an entry",
+   "expect": "refused, exit 2; registration/2 is the format for that"
+  },
+  {
+   "id": "SB04",
+   "title": "last entry removed, or a required entry made optional, with the original pin",
+   "expect": "refused, exit 2, before anything runs"
+  },
+  {
+   "id": "SB05",
+   "title": "registration/3 rewritten as /2 in a registered workspace",
+   "expect": "REGISTRATION_ALTERED, exit 2"
+  },
+  {
+   "id": "SB06",
+   "title": "a file named by a record that is no registered artifact",
+   "expect": "refused at registration, naming the file"
+  },
+  {
+   "id": "SB07",
+   "title": "unknown field, duplicate key, or `../` in an entry",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "SB08",
+   "title": "registration/2 workspace that holds a log and a theorem side by side",
+   "expect": "result unchanged; no contradiction is inferred from unlinked files",
+   "counterexample": "CX01"
+  },
+  {
+   "id": "SB09",
+   "title": "accepted suites, all of src/rlt_rv, studio, schemas 1 and 2, policies",
+   "expect": "unchanged results and bytes"
+  },
+  {
+   "id": "SB10",
+   "title": "Studio 0.1.0.dev3",
+   "expect": "keeps its pin to SDK 0.1.0.dev5; both SDKs install in separate environments"
+  },
+  {
+   "id": "SB11",
+   "title": "sixteen termination controls of 006C (BA01 to BA16), as SDK workspaces",
+   "expect": "the same entry results",
+   "counterexample": "CX07"
+  },
+  {
+   "id": "SB12",
+   "title": "Studio 005's waiting controls RV01, RV02 and RV03",
+   "expect": "answerable from reconciliation-3.json alone, without Studio computing a verdict"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "SM01",
+   "title": "drop SX1",
+   "change": {
+    "drop": "SX1"
+   },
+   "detected_by": [
+    "ST20"
+   ]
+  },
+  {
+   "id": "SM02",
+   "title": "drop SX2",
+   "change": {
+    "drop": "SX2"
+   },
+   "detected_by": [
+    "ST12",
+    "ST13",
+    "ST19"
+   ]
+  },
+  {
+   "id": "SM03",
+   "title": "drop SX3",
+   "change": {
+    "drop": "SX3"
+   },
+   "detected_by": [
+    "ST15",
+    "ST16"
+   ]
+  },
+  {
+   "id": "SM04",
+   "title": "drop SX4",
+   "change": {
+    "drop": "SX4"
+   },
+   "detected_by": [
+    "ST14"
+   ]
+  },
+  {
+   "id": "SM05",
+   "title": "drop SX5",
+   "change": {
+    "drop": "SX5"
+   },
+   "detected_by": [
+    "ST29"
+   ]
+  },
+  {
+   "id": "SM06",
+   "title": "drop SX6",
+   "change": {
+    "drop": "SX6"
+   },
+   "detected_by": [
+    "ST23"
+   ]
+  },
+  {
+   "id": "SM07",
+   "title": "drop SX8",
+   "change": {
+    "drop": "SX8"
+   },
+   "detected_by": [
+    "ST02",
+    "ST04"
+   ]
+  },
+  {
+   "id": "SM08",
+   "title": "drop SX9",
+   "change": {
+    "drop": "SX9"
+   },
+   "detected_by": [
+    "ST17"
+   ]
+  },
+  {
+   "id": "SM09",
+   "title": "drop SX10",
+   "change": {
+    "drop": "SX10"
+   },
+   "detected_by": [
+    "ST31"
+   ]
+  },
+  {
+   "id": "SM10",
+   "title": "drop SX11",
+   "change": {
+    "drop": "SX11"
+   },
+   "detected_by": [
+    "ST30"
+   ]
+  },
+  {
+   "id": "SM11",
+   "title": "drop SX12",
+   "change": {
+    "drop": "SX12"
+   },
+   "detected_by": [
+    "ST28"
+   ]
+  },
+  {
+   "id": "SM12",
+   "title": "drop SX13",
+   "change": {
+    "drop": "SX13"
+   },
+   "detected_by": [
+    "ST21",
+    "ST22"
+   ]
+  },
+  {
+   "id": "SM13",
+   "title": "drop SE2",
+   "change": {
+    "drop": "SE2"
+   },
+   "detected_by": [
+    "ST01",
+    "ST03",
+    "ST05",
+    "ST06",
+    "ST07",
+    "ST18"
+   ]
+  },
+  {
+   "id": "SM14",
+   "title": "drop SE3",
+   "change": {
+    "drop": "SE3"
+   },
+   "detected_by": [
+    "ST02",
+    "ST04",
+    "ST17"
+   ]
+  },
+  {
+   "id": "SM15",
+   "title": "drop SE4",
+   "change": {
+    "drop": "SE4"
+   },
+   "detected_by": [
+    "ST12",
+    "ST13",
+    "ST14",
+    "ST15",
+    "ST16",
+    "ST19",
+    "ST20",
+    "ST23",
+    "ST29"
+   ]
+  },
+  {
+   "id": "SM16",
+   "title": "drop SE5",
+   "change": {
+    "drop": "SE5"
+   },
+   "detected_by": [
+    "ST21",
+    "ST24",
+    "ST25",
+    "ST26",
+    "ST27",
+    "ST28",
+    "ST30",
+    "ST31"
+   ]
+  },
+  {
+   "id": "SM17",
+   "title": "drop SE7",
+   "change": {
+    "drop": "SE7"
+   },
+   "detected_by": [
+    "ST11"
+   ]
+  },
+  {
+   "id": "SM18",
+   "title": "only required entries count, as for obligations today",
+   "change": {
+    "required_only": true
+   },
+   "detected_by": [
+    "ST03",
+    "ST13",
+    "ST15"
+   ]
+  },
+  {
+   "id": "SM19",
+   "title": "the checker identity is the caller's default",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SR01",
+    "SR02"
+   ]
+  },
+  {
+   "id": "SM20",
+   "title": "read-back tests digests only",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SR03",
+    "SR04"
+   ]
+  },
+  {
+   "id": "SM21",
+   "title": "the caller runs inside reconcile",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SR05",
+    "SR06"
+   ]
+  },
+  {
+   "id": "SM22",
+   "title": "a caller failure is stored as SDK status TIMEOUT",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SG01",
+    "SG02"
+   ]
+  },
+  {
+   "id": "SM23",
+   "title": "overall.status keeps the accepted word beside a contradiction",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SV02",
+    "SV13"
+   ]
+  },
+  {
+   "id": "SM24",
+   "title": "a replay hands over the developer's outcome",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SP06"
+   ]
+  },
+  {
+   "id": "SM25",
+   "title": "role `reviewer` counts as independence",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SP11",
+    "SP12"
+   ]
+  },
+  {
+   "id": "SM26",
+   "title": "satisfied obligations give the link, whatever they expected",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "ST29"
+   ]
+  },
+  {
+   "id": "SM27",
+   "title": "a replay ignores optional entries left out",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SP07"
+   ]
+  },
+  {
+   "id": "SM28",
+   "title": "an entry may state its expectation",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "SV16"
+   ]
+  }
+ ]
+}

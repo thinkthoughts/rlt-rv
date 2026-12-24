@@ -1,0 +1,146 @@
+{
+ "format": "rlt-sdk-013/counterexamples/1",
+ "registered": "2026-12-24",
+ "counterexamples": [
+  {
+   "id": "CX01",
+   "what": "A contradicting run beside an accepted theorem gives exit 0 through a complete replay",
+   "probe": "S01",
+   "standing": "REPRODUCED ON 5b8a95e",
+   "controls": [
+    "SB08",
+    "ST01",
+    "ST02"
+   ]
+  },
+  {
+   "id": "CX02",
+   "what": "Adding the checker as an ordinary obligation: optional gives exit 0, and a control that expects CONTRADICTED is satisfied",
+   "probe": "S02, S03",
+   "standing": "REPRODUCED ON 5b8a95e",
+   "controls": [
+    "ST03",
+    "SV16"
+   ]
+  },
+  {
+   "id": "CX03",
+   "what": "Leaving out the one entry that shows a contradiction",
+   "probe": "by design analysis",
+   "standing": "DESIGN",
+   "controls": [
+    "SP07",
+    "ST15"
+   ]
+  },
+  {
+   "id": "CX04",
+   "what": "Repeating an attempt until it agrees",
+   "probe": "by design analysis",
+   "standing": "DESIGN",
+   "controls": [
+    "ST17"
+   ]
+  },
+  {
+   "id": "CX05",
+   "what": "A stored outcome edited to agreement, digests renewed, passes every public check of the caller module",
+   "probe": "B05",
+   "standing": "REPRODUCED ON ddc92bc",
+   "controls": [
+    "SR03",
+    "ST20"
+   ]
+  },
+  {
+   "id": "CX06",
+   "what": "A satisfied control that expects a rejected proof, linked as if it established the theorem",
+   "probe": "S03",
+   "standing": "DESIGN, from an observed rule",
+   "controls": [
+    "ST29"
+   ]
+  },
+  {
+   "id": "CX07",
+   "what": "`stuck i = none` offered as termination evidence",
+   "probe": "B06",
+   "standing": "HANDLED BY ddc92bc",
+   "controls": [
+    "SB11",
+    "ST24"
+   ]
+  },
+  {
+   "id": "CX08",
+   "what": "A program timeout read as proof that the program never returns",
+   "probe": "S09",
+   "standing": "DESIGN",
+   "controls": [
+    "ST27"
+   ]
+  },
+  {
+   "id": "CX09",
+   "what": "TIMEOUT of the caller stored as SDK status TIMEOUT, which the SDK turns into a kernel outcome",
+   "probe": "S09",
+   "standing": "REPRODUCED ON 5b8a95e, for the SDK's own TIMEOUT",
+   "controls": [
+    "SG01",
+    "SG02",
+    "ST12"
+   ]
+  },
+  {
+   "id": "CX10",
+   "what": "An altered checker decides the contradiction as agreement, and the default call accepts it",
+   "probe": "B03",
+   "standing": "REPRODUCED ON ddc92bc",
+   "controls": [
+    "SR01",
+    "SR02"
+   ]
+  },
+  {
+   "id": "CX11",
+   "what": "A report saying CONTRADICTED lies in the workspace, which is satisfied",
+   "probe": "S05",
+   "standing": "REPRODUCED ON 5b8a95e",
+   "controls": [
+    "SR08"
+   ]
+  },
+  {
+   "id": "CX12",
+   "what": "Two RLT-RV builds, with and without the checker, share the label 0.4.0+sdk004c",
+   "probe": "S10, B01",
+   "standing": "REPRODUCED ON both",
+   "controls": [
+    "SR09"
+   ]
+  },
+  {
+   "id": "CX13",
+   "what": "A developer's own replay carries the role `reviewer`",
+   "probe": "by reading package.py",
+   "standing": "DESIGN",
+   "controls": [
+    "SP11",
+    "SP12"
+   ]
+  },
+  {
+   "id": "CX14",
+   "what": "Freeze, verify, export and inspect exit 0 on a contradicted workspace, and verify never says so",
+   "probe": "S07",
+   "standing": "REPRODUCED ON 5b8a95e",
+   "controls": [
+    "SV05",
+    "SV06",
+    "SV07",
+    "SV08",
+    "SV13"
+   ]
+  }
+ ]
+}

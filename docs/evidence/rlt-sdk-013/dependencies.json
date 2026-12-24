@@ -1,0 +1,138 @@
+{
+ "format": "rlt-sdk-013/dependencies/1",
+ "as_of": "2026-12-24",
+ "items": [
+  {
+   "id": "D01",
+   "what": "006B2 independently accepted",
+   "pin": "3ba94cb77ba236e1ba57ca4bbb77c2c0b9b530ba",
+   "state": "WAITING: frozen; no independent result; observation 001 needs Dan's ruling",
+   "needs": []
+  },
+  {
+   "id": "D02",
+   "what": "006B3 independently accepted",
+   "pin": "ddc92bc129598c18226c4cfd149d57b24615c6d5",
+   "state": "WAITING: frozen; no independent result",
+   "needs": [
+    "D01"
+   ]
+  },
+  {
+   "id": "D03",
+   "what": "006C amended with the four interface items I1 to I4",
+   "pin": "3249722952d68fb5bb3f7ffc4dd817bfc700b86c is the current registration",
+   "state": "NOT REGISTERED: needs Dan's decision; the 006 series is frozen",
+   "needs": []
+  },
+  {
+   "id": "D04",
+   "what": "006C repinned, implemented and independently accepted, gates CG1 and CG2 included",
+   "pin": null,
+   "state": "REGISTERED ONLY",
+   "needs": [
+    "D02",
+    "D03"
+   ]
+  },
+  {
+   "id": "D05",
+   "what": "OXI O3 and F1 ruled on: a resource limit must not read as a rejected proof",
+   "pin": "018f2148 and f8482144",
+   "state": "WAITING: independent acceptance; the C16 fixtures come from O3",
+   "needs": []
+  },
+  {
+   "id": "D06",
+   "what": "an engine that reports a named theorem",
+   "pin": "OxiLean, optional; native Lean needs RV-DEV-016",
+   "state": "AVAILABLE through OxiLean only",
+   "needs": []
+  },
+  {
+   "id": "D07",
+   "what": "a toolchain that the accepted sandbox can see, with 8 GiB of address space",
+   "pin": null,
+   "state": "FEASIBLE: probe S11; the location is the operator's",
+   "needs": []
+  },
+  {
+   "id": "D08",
+   "what": "Studio 002, 003 and 004 accepted, all on the unchanged SDK 0.1.0.dev5",
+   "pin": "78e52864ec61d0bf45e0f7bacd9468aaa9ee1903 for Studio 002",
+   "state": "WAITING",
+   "needs": []
+  },
+  {
+   "id": "D09",
+   "what": "Dan approves this registration and gives the go-ahead",
+   "pin": null,
+   "state": "PENDING",
+   "needs": []
+  },
+  {
+   "id": "SDK-013",
+   "what": "implementation, then a pinned developer candidate",
+   "pin": null,
+   "state": "NOT STARTED",
+   "needs": [
+    "D04",
+    "D06",
+    "D07",
+    "D09"
+   ]
+  },
+  {
+   "id": "SDK-013-ACCEPT",
+   "what": "independent acceptance: reproduction, reviewer challenge, gates SG1 to SG5, final acceptance",
+   "pin": null,
+   "state": "NOT STARTED",
+   "needs": [
+    "SDK-013",
+    "D05"
+   ]
+  },
+  {
+   "id": "RV-DEV-013",
+   "what": "may close",
+   "pin": null,
+   "state": "OPEN",
+   "needs": [
+    "D04",
+    "SDK-013-ACCEPT"
+   ]
+  },
+  {
+   "id": "STUDIO-005",
+   "what": "theorem and execution link, display only, on a repinned SDK",
+   "pin": null,
+   "state": "NOT STARTED",
+   "needs": [
+    "SDK-013-ACCEPT",
+    "D08"
+   ]
+  }
+ ],
+ "interface_items": [
+  {
+   "id": "I1",
+   "what": "a public, pure function that judges a stored outcome again: report, record bytes, registered digest, invocation, expected identity",
+   "why": "B05: the only full test is private to caller.py, and the SDK's reconcile must not start a process (S06)"
+  },
+  {
+   "id": "I2",
+   "what": "the entry rules KX0 and KA1 to KA10 as an importable, pure table",
+   "why": "SG06: a second implementation could drift"
+  },
+  {
+   "id": "I3",
+   "what": "006C states where the expected checker identity comes from: the pinned registry",
+   "why": "B03: the default compares the installed package with itself; no 006C control covers it"
+  },
+  {
+   "id": "I4",
+   "what": "a new distribution label for every RLT-RV build that carries the lane",
+   "why": "S10, B01: today two different builds share one label. 006C's registration keeps the label"
+  }
+ ]
+}
