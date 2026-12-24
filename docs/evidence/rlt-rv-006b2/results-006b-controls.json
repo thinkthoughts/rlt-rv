@@ -1,0 +1,682 @@
+{
+ "controls": {
+  "A01": {
+   "ok": true,
+   "registered": {}
+  },
+  "A02": {
+   "ok": true,
+   "registered": {
+    "standard": 3
+   }
+  },
+  "A03": {
+   "ok": true,
+   "registered": {
+    "compiler": 1
+   }
+  },
+  "A04": {
+   "ok": true,
+   "registered": {
+    "compiler": 1
+   }
+  },
+  "A05": {
+   "ok": true,
+   "registered": {
+    "compiler": 3
+   }
+  },
+  "A06": {
+   "ok": true,
+   "registered": {
+    "compiler": 1
+   }
+  },
+  "A07": {
+   "ok": true,
+   "registered": {
+    "other": 1
+   }
+  },
+  "A08": {
+   "ok": true,
+   "registered": {
+    "other": 2
+   }
+  },
+  "A09": {
+   "ok": true,
+   "registered": {
+    "admitted": 1
+   }
+  },
+  "A10": {
+   "ok": true,
+   "registered": {
+    "compiler": 1,
+    "standard": 1
+   }
+  },
+  "C01": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "C02": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "C03": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C04": {
+   "observed": [
+    "CONSISTENT"
+   ],
+   "ok": true,
+   "registered": "CONSISTENT",
+   "variants": 1
+  },
+  "C05": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C06": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C07": {
+   "observed": [
+    "CONSISTENT"
+   ],
+   "ok": true,
+   "registered": "CONSISTENT",
+   "variants": 1
+  },
+  "C08": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C09": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C10": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C11": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C12": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C13": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C14": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C15": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C16": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "C17": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "C18": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "L01": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "L02": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 2
+  },
+  "L03": {
+   "observed": [
+    "CONSISTENT"
+   ],
+   "ok": true,
+   "registered": "CONSISTENT",
+   "variants": 1
+  },
+  "R01": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R02": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R03": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R04": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R05": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R06": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 2
+  },
+  "R07": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 2
+  },
+  "R08": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R09": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R10": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 2
+  },
+  "R11": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 2
+  },
+  "R12": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R13": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "R14": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "S01": {
+   "ok": true,
+   "registered": "the proof block of the result is byte-identical for every run supplied beside it"
+  },
+  "S02": {
+   "ok": true,
+   "registered": "specification v1.0.0 refuses CONSISTENT, CONTRADICTED and NOT_ESTABLISHED as declaration outcomes"
+  },
+  "S03": {
+   "ok": true,
+   "registered": "a CONTRADICTED result names both artifacts by digest"
+  },
+  "S04": {
+   "ok": true,
+   "registered": "an audit hook sees no process start, no network use and no file written outside --out"
+  },
+  "S05": {
+   "ok": true,
+   "registered": "two runs give byte-identical results"
+  },
+  "S06": {
+   "ok": true,
+   "registered": "sorryAx in the closure makes the proof REJECTED for rule X2"
+  },
+  "S07": {
+   "ok": true,
+   "registered": "the output always says that the reading of the theorem as a value is the operator's"
+  },
+  "T01": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T02": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T03": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T04": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T05": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T06": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T07": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T08": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T09": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T10": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T11": {
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED",
+   "variants": 1
+  },
+  "T12": {
+   "observed": [
+    "CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED",
+   "variants": 1
+  },
+  "T13": {
+   "observed": [
+    "REFUSED"
+   ],
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  }
+ },
+ "format": "rlt-rv-006b2/results-of-006b-controls/1",
+ "mutants": {
+  "M01": {
+   "detected_by": [
+    "C13",
+    "C14",
+    "T11"
+   ],
+   "ok": true,
+   "registered": [
+    "C13",
+    "C14"
+   ]
+  },
+  "M02": {
+   "detected_by": [
+    "C09",
+    "C11"
+   ],
+   "ok": true,
+   "registered": [
+    "C09",
+    "C10",
+    "C11"
+   ]
+  },
+  "M03": {
+   "detected_by": [
+    "C03",
+    "C12",
+    "C17"
+   ],
+   "ok": true,
+   "registered": [
+    "C12",
+    "C17"
+   ]
+  },
+  "M04": {
+   "detected_by": [
+    "C01",
+    "C02",
+    "C16",
+    "C18",
+    "L01",
+    "T12"
+   ],
+   "ok": true,
+   "registered": [
+    "C01",
+    "C02",
+    "C16",
+    "C18"
+   ]
+  },
+  "M05": {
+   "detected_by": [
+    "C08"
+   ],
+   "ok": true,
+   "registered": [
+    "C08"
+   ]
+  },
+  "M06": {
+   "detected_by": [
+    "C05",
+    "C06",
+    "C15",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+   ],
+   "ok": true,
+   "registered": [
+    "C05",
+    "C06"
+   ]
+  },
+  "M07": {
+   "detected_by": [
+    "C06",
+    "C15",
+    "T09",
+    "T10"
+   ],
+   "ok": true,
+   "registered": [
+    "C06"
+   ]
+  },
+  "M08": {
+   "detected_by": [
+    "C16",
+    "C17",
+    "T06"
+   ],
+   "ok": true,
+   "registered": [
+    "C16",
+    "C17"
+   ]
+  },
+  "M09": {
+   "detected_by": [
+    "C09",
+    "C11",
+    "T07",
+    "T10"
+   ],
+   "ok": true,
+   "registered": [
+    "C10"
+   ]
+  },
+  "M10": {
+   "detected_by": [
+    "A03",
+    "A04",
+    "A06",
+    "A10"
+   ],
+   "ok": true,
+   "registered": [
+    "A03",
+    "A04",
+    "A06",
+    "A10"
+   ]
+  },
+  "M11": {
+   "detected_by": [
+    "T01",
+    "T02"
+   ],
+   "ok": true,
+   "registered": [
+    "T01",
+    "T02"
+   ]
+  },
+  "M12": {
+   "detected_by": [
+    "T03",
+    "T04",
+    "T05"
+   ],
+   "ok": true,
+   "registered": [
+    "T03",
+    "T04",
+    "T05"
+   ]
+  },
+  "M13": {
+   "detected_by": [
+    "T08",
+    "T09"
+   ],
+   "ok": true,
+   "registered": [
+    "T08",
+    "T09"
+   ]
+  },
+  "M14": {
+   "detected_by": [
+    "T07",
+    "T10"
+   ],
+   "ok": true,
+   "registered": [
+    "T07",
+    "T10"
+   ]
+  },
+  "M15": {
+   "detected_by": [
+    "T06"
+   ],
+   "ok": true,
+   "registered": [
+    "T06"
+   ]
+  },
+  "M16": {
+   "detected_by": [
+    "T11"
+   ],
+   "ok": true,
+   "registered": [
+    "T11"
+   ]
+  }
+ },
+ "summary": {
+  "amendment_controls": "16/16",
+  "mutants": "16/16",
+  "registered_controls": "49/49"
+ }
+}

@@ -39,7 +39,7 @@ def main(argv=None) -> int:
     except Refused as exc:
         print(exc, file=sys.stderr)
         return 2
-    except OSError as exc:
+    except (OSError, UnicodeEncodeError) as exc:  # a traceback would exit 1, which means CONTRADICTED
         print(f"OUTPUT: {exc}", file=sys.stderr)
         return 2
     return doc.get("exit", 0)

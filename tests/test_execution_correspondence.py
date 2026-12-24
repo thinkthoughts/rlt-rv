@@ -3,7 +3,8 @@
     python -m unittest tests.test_execution_correspondence
     python -m tests.test_execution_correspondence OUT.json      # the same controls, as a results file
 
-Expected results are read from docs/evidence/rlt-rv-006b/; none is restated here.
+Expected results are read from docs/evidence/rlt-rv-006b/; none is restated here. RLT-RV-006B2 corrected the checker:
+records here state their inputs (claim/2), and C15, a native Lean record, now stays open (006B2 control K02).
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from unittest import mock
 
 from rlt_rv.backends import lean_export
 from rlt_rv.correspondence.result import _validate
-from rlt_rv.execution import axioms, record
+from rlt_rv.execution import axioms, record, statement
 from rlt_rv.execution.__main__ import main
 from rlt_rv.outcomes import SpecError, load_spec
 
@@ -36,6 +37,7 @@ AMD = json.loads((ROOT / "docs/evidence/rlt-rv-006b/amendment-001.json").read_te
 SRC = ROOT / "src" / "rlt_rv" / "execution"
 accepted_read = lean_export.read  # run_control replaces the name with a cached call of this
 read_export = functools.lru_cache(maxsize=None)(lambda digest, path: accepted_read(path))
+read_tables = functools.lru_cache(maxsize=None)(statement._tables)
 record_decide = record.decide
 CASES = {}  # control id -> builder(Box), which returns the refusal code expected, or None
 
@@ -51,7 +53,8 @@ def fixture(name: str) -> bytes:
 class Box:
     """A record under construction. Files are bytes by name until written."""
 
-    def __init__(self, theorem, declaration, source, export, says, log, status="RETURNED", prefix="returned ", mode="total", carrier=None, document=None):
+    def __init__(self, theorem, declaration, source, export, says, log, status="RETURNED", prefix="returned ", mode="total", carrier=None, document=None, inputs=()):
+        self.inputs = [{"type": "Nat", "value": str(x)} if isinstance(x, int) else {"type": "String", "value": x} for x in inputs]
         self.files, self.links, self.raw, self.edits = {}, {}, None, []
         self.program = {"declaration": declaration, "source_sha256": self.put("program.lean", source)["sha256"]}
         self.claim = {"format": record.CLAIM, "id": "T", "program": {"declaration": declaration, "source": self.put("program.lean", source)},
@@ -73,7 +76,7 @@ class Box:
                 n = number or next(k for k, x in enumerate(lines, 1) if x.startswith(prefix))
                 text = lines[n - 1]
                 run["printed"] = {"number": n, "prefix": prefix, "value": text[len(prefix):len(text) - len(suffix)], "suffix": suffix}
-        return {"id": i, "theorem_says": {"relation": says[0], "value": says[1]}, "run": run}
+        return {"id": i, "theorem_says": {"relation": says[0], "value": says[1]}, "run": run, "inputs": copy.deepcopy(self.inputs)}
 
     def document(self, change):
         d = json.loads(self.files["proof.json"])
@@ -109,7 +112,7 @@ class Box:
 
 
 def count(says=("equals", "some 5"), log=b"started\nreturned some 5\n", **kw):
-    return Box("O3.count_five", "O3.count", fixture("o3/Exec.lean"), "Exec", says, log, **kw)
+    return Box("O3.count_five", "O3.count", fixture("o3/Exec.lean"), "Exec", says, log, inputs=(5,), **kw)
 
 
 def velvet():
@@ -155,7 +158,7 @@ def s3():
     for n, line in enumerate(log.decode().splitlines(), 1):
         given, value, _ = line.split("\t")
         k = given.split(";")[0]
-        b.claim["cases"].append({"id": f"c{n}", "theorem_says": {"relation": "equals", "value": f"some {k} {k}"},
+        b.claim["cases"].append({"id": f"c{n}", "theorem_says": {"relation": "equals", "value": f"some {k} {k}"}, "inputs": [{"type": "Nat", "value": k}],
                                  "run": {"program": dict(b.program), "status": "RETURNED", "log": ref,
                                          "printed": {"number": n, "prefix": given + "\t", "value": value, "suffix": "\tpass"}}})
     return b
@@ -242,7 +245,7 @@ simple("T07", lambda: changed(count(mode="partial"), lambda b: (b.outcome("O3.co
 tied("T08", theorem="O3.stuck_eq")
 simple("T09", lambda: count(carrier="O3.stuck_eq"))
 simple("T10", lambda: changed(count(carrier="O3.count_eq"), lambda b: b.outcome("O3.count_eq", "FAIL")))
-simple("T11", lambda: Box("O3.stuck_eq", "O3.count", fixture("o3/Exec.lean"), "Exec", ("equals", "none"), b"returned none\n", carrier="O3.count_eq"))
+simple("T11", lambda: Box("O3.stuck_eq", "O3.count", fixture("o3/Exec.lean"), "Exec", ("equals", "none"), b"returned none\n", carrier="O3.count_eq", inputs=(5,)))
 simple("T12", lambda: changed(count(log=b"returned some 0\n", mode="partial"), lambda b: b.evidence(program={"declaration": "O3.stuck"})))
 simple("L01", lambda: count(("equals", "some 6")))
 simple("L03", lambda: count(log=fixture("o3/count_five.log")))
@@ -259,6 +262,16 @@ refused("L02", "INVALID_DOCUMENT", lambda b: b.claim["reading"].update(by=" "))
 refused("L02", "INVALID_DOCUMENT", lambda b: b.claim["reading"].pop("text"))
 
 EXPECT = {c["id"]: c for d in (REG["controls"], REG["refusals"], AMD["controls"]) for c in d}
+OPEN = {"expect": "NOT_ESTABLISHED", "exit": 3}
+EXPECT["C15"] = {**EXPECT["C15"], **OPEN}  # 006B2, K02
+
+
+def older(box):
+    """The same record in the format of 006B, which states no inputs."""
+    box.claim["format"] = record.OLD_CLAIM
+    for c in box.claim["cases"]:
+        c.pop("inputs", None)
+    return box
 
 
 # ------------------------------------------------------------------ running
@@ -277,9 +290,11 @@ def builders(cid):
     return b if isinstance(b, list) else [b]
 
 
+@contextlib.contextmanager
 def fast():
     """Parse each distinct export once; the bytes are still hashed on every call."""
-    return mock.patch.object(lean_export, "read", lambda p: read_export(sha(Path(p).read_bytes()), str(cached(p))))
+    with mock.patch.object(lean_export, "read", lambda p: read_export(sha(Path(p).read_bytes()), str(cached(p)))), mock.patch.object(statement, "_tables", read_tables):
+        yield
 
 
 def run_control(cid, module=record):
@@ -313,45 +328,61 @@ def axiom_control(a, module=axioms) -> bool:
     return {k: len(v) for k, v in module.listing(a["axioms"]).items() if v} == a["expect"]
 
 
-M = "record.py"
-CODE = {  # mutant -> (file, registered line, replacement)
-    "M07": (M, '"contract": ("partial", "unstated"), "termination"', '"contract": ("partial",), "termination"'),
-    "M08": (M, "result = next(r for r in (CONTRADICTED, NOT_ESTABLISHED, CONSISTENT) if any(x[\"result\"] == r for x in rows))", 'result = rows[0]["result"]'),
-    "M09": (M, 'row["closure"][e]["outcome"]', 'row["cells"][e]["outcome"]'),
-    "M10": ("axioms.py", "or NATIVE.search(name)", ""),
-    "M11": (M, 'if e["program"] != program:', "if False:"),
-    "M12": (M, 'elif e["contract"] != {', "elif False and {"),
-    "M13": (M, "if not self.names(theorem, declaration):", "if False:"),
-    "M14": (M, 'if self.of(theorem) != "ACCEPTED" or', "if"),
-    "M15": (M, 'set() if why else set(e["cases"])', 'set() if why else {x["id"] for x in claim["cases"]}'),
-    "M16": (M, 'claim["proof"]["program"] == program and proof.names(claim["proof"]["theorem"], program["declaration"])', 'claim["proof"]["program"] == program'),
+M, STATEMENT = "record.py", "statement.py"
+ANYTHING = '__import__("types").SimpleNamespace(form="any", covers=lambda inputs: None), None, None'
+CODE = {  # mutant -> (file, registered text, replacement), one or more
+    "M07": [(M, '"contract": ("partial", "unstated"), "termination"', '"contract": ("partial",), "termination"')],
+    "M08": [(M, "result = next(r for r in (CONTRADICTED, NOT_ESTABLISHED, CONSISTENT) if any(x[\"result\"] == r for x in rows))", 'result = rows[0]["result"]')],
+    "M09": [(M, 'row["closure"][e]["outcome"]', 'row["cells"][e]["outcome"]')],
+    "M10": [("axioms.py", "or NATIVE.search(name)", "")],
+    "M11": [(M, 'if e["program"] != program:', "if False:")],
+    "M12": [(M, 'elif e["contract"] != {', "elif False and {")],
+    "M13": [(M, 'return None, f"{exc.code}: {exc}", self.statements.text(theorem)', f"return {ANYTHING}")],
+    "M14": [(M, 'if self.of(theorem) != "ACCEPTED":', "if False:")],
+    "M15": [(M, 'if case["id"] not in listed:', "if False:")],
+    "M16": [(M, 'claim["proof"]["program"] == program and proof.names(claim["proof"]["theorem"], program["declaration"])', 'claim["proof"]["program"] == program')],
 }
 
 
-def mutant(m):
+def mutant(m, code=CODE):
     """(record module, axioms module) with one registered change, loaded beside the originals."""
     name, change = m["id"], m.get("change", {})
     mods = {}
-    for f in ("axioms.py", M):
+    for f in ("axioms.py", STATEMENT, M):
         text = (SRC / f).read_text(encoding="utf-8")
         if f == M and "drop" in change:
             text, n = re.subn(rf'    \("{change["drop"]}", .*?\),\n(?=    \("X|\)\n)', "", text, flags=re.S)
             assert n == 1, name
-        elif name in CODE and CODE[name][0] == f:
-            assert text.count(CODE[name][1]) == 1, name
-            text = text.replace(CODE[name][1], CODE[name][2])
+        for g, old, new in code.get(name, ()):
+            if g == f:
+                assert text.count(old) == 1, (name, old)
+                text = text.replace(old, new)
         mod = types.ModuleType(f"rlt_rv.execution.{name}_{f[:-3]}")
         mod.__file__, mod.__package__ = str(SRC / f), "rlt_rv.execution"
+        sys.modules[mod.__name__] = mod  # dataclasses look their module up
         exec(compile(text, str(SRC / f), "exec"), mod.__dict__)
+        del sys.modules[mod.__name__]
         mods[f] = mod
-    mods[M].listing = mods["axioms.py"].listing
+    mods[STATEMENT]._tables = read_tables
+    mods[M].listing, mods[M].Statements, mods[M].Unsupported = mods["axioms.py"].listing, mods[STATEMENT].Statements, mods[STATEMENT].Unsupported
     return mods[M], mods["axioms.py"]
 
 
-def detected(m) -> list[str]:
+def registered(m) -> set:
+    """C10's theorem is outside the supported forms since 006B2; H01 stands in for it (tests/test_execution_returned_results.py)."""
+    return set(m["detected_by"]) - {"C10"}
+
+
+@functools.lru_cache(maxsize=None)
+def _detected(text: str) -> tuple:
+    m = json.loads(text)
     rec, ax = mutant(m)
     found = [c for c in EXPECT if not matches(c, rec)]
-    return sorted(found + [a["id"] for a in REG["axioms"] if not axiom_control(a, ax)])
+    return tuple(sorted(found + [a["id"] for a in REG["axioms"] if not axiom_control(a, ax)]))
+
+
+def detected(m) -> list[str]:
+    return list(_detected(json.dumps(m)))
 
 
 AUDIT = """
@@ -367,7 +398,7 @@ if sys.argv[3] == "self-test":
     import subprocess; subprocess.run([sys.executable, "-c", ""]); open(out + ".x", "w").close()
 else:
     from rlt_rv.execution.__main__ import main
-    assert main(["check", sys.argv[1], "--out", out]) == 0
+    assert main(["check", sys.argv[1], "--out", out]) == int(sys.argv[4])
 print(len(bad)); print(bad, file=sys.stderr)
 """
 
@@ -386,12 +417,14 @@ def wish_line() -> str:
 class S(unittest.TestCase):
     """S01-S07: one method each, named after its id."""
 
+    agrees = "CONSISTENT"  # result of the agreeing record C04; NOT_ESTABLISHED in the older format (006B2, K01)
+
     def blocks(self, *boxes):
         return [outcome(b, record.check) for b in boxes]
 
     def test_S01(self):
         r = self.blocks(count(), count(log=b"returned some 0\n"), count(log=b"started\n", status="TIMEOUT"))
-        self.assertEqual([x["result"] for x in r], ["CONSISTENT", "CONTRADICTED", "NOT_ESTABLISHED"])
+        self.assertEqual([x["result"] for x in r], [self.agrees, "CONTRADICTED", "NOT_ESTABLISHED"])
         self.assertEqual(len({json.dumps(x["proof"], sort_keys=True) for x in r}), 1)
         self.assertEqual(self.blocks(velvet())[0]["proof"]["closure_outcomes"], {"oxilean": "PASS", "nanoda": "PASS"})
 
@@ -410,7 +443,7 @@ class S(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             path = count().write(Path(t).resolve())
             for mode, want in (("check", lambda n: n == 0), ("self-test", lambda n: n >= 2)):
-                p = subprocess.run([sys.executable, "-B", "-c", AUDIT, str(path), str(path.parent / f"{mode}.json"), mode], capture_output=True, text=True, timeout=120)
+                p = subprocess.run([sys.executable, "-B", "-c", AUDIT, str(path), str(path.parent / f"{mode}.json"), mode, str(record.EXIT[self.agrees])], capture_output=True, text=True, timeout=120)
                 self.assertEqual(p.returncode, 0, p.stderr)
                 self.assertTrue(want(int(p.stdout)), (mode, p.stderr))
             self.assertTrue((path.parent / "check.json").is_file())
@@ -465,13 +498,15 @@ class Controls(unittest.TestCase):
             with self.subTest(c["id"]), fast(), mock.patch.object(record, "decide", spy):
                 outcome(CASES[c["id"]]()[0], record.check)
                 want = [{k: v for k, v in x.items() if k != "count"} for x in c["cases"] for _ in range(x["count"])]
+                if c["id"] in ("C10", "C15"):  # 006B2: their theorems cannot be read as a returned result
+                    want = [{**x, "contract": "unstated"} for x in want]
                 for x in seen + want:
                     if x["run"] == "NO_VALUE":
                         x["relation"] = None  # without a value there is nothing to relate
                 self.assertEqual(seen, want)
 
     def test_command_line_exits_and_result_schema(self):
-        root = json.loads((ROOT / "spec/execution-correspondence-1.schema.json").read_text())
+        root = json.loads((ROOT / "spec/execution-correspondence-2.schema.json").read_text())
         for cid, e in EXPECT.items():
             for make in builders(cid):
                 with self.subTest(cid), fast(), tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
@@ -495,9 +530,9 @@ class Controls(unittest.TestCase):
         a, b = got("L03"), got("L01")
         self.assertEqual((a["proof"], a["result"], b["reading"]["checked"]), (b["proof"], "CONSISTENT", False))
         self.assertEqual((a["proof"]["axioms_and_program_from"], got("C15")["proof"]["axioms_and_program_from"]), ("read from the export", "stated by the operator"))
-        for cid, word in (("T01", "another program"), ("T03", "another contract"), ("T07", "not accepted"), ("T08", "does not name"), ("T09", "does not name")):
-            t = got(cid)["contract"]["termination"]
-            self.assertTrue(t["used"] is False and word in t["reason"], (cid, t))
+        for cid, word in (("T01", "another program"), ("T03", "another contract"), ("T07", "not accepted"), ("T08", "other than"), ("T09", "other than")):
+            t = got(cid)
+            self.assertTrue(not t["cases"][0]["returns_established"] and word in t["contract"]["reason"], (cid, t["contract"]))
 
     def test_a_value_is_quoted_whole(self):
         """Found during development, beyond the registered controls."""
@@ -537,18 +572,18 @@ class Controls(unittest.TestCase):
     def test_mutants_are_detected(self):
         for m in REG["mutants"] + AMD["mutants"]:
             with self.subTest(m["id"]):
-                self.assertLessEqual(set(m["detected_by"]), set(detected(m)))
+                self.assertLessEqual(registered(m), set(detected(m)))
 
     def test_nothing_else_uses_the_checker_and_schemas_agree(self):
         users = [p for d in ("src", "sdk/src", "studio/src") for p in (ROOT / d).rglob("*.py") if SRC not in p.parents and "rlt_rv.execution" in p.read_text(encoding="utf-8")]
         self.assertEqual(users, [])
-        for n in ("claim", "termination", "correspondence"):
-            f = f"execution-{n}-1.schema.json"
+        for n in ("claim-1", "claim-2", "termination-1", "correspondence-1", "correspondence-2"):
+            f = f"execution-{n}.schema.json"
             self.assertEqual((ROOT / "spec" / f).read_bytes(), (ROOT / "src/rlt_rv/data" / f).read_bytes())
 
     def test_fixtures_are_the_frozen_ones(self):
         listed = dict(reversed(x.split("  ")) for x in fixture("SHA256SUMS").decode().splitlines())
-        here = {p.relative_to(DATA).as_posix() for p in DATA.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
+        here = {p.relative_to(DATA).as_posix() for p in DATA.rglob("*") if p.is_file() and p.name != "SHA256SUMS" and not p.parent.name.startswith("b2")}
         self.assertEqual({n: sha(fixture(n)) for n in here}, listed)
 
 
@@ -562,9 +597,9 @@ def results() -> dict:
     muts = {}
     for m in REG["mutants"] + AMD["mutants"]:
         got = detected(m)
-        muts[m["id"]] = {"registered": m["detected_by"], "detected_by": got, "ok": set(m["detected_by"]) <= set(got)}
+        muts[m["id"]] = {"registered": m["detected_by"], "detected_by": got, "ok": registered(m) <= set(got)}
     n = {"registered_controls": [c for c in rows if c[0] in "CRAS"], "amendment_controls": [c for c in rows if c[0] in "TL"]}
-    return {"format": "rlt-rv-006b/results/1", "controls": rows, "mutants": muts,
+    return {"format": "rlt-rv-006b2/results-of-006b-controls/1", "controls": rows, "mutants": muts,
             "summary": {**{k: f"{sum(rows[c]['ok'] for c in v)}/{len(v)}" for k, v in n.items()}, "mutants": f"{sum(m['ok'] for m in muts.values())}/{len(muts)}"}}
 
 

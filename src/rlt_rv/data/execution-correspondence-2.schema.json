@@ -1,0 +1,372 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:execution-correspondence:2",
+ "title": "rlt-rv/execution-correspondence/2",
+ "description": "The computed result. CONTRADICTED is a correspondence failure and never a proof verdict.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "record_sha256",
+  "result",
+  "exit",
+  "scope",
+  "decided_by",
+  "program",
+  "proof",
+  "contract",
+  "reading",
+  "cases",
+  "limits",
+  "result_sha256"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/execution-correspondence/2"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "record_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "result": {
+   "$ref": "#/$defs/result"
+  },
+  "exit": {
+   "enum": [
+    0,
+    1,
+    3
+   ]
+  },
+  "scope": {
+   "type": "string"
+  },
+  "decided_by": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  },
+  "program": {
+   "$ref": "#/$defs/program"
+  },
+  "proof": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "theorem",
+    "basis",
+    "document_sha256",
+    "closure_outcomes",
+    "status",
+    "axioms",
+    "axioms_and_program_from"
+   ],
+   "properties": {
+    "theorem": {
+     "type": "string"
+    },
+    "basis": {
+     "type": "string"
+    },
+    "document_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "closure_outcomes": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "enum": [
+      "ACCEPTED",
+      "REJECTED",
+      "UNSETTLED"
+     ]
+    },
+    "axioms": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "standard",
+      "compiler",
+      "admitted",
+      "other"
+     ],
+     "properties": {
+      "standard": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "compiler": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "admitted": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "other": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "axioms_and_program_from": {
+     "enum": [
+      "read from the export",
+      "stated by the operator"
+     ]
+    },
+    "export_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "contract": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "stated_mode",
+    "theorem",
+    "statement",
+    "form",
+    "reason"
+   ],
+   "properties": {
+    "stated_mode": {
+     "enum": [
+      "partial",
+      "total",
+      "unstated"
+     ]
+    },
+    "theorem": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "statement": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "form": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "reading": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text",
+    "by",
+    "checked"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "by": {
+     "type": "string"
+    },
+    "checked": {
+     "const": false
+    }
+   }
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "result",
+     "rule",
+     "reason",
+     "theorem_says",
+     "run_status",
+     "value",
+     "program",
+     "log_sha256",
+     "line",
+     "inputs",
+     "returns_established",
+     "returns_open_because"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "result": {
+      "$ref": "#/$defs/result"
+     },
+     "rule": {
+      "enum": [
+       "X1",
+       "X2",
+       "X3",
+       "X4",
+       "X5",
+       "X6",
+       "X7"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "theorem_says": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "relation",
+       "value"
+      ],
+      "properties": {
+       "relation": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     },
+     "run_status": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "program": {
+      "$ref": "#/$defs/program"
+     },
+     "log_sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "line": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "inputs": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "value"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "Nat",
+          "String"
+         ]
+        },
+        "value": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "returns_established": {
+      "type": "boolean"
+     },
+     "returns_open_because": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "limits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "result_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ },
+ "$defs": {
+  "program": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "declaration",
+    "source_sha256"
+   ],
+   "properties": {
+    "declaration": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "result": {
+   "enum": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED"
+   ]
+  }
+ }
+}

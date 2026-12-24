@@ -1,0 +1,890 @@
+{
+ "controls": {
+  "F01": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "F02": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "F03": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 1
+  },
+  "F04": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 7
+  },
+  "F05": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 4
+  },
+  "F06": {
+   "ok": true,
+   "registered": "REFUSED",
+   "variants": 5
+  },
+  "G01": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G02": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G03": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G04": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G05": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G06": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "G07": {
+   "observed": [
+    [
+     "CONSISTENT",
+     ""
+    ],
+    [
+     "CONSISTENT",
+     ""
+    ]
+   ],
+   "ok": true,
+   "registered": "CONSISTENT"
+  },
+  "H01": {
+   "ok": true,
+   "registered": "NOT_ESTABLISHED, rule X2; takes over from C10 for mutants M02 and M09"
+  },
+  "H02": {
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "H03": {
+   "ok": true,
+   "registered": "only the first case CONSISTENT; the record NOT_ESTABLISHED"
+  },
+  "H04": {
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "H05": {
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "H06": {
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "K01": {
+   "ok": true,
+   "registered": "results of 006B, except C04, C07, C15 and L03, which become NOT_ESTABLISHED"
+  },
+  "K02": {
+   "ok": true,
+   "registered": "results of 006B, except C15, which becomes NOT_ESTABLISHED"
+  },
+  "K03": {
+   "ok": true,
+   "registered": "byte-identical table"
+  },
+  "K04": {
+   "ok": true,
+   "registered": "same result, same rule or refusal code"
+  },
+  "K05": {
+   "ok": true,
+   "registered": "identical to those of 006B for the same files"
+  },
+  "K06": {
+   "ok": true,
+   "registered": "byte-identical; claim/2 and correspondence/2 are new"
+  },
+  "K07": {
+   "ok": true,
+   "registered": "byte-identical"
+  },
+  "K08": {
+   "ok": true,
+   "registered": "still detected by their registered controls, with H01 in place of C10"
+  },
+  "N01": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N02": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N03": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N04": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N05": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N06": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N07": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N08": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N09": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N10": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N11": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N12": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N13": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N14": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N15": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N16": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N17": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N18": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N19": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N20": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "input"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N21": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N22": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N23": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N24": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N25": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N26": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N27": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N28": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N29": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "axioms"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "axioms"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N30": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "axioms"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "axioms"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N31": {
+   "observed": [
+    [
+     "NOT_ESTABLISHED",
+     "core"
+    ],
+    [
+     "NOT_ESTABLISHED",
+     "core"
+    ]
+   ],
+   "ok": true,
+   "registered": "NOT_ESTABLISHED"
+  },
+  "N32": {
+   "observed": [
+    [
+     "CONTRADICTED",
+     "shape"
+    ],
+    [
+     "CONTRADICTED",
+     "shape"
+    ]
+   ],
+   "ok": true,
+   "registered": "CONTRADICTED"
+  },
+  "Q01": {
+   "ok": true,
+   "registered": "present"
+  },
+  "Q02": {
+   "ok": true,
+   "registered": "replaced by `returns_established`, per case, with a reason when false"
+  },
+  "Q03": {
+   "ok": true,
+   "registered": "say that the operator states which inputs the run received, and that the theorem speaks of the program as the kernel defines it, while the run tests the compiled one"
+  },
+  "Q04": {
+   "ok": true,
+   "registered": "still shown with checked: false"
+  },
+  "Q05": {
+   "ok": true,
+   "registered": "the reason names it"
+  }
+ },
+ "format": "rlt-rv-006b2/results/1",
+ "mutants": {
+  "W01": {
+   "detected_by": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "N23",
+    "N24",
+    "N25",
+    "N26",
+    "N27",
+    "N28",
+    "N29",
+    "N30",
+    "N31",
+    "H03",
+    "H06"
+   ],
+   "ok": true,
+   "registered": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N23",
+    "N24",
+    "N25",
+    "N26",
+    "N27",
+    "N28"
+   ]
+  },
+  "W02": {
+   "detected_by": [
+    "N01",
+    "N02"
+   ],
+   "ok": true,
+   "registered": [
+    "N01",
+    "N02"
+   ]
+  },
+  "W03": {
+   "detected_by": [
+    "N15",
+    "N16",
+    "N17",
+    "H03",
+    "H06"
+   ],
+   "ok": true,
+   "registered": [
+    "N15",
+    "N16",
+    "N17"
+   ]
+  },
+  "W04": {
+   "detected_by": [
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N27"
+   ],
+   "ok": true,
+   "registered": [
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N27"
+   ]
+  },
+  "W05": {
+   "detected_by": [
+    "N18"
+   ],
+   "ok": true,
+   "registered": [
+    "N18"
+   ]
+  },
+  "W06": {
+   "detected_by": [
+    "N21"
+   ],
+   "ok": true,
+   "registered": [
+    "N21"
+   ]
+  },
+  "W07": {
+   "detected_by": [
+    "N22"
+   ],
+   "ok": true,
+   "registered": [
+    "N22"
+   ]
+  },
+  "W08": {
+   "detected_by": [
+    "N06"
+   ],
+   "ok": true,
+   "registered": [
+    "N06"
+   ]
+  },
+  "W09": {
+   "detected_by": [
+    "N29",
+    "N30"
+   ],
+   "ok": true,
+   "registered": [
+    "N29",
+    "N30"
+   ]
+  },
+  "W10": {
+   "detected_by": [
+    "N29",
+    "N30"
+   ],
+   "ok": true,
+   "registered": [
+    "N29",
+    "N30"
+   ]
+  },
+  "W11": {
+   "detected_by": [
+    "N31"
+   ],
+   "ok": true,
+   "registered": [
+    "N31"
+   ]
+  },
+  "W12": {
+   "detected_by": [
+    "H05",
+    "H06"
+   ],
+   "ok": true,
+   "registered": [
+    "H05",
+    "H06"
+   ]
+  },
+  "W13": {
+   "detected_by": [
+    "H03"
+   ],
+   "ok": true,
+   "registered": [
+    "H03"
+   ]
+  },
+  "W14": {
+   "detected_by": [
+    "H04"
+   ],
+   "ok": true,
+   "registered": [
+    "H04"
+   ]
+  },
+  "W15": {
+   "detected_by": [
+    "H02"
+   ],
+   "ok": true,
+   "registered": [
+    "H02"
+   ]
+  },
+  "W16": {
+   "detected_by": [
+    "N32"
+   ],
+   "ok": true,
+   "registered": [
+    "N32"
+   ]
+  },
+  "W17": {
+   "detected_by": [
+    "N19",
+    "N20"
+   ],
+   "ok": true,
+   "registered": [
+    "N19",
+    "N20"
+   ]
+  }
+ },
+ "summary": {
+  "controls": "64/64",
+  "mutants": "17/17"
+ }
+}

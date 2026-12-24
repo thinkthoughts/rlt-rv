@@ -1,9 +1,10 @@
-"""Read one ``rlt-rv/execution-claim/1`` record and the files it names; compute ``rlt-rv/execution-correspondence/1``."""
+"""Read one ``rlt-rv/execution-claim/2`` (or older ``/1``) record and the files it names; compute ``rlt-rv/execution-correspondence/2``."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from ..backends import lean_export
@@ -12,9 +13,10 @@ from ..outcomes import for_evidence
 from ..strictjson import loads
 from ..util import UnsafePath, safe_relpath
 from .axioms import listing
+from .statement import Statements, Unsupported
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-CLAIM, TERMINATION, RESULT = "rlt-rv/execution-claim/1", "rlt-rv/execution-termination/1", "rlt-rv/execution-correspondence/1"
+CLAIM, OLD_CLAIM, TERMINATION, RESULT = "rlt-rv/execution-claim/2", "rlt-rv/execution-claim/1", "rlt-rv/execution-termination/1", "rlt-rv/execution-correspondence/2"
 CONSISTENT, CONTRADICTED, NOT_ESTABLISHED = "CONSISTENT", "CONTRADICTED", "NOT_ESTABLISHED"
 EXIT = {CONSISTENT: 0, CONTRADICTED: 1, NOT_ESTABLISHED: 3}
 MAX_BYTES = 256 << 20
@@ -31,7 +33,8 @@ RULES = (
 )
 LIMITS = (
     "The operator read the theorem and said which value it states or excludes. That reading is unchecked here; a wrong reading gives a wrong result.",
-    "Whether the termination theorem says that the program terminates is the operator's reading too.",
+    "The operator states which inputs each run received. The termination theorem is compared with those stated inputs.",
+    "The termination theorem speaks of the program as the kernel defines it; the run tests the compiled program.",
     "Run status and logs are as recorded. Digests show unchanged bytes and leave open who ran the program.",
     "The result covers the listed cases and says nothing about any other input.",
     "A value printed before a crash is kept and decides nothing, even when the theorem excludes it.",
@@ -76,6 +79,7 @@ def _document(data: bytes, what: str, schema: str | None = None) -> dict:
 def _single_line(x, at: str) -> None:
     if isinstance(x, str):
         _need("\n" not in x and "\r" not in x, "INVALID_DOCUMENT", f"{at}: line break")
+        _need(not re.search("[\ud800-\udfff]", x), "INVALID_DOCUMENT", f"{at}: a character that has no UTF-8 form")
     for k, v in x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, list) else ():
         _single_line(v, f"{at}.{k}")
 
@@ -130,12 +134,12 @@ class _Proof:
         _need(set(p) == {"basis", "theorem", "program", "document"} | ({"export"} if p["basis"] == "export_replay" else {"source", "axioms"}),
               "INVALID_DOCUMENT", f"proof: fields do not fit basis {p['basis']}")
         doc = _document(files.read(p["document"], "proof document")[1], "proof document")
-        self.export, self.outcomes = None, {}
+        self.export, self.outcomes, self.statements = None, {}, None
         try:
             if p["basis"] == "export_replay":
                 _need("rows" in doc and doc.get("format") != OUTCOMES_FORMAT, "NO_CLOSURE_OUTCOMES",
                       "an export replay needs the comparison document, which carries closure outcomes")
-                path, _ = files.read(p["export"], "export")
+                path, self.data = files.read(p["export"], "export")
                 _need(doc["export"]["sha256"] == p["export"]["sha256"], "OTHER_EXPORT", "the proof document is about another export")
                 self.export = _export(path, p["export"]["sha256"])
                 spec, ran = for_evidence(doc["outcome_spec"]), [e["engine"] for e in doc["engines"] if e["status"] != "not_run"]
@@ -170,40 +174,59 @@ class _Proof:
         """Does the theorem's own statement name the program? A native check has no export, so that stays the operator's statement."""
         return self.export is None or declaration in self.export._type_consts.get(theorem, ())
 
-    def broken_tie(self, theorem: str, declaration: str) -> str | None:
-        """Why `theorem` cannot carry termination of `declaration`, or None."""
+    def returns(self, theorem: str, declaration: str) -> tuple[object, str | None, str | None]:
+        """(what `theorem` says about results of `declaration`, or None; the reason when None; its statement as text)."""
         if theorem not in self.outcomes:
-            return f"{theorem} is absent from the proof document"
-        if self.of(theorem) != "ACCEPTED" or self.export and "sorryAx" in _closure_axioms(self.export, theorem):
-            return f"{theorem} is not accepted by every engine that ran"
-        if not self.names(theorem, declaration):
-            return f"the statement of {theorem} does not name {declaration}"
-        return None
+            return None, f"{theorem} is absent from the proof document", None
+        if self.of(theorem) != "ACCEPTED":
+            return None, f"{theorem} is not accepted by every engine that ran", None
+        if self.export is None:
+            return None, "a native Lean check carries no export, so the theorem's statement cannot be read here", None
+        _closure_axioms(self.export, theorem)  # refuses a name that is no theorem
+        self.statements = self.statements or Statements(self.export, self.data)
+        try:
+            return self.statements.returns(theorem, declaration), None, self.statements.text(theorem)
+        except Unsupported as exc:
+            return None, f"{exc.code}: {exc}", self.statements.text(theorem)
 
 
-def _termination(claim: dict, proof: _Proof, program: dict, files: _Files) -> tuple[str, dict, set]:
-    """(contract mode used, block for the result, ids of the cases that separate evidence covers)."""
+def _termination(claim: dict, proof: _Proof, program: dict, files: _Files) -> tuple[dict, dict]:
+    """(block for the result, reason per case id that a returned result is not established; None where it is)."""
     c, ref = claim["contract"], claim.get("termination")
     _need((c["mode"] == "total") == ("termination_theorem" in c), "INVALID_DOCUMENT",
           "contract: a total contract, and only a total one, names its termination theorem")
+    block, why, listed = {"stated_mode": c["mode"]}, None, {x["id"] for x in claim["cases"]}
     if c["mode"] == "total":
         _need(ref is None, "INVALID_DOCUMENT", "termination: separate evidence goes with a partial or unstated contract")
-        why = proof.broken_tie(c["termination_theorem"], program["declaration"])
-        return ("unstated" if why else "total"), {"stated_mode": "total", "theorem": c["termination_theorem"], "used": why is None, "reason": why}, set()
-    if ref is None:
-        return c["mode"], {"stated_mode": c["mode"], "theorem": None, "used": False, "reason": "none given"}, set()
-    _need(ref["sha256"] not in {x["run"]["log"]["sha256"] for x in claim["cases"] if "log" in x["run"]}, "NOT_SEPARATE",
-          "the termination evidence is a run's own log")
-    e = _document(files.read(ref, "termination evidence")[1], "termination evidence", "execution-termination-1.schema.json")
-    _need(set(e["cases"]) <= {x["id"] for x in claim["cases"]}, "INVALID_DOCUMENT", "termination evidence: it lists a case that the record lacks")
-    why = None
-    if e["program"] != program:
-        why = "the evidence is about another program"
-    elif e["contract"] != {"theorem": claim["proof"]["theorem"], "mode": c["mode"], "proof_document_sha256": claim["proof"]["document"]["sha256"]}:
-        why = "the evidence is about another contract"
-    why = why or proof.broken_tie(e["theorem"], program["declaration"])
-    block = {"stated_mode": c["mode"], "theorem": e["theorem"], "used": why is None, "reason": why, "evidence_sha256": ref["sha256"]}
-    return c["mode"], block, set() if why else set(e["cases"])
+        theorem = c["termination_theorem"]
+    elif ref is None:
+        theorem, why = None, "no termination evidence given"
+    else:
+        _need(ref["sha256"] not in {x["run"]["log"]["sha256"] for x in claim["cases"] if "log" in x["run"]}, "NOT_SEPARATE",
+              "the termination evidence is a run's own log")
+        e = _document(files.read(ref, "termination evidence")[1], "termination evidence", "execution-termination-1.schema.json")
+        _need(set(e["cases"]) <= listed, "INVALID_DOCUMENT", "termination evidence: it lists a case that the record lacks")
+        theorem, listed, block["evidence_sha256"] = e["theorem"], set(e["cases"]), ref["sha256"]
+        if e["program"] != program:
+            why = "the evidence is about another program"
+        elif e["contract"] != {"theorem": claim["proof"]["theorem"], "mode": c["mode"], "proof_document_sha256": claim["proof"]["document"]["sha256"]}:
+            why = "the evidence is about another contract"
+    says, text = None, None
+    if why is None:
+        says, why, text = proof.returns(theorem, program["declaration"])
+    block.update(theorem=theorem, statement=text, form=says.form if says else None, reason=why)
+    return block, {x["id"]: why or _uncovered(says, x, listed) for x in claim["cases"]}
+
+
+def _uncovered(says, case: dict, listed: set) -> str | None:
+    if case["id"] not in listed:
+        return "the evidence leaves this case out"
+    if "inputs" not in case:
+        return "a record in the older format states no inputs"
+    try:
+        return says.covers(case["inputs"])
+    except Unsupported as exc:
+        return f"{exc.code}: {exc}"
 
 
 def _printed(run: dict, files: _Files, at: str) -> str | None:
@@ -231,32 +254,39 @@ def check(path: str | Path) -> dict:
         data = path.read_bytes()
     except OSError as exc:
         raise Refused("MISSING_FILE", f"record: {exc.strerror}") from None
-    claim, files = _document(data, "record", "execution-claim-1.schema.json"), _Files(path.resolve().parent)
+    old = _document(data, "record").get("format") == OLD_CLAIM
+    claim, files = _document(data, "record", f"execution-claim-{1 if old else 2}.schema.json"), _Files(path.resolve().parent)
     _single_line(claim, "record")
     ids = [c["id"] for c in claim["cases"]]
     _need(ids, "NO_CASES", "the record lists no case")
     _need(len(ids) == len(set(ids)), "DUPLICATE_ID", "two cases share an id")
     _need(claim["reading"]["text"].strip() and claim["reading"]["by"].strip(), "INVALID_DOCUMENT", "reading: its text and its reader are needed")
+    _need(all(x["type"] != "Nat" or re.fullmatch(r"0|[1-9][0-9]*", x["value"]) for c in claim["cases"] for x in c.get("inputs", ())), "INVALID_DOCUMENT",
+          "inputs: a Nat is written in decimal digits without leading zeros")
     files.read(claim["program"]["source"], "program source")
     program = {"declaration": claim["program"]["declaration"], "source_sha256": claim["program"]["source"]["sha256"]}
     proof = _Proof(claim["proof"], files)
     about = claim["proof"]["program"] == program and proof.names(claim["proof"]["theorem"], program["declaration"])
-    mode, termination, covered = _termination(claim, proof, program, files)
+    termination, open_because = _termination(claim, proof, program, files)
+    total = claim["contract"]["mode"] == "total"
     rows = []
     for c in claim["cases"]:
         run, says = c["run"], c["theorem_says"]
         value = _printed(run, files, f"case {c['id']}")
         equal = value == says["value"]
         relation = ("SATISFIED" if equal else "VIOLATED") if says["relation"] == "equals" else "VIOLATED" if equal else "NOT_EXCLUDED"
-        result, rule, why = decide({"same_program": about and run["program"] == program, "proof": proof.status, "contract": mode,
-                                    "termination": c["id"] in covered, "run": "RETURNED" if run["status"] == "RETURNED" else "NO_VALUE", "relation": relation})
-        rows.append({"id": c["id"], "result": result, "rule": rule, "reason": why, "theorem_says": says, "run_status": run["status"], "value": value,
+        missing = open_because[c["id"]]
+        result, rule, why = decide({"same_program": about and run["program"] == program, "proof": proof.status,
+                                    "contract": "unstated" if total and missing else claim["contract"]["mode"], "termination": not total and not missing,
+                                    "run": "RETURNED" if run["status"] == "RETURNED" else "NO_VALUE", "relation": relation})
+        rows.append({"id": c["id"], "result": result, "rule": rule, "reason": why, "theorem_says": says, "inputs": c.get("inputs"),
+                     "returns_established": missing is None, "returns_open_because": missing, "run_status": run["status"], "value": value,
                      "line": "".join(run["printed"][k] for k in ("prefix", "value", "suffix")) if "printed" in run else None,
                      "program": run["program"], "log_sha256": run["log"]["sha256"] if "log" in run else None})
     result = next(r for r in (CONTRADICTED, NOT_ESTABLISHED, CONSISTENT) if any(x["result"] == r for x in rows))
     doc = {"format": RESULT, "id": claim["id"], "record_sha256": _sha(data), "result": result, "exit": EXIT[result],
            "scope": f"{len(rows)} case{'s' if len(rows) != 1 else ''}", "decided_by": [x["id"] for x in rows if x["result"] == result],
-           "program": program, "proof": proof.block, "contract": {"mode_used": mode, "termination": termination},
+           "program": program, "proof": proof.block, "contract": termination,
            "reading": {**claim["reading"], "checked": False}, "cases": rows, "limits": list(LIMITS)}
     doc["result_sha256"] = _sha(canonical(doc))
     return doc
