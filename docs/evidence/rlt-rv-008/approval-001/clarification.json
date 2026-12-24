@@ -1,0 +1,72 @@
+{
+ "format": "rlt-rv-008/clarification/1",
+ "registered": "2026-12-24",
+ "from": "Dan's confirmation of reading 5",
+ "state": "registered beside the approved files; it is no part of the ten approved digests",
+ "rule": "MEASUREMENT_CORROBORATED on a shared reference says that two measurements agree relative to that reference. It is no independent validation of the reference, and it establishes no absolute accuracy of either measurement.",
+ "applies_to": [
+  "AMENDMENT-001.md, section 6",
+  "control H14"
+ ],
+ "schema_change": "none: the report's fields untested_shared_causes, notices and unchecked carry it",
+ "controls": [
+  {
+   "id": "SR01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "two agreeing measurements calibrated against one reference",
+   "expect": "MEASUREMENT_CORROBORATED, with the sentence: they agree relative to the shared reference; the reference itself is unvalidated here"
+  },
+  {
+   "id": "SR02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same pair, offered as evidence that the reference is correct",
+   "expect": "the reference stays listed as untested; no grade, note or word is given to it"
+  },
+  {
+   "id": "SR03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same pair, asked for the absolute accuracy of the value",
+   "expect": "none is stated; each result keeps its own uncertainty"
+  },
+  {
+   "id": "SR04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a third agreeing measurement on the same reference",
+   "expect": "SR01 to SR03 unchanged: more measurements on one reference do not test it"
+  },
+  {
+   "id": "SR05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a further agreeing measurement on another reference",
+   "expect": "counted as its own comparison; causes that are still shared stay listed as untested"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "YS01",
+   "change": {
+    "code": "agreement on a shared reference removes it from the untested causes"
+   },
+   "detected_by": [
+    "SR01",
+    "SR02",
+    "SR04"
+   ]
+  },
+  {
+   "id": "YS02",
+   "change": {
+    "code": "corroborated is described as accurate"
+   },
+   "detected_by": [
+    "SR01",
+    "SR03"
+   ]
+  }
+ ]
+}
