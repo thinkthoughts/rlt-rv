@@ -1,0 +1,14 @@
+{
+ "controls": {
+  "positive": 7,
+  "negative": 32,
+  "further": 6,
+  "refusals": 6,
+  "result": 5,
+  "compatibility": 8
+ },
+ "controls_total": 64,
+ "mutants": 17,
+ "negative_controls_without_a_mutant": [],
+ "problems": []
+}

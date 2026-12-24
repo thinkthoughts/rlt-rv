@@ -1,0 +1,1192 @@
+{
+ "format": "rlt-rv-006b2/controls/1",
+ "registered": "2026-12-23",
+ "status": "REGISTERED BEFORE IMPLEMENTATION",
+ "corrects": {
+  "candidate": "8ca8ed8b4b69315a71b842b01c7f30a128ecdc0e",
+  "finding": "RLT-RV-006B-FINDING-001 at f2023123e73147dd2db1afefd59f080a16430ef3"
+ },
+ "forms": [
+  {
+   "form": "equation",
+   "statement": "∀ x…, p a… = some v",
+   "note": "without variables when every argument is a literal"
+  },
+  {
+   "form": "existence",
+   "statement": "∀ x…, ∃ v, p a… = some v"
+  }
+ ],
+ "arguments": "each argument is a Nat or String literal, or a Nat or String variable of its own; every variable is used as exactly one argument",
+ "axioms_allowed": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "core_definitions": {
+  "lean": "4.35.0",
+  "closure_sha256": {
+   "Eq": "271fe99645fe44c05b0b8ec81564c927def4b5e23ecb533f83a27a11a45bf01e",
+   "Option": "cc78e2e173f99f3fcfb635ba7d22b726993783b53fc1dc196543408b14830d0b",
+   "Exists": "884a42634e956e07eab0648028123537a046b6f46993ab35e41130432dd9dc75",
+   "Nat": "49793468ba3151c6c30c2f0b23f91121c7afad2f3de79c5835f7a15e96cc36aa",
+   "OfNat.ofNat": "3a3e36bde903b2bb25cb4529e7bb1feba11470a0843e461e1edf9882abf86970",
+   "instOfNatNat": "47e7e41b0f1c5746118f46f5e3fbdfa9b998df8674105d6ce7ecc0bd95a1fccb"
+  },
+  "record_sha256": {
+   "String": "57a30b9a4c3334ad5323d87235a9a981522743eee5de3f01559652be49076961"
+  },
+  "note": "closure: SHA-256 over the sorted names and record digests of the definition and all it rests on; String: its own record digest only"
+ },
+ "run_as": "every G and N control runs twice: as a partial contract with separate evidence, and as a total contract",
+ "positive": [
+  {
+   "id": "G01",
+   "title": "every input: ∀ n, count n = some n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_all",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G02",
+   "title": "this input: count 5 = some 5",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_five",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G03",
+   "title": "every input, some value: ∀ n, ∃ v, count n = some v",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_exists",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G04",
+   "title": "one variable and one literal: ∀ a, g a 3 = some a, inputs 1 and 3",
+   "export": "Shapes",
+   "program": "B2.g",
+   "theorem": "B2.g_at_three",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 1"
+   },
+   "returned": "some 1",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "1"
+    },
+    {
+     "type": "Nat",
+     "value": "3"
+    }
+   ],
+   "termination_theorem": "B2.g_at_three",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G05",
+   "title": "every String input",
+   "export": "Shapes",
+   "program": "B2.greet",
+   "theorem": "B2.greet_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some dan"
+   },
+   "returned": "some dan",
+   "inputs": [
+    {
+     "type": "String",
+     "value": "dan"
+    }
+   ],
+   "termination_theorem": "B2.greet_all",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G06",
+   "title": "this String input",
+   "export": "Shapes",
+   "program": "B2.greet",
+   "theorem": "B2.greet_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some dan"
+   },
+   "returned": "some dan",
+   "inputs": [
+    {
+     "type": "String",
+     "value": "dan"
+    }
+   ],
+   "termination_theorem": "B2.greet_dan",
+   "expect": "CONSISTENT",
+   "exit": 0
+  },
+  {
+   "id": "G07",
+   "title": "program without arguments: fixed = some 0",
+   "export": "Shapes",
+   "program": "B2.fixed",
+   "theorem": "B2.fixed_returns",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 0"
+   },
+   "returned": "some 0",
+   "inputs": [],
+   "termination_theorem": "B2.fixed_returns",
+   "expect": "CONSISTENT",
+   "exit": 0
+  }
+ ],
+ "negative": [
+  {
+   "id": "N01",
+   "title": "nontermination: ∀ i, stuck i = none",
+   "export": "Shapes",
+   "program": "B2.stuck",
+   "theorem": "B2.stuck_never",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.stuck_never",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N02",
+   "title": "a returned none: silent = none",
+   "export": "Shapes",
+   "program": "B2.silent",
+   "theorem": "B2.silent_none",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [],
+   "termination_theorem": "B2.silent_none",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N03",
+   "title": "mentions the program: count n = count n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_self",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N04",
+   "title": "a step equation: count (n+1) = (count n).map …",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_step",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N05",
+   "title": "an exclusion: count 5 ≠ some 6",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_not_six",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N06",
+   "title": "∃ o, count n = o, where o may be none",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_some_value",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N07",
+   "title": "some input exists: ∃ n, count n = some n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_some_input",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N08",
+   "title": "returns or is none: a disjunction",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_either",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N09",
+   "title": "a conjunction around the equation",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_and",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N10",
+   "title": "under the hypothesis False",
+   "export": "Shapes",
+   "program": "B2.stuck",
+   "theorem": "B2.stuck_never",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.stuck_if_false",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N11",
+   "title": "under the hypothesis that it returns",
+   "export": "Shapes",
+   "program": "B2.stuck",
+   "theorem": "B2.stuck_never",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.stuck_if_returns",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N12",
+   "title": "restricted domain: n < 5 → count n = some n, input 7",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 7"
+   },
+   "returned": "some 7",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "7"
+    }
+   ],
+   "termination_theorem": "B2.count_below_five",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N13",
+   "title": "the same restriction, input 3 inside it",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 3"
+   },
+   "returned": "some 3",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "3"
+    }
+   ],
+   "termination_theorem": "B2.count_below_five",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N14",
+   "title": "another domain: Fin 3",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_fin",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N15",
+   "title": "another input: count 5 = some 5, input 7",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 7"
+   },
+   "returned": "some 7",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "7"
+    }
+   ],
+   "termination_theorem": "B2.count_five",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N16",
+   "title": "another literal argument: g a 3, inputs 1 and 4",
+   "export": "Shapes",
+   "program": "B2.g",
+   "theorem": "B2.g_at_three",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "1"
+    },
+    {
+     "type": "Nat",
+     "value": "4"
+    }
+   ],
+   "termination_theorem": "B2.g_at_three",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N17",
+   "title": "another String: greet \"dan\", input \"eve\"",
+   "export": "Shapes",
+   "program": "B2.greet",
+   "theorem": "B2.greet_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some eve"
+   },
+   "returned": "some eve",
+   "inputs": [
+    {
+     "type": "String",
+     "value": "eve"
+    }
+   ],
+   "termination_theorem": "B2.greet_dan",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N18",
+   "title": "input type differs: a String for a Nat argument",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "String",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_all",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N19",
+   "title": "too few inputs",
+   "export": "Shapes",
+   "program": "B2.g",
+   "theorem": "B2.g_at_three",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 1"
+   },
+   "returned": "some 1",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "1"
+    }
+   ],
+   "termination_theorem": "B2.g_at_three",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N20",
+   "title": "too many inputs",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    },
+    {
+     "type": "Nat",
+     "value": "3"
+    }
+   ],
+   "termination_theorem": "B2.count_all",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "input"
+  },
+  {
+   "id": "N21",
+   "title": "one variable used for two arguments: ∀ a, h a a = some a",
+   "export": "Shapes",
+   "program": "B2.h",
+   "theorem": "B2.h_diagonal",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 1"
+   },
+   "returned": "some 1",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "1"
+    },
+    {
+     "type": "Nat",
+     "value": "2"
+    }
+   ],
+   "termination_theorem": "B2.h_diagonal",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N22",
+   "title": "a genuine termination theorem of another program: count, for stuck",
+   "export": "Shapes",
+   "program": "B2.stuck",
+   "theorem": "B2.stuck_never",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_all",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N23",
+   "title": "another function around the program: f (count n) = some n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.f_count",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N24",
+   "title": "unsupported, although true: some n = count n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_flipped",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N25",
+   "title": "unsupported, although true: (count n).isSome",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_isSome",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N26",
+   "title": "unsupported, although true: count = fun n => some n",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_fun",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N27",
+   "title": "unsupported, although true: an unused variable",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_unused",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N28",
+   "title": "unsupported, although true: a let",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_let",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "shape"
+  },
+  {
+   "id": "N29",
+   "title": "rests on a declared axiom: stuck 0 = some 0",
+   "export": "Shapes",
+   "program": "B2.stuck",
+   "theorem": "B2.stuck_never",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "none"
+   },
+   "returned": "none",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "0"
+    }
+   ],
+   "termination_theorem": "B2.stuck_wished",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "axioms"
+  },
+  {
+   "id": "N30",
+   "title": "rests on compiled code: count 5 = some 5 by native_decide",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_compiled",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "axioms"
+  },
+  {
+   "id": "N31",
+   "title": "counterfeit Eq: both kernels accept count n = some n for a program that is none",
+   "export": "Counterfeit",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 5",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.count_all",
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "reason": "core"
+  },
+  {
+   "id": "N32",
+   "title": "contradicting run beside a theorem of nontermination",
+   "export": "Shapes",
+   "program": "B2.count",
+   "theorem": "B2.count_all",
+   "theorem_says": {
+    "relation": "equals",
+    "value": "some 5"
+   },
+   "returned": "some 4",
+   "inputs": [
+    {
+     "type": "Nat",
+     "value": "5"
+    }
+   ],
+   "termination_theorem": "B2.stuck_never",
+   "expect": "CONTRADICTED",
+   "exit": 1
+  }
+ ],
+ "further": [
+  {
+   "id": "H01",
+   "title": "termination theorem PASS in every closure; the main theorem PASS in its own cell and FAIL in its closure",
+   "expect": "NOT_ESTABLISHED, rule X2; takes over from C10 for mutants M02 and M09"
+  },
+  {
+   "id": "H02",
+   "title": "termination theorem with a closure FAIL",
+   "expect": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "H03",
+   "title": "count_five offered for three cases with inputs 5, 6 and 7",
+   "expect": "only the first case CONSISTENT; the record NOT_ESTABLISHED"
+  },
+  {
+   "id": "H04",
+   "title": "native Lean record, which carries no export",
+   "expect": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "H05",
+   "title": "record in the older format, which states no inputs, with a genuine termination theorem",
+   "expect": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "H06",
+   "title": "the three records of the finding 001 probe",
+   "expect": "NOT_ESTABLISHED"
+  }
+ ],
+ "refusals": [
+  {
+   "id": "F01",
+   "title": "claim/2 case without `inputs`",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "F02",
+   "title": "claim/1 case with `inputs`",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "F03",
+   "title": "input value given as a JSON number",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "F04",
+   "title": "Nat input that is no canonical numeral: 05, -1, 5.0 or empty",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "F05",
+   "title": "input type outside Nat and String",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "F06",
+   "title": "unknown record format",
+   "expect": "REFUSED",
+   "exit": 2
+  }
+ ],
+ "result": [
+  {
+   "id": "Q01",
+   "title": "the result shows the termination theorem's statement, its form, and the cases it covers",
+   "expect": "present"
+  },
+  {
+   "id": "Q02",
+   "title": "the old field `used`",
+   "expect": "replaced by `returns_established`, per case, with a reason when false"
+  },
+  {
+   "id": "Q03",
+   "title": "limits of the result",
+   "expect": "say that the operator states which inputs the run received, and that the theorem speaks of the program as the kernel defines it, while the run tests the compiled one"
+  },
+  {
+   "id": "Q04",
+   "title": "operator's reading of the main theorem",
+   "expect": "still shown with checked: false"
+  },
+  {
+   "id": "Q05",
+   "title": "a counterfeit or unknown core definition",
+   "expect": "the reason names it"
+  }
+ ],
+ "compatibility": [
+  {
+   "id": "K01",
+   "title": "all original C, R, A, S, T and L controls, as older-format records",
+   "expect": "results of 006B, except C04, C07, C15 and L03, which become NOT_ESTABLISHED"
+  },
+  {
+   "id": "K02",
+   "title": "the same controls as claim/2 records with their inputs",
+   "expect": "results of 006B, except C15, which becomes NOT_ESTABLISHED"
+  },
+  {
+   "id": "K03",
+   "title": "rules X1 to X7",
+   "expect": "byte-identical table"
+  },
+  {
+   "id": "K04",
+   "title": "every record that gave CONTRADICTED, NOT_ESTABLISHED or a refusal in 006B",
+   "expect": "same result, same rule or refusal code"
+  },
+  {
+   "id": "K05",
+   "title": "proof block and axiom classes",
+   "expect": "identical to those of 006B for the same files"
+  },
+  {
+   "id": "K06",
+   "title": "schemas execution-claim-1, execution-termination-1 and execution-correspondence-1",
+   "expect": "byte-identical; claim/2 and correspondence/2 are new"
+  },
+  {
+   "id": "K07",
+   "title": "documents, evidence and fixtures of 006A and 006B; every file of the accepted base",
+   "expect": "byte-identical"
+  },
+  {
+   "id": "K08",
+   "title": "the 16 mutants of 006B",
+   "expect": "still detected by their registered controls, with H01 in place of C10"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "W01",
+   "title": "any proved theorem that names the program is enough, as in 006B",
+   "detected_by": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N23",
+    "N24",
+    "N25",
+    "N26",
+    "N27",
+    "N28"
+   ]
+  },
+  {
+   "id": "W02",
+   "title": "`none` counts as a returned result",
+   "detected_by": [
+    "N01",
+    "N02"
+   ]
+  },
+  {
+   "id": "W03",
+   "title": "literal arguments go unread",
+   "detected_by": [
+    "N15",
+    "N16",
+    "N17"
+   ]
+  },
+  {
+   "id": "W04",
+   "title": "hypotheses and unused variables go unread",
+   "detected_by": [
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N27"
+   ]
+  },
+  {
+   "id": "W05",
+   "title": "the type of an argument goes unread",
+   "detected_by": [
+    "N18"
+   ]
+  },
+  {
+   "id": "W06",
+   "title": "one variable may stand for several arguments",
+   "detected_by": [
+    "N21"
+   ]
+  },
+  {
+   "id": "W07",
+   "title": "the program at the head goes unread",
+   "detected_by": [
+    "N22"
+   ]
+  },
+  {
+   "id": "W08",
+   "title": "`∃ o, p x = o` counts",
+   "detected_by": [
+    "N06"
+   ]
+  },
+  {
+   "id": "W09",
+   "title": "axioms go unread",
+   "detected_by": [
+    "N29",
+    "N30"
+   ]
+  },
+  {
+   "id": "W10",
+   "title": "only sorryAx is refused as an axiom",
+   "detected_by": [
+    "N29",
+    "N30"
+   ]
+  },
+  {
+   "id": "W11",
+   "title": "core definitions go unread",
+   "detected_by": [
+    "N31"
+   ]
+  },
+  {
+   "id": "W12",
+   "title": "older-format records are treated as covered",
+   "detected_by": [
+    "H05",
+    "H06"
+   ]
+  },
+  {
+   "id": "W13",
+   "title": "one covered case covers all",
+   "detected_by": [
+    "H03"
+   ]
+  },
+  {
+   "id": "W14",
+   "title": "a native record is treated as covered",
+   "detected_by": [
+    "H04"
+   ]
+  },
+  {
+   "id": "W15",
+   "title": "the outcome of the termination theorem goes unread",
+   "detected_by": [
+    "H02"
+   ]
+  },
+  {
+   "id": "W16",
+   "title": "termination is decided before contradiction",
+   "detected_by": [
+    "N32"
+   ]
+  },
+  {
+   "id": "W17",
+   "title": "the number of inputs goes unread",
+   "detected_by": [
+    "N19",
+    "N20"
+   ]
+  }
+ ]
+}
