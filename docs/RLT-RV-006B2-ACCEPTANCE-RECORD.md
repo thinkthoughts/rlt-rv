@@ -44,11 +44,24 @@ A finding is *substantiated* when all of these are true:
 
 A finding that is still being checked leaves part 2 *pending*. The author's disagreement is recorded beside it and settles nothing. A finding that proves faulty stays in the report, marked.
 
-**The known weakness of [finding 002](RLT-RV-006B-FINDING-002.md)**, that an unforeseen failure exits 1, is already recorded. *For review:* repeating it with an injected error adds no new finding. A concrete record or export that triggers it is a new major finding, and holds acceptance.
+**The known limitation of [finding 002](RLT-RV-006B-FINDING-002.md)**, that an unforeseen failure exits 1 (rule approved by Dan, 2026-12-23):
+
+| Observation | Counts as |
+|---|---|
+| The finding's own injected error gives exit 1 again | confirmation of the known limitation |
+| A genuine record or export triggers it | **a new finding, major at minimum, which holds acceptance** |
+
+## Known limitations and accepted guarantees
+
+**A known limitation is a gap that has been written down. Writing it down, reproducing it or accepting the candidate beside it guarantees nothing and closes nothing.**
+
+- **Finding 002 stays open for this candidate, whatever parts 1 to 3 say.** A successful reproduction confirms that the limitation is present.
+- Its open part can be resolved only by another candidate, such as 006B3, after that candidate's own acceptance.
+- If this candidate is accepted, the decision lists its guarantees and its known limitations separately. Anything missing from the guarantees is unguaranteed.
 
 ## Part 3: final acceptance
 
-Decided by Dan, after parts 1 and 2 are complete. It takes both to consider acceptance, and neither grants it. The decision names the open findings it accepts and the scope:
+Decided by Dan, after parts 1 and 2 are complete. It takes both to consider acceptance, and neither grants it. The decision names the findings that remain open and the scope:
 
 - the standalone checker, with the forms, inputs and limits of its registration;
 - results read from the result document, since the exit status establishes no verdict.
