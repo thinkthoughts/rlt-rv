@@ -1,0 +1,36 @@
+{
+ "controls": {
+  "genuine": 6,
+  "status_alone": 7,
+  "stale": 10,
+  "malformed": 16,
+  "contradictory": 13,
+  "status_and_report": 9,
+  "termination": 10,
+  "exceptions": 10,
+  "interrupted_writes": 7,
+  "properties": 11,
+  "compatibility": 9
+ },
+ "controls_total": 108,
+ "mutants": 26,
+ "combinations_of_conditions": 8192,
+ "combinations_that_let_the_report_decide": 1,
+ "conditions_whose_loss_alone_would_let_a_bad_report_decide": [
+  "B03",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B13"
+ ],
+ "conditions_backed_by_a_later_one": [
+  "B01",
+  "B04",
+  "B05"
+ ],
+ "problems": []
+}
