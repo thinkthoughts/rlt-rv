@@ -1,0 +1,294 @@
+{
+ "as_of": "2026-12-24",
+ "gates": [
+  {
+   "id": "G-STUDIO-002",
+   "gate": "Studio 002 independent run and Dan's acceptance",
+   "pin": "candidate 78e52864ec61d0bf45e0f7bacd9468aaa9ee1903",
+   "state": "WAITING: queued after OXI O3 and F1"
+  },
+  {
+   "id": "G-P2-B",
+   "gate": "SISTER-P2-B, draft import, implemented and accepted",
+   "pin": "registration ca6cefc in thinkthoughts/sister",
+   "state": "NOT_STARTED: waits for G-STUDIO-002"
+  },
+  {
+   "id": "G-FORMATS-003",
+   "gate": "Dan's approval of exact digests: claim, correspondence, SEMANTICS.md",
+   "pin": "schemas/STATUS.json",
+   "state": "WAITING: provisional"
+  },
+  {
+   "id": "G-STUDIO-003",
+   "gate": "Studio 003 independent acceptance",
+   "pin": null,
+   "state": "NOT_STARTED"
+  },
+  {
+   "id": "G-FORMATS-004",
+   "gate": "Dan's approval of exact digests: evidence, requirements, research-record",
+   "pin": "schemas/STATUS.json",
+   "state": "WAITING: provisional"
+  },
+  {
+   "id": "G-O3-F1",
+   "gate": "Dan's rulings on OXI O3 and F1",
+   "pin": "branches rlt-oxi-001-o3 at 018f2148, rlt-oxi-001-f1 at f8482144",
+   "state": "WAITING: independent acceptance"
+  },
+  {
+   "id": "G-STUDIO-004",
+   "gate": "Studio 004 independent acceptance",
+   "pin": null,
+   "state": "NOT_STARTED"
+  },
+  {
+   "id": "G-006B2",
+   "gate": "RLT-RV-006B2 independent acceptance",
+   "pin": "3ba94cb",
+   "state": "WAITING: series frozen"
+  },
+  {
+   "id": "G-006B3",
+   "gate": "RLT-RV-006B3 independent acceptance",
+   "pin": "ddc92bc",
+   "state": "WAITING: series frozen; after 006B2"
+  },
+  {
+   "id": "G-006C",
+   "gate": "RLT-RV-006C implemented and accepted, with CG1 and CG2",
+   "pin": "branch rlt-rv-006c-registration at 32497229",
+   "state": "REGISTERED_ONLY"
+  },
+  {
+   "id": "G-SDK-013",
+   "gate": "the SDK reconciliation path for RV-DEV-013",
+   "pin": null,
+   "state": "UNREGISTERED"
+  },
+  {
+   "id": "G-DEV-011",
+   "gate": "RV-DEV-011 extended: identity that ignores bound names",
+   "pin": null,
+   "state": "INTAKE: no implementation registered"
+  },
+  {
+   "id": "G-DEV-014",
+   "gate": "RV-DEV-014: rule for physical observations",
+   "pin": null,
+   "state": "ASSESSED: no implementation registered"
+  },
+  {
+   "id": "G-DEV-015",
+   "gate": "RV-DEV-015: strength and direction of bounds",
+   "pin": null,
+   "state": "ASSESSED: no implementation registered"
+  },
+  {
+   "id": "G-DEV-016",
+   "gate": "RV-DEV-016: native Lean result for a named theorem",
+   "pin": null,
+   "state": "INTAKE: no implementation registered"
+  },
+  {
+   "id": "G-SDK-ACCEPT",
+   "gate": "an accepted SDK that exposes the capability to Studio",
+   "pin": null,
+   "state": "NOT_STARTED"
+  }
+ ],
+ "capabilities": [
+  {
+   "capability": "Written claim, source, conventions, assumptions",
+   "stage": "003",
+   "accepted_today": "SDK artifacts and digests",
+   "new_studio_code": "claim record and form",
+   "requires": [
+    "G-STUDIO-002",
+    "G-P2-B",
+    "G-FORMATS-003"
+   ],
+   "controls": [
+    "ST03",
+    "ST06",
+    "ST11"
+   ]
+  },
+  {
+   "capability": "Linked formal statements",
+   "stage": "003",
+   "accepted_today": "RLT statements, Lean exports, obligations",
+   "new_studio_code": "link from statement to claim parts",
+   "requires": [
+    "G-STUDIO-002",
+    "G-P2-B",
+    "G-FORMATS-003"
+   ],
+   "controls": [
+    "ST03"
+   ]
+  },
+  {
+   "capability": "Kernel verdict display",
+   "stage": "003",
+   "accepted_today": "SDK reconciliation, unchanged words",
+   "new_studio_code": "separate panel",
+   "requires": [
+    "G-STUDIO-002",
+    "G-P2-B",
+    "G-FORMATS-003"
+   ],
+   "controls": [
+    "ST05"
+   ]
+  },
+  {
+   "capability": "Correspondence reviews and verdict",
+   "stage": "003",
+   "accepted_today": "none; source fidelity is always NOT_ESTABLISHED",
+   "new_studio_code": "reviews, independence, conflicts, gaps",
+   "requires": [
+    "G-STUDIO-002",
+    "G-P2-B",
+    "G-FORMATS-003"
+   ],
+   "controls": [
+    "ST04",
+    "ST05"
+   ]
+  },
+  {
+   "capability": "Evidence import, content-addressed by reference",
+   "stage": "004",
+   "accepted_today": "SDK artifact limits; Studio upload limit 64 MiB",
+   "new_studio_code": "import, digest check, states",
+   "requires": [
+    "G-STUDIO-003",
+    "G-FORMATS-004",
+    "G-O3-F1"
+   ],
+   "controls": [
+    "ST12",
+    "ST13",
+    "ST14"
+   ]
+  },
+  {
+   "capability": "Replay, requirements, decisions",
+   "stage": "004",
+   "accepted_today": "SDK package replay and unresolved obligations",
+   "new_studio_code": "one view with outside replays",
+   "requires": [
+    "G-STUDIO-003",
+    "G-FORMATS-004",
+    "G-O3-F1"
+   ],
+   "controls": [
+    "ST17"
+   ]
+  },
+  {
+   "capability": "Portable research record",
+   "stage": "004",
+   "accepted_today": "sealed SDK package",
+   "new_studio_code": "outer record that wraps it",
+   "requires": [
+    "G-STUDIO-003",
+    "G-FORMATS-004",
+    "G-O3-F1"
+   ],
+   "controls": [
+    "ST15",
+    "ST16",
+    "ST17",
+    "ST18",
+    "ST19",
+    "ST20"
+   ]
+  },
+  {
+   "capability": "Theorem and execution link",
+   "stage": "005",
+   "accepted_today": "none",
+   "new_studio_code": "display only",
+   "requires": [
+    "G-STUDIO-004",
+    "G-006B2",
+    "G-006B3",
+    "G-006C",
+    "G-SDK-013",
+    "G-SDK-ACCEPT"
+   ],
+   "controls": [
+    "RV01",
+    "RV02",
+    "RV03"
+   ]
+  },
+  {
+   "capability": "Judged physical observation",
+   "stage": "005",
+   "accepted_today": "RECORDED_NOT_ESTABLISHED",
+   "new_studio_code": "display only",
+   "requires": [
+    "G-STUDIO-004",
+    "G-DEV-014",
+    "G-SDK-ACCEPT"
+   ],
+   "controls": [
+    "RV04"
+   ]
+  },
+  {
+   "capability": "Strength and direction of bounds",
+   "stage": "005",
+   "accepted_today": "none",
+   "new_studio_code": "display only",
+   "requires": [
+    "G-STUDIO-004",
+    "G-DEV-015",
+    "G-SDK-ACCEPT"
+   ],
+   "controls": [
+    "RV05"
+   ]
+  },
+  {
+   "capability": "Statement identity across renaming",
+   "stage": "005",
+   "accepted_today": "strict and kernel digests",
+   "new_studio_code": "display only",
+   "requires": [
+    "G-STUDIO-004",
+    "G-DEV-011",
+    "G-SDK-ACCEPT"
+   ],
+   "controls": [
+    "RV06"
+   ]
+  },
+  {
+   "capability": "Native Lean result as a kernel verdict",
+   "stage": "005",
+   "accepted_today": "native Lean kept apart from export replay",
+   "new_studio_code": "display only",
+   "requires": [
+    "G-STUDIO-004",
+    "G-DEV-016",
+    "G-SDK-ACCEPT"
+   ],
+   "controls": [
+    "RV07"
+   ]
+  }
+ ],
+ "controls_for_every_studio_candidate": [
+  "ST01",
+  "ST02",
+  "ST07",
+  "ST08",
+  "ST09",
+  "ST10"
+ ]
+}

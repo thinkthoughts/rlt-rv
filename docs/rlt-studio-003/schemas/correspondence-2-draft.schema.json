@@ -1,0 +1,240 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-studio:correspondence:2-draft",
+ "title": "rlt-studio/correspondence/2-draft",
+ "description": "One person's reading of one formal statement against the written claim. It can neither raise nor lower a kernel verdict.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "claim_sha256",
+  "source_version",
+  "statement",
+  "statement_text_sha256",
+  "statement_version",
+  "date",
+  "supersedes",
+  "reviewer",
+  "independence",
+  "scope",
+  "items",
+  "context",
+  "result",
+  "rationale",
+  "evidence_refs"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-studio/correspondence/2-draft"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "claim_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "source_version": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 8000
+  },
+  "statement": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "statement_text_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "statement_version": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 8000
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "supersedes": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "reviewer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "kind",
+    "role"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "kind": {
+     "enum": [
+      "person",
+      "model"
+     ]
+    },
+    "role": {
+     "enum": [
+      "claim-author",
+      "formalization-author",
+      "independent-reader"
+     ]
+    }
+   }
+  },
+  "independence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "independent",
+    "basis",
+    "recorded_by"
+   ],
+   "properties": {
+    "independent": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "recorded_by": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    }
+   }
+  },
+  "scope": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "parts",
+    "left_out"
+   ],
+   "properties": {
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "minItems": 1,
+     "maxItems": 2000
+    },
+    "left_out": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 8000
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "part",
+     "relation",
+     "note"
+    ],
+    "properties": {
+     "part": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "relation": {
+      "enum": [
+       "SAME",
+       "FORMAL_STRONGER",
+       "FORMAL_WEAKER",
+       "DIFFERENT",
+       "UNMAPPED"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 2000
+  },
+  "context": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ref",
+     "agrees",
+     "note"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "agrees": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "result": {
+   "enum": [
+    "FAITHFUL",
+    "FAITHFUL_IN_PART",
+    "UNFAITHFUL"
+   ]
+  },
+  "rationale": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 8000
+  },
+  "evidence_refs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  }
+ }
+}

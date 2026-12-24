@@ -1,0 +1,33 @@
+{
+ "format": "rlt-studio/evidence/2-draft",
+ "claim_sha256": "35152c22a14d1490c0886a752fd9e19b8e1d25b2e90e28b27fcef4765051a6ea",
+ "items": [
+  {
+   "id": "E1",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P1"
+   ],
+   "text": "The SDK compared the file with its registered digest. This is an inventory check of synthetic data.",
+   "native": {
+    "tool": "rlt-sdk RLT-OP-005",
+    "status": "INVENTORY_COMPLETE"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/rlt-rv",
+   "commit": "78e52864ec61d0bf45e0f7bacd9468aaa9ee1903",
+   "artifact": {
+    "sha256": "7584bbebde24818622878f8b6f30dd496b3cc0e1c40299df34c836c3e7ed7204",
+    "bytes": 23,
+    "locator": "workspace/inputs/record/observations.csv",
+    "storage": "embedded"
+   },
+   "date": "2026-12-24",
+   "observation": null
+  }
+ ]
+}

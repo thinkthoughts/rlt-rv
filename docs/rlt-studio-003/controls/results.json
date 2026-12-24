@@ -1,0 +1,718 @@
+{
+ "kind": "developer result on a prototype; no independent evidence",
+ "summary": {
+  "reviewed_controls": {
+   "total": 67,
+   "developer_tested": 40,
+   "passed": 40,
+   "needs_studio_NOT_RUN": 20,
+   "needs_rlt_rv_NOT_RUN": 7
+  },
+  "reviewed_defective_readers": {
+   "total": 14,
+   "rejected": 14
+  },
+  "additional_controls": {
+   "total": 30,
+   "passed": 30,
+   "mandatory": 8
+  },
+  "additional_defective_readers": {
+   "total": 12,
+   "rejected": 12
+  },
+  "failed": []
+ },
+ "reviewed": [
+  {
+   "id": "CL01",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL02",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL03",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL04",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL05",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL06",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL07",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CL08",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO01",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO02",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO03",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO04",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO05",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO06",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO07",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO08",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO09",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO10",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO11",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO12",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "CO13",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV01",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV02",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV03",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV04",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV05",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV06",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV07",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "EV08",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "RQ01",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "RQ02",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "RQ03",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "RQ04",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR01",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR02",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR03",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR04",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR05",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR06",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "PR07",
+   "result": "PASS",
+   "waits_for": null
+  },
+  {
+   "id": "ST01",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST02",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST03",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST04",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST05",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST06",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST07",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST08",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST09",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST10",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST11",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST12",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST13",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST14",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST15",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST16",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST17",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST18",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST19",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "ST20",
+   "result": "NOT_RUN",
+   "waits_for": "Studio"
+  },
+  {
+   "id": "RV01",
+   "result": "NOT_RUN",
+   "waits_for": "RLT-RV-006C and the SDK path"
+  },
+  {
+   "id": "RV02",
+   "result": "NOT_RUN",
+   "waits_for": "RLT-RV-006C and the SDK path"
+  },
+  {
+   "id": "RV03",
+   "result": "NOT_RUN",
+   "waits_for": "RLT-RV-006C and the SDK path"
+  },
+  {
+   "id": "RV04",
+   "result": "NOT_RUN",
+   "waits_for": "RV-DEV-014"
+  },
+  {
+   "id": "RV05",
+   "result": "NOT_RUN",
+   "waits_for": "RV-DEV-015"
+  },
+  {
+   "id": "RV06",
+   "result": "NOT_RUN",
+   "waits_for": "RV-DEV-011"
+  },
+  {
+   "id": "RV07",
+   "result": "NOT_RUN",
+   "waits_for": "RV-DEV-016"
+  }
+ ],
+ "reviewed_defective_readers": [
+  {
+   "reader": "a self-review counts",
+   "must_fail": "CO01",
+   "failed": [
+    "CO01",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the better of two results wins",
+   "must_fail": "CO06",
+   "failed": [
+    "CO06",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a weaker formal statement passes",
+   "must_fail": "CO04",
+   "failed": [
+    "CL01",
+    "CO04",
+    "CO07",
+    "EV01",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a disagreeing convention is ignored",
+   "must_fail": "CO05",
+   "failed": [
+    "CO05",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the stored result is believed",
+   "must_fail": "CO07",
+   "failed": [
+    "CO07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "missing parts are accepted",
+   "must_fail": "CO08",
+   "failed": [
+    "CO08"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an old review is kept",
+   "must_fail": "CO09",
+   "failed": [
+    "CO09"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a correspondence word replaces the kernel's",
+   "must_fail": "CO13",
+   "failed": [
+    "CO13"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a simulator counts as a device",
+   "must_fail": "EV03",
+   "failed": [
+    "EV03"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "complete fields give OBSERVED",
+   "must_fail": "EV05",
+   "failed": [
+    "EV05"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the obligation's statement is not compared",
+   "must_fail": "EV08",
+   "failed": [
+    "EV08"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "digests are not checked",
+   "must_fail": "PR01",
+   "failed": [
+    "CL03",
+    "PR01"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "unlisted files are ignored",
+   "must_fail": "PR02",
+   "failed": [
+    "PR02"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a developer replay counts as independent",
+   "must_fail": "RQ02",
+   "failed": [
+    "RQ02"
+   ],
+   "caught": true
+  }
+ ],
+ "additional": [
+  {
+   "id": "AC01",
+   "result": "PASS"
+  },
+  {
+   "id": "AC02",
+   "result": "PASS"
+  },
+  {
+   "id": "AC03",
+   "result": "PASS"
+  },
+  {
+   "id": "AC04",
+   "result": "PASS"
+  },
+  {
+   "id": "AC05",
+   "result": "PASS"
+  },
+  {
+   "id": "AC06",
+   "result": "PASS"
+  },
+  {
+   "id": "AC07",
+   "result": "PASS"
+  },
+  {
+   "id": "AC08",
+   "result": "PASS"
+  },
+  {
+   "id": "AC09",
+   "result": "PASS"
+  },
+  {
+   "id": "AC10",
+   "result": "PASS"
+  },
+  {
+   "id": "AC11",
+   "result": "PASS"
+  },
+  {
+   "id": "AC12",
+   "result": "PASS"
+  },
+  {
+   "id": "AC13",
+   "result": "PASS"
+  },
+  {
+   "id": "AC14",
+   "result": "PASS"
+  },
+  {
+   "id": "AC15",
+   "result": "PASS"
+  },
+  {
+   "id": "AC16",
+   "result": "PASS"
+  },
+  {
+   "id": "AC17",
+   "result": "PASS"
+  },
+  {
+   "id": "AC18",
+   "result": "PASS"
+  },
+  {
+   "id": "AC19",
+   "result": "PASS"
+  },
+  {
+   "id": "AC20",
+   "result": "PASS"
+  },
+  {
+   "id": "AC21",
+   "result": "PASS"
+  },
+  {
+   "id": "AC22",
+   "result": "PASS"
+  },
+  {
+   "id": "AC23",
+   "result": "PASS"
+  },
+  {
+   "id": "AC24",
+   "result": "PASS"
+  },
+  {
+   "id": "AC25",
+   "result": "PASS"
+  },
+  {
+   "id": "AC26",
+   "result": "PASS"
+  },
+  {
+   "id": "AC27",
+   "result": "PASS"
+  },
+  {
+   "id": "AC28",
+   "result": "PASS"
+  },
+  {
+   "id": "AC29",
+   "result": "PASS"
+  },
+  {
+   "id": "AC30",
+   "result": "PASS"
+  }
+ ],
+ "additional_defective_readers": [
+  {
+   "reader": "a proof gives FAITHFUL",
+   "must_fail": "AC02",
+   "failed": [
+    "AC01",
+    "AC02",
+    "AC03",
+    "AC06",
+    "AC07",
+    "AC08",
+    "AC09",
+    "AC10",
+    "AC11"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "unrecorded independence counts",
+   "must_fail": "AC06",
+   "failed": [
+    "AC06",
+    "AC07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "independence is guessed from the name",
+   "must_fail": "AC07",
+   "failed": [
+    "AC06",
+    "AC07",
+    "AC09",
+    "AC10"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an author may call themselves independent",
+   "must_fail": "AC05",
+   "failed": [
+    "AC05"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an author's objection is ignored",
+   "must_fail": "AC08",
+   "failed": [
+    "AC08",
+    "AC20"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the majority decides",
+   "must_fail": "AC11",
+   "failed": [
+    "AC11"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "anybody can replace a review",
+   "must_fail": "AC13",
+   "failed": [
+    "AC13"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an open gap is ignored",
+   "must_fail": "AC19",
+   "failed": [
+    "AC19"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "standing is believed",
+   "must_fail": "AC23",
+   "failed": [
+    "AC23"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "synthetic data become an observation",
+   "must_fail": "AC24",
+   "failed": [
+    "AC24"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a reference is compared by size",
+   "must_fail": "AC28",
+   "failed": [
+    "AC28"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an unfetched reference passes",
+   "must_fail": "AC27",
+   "failed": [
+    "AC27"
+   ],
+   "caught": true
+  }
+ ]
+}

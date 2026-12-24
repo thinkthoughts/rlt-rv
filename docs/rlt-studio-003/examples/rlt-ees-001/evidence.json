@@ -1,0 +1,63 @@
+{
+ "format": "rlt-studio/evidence/2-draft",
+ "claim_sha256": "c11b7d0b49b6d0cf990662e4ddc8d5f8093a2eae7e55da5baa2f8d1a8da7876b",
+ "items": [
+  {
+   "id": "E1",
+   "lane": "observation",
+   "statement": null,
+   "parts": [
+    "P1"
+   ],
+   "text": "120 vision runs with an external reading beside each estimate. The measurements are the author's.",
+   "native": {
+    "tool": "upstream results table",
+    "status": "published"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "claim-author",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/ai-energy-validation",
+   "commit": "5223aad770e96b9978106be13d013786f9ea3d61",
+   "artifact": {
+    "sha256": "c078114510d089a6bc300329882ae80145f06a56ef9d2bdf32da14bfb1017e4e",
+    "bytes": 92677,
+    "locator": "results/imagenet_2026-05-12_14-37-36.csv",
+    "storage": "by-reference"
+   },
+   "date": "2026-12-24",
+   "observation": {
+    "measured_by": "Raphael Fischer, the claim's author",
+    "instrument": "device",
+    "device": "Nous A1T smart socket, as described in the upstream README",
+    "date": "2026-05-12",
+    "raw_data_sha256": null,
+    "analysis": "util/create_plots.py in the same repository",
+    "uncertainty": null
+   }
+  },
+  {
+   "id": "E2",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P1"
+   ],
+   "text": "Exact recomputation of 50 plotted models, byte for byte. This checks arithmetic on the readings.",
+   "native": {
+    "tool": "RLT-EES-001B replay",
+    "status": "exit 0"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "independent",
+   "possession": "REPORTED",
+   "repository": "https://github.com/thinkthoughts/ai-energy-validation",
+   "commit": "5223aad770e96b9978106be13d013786f9ea3d61",
+   "artifact": null,
+   "date": "2026-12-04",
+   "observation": null
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "format": "rlt-studio/research-record/2-draft",
+ "id": "RLT-THIRTY",
+ "title": "Thirty from 2, 3 and 5",
+ "standing": {
+  "word": "NO_DECISION",
+  "note": "Developer run of the accepted SDK's synthetic study."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "82b4f9348f04d4475c4c0219b28545828d671ff65528fe7a65cf199ad76df81d"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "dffcbad0c52b2af83c4fa0ec45ed884c476587f24da7b974229f2afc36da3c4d"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "eb403db65e589579b5c81dd0269799df24dad5d8a2d464712c7ccafb85b1436a"
+ },
+ "reviews": [],
+ "package": {
+  "path": "package.zip",
+  "sha256": "30f8d4fda6aecddedc39ca8475aae89df148542739b3814b354911b3e37ca9c6",
+  "freeze_manifest_sha256": "42dddea22f3590226e946223e0da4523d6ee7fdee2bfbe74347e48a006c8e7dc",
+  "claim_path": "workspace/inputs/claim.json"
+ },
+ "replays": [],
+ "acceptance": []
+}

@@ -1,0 +1,45 @@
+{
+ "format": "rlt-studio/research-record/2-draft",
+ "id": "RLT-BH-001B",
+ "title": "Which gates scramble faster? A preregistered simulation",
+ "standing": {
+  "word": "ACCEPTED",
+  "note": "The evidence reproduces. This endorses no general mechanism."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "954333ae5f67508978dfc55a20430a06d6175002d238d7a62c48fb457018b937"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "672c47d52a3debda2b7efa79024acf10ba6371ab91ef9bd11c94d01a69a6b082"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "a389493455103b68499d273020aa533db254953d64b2012fa6269e437296205c"
+ },
+ "reviews": [],
+ "package": null,
+ "replays": [
+  {
+   "by": "Dan Hawkley, VPS",
+   "relation": "independent",
+   "result": "REPRODUCED",
+   "possession": "REPORTED",
+   "native": "PASS, 49 of 49",
+   "date": "2026-12-22",
+   "scope": "The 001B evidence, including H5 NOT ESTABLISHED and the mixed iSWAP results",
+   "reference": "https://github.com/thinkthoughts/fractal-neural-synthesis/blob/dfe7a960524152cb61501f454c49002d25661b24/rlt/bh-001-report/ACCEPTANCE.json",
+   "differences": []
+  }
+ ],
+ "acceptance": [
+  {
+   "decision": "ACCEPTED",
+   "by": "Dan Hawkley",
+   "date": "2026-12-22",
+   "scope": "The evidence reproduces. This endorses no general mechanism.",
+   "reference": "https://github.com/thinkthoughts/fractal-neural-synthesis/blob/dfe7a960524152cb61501f454c49002d25661b24/rlt/bh-001-report/ACCEPTANCE.json"
+  }
+ ]
+}

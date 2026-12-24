@@ -1,0 +1,43 @@
+{
+ "state": "PROVISIONAL",
+ "frozen": false,
+ "frozen_by": null,
+ "rule": "Frozen only when Dan approves these exact digests.",
+ "semantics": {
+  "path": "SEMANTICS.md",
+  "bytes": 5563,
+  "sha256": "2fa13056751cf5c8168e6348689bb7a5b0b509e004b1a7e973537479bf99ce10"
+ },
+ "schemas": {
+  "claim-2-draft.schema.json": {
+   "format": "rlt-studio/claim/2-draft",
+   "bytes": 6162,
+   "sha256": "ee2bd72865e927d1c3b672d906ededfcf9013d9d6c3e68e1fff63f6d34652641",
+   "state": "PROVISIONAL"
+  },
+  "correspondence-2-draft.schema.json": {
+   "format": "rlt-studio/correspondence/2-draft",
+   "bytes": 4283,
+   "sha256": "d390867e5bb2bd5606044ee10a1ad94c2082a4fc01adb574929472e3c3ef7abb",
+   "state": "PROVISIONAL"
+  },
+  "evidence-2-draft.schema.json": {
+   "format": "rlt-studio/evidence/2-draft",
+   "bytes": 5272,
+   "sha256": "c96f8635c599cfb687ea5697b8e264a23ba8e0b765eb3f8c9c1ea1ec91ef77bf",
+   "state": "PROVISIONAL"
+  },
+  "requirements-2-draft.schema.json": {
+   "format": "rlt-studio/requirements/2-draft",
+   "bytes": 1525,
+   "sha256": "aa72db8658c7c0bcfe9082d603e670fd6a2c477ff6c8255a5b75dab7836d3f0f",
+   "state": "PROVISIONAL"
+  },
+  "research-record-2-draft.schema.json": {
+   "format": "rlt-studio/research-record/2-draft",
+   "bytes": 5348,
+   "sha256": "c20ace2ec1ea5aec72cfbd85175358953a4a69bfd5ad62c6e24a2a356c7d6525",
+   "state": "PROVISIONAL"
+  }
+ }
+}

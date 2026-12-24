@@ -1,0 +1,22 @@
+{
+ "format": "rlt-studio/requirements/2-draft",
+ "claim_sha256": "82b4f9348f04d4475c4c0219b28545828d671ff65528fe7a65cf199ad76df81d",
+ "items": [
+  {
+   "id": "R1",
+   "text": "An independent reader compares the sentence with the formula.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null,
+   "blocks": []
+  },
+  {
+   "id": "R2",
+   "text": "The package is replayed by somebody else on another machine.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null,
+   "blocks": []
+  }
+ ]
+}

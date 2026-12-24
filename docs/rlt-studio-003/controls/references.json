@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "by": "Claude, developer session",
+ "meaning": "Identity of bytes only. NOT_FETCHED: the export is rebuilt by the RLT-RL-001A procedure and is stored in no repository read here.",
+ "references": {
+  "rlt-qec-002": {
+   "E1": "MATCH",
+   "E2": "MATCH",
+   "E3": "MATCH",
+   "E5": "MATCH"
+  },
+  "rlt-rl-001a-heat": {
+   "E1": "MATCH",
+   "E2": "MATCH",
+   "E3": "MATCH",
+   "E4": "NOT_FETCHED"
+  },
+  "rlt-bh-001b": {
+   "E1": "MATCH",
+   "E2": "MATCH"
+  },
+  "rlt-ees-001": {
+   "E1": "MATCH"
+  }
+ }
+}
