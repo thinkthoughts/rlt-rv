@@ -1,0 +1,42 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_CORRECTION",
+ "controls": [
+  {
+   "id": "DP37",
+   "mandatory": true,
+   "case": "one id as claim author and as independent reader of the same statement; the same after the author review is superseded",
+   "expected": "INDEPENDENCE_CONFLICT, twice"
+  },
+  {
+   "id": "DP38",
+   "mandatory": true,
+   "case": "one id as claim author of statement S1 and as independent reader of S2",
+   "expected": "INDEPENDENCE_CONFLICT"
+  },
+  {
+   "id": "DP39",
+   "mandatory": false,
+   "case": "one id as formalization author of S1 and independent reader of S1; of S2",
+   "expected": "INDEPENDENCE_CONFLICT; accepted"
+  },
+  {
+   "id": "DP40",
+   "mandatory": false,
+   "case": "an adjudicator of a dispute about S2 whose id is the claim author's in a review of S1",
+   "expected": "ADJUDICATOR_CONFLICT"
+  },
+  {
+   "id": "DP41",
+   "mandatory": false,
+   "case": "an adjudication dated before the answer that it needs",
+   "expected": "ANSWER_INCOMPLETE"
+  },
+  {
+   "id": "DP42",
+   "mandatory": false,
+   "case": "NO_REPLY with an invitation dated before the last answer, adjudicated 14 days after that invitation; the same with an invitation on the day of the last answer",
+   "expected": "REPLY_MISSING; accepted"
+  }
+ ]
+}
