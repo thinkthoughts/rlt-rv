@@ -1,0 +1,222 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_READER",
+ "controls": [
+  {
+   "id": "DP01",
+   "mandatory": false,
+   "case": "a stated objection and no dispute entry",
+   "expected": "DISPUTED, state UNFILED"
+  },
+  {
+   "id": "DP02",
+   "mandatory": false,
+   "case": "a dispute with answers and no adjudication",
+   "expected": "DISPUTED, state OPEN"
+  },
+  {
+   "id": "DP03",
+   "mandatory": false,
+   "case": "the objector withdraws",
+   "expected": "FAITHFUL, state WITHDRAWN; objection and answers kept"
+  },
+  {
+   "id": "DP04",
+   "mandatory": false,
+   "case": "the independent reviewer revises to the objector's result",
+   "expected": "that result, state REVISED; earlier review kept"
+  },
+  {
+   "id": "DP05",
+   "mandatory": false,
+   "case": "no discrepancy upheld, objector maintains",
+   "expected": "the independent result, state ADJUDICATED, notice names the maintained objection"
+  },
+  {
+   "id": "DP06",
+   "mandatory": false,
+   "case": "one of two discrepancies upheld",
+   "expected": "FAITHFUL_IN_PART or UNFAITHFUL as decided; FAITHFUL refused, ADJUDICATION_RESULT"
+  },
+  {
+   "id": "DP07",
+   "mandatory": false,
+   "case": "no discrepancy upheld, with a result other than the independent one",
+   "expected": "ADJUDICATION_RESULT"
+  },
+  {
+   "id": "DP08",
+   "mandatory": false,
+   "case": "an adjudication while one discrepancy has no answer",
+   "expected": "ANSWER_INCOMPLETE"
+  },
+  {
+   "id": "DP09",
+   "mandatory": false,
+   "case": "a finding missing, or given twice",
+   "expected": "FINDING_INCOMPLETE, twice"
+  },
+  {
+   "id": "DP10",
+   "mandatory": false,
+   "case": "an adjudication without any reply record",
+   "expected": "REPLY_MISSING"
+  },
+  {
+   "id": "DP11",
+   "mandatory": false,
+   "case": "NO_REPLY and an adjudication on day 13; on day 14",
+   "expected": "REPLY_MISSING; accepted"
+  },
+  {
+   "id": "DP12",
+   "mandatory": false,
+   "case": "the adjudicator is the independent reviewer, or the objecting author",
+   "expected": "ADJUDICATOR_CONFLICT, twice"
+  },
+  {
+   "id": "DP13",
+   "mandatory": false,
+   "case": "the adjudicator's independence is false or unrecorded",
+   "expected": "ADJUDICATOR_CONFLICT, twice"
+  },
+  {
+   "id": "DP14",
+   "mandatory": false,
+   "case": "a new active review after the adjudication",
+   "expected": "DISPUTED, state LAPSED"
+  },
+  {
+   "id": "DP15",
+   "mandatory": false,
+   "case": "two author objections, one adjudicated",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "DP16",
+   "mandatory": false,
+   "case": "two author objections, both adjudicated, with different results",
+   "expected": "the less favourable result"
+  },
+  {
+   "id": "DP17",
+   "mandatory": false,
+   "case": "two independent reviewers differ, and an adjudication is offered",
+   "expected": "ADJUDICATION_SCOPE"
+  },
+  {
+   "id": "DP18",
+   "mandatory": false,
+   "case": "a dispute about an unsupported objection, an independent review, or an unknown digest",
+   "expected": "DISPUTE_REFERENCE, three times"
+  },
+  {
+   "id": "DP19",
+   "mandatory": false,
+   "case": "an answer from somebody who is no independent reviewer of the statement",
+   "expected": "ANSWER_BY"
+  },
+  {
+   "id": "DP20",
+   "mandatory": false,
+   "case": "reply WITHDRAWN while the objection is active",
+   "expected": "REPLY_CONFLICT"
+  },
+  {
+   "id": "DP21",
+   "mandatory": false,
+   "case": "an adjudication where no independent review exists",
+   "expected": "ADJUDICATION_SCOPE"
+  },
+  {
+   "id": "DP22",
+   "mandatory": false,
+   "case": "a later record without the objection",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "DP23",
+   "mandatory": false,
+   "case": "a later record with an answer, a reply or an adjudication removed or altered",
+   "expected": "HISTORY_LOST, each time"
+  },
+  {
+   "id": "DP24",
+   "mandatory": false,
+   "case": "a later record that only adds",
+   "expected": "accepted"
+  },
+  {
+   "id": "DP25",
+   "mandatory": false,
+   "case": "a new claim version that leaves an open dispute unnamed; that names it",
+   "expected": "HISTORY_LOST; accepted"
+  },
+  {
+   "id": "DP26",
+   "mandatory": false,
+   "case": "a later record that names another predecessor",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "DP27",
+   "mandatory": true,
+   "case": "31 against 30: a mistaken independent FAITHFUL, an author's stated objection, upheld",
+   "expected": "ESTABLISHED throughout; FAITHFUL, then DISPUTED, then UNFAITHFUL"
+  },
+  {
+   "id": "DP28",
+   "mandatory": false,
+   "case": "an unsupported objection beside an independent FAITHFUL",
+   "expected": "FAITHFUL; listed as UNSUPPORTED; no dispute"
+  },
+  {
+   "id": "DP29",
+   "mandatory": true,
+   "case": "a stronger statement with kernel-checked entailment",
+   "expected": "entailment shown as KERNEL_CHECKED in its own place; verdict FAITHFUL_IN_PART"
+  },
+  {
+   "id": "DP30",
+   "mandatory": true,
+   "case": "two author reviews and one independent review",
+   "expected": "counted apart as 2 and 1; author reviews alone give UNREVIEWED"
+  },
+  {
+   "id": "DP31",
+   "mandatory": true,
+   "case": "AC08 against the original reader and against draft 3",
+   "expected": "original result PASS reproduced; draft 3 keeps FAITHFUL for the bare objection"
+  },
+  {
+   "id": "DP32",
+   "mandatory": true,
+   "case": "the dispute example record, without and with its adjudication",
+   "expected": "ESTABLISHED; DISPUTED, then FAITHFUL_IN_PART"
+  },
+  {
+   "id": "DP33",
+   "mandatory": true,
+   "case": "the five example records and both earlier control records, converted to draft 3",
+   "expected": "the same kernel and correspondence verdicts as before"
+  },
+  {
+   "id": "DP34",
+   "mandatory": false,
+   "case": "the page's rules and the reader, on all comparisons and review pairs; every record's verdict on the page",
+   "expected": "the same words"
+  },
+  {
+   "id": "DP35",
+   "mandatory": false,
+   "case": "digests of claim, evidence, requirements and correspondence",
+   "expected": "unchanged from the published drafts"
+  },
+  {
+   "id": "DP36",
+   "mandatory": false,
+   "case": "a /2-draft research record; a /2-draft review inside a draft 3 record",
+   "expected": "SCHEMA, twice"
+  }
+ ]
+}
