@@ -1,0 +1,312 @@
+{
+ "format": "rlt-sdk-013/amendment/1",
+ "id": "002",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "verification": {
+  "inputs": {
+   "format": [
+    "1_or_2",
+    "3"
+   ],
+   "facts": [
+    "SATISFIED",
+    "CONTRADICTED",
+    "UNRESOLVED"
+   ],
+   "pinned": [
+    true,
+    false
+   ],
+   "exclude_correspondence": [
+    true,
+    false
+   ]
+  },
+  "rules": [
+   {
+    "id": "V1",
+    "when": {
+     "format": [
+      "3"
+     ],
+     "exclude_correspondence": [
+      true
+     ]
+    },
+    "verification": "REFUSED"
+   },
+   {
+    "id": "V2",
+    "when": {
+     "facts": [
+      "CONTRADICTED"
+     ]
+    },
+    "verification": "CONTRADICTED"
+   },
+   {
+    "id": "V3",
+    "when": {
+     "facts": [
+      "UNRESOLVED"
+     ]
+    },
+    "verification": "UNRESOLVED"
+   },
+   {
+    "id": "V4",
+    "when": {
+     "pinned": [
+      false
+     ]
+    },
+    "verification": "PIN_REQUIRED"
+   },
+   {
+    "id": "V5",
+    "when": {
+     "format": [
+      "1_or_2"
+     ],
+     "exclude_correspondence": [
+      false
+     ]
+    },
+    "verification": "CORRESPONDENCE_NOT_ASSESSED"
+   },
+   {
+    "id": "V6",
+    "when": {
+     "format": [
+      "1_or_2"
+     ]
+    },
+    "verification": "SATISFIED_EXCLUDING_CORRESPONDENCE"
+   },
+   {
+    "id": "V7",
+    "when": {},
+    "verification": "SATISFIED"
+   }
+  ]
+ },
+ "strict_exit": {
+  "verification_exit": {
+   "SATISFIED": 0,
+   "SATISFIED_EXCLUDING_CORRESPONDENCE": 0,
+   "CONTRADICTED": 1,
+   "UNRESOLVED": 3,
+   "PIN_REQUIRED": 3,
+   "CORRESPONDENCE_NOT_ASSESSED": 3,
+   "NOT_RECONCILED": 3
+  },
+  "operation_exit": {
+   "REFUSED": 2,
+   "FAILED": 70
+  }
+ },
+ "replay": {
+  "inputs": {
+   "replay": [
+    "REPRODUCED",
+    "DIFFERS",
+    "INVALID",
+    "INCOMPLETE"
+   ],
+   "developer": [
+    "SATISFIED",
+    "CONTRADICTED",
+    "UNRESOLVED"
+   ],
+   "reviewer": [
+    "SATISFIED",
+    "CONTRADICTED",
+    "UNRESOLVED"
+   ]
+  },
+  "rules": [
+   {
+    "id": "P1",
+    "when": {
+     "any_side": [
+      "CONTRADICTED"
+     ]
+    },
+    "facts": "CONTRADICTED"
+   },
+   {
+    "id": "P2",
+    "when": {
+     "replay": [
+      "DIFFERS",
+      "INVALID",
+      "INCOMPLETE"
+     ]
+    },
+    "facts": "UNRESOLVED"
+   },
+   {
+    "id": "P3",
+    "when": {
+     "any_side": [
+      "UNRESOLVED"
+     ]
+    },
+    "facts": "UNRESOLVED"
+   },
+   {
+    "id": "P4",
+    "when": {},
+    "facts": "SATISFIED"
+   }
+  ],
+  "then": "the facts go through rules V1 to V7, and the exit follows from the verification word alone"
+ },
+ "controls": [
+  {
+   "id": "BL01",
+   "title": "--strict on a satisfied, pinned format 1 or 2 workspace",
+   "expect": "CORRESPONDENCE_NOT_ASSESSED, exit 3; the message names the option"
+  },
+  {
+   "id": "BL02",
+   "title": "the same with --exclude-correspondence",
+   "expect": "SATISFIED_EXCLUDING_CORRESPONDENCE, exit 0; `excludes: [correspondence]` in JSON and in the first line of text"
+  },
+  {
+   "id": "BL03",
+   "title": "Velvet C16 in format 2, strict",
+   "expect": "exit 3; with the option exit 0 under the excluding word, never plain SATISFIED"
+  },
+  {
+   "id": "BL04",
+   "title": "--exclude-correspondence on format 3",
+   "expect": "refused, exit 2; execution entries can never be left out"
+  },
+  {
+   "id": "BL05",
+   "title": "--exclude-correspondence with a contradicted or unresolved obligation, or without a pin",
+   "expect": "1, 3 and 3, as without the option"
+  },
+  {
+   "id": "BL06",
+   "title": "the plain word SATISFIED",
+   "expect": "appears for format 3 only"
+  },
+  {
+   "id": "BL07",
+   "title": "format 3: theorem obligations without an execution entry",
+   "expect": "listed as `no execution linked`; SATISFIED covers the linked entries, and the document says so"
+  },
+  {
+   "id": "BL08",
+   "title": "Python `strict()` on formats 1 and 2",
+   "expect": "raises unless exclude_correspondence=True; the result then carries the excluding word"
+  },
+  {
+   "id": "BL09",
+   "title": "--exclude-correspondence outside strict mode",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "BR01",
+   "title": "strict replay that differs or is invalid, no contradiction on either side",
+   "expect": "UNRESOLVED, exit 3; `replay` still says DIFFERS or INVALID"
+  },
+  {
+   "id": "BR02",
+   "title": "the same in default mode, format 3",
+   "expect": "UNRESOLVED, exit 3: format 3 has one exit rule"
+  },
+  {
+   "id": "BR03",
+   "title": "the same in default mode, formats 1 and 2",
+   "expect": "exit 1, as accepted; byte-identical documents"
+  },
+  {
+   "id": "BR04",
+   "title": "exit 1 in strict mode, any command, any format",
+   "expect": "means CONTRADICTED and nothing else"
+  },
+  {
+   "id": "BR05",
+   "title": "any strict result",
+   "expect": "its exit equals the table entry of its verification word, or of an operation that did not complete"
+  },
+  {
+   "id": "BR06",
+   "title": "strict replay of a satisfied format 1 or 2 package",
+   "expect": "follows BL01 and BL02"
+  },
+  {
+   "id": "BR07",
+   "title": "operation completed, replay INVALID",
+   "expect": "operation COMPLETED, replay INVALID, verification UNRESOLVED; three fields, none merged"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "BM01",
+   "title": "legacy success is reported as plain SATISFIED",
+   "change": {
+    "drop": "V6"
+   },
+   "detected_by": [
+    "BL02",
+    "BL03",
+    "BL06"
+   ]
+  },
+  {
+   "id": "BM02",
+   "title": "legacy success needs no option",
+   "change": {
+    "drop": "V5"
+   },
+   "detected_by": [
+    "BL01",
+    "BL03"
+   ]
+  },
+  {
+   "id": "BM03",
+   "title": "the option works on format 3",
+   "change": {
+    "drop": "V1"
+   },
+   "detected_by": [
+    "BL04"
+   ]
+  },
+  {
+   "id": "BM04",
+   "title": "a differing replay exits 1 in strict mode",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "BR01",
+    "BR04",
+    "BR05"
+   ]
+  },
+  {
+   "id": "BM05",
+   "title": "accepted default exits of formats 1 and 2 change",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "BR03"
+   ]
+  }
+ ],
+ "replaces": {
+  "AO04": "kept for unresolved, unpinned and never reconciled workspaces; adds CORRESPONDENCE_NOT_ASSESSED",
+  "AO06": "BL01 to BL05; an optional contradicted obligation still gives 1",
+  "AO07": "BR05, over the words of this amendment",
+  "AR02": "kept; exits from BR05"
+ },
+ "replaces_table": "replay rules and strict exits of amendment 001"
+}

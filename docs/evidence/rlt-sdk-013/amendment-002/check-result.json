@@ -1,0 +1,50 @@
+{
+ "added_controls": 16,
+ "added_mutants": 5,
+ "all_controls": 156,
+ "all_mutants": 49,
+ "verification_inputs": 24,
+ "exit_0": [
+  [
+   "1_or_2",
+   "SATISFIED_EXCLUDING_CORRESPONDENCE"
+  ],
+  [
+   "3",
+   "SATISFIED"
+  ]
+ ],
+ "replay_cases": 288,
+ "replay_exits_changed": [
+  [
+   "DIFFERS",
+   1,
+   3
+  ],
+  [
+   "INVALID",
+   1,
+   3
+  ]
+ ],
+ "order": [
+  "D01",
+  "D03",
+  "D05",
+  "D07",
+  "D08",
+  "D09",
+  "D10",
+  "D12",
+  "D02",
+  "D11",
+  "D04",
+  "D06",
+  "D13",
+  "SDK-013",
+  "SDK-013-ACCEPT",
+  "RV-DEV-013",
+  "STUDIO-005"
+ ],
+ "problems": []
+}
