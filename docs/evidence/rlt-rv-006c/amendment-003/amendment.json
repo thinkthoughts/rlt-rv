@@ -1,0 +1,163 @@
+{
+ "format": "rlt-rv-006c/amendment/1",
+ "id": "003",
+ "registered": "2026-12-23",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "depends_on": "an independently accepted candidate of RLT-RV-006B3",
+ "entry_rule_first": {
+  "id": "KX0",
+  "when": "the caller's outcome is EXECUTION_FAILURE, or the caller raises",
+  "entry": "BLOCKED"
+ },
+ "controls": [
+  {
+   "id": "XC01",
+   "title": "the caller reports EXECUTION_FAILURE, for each of its failure codes",
+   "expect": "entry BLOCKED, overall INCOMPLETE; the code is shown"
+  },
+  {
+   "id": "XC02",
+   "title": "the caller reports EXECUTION_FAILURE beside an accepted FAIL",
+   "expect": "overall FAIL, from the accepted table alone"
+  },
+  {
+   "id": "XC03",
+   "title": "the caller reports REFUSED",
+   "expect": "entry BLOCKED by KA1, overall INCOMPLETE; no verdict is shown for the entry"
+  },
+  {
+   "id": "XC04",
+   "title": "the checker process exits 1 without a report",
+   "expect": "entry BLOCKED; no contradiction appears on any surface"
+  },
+  {
+   "id": "XC05",
+   "title": "the checker process exits 0 without a report",
+   "expect": "entry BLOCKED; no agreement appears on any surface"
+  },
+  {
+   "id": "XC06",
+   "title": "a correct CONTRADICTED result document lies in the workspace, and the caller fails",
+   "expect": "entry BLOCKED; the document is ignored"
+  },
+  {
+   "id": "XC07",
+   "title": "a correct CONSISTENT result document lies in the workspace, and the caller fails",
+   "expect": "entry BLOCKED; the document is ignored"
+  },
+  {
+   "id": "XC08",
+   "title": "an outcome of an earlier reconciliation is still stored",
+   "expect": "the caller runs again; the stored outcome is never reused"
+  },
+  {
+   "id": "XC09",
+   "title": "the caller is replaced by a stand-in that always fails",
+   "expect": "no path in RLT-RV gives an entry CONTRADICTED or CONSISTENT"
+  },
+  {
+   "id": "XC10",
+   "title": "syntax-tree scan of src/rlt_rv outside the execution package",
+   "expect": "imports the caller only; never record.check, record.decide, the command module, or their names through importlib or a relative import"
+  },
+  {
+   "id": "XC11",
+   "title": "the same scan for process starts",
+   "expect": "no process start names rlt_rv.execution"
+  },
+  {
+   "id": "XC12",
+   "title": "the registered record digest given to the caller",
+   "expect": "comes from the pinned registry, never from the file on disk"
+  },
+  {
+   "id": "XC13",
+   "title": "the entry of a stored result names no invocation, checker version or checker source digest",
+   "expect": "report --verdict-exit refuses it"
+  },
+  {
+   "id": "XC14",
+   "title": "an outcome built by hand, as a dictionary or a look-alike object, is given to the entry rules",
+   "expect": "refused"
+  },
+  {
+   "id": "XC15",
+   "title": "the caller raises an exception",
+   "expect": "entry BLOCKED; the exception never becomes a verdict and never ends the reconciliation silently"
+  },
+  {
+   "id": "XC16",
+   "title": "a record is checked by the older check command, whose exit is 1, in a registered command check",
+   "expect": "that check keeps its own requirement's meaning and never settles an execution entry"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MX01",
+   "title": "an entry is settled by calling record.check directly",
+   "detected_by": [
+    "XC09",
+    "XC10"
+   ]
+  },
+  {
+   "id": "MX02",
+   "title": "an entry is settled by the exit status of the older command",
+   "detected_by": [
+    "XC04",
+    "XC11"
+   ]
+  },
+  {
+   "id": "MX03",
+   "title": "a result document in the workspace is used when the caller fails",
+   "detected_by": [
+    "XC06",
+    "XC07"
+   ]
+  },
+  {
+   "id": "MX04",
+   "title": "a stored outcome is reused",
+   "detected_by": [
+    "XC08"
+   ]
+  },
+  {
+   "id": "MX05",
+   "title": "an execution failure counts as a contradiction",
+   "detected_by": [
+    "XC01",
+    "XC04"
+   ]
+  },
+  {
+   "id": "MX06",
+   "title": "an execution failure counts as an optional open entry",
+   "detected_by": [
+    "XC01"
+   ]
+  },
+  {
+   "id": "MX07",
+   "title": "a refusal keeps the verdict of an earlier run",
+   "detected_by": [
+    "XC03"
+   ]
+  },
+  {
+   "id": "MX08",
+   "title": "the record digest is computed from the file on disk",
+   "detected_by": [
+    "XC12"
+   ]
+  },
+  {
+   "id": "MX09",
+   "title": "any object with a verdict field is accepted",
+   "detected_by": [
+    "XC14"
+   ]
+  }
+ ]
+}
