@@ -1,0 +1,84 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:execution-report:1",
+ "title": "rlt-rv/execution-report/1",
+ "description": "What one invocation of the checker reports (RLT-RV-006B3). `result` is an execution-correspondence/2 document for a VERDICT, `refusal` is given for REFUSED, and the other is null.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "invocation",
+  "record_sha256",
+  "checker",
+  "outcome",
+  "result",
+  "refusal",
+  "report_sha256"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/execution-report/1"
+  },
+  "invocation": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "record_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "checker": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version",
+    "source_sha256"
+   ],
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "outcome": {
+   "enum": [
+    "VERDICT",
+    "REFUSED"
+   ]
+  },
+  "result": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "refusal": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "code",
+    "message"
+   ],
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^[A-Z][A-Z_]*$"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "report_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}

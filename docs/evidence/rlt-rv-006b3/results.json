@@ -1,0 +1,1476 @@
+{
+ "controls": {
+  "A01": {
+   "ok": true,
+   "registered": "an outcome with EXECUTION_FAILURE or REFUSED carries no verdict: the field is null and says why"
+  },
+  "A02": {
+   "ok": true,
+   "registered": "using an outcome as true or false raises an error, for every kind of outcome"
+  },
+  "A03": {
+   "ok": true,
+   "registered": "the bound command exits 0 for every report it completes, whether verdict or refusal, so the status cannot tell them apart"
+  },
+  "A04": {
+   "ok": true,
+   "registered": "identifiers are 256 random bits, made by the caller, new for every invocation"
+  },
+  "A05": {
+   "ok": true,
+   "registered": "the report folder is new, private to the user, and removed afterwards; a failure keeps its evidence in the outcome: status, signal, duration, and the end of standard error"
+  },
+  "A06": {
+   "ok": true,
+   "registered": "standard output and standard error never influence the outcome, also when they contain a valid report"
+  },
+  "A07": {
+   "deviation_as_recorded": true,
+   "ok": false,
+   "registered": "specification v1.0.0 refuses VERDICT, REFUSED, EXECUTION_FAILURE and every failure code as a declaration outcome"
+  },
+  "A08": {
+   "ok": true,
+   "registered": "an execution failure leaves the kernel's outcome in the proof document untouched"
+  },
+  "A09": {
+   "ok": true,
+   "registered": "the outcome names invocation, record digest, checker version and source digest"
+  },
+  "A10": {
+   "ok": true,
+   "registered": "the caller never retries by itself"
+  },
+  "A11": {
+   "ok": true,
+   "registered": "after a time limit no process of the group is left"
+  },
+  "AA01": {
+   "ok": true,
+   "registered": "agreeing, contradicting, open and refused records: exit 0 each time, and four different outcomes"
+  },
+  "AA02": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 1
+  },
+  "AA03": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INVOCATION"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INVOCATION"
+   ],
+   "variants": 1
+  },
+  "AA04": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 1
+  },
+  "AA05": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "AA06": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "AA07": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 1
+  },
+  "AA08": {
+   "ok": true,
+   "registered": "a refusal with exit 0: the outcome is REFUSED, its verdict field is null"
+  },
+  "AA09": {
+   "ok": true,
+   "registered": "`check --help` says that reading its exit status alone is deprecated and unsuitable for acceptance-grade verification; its output and statuses stay as they are"
+  },
+  "AA10": {
+   "ok": true,
+   "registered": "syntax-tree scan of src, sdk and studio: only the caller starts the checker, and nothing maps an exit status of the checker to a verdict"
+  },
+  "AA11": {
+   "ok": true,
+   "registered": "the developer evidence lists guarantees and known limitations separately, and keeps finding 002 open for 006B and 006B2"
+  },
+  "D01": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 6
+  },
+  "D02": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 6
+  },
+  "D03": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 3
+  },
+  "D04": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 1
+  },
+  "D05": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 2
+  },
+  "D06": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 1
+  },
+  "D07": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 2
+  },
+  "D08": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 12
+  },
+  "D09": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 4
+  },
+  "D10": {
+   "deviation_as_recorded": true,
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": false,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 1
+  },
+  "D11": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 2
+  },
+  "D12": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 6
+  },
+  "D13": {
+   "observed": [
+    "EXECUTION_FAILURE/CONTRADICTORY_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "variants": 1
+  },
+  "E01": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 1
+  },
+  "E02": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "E03": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "E04": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "E05": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "E06": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "E07": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I01": {
+   "observed": [
+    "VERDICT/CONSISTENT"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "CONSISTENT"
+   ],
+   "variants": 1
+  },
+  "I02": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I03": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I04": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I05": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I06": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I07": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I08": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "I09": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 2
+  },
+  "J01": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J02": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J03": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J04": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "J05": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 1
+  },
+  "J06": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J07": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J08": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J09": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "J10": {
+   "observed": [
+    "EXECUTION_FAILURE/CALLER_ERROR"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CALLER_ERROR"
+   ],
+   "variants": 3
+  },
+  "K01": {
+   "ok": true,
+   "registered": "`check` without binding: byte-identical output and equal exit status to 3ba94cb for every control of 006B and 006B2"
+  },
+  "K02": {
+   "ok": true,
+   "registered": "`check`: an unexpected exception exits 70 instead of 1, and prints no result"
+  },
+  "K03": {
+   "deviation_as_recorded": true,
+   "ok": false,
+   "registered": "`check --out`: an interrupted write leaves no file under the requested name; an existing file stays untouched"
+  },
+  "K04": {
+   "ok": true,
+   "registered": "`axioms`: the same output; an unexpected exception exits 70"
+  },
+  "K05": {
+   "ok": true,
+   "registered": "rules X1 to X7, claim/1, claim/2, termination/1, correspondence/1 and correspondence/2: byte-identical"
+  },
+  "K06": {
+   "ok": true,
+   "registered": "all controls and mutants of 006B and 006B2: same results"
+  },
+  "K07": {
+   "ok": true,
+   "registered": "candidate 3ba94cb, finding 002, and all documents, evidence and fixtures of 006A, 006B and 006B2: byte-identical"
+  },
+  "K08": {
+   "ok": true,
+   "registered": "every file of the accepted base 5b8a95e: byte-identical; its suites give the same results"
+  },
+  "K09": {
+   "ok": true,
+   "registered": "the reproduction script of finding 002, unchanged, on the new candidate: its injected error exits 70"
+  },
+  "M01": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 1
+  },
+  "M02": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 9
+  },
+  "M03": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 1
+  },
+  "M04": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 2
+  },
+  "M05": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 4
+  },
+  "M06": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 64
+  },
+  "M07": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 64
+  },
+  "M08": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 2
+  },
+  "M09": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 1
+  },
+  "M10": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 2
+  },
+  "M11": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 1
+  },
+  "M12": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 2
+  },
+  "M13": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 4
+  },
+  "M14": {
+   "observed": [
+    "EXECUTION_FAILURE/MALFORMED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "variants": 3
+  },
+  "M15": {
+   "observed": [
+    "EXECUTION_FAILURE/DAMAGED_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "DAMAGED_REPORT"
+   ],
+   "variants": 5
+  },
+  "M16": {
+   "observed": [
+    "EXECUTION_FAILURE/NO_REPORT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NO_REPORT"
+   ],
+   "variants": 3
+  },
+  "P01": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "P02": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "P03": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "P04": {
+   "observed": [
+    "EXECUTION_FAILURE/TIMEOUT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TIMEOUT"
+   ],
+   "variants": 1
+  },
+  "P05": {
+   "observed": [
+    "EXECUTION_FAILURE/TIMEOUT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TIMEOUT"
+   ],
+   "variants": 1
+  },
+  "P06": {
+   "observed": [
+    "EXECUTION_FAILURE/TIMEOUT"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TIMEOUT"
+   ],
+   "variants": 1
+  },
+  "P07": {
+   "observed": [
+    "EXECUTION_FAILURE/NOT_STARTED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NOT_STARTED"
+   ],
+   "variants": 1
+  },
+  "P08": {
+   "observed": [
+    "EXECUTION_FAILURE/NOT_STARTED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "NOT_STARTED"
+   ],
+   "variants": 1
+  },
+  "P09": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "P10": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "S01": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INVOCATION"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INVOCATION"
+   ],
+   "variants": 1
+  },
+  "S02": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INVOCATION"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INVOCATION"
+   ],
+   "variants": 1
+  },
+  "S03": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INPUTS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INPUTS"
+   ],
+   "variants": 3
+  },
+  "S04": {
+   "observed": [
+    "EXECUTION_FAILURE/RECORD_DIFFERS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "RECORD_DIFFERS"
+   ],
+   "variants": 2
+  },
+  "S05": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INPUTS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INPUTS"
+   ],
+   "variants": 1
+  },
+  "S06": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_CHECKER"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_CHECKER"
+   ],
+   "variants": 1
+  },
+  "S07": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_CHECKER"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_CHECKER"
+   ],
+   "variants": 1
+  },
+  "S08": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INVOCATION"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INVOCATION"
+   ],
+   "variants": 2
+  },
+  "S09": {
+   "observed": [
+    "EXECUTION_FAILURE/OTHER_INVOCATION"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "OTHER_INVOCATION"
+   ],
+   "variants": 1
+  },
+  "S10": {
+   "observed": [
+    "REFUSED/DIGEST_MISMATCH"
+   ],
+   "ok": true,
+   "registered": [
+    "REFUSED",
+    "DIGEST_MISMATCH"
+   ],
+   "variants": 1
+  },
+  "V01": {
+   "observed": [
+    "VERDICT/CONSISTENT"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "CONSISTENT"
+   ],
+   "variants": 1
+  },
+  "V02": {
+   "observed": [
+    "VERDICT/CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "CONTRADICTED"
+   ],
+   "variants": 1
+  },
+  "V03": {
+   "observed": [
+    "VERDICT/NOT_ESTABLISHED"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "NOT_ESTABLISHED"
+   ],
+   "variants": 1
+  },
+  "V04": {
+   "observed": [
+    "REFUSED/DIGEST_MISMATCH"
+   ],
+   "ok": true,
+   "registered": [
+    "REFUSED",
+    "DIGEST_MISMATCH"
+   ],
+   "variants": 1
+  },
+  "V05": {
+   "observed": [
+    "VERDICT/CONTRADICTED"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "CONTRADICTED"
+   ],
+   "variants": 1
+  },
+  "V06": {
+   "observed": [
+    "VERDICT/CONSISTENT"
+   ],
+   "ok": true,
+   "registered": [
+    "VERDICT",
+    "CONSISTENT"
+   ],
+   "variants": 1
+  },
+  "W01": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "W02": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "W03": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "W04": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "W05": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  },
+  "W06": {
+   "observed": [
+    "EXECUTION_FAILURE/TERMINATED"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "TERMINATED"
+   ],
+   "variants": 1
+  },
+  "W07": {
+   "observed": [
+    "EXECUTION_FAILURE/UNEXPECTED_STATUS"
+   ],
+   "ok": true,
+   "registered": [
+    "EXECUTION_FAILURE",
+    "UNEXPECTED_STATUS"
+   ],
+   "variants": 1
+  }
+ },
+ "format": "rlt-rv-006b3/results/1",
+ "mutants": {
+  "Y01": {
+   "detected_by": [
+    "S04"
+   ],
+   "ok": true,
+   "registered": [
+    "S04"
+   ]
+  },
+  "Y02": {
+   "detected_by": [
+    "P05",
+    "P06"
+   ],
+   "ok": true,
+   "registered": [
+    "P05",
+    "P06"
+   ]
+  },
+  "Y03": {
+   "detected_by": [
+    "P03",
+    "W06"
+   ],
+   "ok": true,
+   "registered": [
+    "P03",
+    "W06"
+   ]
+  },
+  "Y04": {
+   "detected_by": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "J09"
+   ],
+   "ok": true,
+   "registered": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "J09"
+   ]
+  },
+  "Y05": {
+   "detected_by": [
+    "M16"
+   ],
+   "ok": true,
+   "registered": [
+    "M16"
+   ]
+  },
+  "Y06": {
+   "detected_by": [
+    "M05",
+    "M06",
+    "M07"
+   ],
+   "ok": true,
+   "registered": [
+    "M05",
+    "M06",
+    "M07"
+   ]
+  },
+  "Y07": {
+   "detected_by": [
+    "M15"
+   ],
+   "ok": true,
+   "registered": [
+    "M15"
+   ]
+  },
+  "Y08": {
+   "detected_by": [
+    "S01",
+    "S02",
+    "S08",
+    "S09"
+   ],
+   "ok": true,
+   "registered": [
+    "S01",
+    "S02",
+    "S08",
+    "S09"
+   ]
+  },
+  "Y09": {
+   "detected_by": [
+    "S03",
+    "S05"
+   ],
+   "ok": true,
+   "registered": [
+    "S03",
+    "S05"
+   ]
+  },
+  "Y10": {
+   "detected_by": [
+    "S06",
+    "S07"
+   ],
+   "ok": true,
+   "registered": [
+    "S06",
+    "S07"
+   ]
+  },
+  "Y12": {
+   "detected_by": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "ok": true,
+   "registered": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13"
+   ]
+  },
+  "Y13": {
+   "detected_by": [
+    "E02",
+    "P09"
+   ],
+   "ok": true,
+   "registered": [
+    "E02",
+    "P09"
+   ]
+  },
+  "Y14": {
+   "detected_by": [
+    "E01",
+    "J05"
+   ],
+   "ok": true,
+   "registered": [
+    "E01",
+    "J05"
+   ]
+  },
+  "Y15": {
+   "detected_by": [
+    "E04",
+    "M01",
+    "P01"
+   ],
+   "ok": true,
+   "registered": [
+    "E04",
+    "M01",
+    "P01"
+   ]
+  },
+  "Y16": {
+   "detected_by": [
+    "E03",
+    "P02"
+   ],
+   "ok": true,
+   "registered": [
+    "E03",
+    "P02"
+   ]
+  },
+  "Y17": {
+   "detected_by": [
+    "A02"
+   ],
+   "ok": true,
+   "registered": [
+    "A02"
+   ]
+  },
+  "Y18": {
+   "detected_by": [
+    "A01"
+   ],
+   "ok": true,
+   "registered": [
+    "A01"
+   ]
+  },
+  "Y19": {
+   "detected_by": [
+    "A06"
+   ],
+   "ok": true,
+   "registered": [
+    "A06"
+   ]
+  },
+  "Y20": {
+   "detected_by": [
+    "A04"
+   ],
+   "ok": true,
+   "registered": [
+    "A04"
+   ]
+  },
+  "Y21": {
+   "detected_by": [
+    "A11"
+   ],
+   "ok": true,
+   "registered": [
+    "A11"
+   ]
+  },
+  "Y22": {
+   "detected_by": [
+    "K02",
+    "K09"
+   ],
+   "ok": true,
+   "registered": [
+    "K02",
+    "K09"
+   ]
+  },
+  "Y23": {
+   "detected_by": [
+    "W01"
+   ],
+   "ok": true,
+   "registered": [
+    "W01",
+    "K03"
+   ]
+  },
+  "Y24": {
+   "detected_by": [
+    "W05"
+   ],
+   "ok": true,
+   "registered": [
+    "W05"
+   ]
+  },
+  "Y25": {
+   "detected_by": [
+    "AA01"
+   ],
+   "ok": true,
+   "registered": [
+    "AA01"
+   ]
+  },
+  "Y26": {
+   "detected_by": [
+    "M15"
+   ],
+   "ok": true,
+   "registered": [
+    "M15"
+   ]
+  },
+  "Y27": {
+   "detected_by": [
+    "AA01",
+    "AA08"
+   ],
+   "ok": true,
+   "registered": [
+    "AA01",
+    "AA08"
+   ]
+  },
+  "Y28": {
+   "detected_by": [
+    "E01",
+    "J05",
+    "AA02",
+    "AA04",
+    "AA07"
+   ],
+   "ok": true,
+   "registered": [
+    "E01",
+    "J05",
+    "AA02",
+    "AA04",
+    "AA07"
+   ]
+  }
+ },
+ "summary": {
+  "controls": "116/119",
+  "mutants": "27/27",
+  "recorded_deviations": [
+   "A07",
+   "D10",
+   "K03"
+  ]
+ }
+}

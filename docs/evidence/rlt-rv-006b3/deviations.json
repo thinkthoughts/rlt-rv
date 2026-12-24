@@ -1,0 +1,39 @@
+{
+ "format": "rlt-rv-006b3/deviations/1",
+ "note": "Registered expectations that the candidate does not meet as written. The registration stays unchanged. The tests require exactly the behaviour given here.",
+ "deviations": [
+  {
+   "id": "D10",
+   "registered": [
+    "EXECUTION_FAILURE",
+    "CONTRADICTORY_REPORT"
+   ],
+   "observed": [
+    "EXECUTION_FAILURE",
+    "MALFORMED_REPORT"
+   ],
+   "why": "The registration overlooked that the schema of execution-correspondence/2, which stays unchanged, already fixes `checked` as false. Condition B07 therefore fails before B13. The outcome is an execution failure either way.",
+   "effect": "wrong code expected, same outcome; mutant Y12 is detected by its 12 other controls"
+  },
+  {
+   "id": "A07",
+   "registered": "specification v1.0.0 refuses every failure code as a declaration outcome",
+   "observed": [
+    "TIMEOUT"
+   ],
+   "why": "The specification already has a declaration outcome named TIMEOUT. The registration requires TIMEOUT as a failure code in P04, P05 and P06, so the two demands exclude each other.",
+   "effect": "one shared word. An outcome keeps it in `code`, beside kind EXECUTION_FAILURE and an empty verdict. In the specification TIMEOUT is no verdict either."
+  },
+  {
+   "id": "K03",
+   "registered": "`check --out`: an interrupted write leaves no file under the requested name; an existing file stays untouched",
+   "observed": [
+    "after an error: no file",
+    "existing file: untouched",
+    "after SIGKILL: a partial file that is no valid JSON"
+   ],
+   "why": "A complete write needs a second file. 006B's accepted control S04 allows `check` to write the requested file only, and K06 requires that control to hold. The two demands exclude each other, and the compatibility of the older command comes first.",
+   "effect": "the older command only, whose use for acceptance-grade verification is deprecated. The `report` command leaves no file under the report's name (W01). Mutant Y23 is detected by W01 alone."
+  }
+ ]
+}
