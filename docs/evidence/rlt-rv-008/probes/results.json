@@ -1,0 +1,110 @@
+{
+ "accepted_code": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "format": "rlt-rv-008/probes/1",
+ "probes": [
+  {
+   "id": "P-141",
+   "observed": {
+    "overall": "OBLIGATIONS_SATISFIED",
+    "physical": [
+     {
+      "artifact": "FILE",
+      "id": "PH-1",
+      "statement": "NEGATIVE CASE: simulator summary offered as an observation.",
+      "status": "RECORDED_NOT_ESTABLISHED"
+     }
+    ]
+   },
+   "outcome": "EXCLUDED",
+   "question": "Accepted SDK: is a pinned simulator summary, named reference-observations.json, kept out of the physical lane?"
+  },
+  {
+   "id": "P-142",
+   "observed": {
+    "both_rest_on_one_file_without_notice": true,
+    "overall": "OBLIGATIONS_SATISFIED",
+    "rows": [
+     {
+      "artifact": "FILE",
+      "id": "PH-1",
+      "statement": "NEGATIVE CASE: observer 1 reports an independent observation.",
+      "status": "RECORDED_NOT_ESTABLISHED"
+     },
+     {
+      "artifact": "FILE",
+      "id": "PH-2",
+      "statement": "NEGATIVE CASE: observer 2 reports an independent observation.",
+      "status": "RECORDED_NOT_ESTABLISHED"
+     }
+    ]
+   },
+   "outcome": "EXCLUDED",
+   "question": "Accepted SDK: do two 'independent' observations that rest on one file carry a notice?"
+  },
+  {
+   "id": "P-143",
+   "observed": {
+    "exit": 0,
+    "observation": {
+     "measured_by": "placeholder",
+     "missing": [],
+     "status": "RECORDED_NOT_ESTABLISHED",
+     "verification": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "refusal": null
+   },
+   "outcome": "EXCLUDED",
+   "question": "Studio draft 3 reader: is simulator output declared as a device, with all fields filled by placeholders, noticed?"
+  },
+  {
+   "id": "P-144",
+   "observed": {
+    "exit": 0,
+    "observation": {
+     "measured_by": "Raphael Fischer, the claim's author",
+     "missing": [
+      "raw_data_sha256"
+     ],
+     "status": "RECORDED_NOT_ESTABLISHED",
+     "verification": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "refusal": null
+   },
+   "outcome": "EXCLUDED",
+   "question": "Studio draft 3 reader: does the word 'unknown' leave the uncertainty listed as missing?"
+  },
+  {
+   "id": "P-145",
+   "observed": {
+    "exit": 2,
+    "observation": null,
+    "refusal": "NOT_AN_OBSERVATION"
+   },
+   "outcome": "HANDLED",
+   "question": "Studio draft 3 reader: is output declared as a simulator's refused?"
+  },
+  {
+   "id": "P-146",
+   "observed": {
+    "as_computation": {
+     "missing": [],
+     "reason": "NUMERICAL",
+     "result": "SUFFICIENT",
+     "set_aside": {},
+     "strength": null
+    },
+    "as_measurement": {
+     "missing": [],
+     "reason": "BASIS",
+     "result": "REFUSED",
+     "set_aside": {},
+     "strength": null
+    }
+   },
+   "outcome": "BOUNDARY",
+   "question": "RLT-RV-007B reference model: can a measured reading enter as a computation?"
+  }
+ ],
+ "strength_model": "ae3a71b0374bf987f66d84e61c463893a068e43d",
+ "studio_reader": "502b1754125fc29d00a5eed91e4e94f19dd6d696"
+}

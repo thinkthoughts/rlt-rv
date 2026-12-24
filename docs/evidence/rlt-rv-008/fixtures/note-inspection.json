@@ -1,0 +1,22 @@
+{
+ "format": "rlt-rv/observation-note/1-draft",
+ "record_sha256": "b5954774e242e343c7a6eaf0848281cf9804000bf9d915dc2d92df7350289b13",
+ "by": {
+  "id": "invented-person-b",
+  "name": "Invented person B (test fixture)"
+ },
+ "date": "2000-01-02",
+ "id": "N1",
+ "kind": "inspection",
+ "relation": "independent",
+ "relation_basis": "invented",
+ "artifact": "RAW",
+ "sha256_seen": "5830fc7b649dbadb5a62cc37033a6809d0c07fb7b3559d7a8a9287ff52b1ad11",
+ "origin_basis": "invented",
+ "markers_explained": [
+  {
+   "marker": "SYNTHETIC",
+   "explanation": "test fixture"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "format": "rlt-rv-008/dependencies/1",
+ "as_of": "2026-12-24",
+ "gates": [
+  {"id": "R0", "what": "Dan's review of this registration: semantics, controls and scope", "state": "OPEN", "needs": []},
+  {"id": "R1", "what": "Dan's approval of exact schema digests (STATUS.json)", "state": "OPEN", "needs": ["R0"]},
+  {"id": "R2", "what": "Dan's go-ahead to implement stage A, set against the open P0 acceptance work", "state": "OPEN", "needs": ["R1"]},
+  {"id": "A1", "what": "stage A developer candidate: standalone checker, new files only", "state": "NOT_STARTED", "needs": ["R2"]},
+  {"id": "A2", "what": "independent replay, reviewer challenge with sealed cases, then Dan's decision", "state": "NOT_STARTED", "needs": ["A1"]},
+  {"id": "X1", "what": "RLT-RV-006C accepted: it introduces requirements/v2", "state": "REGISTERED_ONLY, series frozen", "needs": []},
+  {"id": "X2", "what": "RLT-SDK-013 accepted: it introduces SDK registration/3. Registered at 491bfe2e93b273e8ab8ea9289e31d0685392b0cf", "state": "REGISTERED FOR REVIEW", "needs": ["X1"]},
+  {"id": "P15", "what": "RLT-RV-007B, RV-DEV-015, standalone checker. Registered at ae3a71b0374bf987f66d84e61c463893a068e43d", "state": "REGISTERED FOR REVIEW", "needs": []},
+  {"id": "P16", "what": "RLT-RV-007C accepted: 015 in RLT-RV's verdict. It introduces requirements/v3", "state": "PLANNED, unregistered", "needs": ["P15", "X1"]},
+  {"id": "B0", "what": "stage B registration amended to the formats of X2 and P16, and approved. If Dan prefers, 007C and stage B share requirements/v3 and are registered together", "state": "NOT_STARTED", "needs": ["A2", "X2", "P16"]},
+  {"id": "B1", "what": "stage B candidate: RLT-RV and SDK reconciliation", "state": "NOT_STARTED", "needs": ["B0"]},
+  {"id": "B2", "what": "stage B independently accepted, as an accepted SDK version", "state": "NOT_STARTED", "needs": ["B1"]},
+  {"id": "C1", "what": "a real measurement with raw data goes through the accepted path (quantum roadmap, step Q6)", "state": "NONE HELD", "needs": ["B2"]},
+  {"id": "S4", "what": "RLT Studio 004 accepted", "state": "NOT_STARTED", "needs": []},
+  {"id": "S5", "what": "RLT Studio 005, judged observations: display only, control RV04", "state": "NOT_STARTED", "needs": ["B2", "S4"]}
+ ],
+ "interface_with_rv_dev_015": [
+  {"id": "J1", "rule": "014 owns measured values and their uncertainty; 015 owns the strength and direction of proved bounds"},
+  {"id": "J2", "rule": "an uncertainty interval, a tolerance and an observed extreme are never bounds in the sense of 015"},
+  {"id": "J3", "rule": "015's scale kernel-checked, certificate-checked, reviewed argument has no place for a measurement, and a combined statement lists its measured parts apart"},
+  {"id": "J4", "rule": "neither result is an input to the other"},
+  {"id": "J5", "question": "007B lets a computation support an approximate value. A measured reading can enter that way, and gives SUFFICIENT with reason NUMERICAL and no strength (probe P-146). 007B has no field that says its quantity is physical. Should 007B refuse a physical quantity, or state the limit?"},
+  {"id": "J6", "rule": "checked against 007B as registered: its list of bases has no measurement, a measurement basis is refused, and its result words differ from the grades here"}
+ ],
+ "taken_from_other_registrations": [
+  "006B3 amendment 001 and 007B: exit status 0 means that a complete report exists, and names no result",
+  "SDK-013 finding A1: the expected checker identity comes from the registration, never from the checker",
+  "SDK-013 finding A2: a stored result is judged again in full whenever it is read",
+  "SDK-013 requirement Q1: optional entries can hold back exit status 0"
+ ],
+ "interface_with_studio_005": [
+  {"id": "V1", "rule": "Studio shows grade, missing items, measurer, inspection, recomputation, second observations and decision from the accepted report, and computes none of them"},
+  {"id": "V2", "rule": "until B2, Studio keeps RECORDED_NOT_ESTABLISHED and NOT_INDEPENDENTLY_VERIFIED"},
+  {"id": "V3", "rule": "Studio draft 3 stays as published; the points below go to its independent review as questions"}
+ ],
+ "questions_for_studio_review": [
+  "evidence/2-draft calls the origin of data 'instrument' and allows one origin for a whole item; the EES run table holds measured and estimated columns side by side",
+  "evidence/2-draft has no place for calibration, conditions, device specimen, units, or who inspected the raw data",
+  "the text 'unknown' fills an item in the prototype reader (probe P-144)",
+  "the EES example marks part P1 with bound 'upper'; 'up to 40 percent' is the largest difference observed in a finite set of runs"
+ ]
+}

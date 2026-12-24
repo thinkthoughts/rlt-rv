@@ -1,0 +1,16 @@
+{
+ "combinations": 768,
+ "rules": 11,
+ "need_combinations": 12,
+ "controls": 137,
+ "stage_A": 120,
+ "stage_B": 17,
+ "mandatory": 69,
+ "mutants": 43,
+ "rule_mutants_checked_here": 13,
+ "code_mutants_waiting_for_code": 30,
+ "schemas": 5,
+ "record_variants_refused": 29,
+ "observations_held_by_rlt": 0,
+ "problems": []
+}

@@ -1,0 +1,307 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:observation-report:1-draft",
+ "description": "DRAFT, registered for review 2026-12-24. Not frozen.",
+ "title": "What the checker says about one record",
+ "oneOf": [
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "record_sha256",
+    "notes_sha256",
+    "nonphysical_sha256",
+    "checker",
+    "outcome",
+    "grade",
+    "rule",
+    "fixture_would_be",
+    "missing",
+    "measured_by",
+    "raw_data",
+    "recomputation",
+    "second_observations",
+    "acceptance",
+    "notices",
+    "unchecked"
+   ],
+   "properties": {
+    "format": {
+     "const": "rlt-rv/observation-report/1-draft"
+    },
+    "record_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "notes_sha256": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "nonphysical_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "checker": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "version",
+      "source_sha256"
+     ],
+     "properties": {
+      "version": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      },
+      "source_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    "outcome": {
+     "const": "GRADED"
+    },
+    "grade": {
+     "enum": [
+      "MEASUREMENT_REPORTED",
+      "MEASUREMENT_DOCUMENTED",
+      "MEASUREMENT_CORROBORATED",
+      "MEASUREMENT_CONFLICTING",
+      "FIXTURE_ONLY"
+     ]
+    },
+    "rule": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    },
+    "fixture_would_be": {
+     "enum": [
+      "MEASUREMENT_REPORTED",
+      "MEASUREMENT_DOCUMENTED",
+      "MEASUREMENT_CORROBORATED",
+      "MEASUREMENT_CONFLICTING",
+      null
+     ]
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "measurer",
+       "subject",
+       "date",
+       "instrument",
+       "specimen",
+       "calibration",
+       "conditions",
+       "raw_data",
+       "analysis",
+       "uncertainty"
+      ]
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "measured_by": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ]
+    },
+    "raw_data": {
+     "enum": [
+      "INSPECTED",
+      "HELD",
+      "NOT_HELD"
+     ]
+    },
+    "recomputation": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "value",
+       "result",
+       "relations",
+       "from_table_only"
+      ],
+      "properties": {
+       "value": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       },
+       "result": {
+        "enum": [
+         "MATCHES",
+         "NOT_RUN",
+         "DIFFERS"
+        ]
+       },
+       "relations": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "measurer",
+          "developer",
+          "independent"
+         ]
+        },
+        "minItems": 0,
+        "maxItems": 2000
+       },
+       "from_table_only": {
+        "type": "boolean"
+       }
+      }
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "second_observations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "note",
+       "result",
+       "reason"
+      ],
+      "properties": {
+       "note": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       },
+       "result": {
+        "enum": [
+         "AGREES",
+         "DISAGREES",
+         "NOT_COUNTED"
+        ]
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       }
+      }
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "acceptance": {
+     "enum": [
+      "NO_DECISION",
+      "ACCEPTED",
+      "DECLINED",
+      "LAPSED"
+     ]
+    },
+    "notices": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "unchecked": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "minItems": 1,
+     "maxItems": 2000
+    }
+   }
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "record_sha256",
+    "notes_sha256",
+    "nonphysical_sha256",
+    "checker",
+    "outcome",
+    "code",
+    "message"
+   ],
+   "properties": {
+    "format": {
+     "const": "rlt-rv/observation-report/1-draft"
+    },
+    "record_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "notes_sha256": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "minItems": 0,
+     "maxItems": 2000
+    },
+    "nonphysical_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "checker": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "version",
+      "source_sha256"
+     ],
+     "properties": {
+      "version": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      },
+      "source_sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    },
+    "outcome": {
+     "const": "REFUSED"
+    },
+    "code": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    },
+    "message": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    }
+   }
+  }
+ ]
+}

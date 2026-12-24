@@ -1,0 +1,15 @@
+{
+ "format": "rlt-rv-008/self-check-bites/1",
+ "about": "altered copies of the registration, each refused by check_registration.py",
+ "results": [
+  "nonphysical data graded: exit 1, nonphysical data get MEASUREMENT_REPORTED",
+  "fixture rule dropped: exit 1, a fixture gets MEASUREMENT_DOCUMENTED",
+  "a need creates VERIFIED: exit 1, a need creates VERIFIED",
+  "mutant tied to another control: exit 1, Y09: changes ['G03'], registered ['G01']",
+  "calibration invented for the EES socket: exit 1, C01: the record lacks ['specimen', 'raw_data', 'analysis', 'uncertainty']",
+  "Marqov declared measured: exit 1, marqov-simulator: must be refused twice over, by declaration and by digest",
+  "a word shared with Studio: exit 1, words with two meanings: {'REPORTED'}",
+  "gates in a cycle: exit 1, the gates form a cycle",
+  "fixture presented as research: exit 1, note-comparison.json: schema or record digest"
+ ]
+}

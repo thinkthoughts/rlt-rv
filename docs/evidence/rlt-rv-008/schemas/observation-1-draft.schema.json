@@ -1,0 +1,835 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:observation:1-draft",
+ "description": "DRAFT, registered for review 2026-12-24. Not frozen.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "purpose",
+  "statement",
+  "recorded_by",
+  "recorded_on",
+  "measurer",
+  "measurand",
+  "event",
+  "instrument",
+  "calibration",
+  "conditions",
+  "artifacts",
+  "transformations",
+  "values",
+  "uncertainty",
+  "uncertainty_contributions",
+  "fixture_stands_for",
+  "attribution"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/observation/1-draft"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "purpose": {
+   "enum": [
+    "research",
+    "fixture"
+   ],
+   "description": "a fixture tests software; it never receives a grade"
+  },
+  "statement": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 4000
+  },
+  "recorded_by": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    }
+   }
+  },
+  "recorded_on": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z)?$"
+  },
+  "measurer": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "name",
+      "relation_to_claim"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      },
+      "relation_to_claim": {
+       "enum": [
+        "claim-author",
+        "other",
+        null
+       ]
+      }
+     }
+    }
+   ],
+   "description": "who took the measurement; null when not known"
+  },
+  "measurand": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "quantity",
+    "unit",
+    "subject",
+    "definition"
+   ],
+   "properties": {
+    "quantity": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16,
+     "description": "a unit of the registered table"
+    },
+    "subject": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ],
+     "description": "the physical thing that was measured"
+    },
+    "definition": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4000
+    }
+   }
+  },
+  "event": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "started",
+    "ended",
+    "place"
+   ],
+   "properties": {
+    "started": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z)?$"
+      }
+     ]
+    },
+    "ended": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z)?$"
+      }
+     ]
+    },
+    "place": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ]
+    }
+   }
+  },
+  "instrument": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "model",
+    "specimen",
+    "firmware",
+    "resolution",
+    "notes"
+   ],
+   "properties": {
+    "model": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ]
+    },
+    "specimen": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ],
+     "description": "serial number or other mark of this one device"
+    },
+    "firmware": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ]
+    },
+    "resolution": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "unit",
+        "basis"
+       ],
+       "properties": {
+        "value": {
+         "type": "string",
+         "pattern": "^(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$"
+        },
+        "unit": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 16,
+         "description": "a unit of the registered table"
+        },
+        "basis": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        }
+       }
+      }
+     ]
+    },
+    "notes": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     ],
+     "description": "for example an inferred model name"
+    }
+   }
+  },
+  "calibration": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "state",
+      "reference",
+      "date",
+      "basis"
+     ],
+     "properties": {
+      "state": {
+       "enum": [
+        "CALIBRATED",
+        "CHECKED_AGAINST_REFERENCE",
+        "MANUFACTURER_STATED",
+        "NOT_APPLICABLE"
+       ]
+      },
+      "reference": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        }
+       ]
+      },
+      "date": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z)?$"
+        }
+       ]
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      }
+     }
+    }
+   ],
+   "description": "null when not known"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "value",
+     "unit"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       }
+      ],
+      "description": "null when known to matter and not recorded"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       }
+      ]
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "holds",
+     "sha256",
+     "bytes",
+     "locator",
+     "storage",
+     "fields"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "holds": {
+      "enum": [
+       "raw",
+       "table"
+      ],
+      "description": "raw: as the instrument or observer first recorded it; table: anything processed after that"
+     },
+     "sha256": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      ]
+     },
+     "bytes": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "integer",
+        "minimum": 0
+       }
+      ]
+     },
+     "locator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "storage": {
+      "enum": [
+       "embedded",
+       "by-reference",
+       "digest-only",
+       "not-available"
+      ]
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "quantity",
+        "unit",
+        "origin",
+        "origin_basis"
+       ],
+       "properties": {
+        "field": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        },
+        "quantity": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        },
+        "unit": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 16,
+         "description": "a unit of the registered table"
+        },
+        "origin": {
+         "enum": [
+          "MEASURED",
+          "MODELLED",
+          "SIMULATED",
+          "SYNTHETIC",
+          "EXECUTION",
+          "UNKNOWN"
+         ]
+        },
+        "origin_basis": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        }
+       }
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 2000
+  },
+  "transformations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "inputs",
+     "output",
+     "procedure",
+     "parameters"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "kind": {
+      "enum": [
+       "calculation",
+       "unit-conversion",
+       "transcription",
+       "selection",
+       "model-fit"
+      ]
+     },
+     "inputs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from",
+        "field"
+       ],
+       "properties": {
+        "from": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "field": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 4000
+          }
+         ]
+        }
+       }
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     },
+     "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "quantity",
+       "unit"
+      ],
+      "properties": {
+       "quantity": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "a unit of the registered table"
+       }
+      }
+     },
+     "procedure": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "locator",
+         "sha256"
+        ],
+        "properties": {
+         "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+         },
+         "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         }
+        }
+       }
+      ],
+      "description": "null when the program or written procedure is not pinned"
+     },
+     "parameters": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "values": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "from",
+     "field",
+     "value",
+     "unit",
+     "summary",
+     "n",
+     "tolerance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "from": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       }
+      ]
+     },
+     "value": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$",
+      "description": "a plain decimal in a string; NaN, infinity and exponents are refused"
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "a unit of the registered table"
+     },
+     "summary": {
+      "enum": [
+       "single",
+       "mean",
+       "observed-minimum",
+       "observed-maximum",
+       "count"
+      ]
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "tolerance": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$"
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 2000
+  },
+  "uncertainty": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "unit",
+      "kind",
+      "coverage_factor",
+      "basis",
+      "evaluated_by"
+     ],
+     "properties": {
+      "value": {
+       "type": "string",
+       "pattern": "^(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 16,
+       "description": "a unit of the registered table"
+      },
+      "kind": {
+       "enum": [
+        "standard",
+        "expanded",
+        "limits"
+       ]
+      },
+      "coverage_factor": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "string",
+         "pattern": "^(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$"
+        }
+       ]
+      },
+      "basis": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4000
+      },
+      "evaluated_by": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "name"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        }
+       }
+      }
+     }
+    }
+   ],
+   "description": "the whole uncertainty; null when not stated"
+  },
+  "uncertainty_contributions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "source",
+     "value",
+     "unit",
+     "basis",
+     "evaluated_by"
+    ],
+    "properties": {
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "value": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d{0,30})(\\.\\d{1,30})?$"
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "a unit of the registered table"
+     },
+     "basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "evaluated_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "name"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       }
+      }
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "fixture_stands_for": {
+   "enum": [
+    "MEASURED",
+    null
+   ],
+   "description": "only in a fixture: the origin that its synthetic data stand for"
+  },
+  "attribution": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 4000
+  }
+ },
+ "title": "One measurement, as it was recorded"
+}

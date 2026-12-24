@@ -1,0 +1,26 @@
+{
+ "format": "rlt-rv/observation-note/1-draft",
+ "record_sha256": "b5954774e242e343c7a6eaf0848281cf9804000bf9d915dc2d92df7350289b13",
+ "by": {
+  "id": "invented-person-b",
+  "name": "Invented person B (test fixture)"
+ },
+ "date": "2000-01-02",
+ "id": "N3",
+ "kind": "comparison",
+ "second_record_sha256": "80914f0274ced542b3c64fd18666296efc1be86f90fc57f02ac5b46ed46d4489",
+ "value": "V1",
+ "second_value": "V1",
+ "independence": {
+  "independent": true,
+  "basis": "invented",
+  "shares": []
+ },
+ "criterion": {
+  "multiple": "2",
+  "registered_on": "1999-12-31",
+  "registration": "invented",
+  "standard_uncertainty_of_difference": null
+ },
+ "result": "NOT_COUNTED"
+}

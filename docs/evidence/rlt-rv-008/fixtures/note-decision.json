@@ -1,0 +1,15 @@
+{
+ "format": "rlt-rv/observation-note/1-draft",
+ "record_sha256": "b5954774e242e343c7a6eaf0848281cf9804000bf9d915dc2d92df7350289b13",
+ "by": {
+  "id": "invented-person-b",
+  "name": "Invented person B (test fixture)"
+ },
+ "date": "2000-01-02",
+ "id": "N4",
+ "kind": "decision",
+ "decision": "DECLINED",
+ "scope": "invented",
+ "grade": "FIXTURE_ONLY",
+ "notes_sha256": []
+}

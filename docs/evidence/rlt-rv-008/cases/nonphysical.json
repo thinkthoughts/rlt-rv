@@ -1,0 +1,69 @@
+{
+ "format": "rlt-rv/nonphysical/1-draft",
+ "about": "Files known to hold no measurement. A match by digest settles the origin, whatever a record declares. Absence from this list shows nothing.",
+ "entries": [
+  {
+   "id": "SDK-OBSERVATIONS",
+   "sha256": "7584bbebde24818622878f8b6f30dd496b3cc0e1c40299df34c836c3e7ed7204",
+   "bytes": 23,
+   "origin": "SYNTHETIC",
+   "locator": "https://github.com/thinkthoughts/rlt-rv at 5b8a95e3541be478cee18e3a52305681daa41641: sdk/src/rlt_sdk/workspace/examples/evidence/materials/inputs/record/observations.csv",
+   "commit": "5b8a95e3541be478cee18e3a52305681daa41641",
+   "basis": "called synthetic by the SDK example"
+  },
+  {
+   "id": "SDK-RAW-LOG",
+   "sha256": "985a1cdf1e2af4272d24897f4f9530a2d112390c45375d48c6650c7b382e8b3f",
+   "bytes": 46,
+   "origin": "SYNTHETIC",
+   "locator": "https://github.com/thinkthoughts/rlt-rv at 5b8a95e3541be478cee18e3a52305681daa41641: sdk/src/rlt_sdk/workspace/examples/evidence/materials/inputs/record/raw.log (registered there, never supplied)",
+   "commit": "5b8a95e3541be478cee18e3a52305681daa41641",
+   "basis": "called synthetic by the SDK example"
+  },
+  {
+   "id": "MARQOV-REFERENCE",
+   "sha256": "8473da03b1a1b218d9096f94f5adafa02daaa8526fea56665b3e177ca70a27e9",
+   "bytes": 3127,
+   "origin": "SIMULATED",
+   "locator": "https://github.com/thinkthoughts/marqov-sdk at aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55: research/marqov-001/001A/reference-observations.json",
+   "commit": "aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55",
+   "basis": "RLT-MARQOV-001A: simulators only"
+  },
+  {
+   "id": "MARQOV-SEED0",
+   "sha256": "10824278d5f080638401eab086ae40140d2d05a9fea970b58b63bfe40a363190",
+   "bytes": 4031,
+   "origin": "SIMULATED",
+   "locator": "https://github.com/thinkthoughts/marqov-sdk at aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55: research/marqov-001/001A/evidence-seed0.json",
+   "commit": "aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55",
+   "basis": "RLT-MARQOV-001A: simulators only"
+  },
+  {
+   "id": "MARQOV-SEED1",
+   "sha256": "7c4565eed341bf3225b35c3b3cbd29766547e20baa53576c54722f4f85365139",
+   "bytes": 4021,
+   "origin": "SIMULATED",
+   "locator": "https://github.com/thinkthoughts/marqov-sdk at aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55: research/marqov-001/001A/evidence-seed1.json",
+   "commit": "aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55",
+   "basis": "RLT-MARQOV-001A: simulators only"
+  },
+  {
+   "id": "MARQOV-SEED2",
+   "sha256": "6fef8f4cb044d42763a6ff76f875dcb7f06147347189f2cbb08973f57cb5a776",
+   "bytes": 4027,
+   "origin": "SIMULATED",
+   "locator": "https://github.com/thinkthoughts/marqov-sdk at aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55: research/marqov-001/001A/evidence-seed2.json",
+   "commit": "aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55",
+   "basis": "RLT-MARQOV-001A: simulators only"
+  },
+  {
+   "id": "QEC-CENSUS",
+   "sha256": "e2f8e4b6435f5b34c7044885c2d3fb9be5a89ccfb5dbaed0bf5f7d1522dfff2e",
+   "bytes": 1125,
+   "origin": "EXECUTION",
+   "locator": "https://github.com/thinkthoughts/rlt at 6514e29a59e2805b7feded176763318afe05b1d5: research/qec-002a/Z7.txt",
+   "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+   "basis": "cycles listed by a search program"
+  }
+ ]
+}

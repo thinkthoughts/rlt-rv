@@ -1,0 +1,41 @@
+{
+ "format": "rlt-rv-008/status/1",
+ "state": "PROVISIONAL. Nothing is frozen until Dan approves these exact bytes.",
+ "files": [
+  {
+   "path": "controls.json",
+   "bytes": 38741,
+   "sha256": "67850899a74e34c62647232462b547398f7baa39681a3c8da985d71cd45df2e4"
+  },
+  {
+   "path": "cases/nonphysical.json",
+   "bytes": 3199,
+   "sha256": "15d467e88202194378798affbf4439ba4f464b4ab6c43c5d2f794bb4c936dd07"
+  },
+  {
+   "path": "schemas/nonphysical-1-draft.schema.json",
+   "bytes": 1531,
+   "sha256": "e22baae69719c20bdb7e6c7e9412fc90cd231e926fba7b476c3f5a8aedbd78c1"
+  },
+  {
+   "path": "schemas/observation-1-draft.schema.json",
+   "bytes": 15697,
+   "sha256": "a415e9a2a69d1becb6a54c8a118b51d9532ea5994184a93400fb680bfb7b7165"
+  },
+  {
+   "path": "schemas/observation-need-1-draft.schema.json",
+   "bytes": 1614,
+   "sha256": "b8f9c5f7bfc17edbf31601ff85e455e2ad40adea77ee420c8874bed2883a83e4"
+  },
+  {
+   "path": "schemas/observation-note-1-draft.schema.json",
+   "bytes": 9367,
+   "sha256": "96102d0769131acde6c0e9ca612628f81f1db2158d91bb55183ff6b235902b36"
+  },
+  {
+   "path": "schemas/observation-report-1-draft.schema.json",
+   "bytes": 5814,
+   "sha256": "caac179c5c8d35ee9b803cd05efdfa916086c3e8d3275ab3b6f22d6485d437e7"
+  }
+ ]
+}
