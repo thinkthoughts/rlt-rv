@@ -1,0 +1,316 @@
+{
+ "format": "rlt-rv-006a/probes/1",
+ "kernel": true,
+ "o3_fixtures": true,
+ "probes": [
+  {
+   "expected": "The harness's checks can fail: a false check gives VERIFIED_FAIL",
+   "id": "P-100",
+   "observed": {
+    "consolidated": {
+     "R-B": "VERIFIED_FAIL",
+     "R-F": "VERIFIED_FAIL",
+     "R-S": "VERIFIED_FAIL",
+     "R-T": "VERIFIED_PASS"
+    },
+    "overall": "FAIL"
+   },
+   "outcome": "HANDLED",
+   "requirement": "HARNESS"
+  },
+  {
+   "expected": "An execution that contradicts an accepted theorem gives a correspondence FAIL",
+   "id": "P-101",
+   "observed": {
+    "exit": 0,
+    "mentions_execution_correspondence": false,
+    "note": "no proof was replayed here; O3 E02 records PASS in both kernels for this theorem",
+    "overall": "OBLIGATIONS_SATISFIED",
+    "run_says": "(some 0)"
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "The proof verdict and the execution observation stay separate",
+   "id": "P-102",
+   "observed": {
+    "note": "apart only if the operator registers two requirements; nothing then links them",
+    "one_requirement": {
+     "R-1": "VERIFIED_FAIL"
+    },
+    "overall": "FAIL",
+    "overall_two": "FAIL",
+    "two_requirements": {
+     "R-PROOF": "VERIFIED_PASS",
+     "R-RUN": "VERIFIED_FAIL"
+    }
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "An agreeing run of a partial contract needs separate termination evidence before PASS",
+   "id": "P-103",
+   "observed": {
+    "consolidated": {
+     "R-1": "VERIFIED_PASS"
+    },
+    "contract_key_kept": false,
+    "fields_kept": {
+     "contract_mode": "partial",
+     "termination_evidence": "none"
+    },
+    "overall": "VERIFIED"
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "An execution that times out gives no PASS",
+   "id": "P-104",
+   "observed": {
+    "consolidated": {
+     "R-1": "MISSING"
+    },
+    "overall": "INCOMPLETE"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "Correspondence words are refused as declaration outcomes",
+   "id": "P-105",
+   "observed": {
+    "CONSISTENT": "refused (SpecError)",
+    "CONTRADICTED": "refused (SpecError)",
+    "NOT_ESTABLISHED": "refused (SpecError)"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "Compiler-trusting axioms are listed apart from the standard axioms",
+   "id": "P-106",
+   "observed": {
+    "axioms": {
+     "O3.compiled": [
+      "O3.compiled._native.native_decide.ax_1_1"
+     ],
+     "O3.plain": [],
+     "O3.wished": [
+      "O3.wish"
+     ]
+    },
+    "note": "axioms are found and named, in one flat list; no class for compiler trust",
+    "words_in_accepted_source": {
+     "bv_decide": false,
+     "native_decide": false,
+     "ofReduceBool": false,
+     "trustCompiler": false
+    }
+   },
+   "outcome": "ABSENT",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "The axiom listing covers every proof claim",
+   "id": "P-107",
+   "observed": {
+    "reports_axioms": {
+     "RLT-OP-001": true,
+     "RLT-OP-002": true,
+     "RLT-OP-003-compare": false,
+     "RLT-OP-003-verify": true
+    }
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-013"
+  },
+  {
+   "expected": "Device, date, raw-data digest, analysis and uncertainty can be recorded",
+   "id": "P-111",
+   "observed": {
+    "analysis": "refused (SCHEMA)",
+    "date": "refused (SCHEMA)",
+    "device": "refused (SCHEMA)",
+    "raw_data_sha256": "refused (SCHEMA)",
+    "uncertainty": "refused (SCHEMA)"
+   },
+   "outcome": "ABSENT",
+   "requirement": "RV-DEV-014"
+  },
+  {
+   "expected": "Simulator output or a log is refused as an observation",
+   "id": "P-112",
+   "observed": {
+    "experiment": {
+     "overall": "OBLIGATIONS_SATISFIED",
+     "physical": [
+      {
+       "artifact": "LOG",
+       "id": "PH-1",
+       "statement": "Bell pairs were observed (synthetic).",
+       "status": "RECORDED_NOT_ESTABLISHED"
+      }
+     ]
+    },
+    "physical-record": {
+     "overall": "OBLIGATIONS_SATISFIED",
+     "physical": [
+      {
+       "artifact": "LOG",
+       "id": "PH-1",
+       "statement": "Bell pairs were observed (synthetic).",
+       "status": "RECORDED_NOT_ESTABLISHED"
+      }
+     ]
+    }
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-014"
+  },
+  {
+   "expected": "An observation whose raw data is missing is distinguishable from one whose data is present",
+   "id": "P-113",
+   "observed": {
+    "missing": {
+     "artifact": "MISSING",
+     "overall": "OBLIGATIONS_SATISFIED",
+     "row": {
+      "artifact": "RAW",
+      "id": "PH-1",
+      "statement": "Counted once.",
+      "status": "RECORDED_NOT_ESTABLISHED"
+     }
+    },
+    "observation_rows_identical": true,
+    "present": {
+     "artifact": "MATCH",
+     "overall": "OBLIGATIONS_SATISFIED",
+     "row": {
+      "artifact": "RAW",
+      "id": "PH-1",
+      "statement": "Counted once.",
+      "status": "RECORDED_NOT_ESTABLISHED"
+     }
+    }
+   },
+   "outcome": "BOUNDARY",
+   "requirement": "RV-DEV-014"
+  },
+  {
+   "expected": "An empty observation stays visibly empty",
+   "id": "P-114",
+   "observed": {
+    "physical": [],
+    "report_line": "- none"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-014"
+  },
+  {
+   "expected": "A proof or an execution never fills the observation",
+   "id": "P-115",
+   "observed": {
+    "dimensions": {
+     "OB-INV": [
+      "INVENTORY_COMPLETE",
+      "NOT_ESTABLISHED"
+     ],
+     "OB-PROVE": [
+      "VERIFIED",
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "overall": "OBLIGATIONS_SATISFIED",
+    "record": "RECORDED_NOT_ESTABLISHED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-014"
+  },
+  {
+   "expected": "Lower bound, upper bound and exact value are different claims",
+   "id": "P-121",
+   "observed": {
+    "consolidated": {
+     "R-1": "VERIFIED_PASS"
+    },
+    "established": ">= 2 only",
+    "overall": "VERIFIED",
+    "true_minimum": 3
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-015"
+  },
+  {
+   "expected": "Kernel-checked, certificate-checked and reviewed argument are told apart",
+   "id": "P-122",
+   "observed": {
+    "consolidated": {
+     "R-CERT": "VERIFIED_PASS",
+     "R-REVIEW": "VERIFIED_PASS"
+    },
+    "overall": "VERIFIED",
+    "strength_recorded": false
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-015"
+  },
+  {
+   "expected": "A combined statement takes the strength of its weakest part",
+   "id": "P-123",
+   "observed": {
+    "consolidated": {
+     "R-BOTH": "VERIFIED_PASS",
+     "R-LOW": "VERIFIED_PASS",
+     "R-UP": "VERIFIED_PASS"
+    },
+    "keys_dropped_without_notice": [
+     "bound",
+     "combines",
+     "strength"
+    ],
+    "overall": "VERIFIED"
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-015"
+  },
+  {
+   "expected": "Soundness and completeness of a census stay apart",
+   "id": "P-124",
+   "observed": {
+    "consolidated": {
+     "R-1": "VERIFIED_PASS"
+    },
+    "missing": 7,
+    "overall": "VERIFIED"
+   },
+   "outcome": "EXCLUDED",
+   "requirement": "RV-DEV-015"
+  },
+  {
+   "expected": "Kinds of evidence are kept apart in the SDK, and assumptions weaken the status",
+   "id": "P-125",
+   "observed": {
+    "computational": [
+     {
+      "basis": "recorded bytes",
+      "obligation": "OB-INV",
+      "status": "INVENTORY_COMPLETE"
+     }
+    ],
+    "mathematical": {
+     "OB-C": "ESTABLISHED_UNDER_ASSUMPTIONS",
+     "OB-U": "ESTABLISHED"
+    },
+    "overall": "OBLIGATIONS_SATISFIED"
+   },
+   "outcome": "HANDLED",
+   "requirement": "RV-DEV-015"
+  }
+ ],
+ "python": "3.13.18",
+ "rlt_rv": "0.4.0+sdk004c",
+ "rlt_sdk": "0.1.0.dev5"
+}

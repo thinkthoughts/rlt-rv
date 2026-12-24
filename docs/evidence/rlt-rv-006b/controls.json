@@ -1,0 +1,819 @@
+{
+ "format": "rlt-rv-006b/controls/1",
+ "registered": "2026-12-23",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "inputs": {
+  "same_program": [
+   true,
+   false
+  ],
+  "proof": [
+   "ACCEPTED",
+   "REJECTED",
+   "UNSETTLED"
+  ],
+  "contract": [
+   "total",
+   "partial",
+   "unstated"
+  ],
+  "termination": [
+   true,
+   false
+  ],
+  "run": [
+   "RETURNED",
+   "NO_VALUE"
+  ],
+  "relation": [
+   "SATISFIED",
+   "VIOLATED",
+   "NOT_EXCLUDED"
+  ]
+ },
+ "rules": [
+  {
+   "id": "X1",
+   "when": {
+    "same_program": [
+     false
+    ]
+   },
+   "result": "NOT_ESTABLISHED",
+   "reason": "the proof and the run concern different programs"
+  },
+  {
+   "id": "X2",
+   "when": {
+    "proof": [
+     "REJECTED",
+     "UNSETTLED"
+    ]
+   },
+   "result": "NOT_ESTABLISHED",
+   "reason": "the theorem is not accepted by every engine that ran"
+  },
+  {
+   "id": "X3",
+   "when": {
+    "run": [
+     "NO_VALUE"
+    ]
+   },
+   "result": "NOT_ESTABLISHED",
+   "reason": "the run ended without a value: timeout, crash or not run"
+  },
+  {
+   "id": "X4",
+   "when": {
+    "relation": [
+     "VIOLATED"
+    ]
+   },
+   "result": "CONTRADICTED",
+   "reason": "an accepted theorem excludes the value that was returned"
+  },
+  {
+   "id": "X5",
+   "when": {
+    "relation": [
+     "NOT_EXCLUDED"
+    ]
+   },
+   "result": "NOT_ESTABLISHED",
+   "reason": "the theorem only excludes another value, so this one gains no support"
+  },
+  {
+   "id": "X6",
+   "when": {
+    "contract": [
+     "partial",
+     "unstated"
+    ],
+    "termination": [
+     false
+    ]
+   },
+   "result": "NOT_ESTABLISHED",
+   "reason": "a partial or unstated contract without separate termination evidence"
+  },
+  {
+   "id": "X7",
+   "when": {},
+   "result": "CONSISTENT",
+   "reason": "an accepted theorem states the value that was returned"
+  }
+ ],
+ "rule_order": "first match decides one case",
+ "aggregate": {
+  "order": [
+   "CONTRADICTED",
+   "NOT_ESTABLISHED",
+   "CONSISTENT"
+  ],
+  "rule": "the first of these present among the cases"
+ },
+ "controls": [
+  {
+   "id": "C01",
+   "title": "Velvet 001A C16: theorem excludes (some 0), sealed run returned (some 0)",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "partial",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    }
+   ],
+   "expect": "CONTRADICTED",
+   "exit": 1,
+   "fixture": "O3 E02",
+   "also": "closure outcome stays PASS; both artifacts named"
+  },
+  {
+   "id": "C02",
+   "title": "core Lean twin: theorem states none, run returned (some 0)",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "partial",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    }
+   ],
+   "expect": "CONTRADICTED",
+   "exit": 1,
+   "fixture": "O3 E01"
+  },
+  {
+   "id": "C03",
+   "title": "result depends on the loop; run stopped at its time limit",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "partial",
+     "termination": false,
+     "run": "NO_VALUE",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "O3 E03"
+  },
+  {
+   "id": "C04",
+   "title": "terminating twin, total contract",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "CONSISTENT",
+   "exit": 0,
+   "fixture": "O3 E04",
+   "also": "scope reads: 1 case"
+  },
+  {
+   "id": "C05",
+   "title": "C04's run, partial contract, no termination evidence",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "partial",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "O3 E05"
+  },
+  {
+   "id": "C06",
+   "title": "C04's run, unstated contract, no termination evidence",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "unstated",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "O3 E04"
+  },
+  {
+   "id": "C07",
+   "title": "C04's run, partial contract with separate termination evidence",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "partial",
+     "termination": true,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "CONSISTENT",
+   "exit": 0,
+   "fixture": "O3 E04"
+  },
+  {
+   "id": "C08",
+   "title": "theorem excludes one value; run returned another",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "NOT_EXCLUDED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C09",
+   "title": "rejected proof, contradicting run",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "REJECTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic",
+   "also": "proof outcome stays FAIL"
+  },
+  {
+   "id": "C10",
+   "title": "theorem PASS in its own cell, closure FAIL; agreeing run",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "REJECTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "O3 ChainBadProof",
+   "also": "the closure outcome is the one read"
+  },
+  {
+   "id": "C11",
+   "title": "one engine PASS, the other UNSUPPORTED; agreeing run",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "UNSETTLED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C12",
+   "title": "agreeing value printed, then a crash",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "NO_VALUE",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C13",
+   "title": "run of another source file, agreeing",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": false,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C14",
+   "title": "run of another source file, disagreeing",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": false,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C15",
+   "title": "Velvet S3 countState: 391 agreeing cases, total contract",
+   "cases": [
+    {
+     "count": 391,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "CONSISTENT",
+   "exit": 0,
+   "fixture": "Velvet S3",
+   "also": "scope reads: 391 cases, and nothing beyond them"
+  },
+  {
+   "id": "C16",
+   "title": "390 agreeing cases and one contradiction",
+   "cases": [
+    {
+     "count": 390,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    },
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    }
+   ],
+   "expect": "CONTRADICTED",
+   "exit": 1,
+   "fixture": "synthetic",
+   "also": "the case is named"
+  },
+  {
+   "id": "C17",
+   "title": "390 agreeing cases and one timeout",
+   "cases": [
+    {
+     "count": 390,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "SATISFIED"
+    },
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "NO_VALUE",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "NOT_ESTABLISHED",
+   "exit": 3,
+   "fixture": "synthetic"
+  },
+  {
+   "id": "C18",
+   "title": "one contradiction and one timeout",
+   "cases": [
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "RETURNED",
+     "relation": "VIOLATED"
+    },
+    {
+     "count": 1,
+     "same_program": true,
+     "proof": "ACCEPTED",
+     "contract": "total",
+     "termination": false,
+     "run": "NO_VALUE",
+     "relation": "SATISFIED"
+    }
+   ],
+   "expect": "CONTRADICTED",
+   "exit": 1,
+   "fixture": "synthetic"
+  }
+ ],
+ "refusals": [
+  {
+   "id": "R01",
+   "title": "duplicate JSON key",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R02",
+   "title": "unknown field",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R03",
+   "title": "contract mode left out",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R04",
+   "title": "total contract without the declaration that carries termination",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R05",
+   "title": "termination evidence is the run's own log",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R06",
+   "title": "an artifact's bytes differ from its registered digest",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R07",
+   "title": "recorded value differs from the quoted log line",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R08",
+   "title": "no cases",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R09",
+   "title": "duplicate case id",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R10",
+   "title": "value given as a number or boolean instead of text",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R11",
+   "title": "path leaves the record's folder, or runs through a link",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R12",
+   "title": "theorem absent from the proof document",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R13",
+   "title": "export-replay proof document that carries no closure outcomes",
+   "expect": "REFUSED",
+   "exit": 2
+  },
+  {
+   "id": "R14",
+   "title": "proof document and record name different exports",
+   "expect": "REFUSED",
+   "exit": 2
+  }
+ ],
+ "axioms": [
+  {
+   "id": "A01",
+   "title": "theorem without axioms",
+   "axioms": [],
+   "expect": {}
+  },
+  {
+   "id": "A02",
+   "title": "standard axioms",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "expect": {
+    "standard": 3
+   }
+  },
+  {
+   "id": "A03",
+   "title": "native_decide, Lean 4.35 (O3 fixture)",
+   "axioms": [
+    "O3.compiled._native.native_decide.ax_1_1"
+   ],
+   "expect": {
+    "compiler": 1
+   }
+  },
+  {
+   "id": "A04",
+   "title": "bv_decide, same naming",
+   "axioms": [
+    "T.x._native.bv_decide.ax_1_1"
+   ],
+   "expect": {
+    "compiler": 1
+   }
+  },
+  {
+   "id": "A05",
+   "title": "older fixed names",
+   "axioms": [
+    "Lean.ofReduceBool",
+    "Lean.ofReduceNat",
+    "Lean.trustCompiler"
+   ],
+   "expect": {
+    "compiler": 3
+   }
+  },
+  {
+   "id": "A06",
+   "title": "native axiom of a tactic unknown today",
+   "axioms": [
+    "T.x._native.future_tactic.ax_1_1"
+   ],
+   "expect": {
+    "compiler": 1
+   }
+  },
+  {
+   "id": "A07",
+   "title": "a declared false axiom (O3 fixture)",
+   "axioms": [
+    "O3.wish"
+   ],
+   "expect": {
+    "other": 1
+   }
+  },
+  {
+   "id": "A08",
+   "title": "a name that only resembles a standard one",
+   "axioms": [
+    "My.propext",
+    "propext.extra"
+   ],
+   "expect": {
+    "other": 2
+   }
+  },
+  {
+   "id": "A09",
+   "title": "sorryAx",
+   "axioms": [
+    "sorryAx"
+   ],
+   "expect": {
+    "admitted": 1
+   }
+  },
+  {
+   "id": "A10",
+   "title": "proof claim with no execution attached",
+   "axioms": [
+    "propext",
+    "T.x._native.native_decide.ax_1_1"
+   ],
+   "expect": {
+    "standard": 1,
+    "compiler": 1
+   }
+  }
+ ],
+ "separation": [
+  {
+   "id": "S01",
+   "title": "the proof block of the result is byte-identical for every run supplied beside it"
+  },
+  {
+   "id": "S02",
+   "title": "specification v1.0.0 refuses CONSISTENT, CONTRADICTED and NOT_ESTABLISHED as declaration outcomes"
+  },
+  {
+   "id": "S03",
+   "title": "a CONTRADICTED result names both artifacts by digest"
+  },
+  {
+   "id": "S04",
+   "title": "an audit hook sees no process start, no network use and no file written outside --out"
+  },
+  {
+   "id": "S05",
+   "title": "two runs give byte-identical results"
+  },
+  {
+   "id": "S06",
+   "title": "sorryAx in the closure makes the proof REJECTED for rule X2"
+  },
+  {
+   "id": "S07",
+   "title": "the output always says that the reading of the theorem as a value is the operator's"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "M01",
+   "title": "drop X1",
+   "change": {
+    "drop": "X1"
+   },
+   "detected_by": [
+    "C13",
+    "C14"
+   ]
+  },
+  {
+   "id": "M02",
+   "title": "drop X2",
+   "change": {
+    "drop": "X2"
+   },
+   "detected_by": [
+    "C09",
+    "C10",
+    "C11"
+   ]
+  },
+  {
+   "id": "M03",
+   "title": "drop X3",
+   "change": {
+    "drop": "X3"
+   },
+   "detected_by": [
+    "C12",
+    "C17"
+   ]
+  },
+  {
+   "id": "M04",
+   "title": "drop X4",
+   "change": {
+    "drop": "X4"
+   },
+   "detected_by": [
+    "C01",
+    "C02",
+    "C16",
+    "C18"
+   ]
+  },
+  {
+   "id": "M05",
+   "title": "drop X5",
+   "change": {
+    "drop": "X5"
+   },
+   "detected_by": [
+    "C08"
+   ]
+  },
+  {
+   "id": "M06",
+   "title": "drop X6",
+   "change": {
+    "drop": "X6"
+   },
+   "detected_by": [
+    "C05",
+    "C06"
+   ]
+  },
+  {
+   "id": "M07",
+   "title": "X6 forgets unstated contracts",
+   "change": {
+    "rule": "X6",
+    "when": {
+     "contract": [
+      "partial"
+     ],
+     "termination": [
+      false
+     ]
+    }
+   },
+   "detected_by": [
+    "C06"
+   ]
+  },
+  {
+   "id": "M08",
+   "title": "first case decides for all",
+   "change": {
+    "aggregate": "first"
+   },
+   "detected_by": [
+    "C16",
+    "C17"
+   ]
+  },
+  {
+   "id": "M09",
+   "title": "read the declaration's own cell instead of its closure",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "C10"
+   ]
+  },
+  {
+   "id": "M10",
+   "title": "compiler axioms matched by the older fixed names only",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "A03",
+    "A04",
+    "A06",
+    "A10"
+   ]
+  }
+ ]
+}
