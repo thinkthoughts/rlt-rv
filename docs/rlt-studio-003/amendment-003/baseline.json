@@ -1,0 +1,219 @@
+{
+ "kind": "developer observation of the unmodified draft 3 reader; no acceptance result",
+ "candidate": "502b1754125fc29d00a5eed91e4e94f19dd6d696",
+ "reader_sha256": "7f54d6040f7db0b0058e911003a7ecb7684a70454b045784a290ec4a8aaf3157",
+ "summary": {
+  "AS_POLICY": 19,
+  "DEPARTS": 8,
+  "NOT_RUN": 9
+ },
+ "controls": [
+  {
+   "id": "AP01",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "AP02",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "AP03",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "AP04",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "AP05",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "AP06",
+   "state": "NOT_RUN",
+   "why": "checked on: Studio 003"
+  },
+  {
+   "id": "AP07",
+   "state": "NOT_RUN",
+   "why": "checked on: Studio 003"
+  },
+  {
+   "id": "AP08",
+   "state": "NOT_RUN",
+   "why": "checked on: Studio 003"
+  },
+  {
+   "id": "AP09",
+   "state": "NOT_RUN",
+   "why": "checked on: Studio 003"
+  },
+  {
+   "id": "AP10",
+   "state": "AS_POLICY",
+   "observed": "REPLY_MISSING",
+   "expected": "REPLY_MISSING"
+  },
+  {
+   "id": "AP11",
+   "state": "AS_POLICY",
+   "observed": "FAITHFUL, ADJUDICATED",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP12",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, OPEN",
+   "expected": "DISPUTED, OPEN"
+  },
+  {
+   "id": "AP13",
+   "state": "DEPARTS",
+   "observed": "FAITHFUL, ADJUDICATED",
+   "expected": "INVITATION_UNDOCUMENTED"
+  },
+  {
+   "id": "AP14",
+   "state": "AS_POLICY",
+   "observed": true,
+   "expected": true
+  },
+  {
+   "id": "AP15",
+   "state": "DEPARTS",
+   "observed": "FAITHFUL, ADJUDICATED",
+   "expected": "REPLY_CONFLICT"
+  },
+  {
+   "id": "AP16",
+   "state": "AS_POLICY",
+   "observed": "ADJUDICATOR_CONFLICT | ADJUDICATOR_CONFLICT",
+   "expected": "ADJUDICATOR_CONFLICT | ADJUDICATOR_CONFLICT"
+  },
+  {
+   "id": "AP17",
+   "state": "AS_POLICY",
+   "observed": "ADJUDICATOR_CONFLICT | ADJUDICATOR_CONFLICT",
+   "expected": "ADJUDICATOR_CONFLICT | ADJUDICATOR_CONFLICT"
+  },
+  {
+   "id": "AP18",
+   "state": "AS_POLICY",
+   "observed": "ANSWER_INCOMPLETE",
+   "expected": "ANSWER_INCOMPLETE"
+  },
+  {
+   "id": "AP19",
+   "state": "DEPARTS",
+   "observed": "FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED",
+   "expected": "SCHEMA | SCHEMA | SCHEMA"
+  },
+  {
+   "id": "AP20",
+   "state": "AS_POLICY",
+   "observed": "ADJUDICATION_RESULT",
+   "expected": "ADJUDICATION_RESULT"
+  },
+  {
+   "id": "AP21",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED | ADJUDICATION_SCOPE",
+   "expected": "DISPUTED | ADJUDICATION_SCOPE"
+  },
+  {
+   "id": "AP22",
+   "state": "DEPARTS",
+   "observed": "FAITHFUL, ADJUDICATED",
+   "expected": "ADJUDICATION_REPEATED"
+  },
+  {
+   "id": "AP23",
+   "state": "AS_POLICY",
+   "observed": "ESTABLISHED, UNFAITHFUL",
+   "expected": "ESTABLISHED, UNFAITHFUL"
+  },
+  {
+   "id": "AP24",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP25",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP26",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP27",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP28",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, SUPERSEDED, UNFILED",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP29",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED | DISPUTED, LAPSED | DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED | DISPUTED, LAPSED | DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP30",
+   "state": "AS_POLICY",
+   "observed": "FAITHFUL_IN_PART, ADJUDICATED",
+   "expected": "FAITHFUL_IN_PART, ADJUDICATED"
+  },
+  {
+   "id": "AP31",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, LAPSED | DISPUTED, LAPSED | DISPUTED, LAPSED",
+   "expected": "FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP32",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED, UNFILED",
+   "expected": "DISPUTED, LAPSED, UNFILED"
+  },
+  {
+   "id": "AP33",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP34",
+   "state": "DEPARTS",
+   "observed": "FAITHFUL, ADJUDICATED",
+   "expected": "REPLY_MISSING"
+  },
+  {
+   "id": "AP35",
+   "state": "AS_POLICY",
+   "observed": "FAITHFUL, ADJUDICATED; maintains",
+   "expected": "FAITHFUL, ADJUDICATED; maintains"
+  },
+  {
+   "id": "AP36",
+   "state": "AS_POLICY",
+   "observed": "HISTORY_LOST",
+   "expected": "HISTORY_LOST"
+  }
+ ]
+}
