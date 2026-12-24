@@ -1,0 +1,331 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_READER",
+ "note": "AP13, AP15, AP19 and AP22 name codes or behaviour that a later reader has to provide.",
+ "controls": [
+  {
+   "id": "AP01",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P1",
+   "checked_on": "review report",
+   "case": "Part B with 59 valid sealed cases",
+   "expected": "INCOMPLETE"
+  },
+  {
+   "id": "AP02",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P1",
+   "checked_on": "review report",
+   "case": "Part B with 60 valid cases and one of the nine groups without its positive control",
+   "expected": "INCOMPLETE"
+  },
+  {
+   "id": "AP03",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P1",
+   "checked_on": "review report",
+   "case": "Part C read by one human and one model session",
+   "expected": "INCOMPLETE"
+  },
+  {
+   "id": "AP04",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P1",
+   "checked_on": "review report",
+   "case": "Part C with 11 pairs",
+   "expected": "INCOMPLETE"
+  },
+  {
+   "id": "AP05",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P1",
+   "checked_on": "review report",
+   "case": "a reproduced part A offered as the result of part B or C",
+   "expected": "REFUSED; that part stays NOT_DONE"
+  },
+  {
+   "id": "AP06",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P2",
+   "checked_on": "Studio 003",
+   "case": "an author's objection with a stated discrepancy beside an independent FAITHFUL",
+   "expected": "DISPUTED; the objection and its text are shown"
+  },
+  {
+   "id": "AP07",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P2",
+   "checked_on": "Studio 003",
+   "case": "an adjudication offered to Studio 003",
+   "expected": "no effect; DISPUTED"
+  },
+  {
+   "id": "AP08",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P2",
+   "checked_on": "Studio 003",
+   "case": "withdrawal by the objector; revision by the independent reviewer",
+   "expected": "verdict from the active reviews; every earlier review stays listed"
+  },
+  {
+   "id": "AP09",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P2",
+   "checked_on": "Studio 003",
+   "case": "a new version of a disputed claim: earlier claim held; earlier claim absent",
+   "expected": "UNREVIEWED with the earlier DISPUTED shown; PREDECESSOR_NOT_HELD"
+  },
+  {
+   "id": "AP10",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P3",
+   "checked_on": "reader",
+   "case": "NO_REPLY, adjudicated 13 days after the invitation",
+   "expected": "REPLY_MISSING"
+  },
+  {
+   "id": "AP11",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P3",
+   "checked_on": "reader",
+   "case": "NO_REPLY, adjudicated 14 days after the invitation",
+   "expected": "ADJUDICATED"
+  },
+  {
+   "id": "AP12",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P3",
+   "checked_on": "reader",
+   "case": "NO_REPLY recorded 400 days after the invitation, and no adjudication",
+   "expected": "DISPUTED, OPEN"
+  },
+  {
+   "id": "AP13",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P3, Q1",
+   "checked_on": "reader",
+   "case": "an invitation that records a date and nothing else, then an adjudication",
+   "expected": "INVITATION_UNDOCUMENTED"
+  },
+  {
+   "id": "AP14",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P3",
+   "checked_on": "reader",
+   "case": "notice after an adjudication with NO_REPLY",
+   "expected": "states that the objector gave no reply; no word of agreement or withdrawal"
+  },
+  {
+   "id": "AP15",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P3, Q1",
+   "checked_on": "reader",
+   "case": "the objector replies MAINTAINED, and a later NO_REPLY is recorded for the same invitation",
+   "expected": "REPLY_CONFLICT"
+  },
+  {
+   "id": "AP16",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "adjudicator's independence recorded as false; unrecorded",
+   "expected": "ADJUDICATOR_CONFLICT, twice"
+  },
+  {
+   "id": "AP17",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "the adjudicator is the independent reviewer; the objector",
+   "expected": "ADJUDICATOR_CONFLICT, twice"
+  },
+  {
+   "id": "AP18",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "two discrepancies, one answered",
+   "expected": "ANSWER_INCOMPLETE"
+  },
+  {
+   "id": "AP19",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "a blank reason, one space, in an answer; in a finding; in the rationale",
+   "expected": "SCHEMA, three times"
+  },
+  {
+   "id": "AP20",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "independent FAITHFUL_IN_PART, author objection UNFAITHFUL, adjudicated FAITHFUL with nothing upheld",
+   "expected": "ADJUDICATION_RESULT"
+  },
+  {
+   "id": "AP21",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "two independent reviewers differ: without an adjudication; with one",
+   "expected": "DISPUTED; ADJUDICATION_SCOPE"
+  },
+  {
+   "id": "AP22",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P4, Q4",
+   "checked_on": "reader",
+   "case": "a second adjudicator decides the same dispute more favourably, with unchanged reviews",
+   "expected": "ADJUDICATION_REPEATED"
+  },
+  {
+   "id": "AP23",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P4",
+   "checked_on": "reader",
+   "case": "31 against 30: mistaken independent FAITHFUL, author's objection upheld",
+   "expected": "ESTABLISHED and UNFAITHFUL"
+  },
+  {
+   "id": "AP24",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5",
+   "checked_on": "reader",
+   "case": "after adjudication: a new independent review with the same result",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP25",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5",
+   "checked_on": "reader",
+   "case": "after adjudication: a new independent review with another result",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP26",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "P5",
+   "checked_on": "reader",
+   "case": "after adjudication: the independent reviewer supersedes with another result, and the objection still stands",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP27",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P5, Q3",
+   "checked_on": "reader",
+   "case": "after adjudication: the independent reviewer supersedes, and only id, date, supersedes, reviewer.name and recorded_by differ",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP28",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P5, Q3",
+   "checked_on": "reader",
+   "case": "the same administrative update of the objecting review",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "AP29",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5, Q3",
+   "checked_on": "reader",
+   "case": "an update that also rewords the rationale; a note; the basis of independence",
+   "expected": "DISPUTED, LAPSED, three times"
+  },
+  {
+   "id": "AP30",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P5",
+   "checked_on": "reader",
+   "case": "after adjudication on S2: a new independent review of S1",
+   "expected": "S2 stays ADJUDICATED"
+  },
+  {
+   "id": "AP31",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5, Q2",
+   "checked_on": "reader",
+   "case": "after adjudication: an author's unsupported reading; an author's favourable reading; a reading with unrecorded independence",
+   "expected": "FAITHFUL, ADJUDICATED, three times"
+  },
+  {
+   "id": "AP32",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5, Q2",
+   "checked_on": "reader",
+   "case": "after adjudication: another author states a material discrepancy",
+   "expected": "DISPUTED, LAPSED, and UNFILED for the new objection"
+  },
+  {
+   "id": "AP33",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5, Q3",
+   "checked_on": "reader",
+   "case": "after adjudication: another reviewer id files a copy of the independent review",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "AP34",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P5, Q5",
+   "checked_on": "reader",
+   "case": "a dispute reopened by a review of 2026-12-24, adjudicated again on the invitation of 2026-12-03",
+   "expected": "REPLY_MISSING"
+  },
+  {
+   "id": "AP35",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "P3, Q6",
+   "checked_on": "reader",
+   "case": "after an adjudication with NO_REPLY, the objector replies MAINTAINED",
+   "expected": "ADJUDICATED; notice names the maintained objection"
+  },
+  {
+   "id": "AP36",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "P2, P5",
+   "checked_on": "reader",
+   "case": "a later record leaves out the lapsed adjudication",
+   "expected": "HISTORY_LOST"
+  }
+ ]
+}
