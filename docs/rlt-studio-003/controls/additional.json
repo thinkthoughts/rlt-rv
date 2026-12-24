@@ -1,0 +1,246 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_READER",
+ "controls": [
+  {
+   "id": "AC01",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "each of the four kernel words, with no independent review",
+   "expected": "UNREVIEWED, four times"
+  },
+  {
+   "id": "AC02",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "the claim says 31, the proved statement says 30 = 2 × 3 × 5; no review",
+   "expected": "ESTABLISHED and UNREVIEWED"
+  },
+  {
+   "id": "AC03",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "the same, with an independent review that finds the part DIFFERENT",
+   "expected": "ESTABLISHED and UNFAITHFUL"
+  },
+  {
+   "id": "AC04",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "the same, with that review storing FAITHFUL",
+   "expected": "RESULT_NOT_DERIVED"
+  },
+  {
+   "id": "AC05",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "either author role with independence true or unrecorded",
+   "expected": "INDEPENDENCE_CONFLICT, four times"
+  },
+  {
+   "id": "AC06",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "an independent reader with independence false or unrecorded, result FAITHFUL",
+   "expected": "UNREVIEWED, review listed"
+  },
+  {
+   "id": "AC07",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "an author's name with recorded independence; a new name without it",
+   "expected": "FAITHFUL; UNREVIEWED"
+  },
+  {
+   "id": "AC08",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "independent FAITHFUL, author UNFAITHFUL or FAITHFUL_IN_PART",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "AC09",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "independent UNFAITHFUL, author FAITHFUL",
+   "expected": "UNFAITHFUL"
+  },
+  {
+   "id": "AC10",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "author UNFAITHFUL, no independent review",
+   "expected": "UNREVIEWED, with the author's concern shown"
+  },
+  {
+   "id": "AC11",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "three independent reviews, two FAITHFUL and one UNFAITHFUL",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "AC12",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "the differing reviewer supersedes their own review with FAITHFUL",
+   "expected": "FAITHFUL, earlier review still listed"
+  },
+  {
+   "id": "AC13",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a review that supersedes another person's review, or an unknown one",
+   "expected": "SUPERSEDES"
+  },
+  {
+   "id": "AC14",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a review of another source version",
+   "expected": "OTHER_SOURCE"
+  },
+  {
+   "id": "AC15",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a review of another statement version",
+   "expected": "OTHER_STATEMENT"
+  },
+  {
+   "id": "AC16",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a review without id, role, independence, scope, rationale, evidence references, source version or statement version, each alone",
+   "expected": "SCHEMA, eight times"
+  },
+  {
+   "id": "AC17",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a scope that names other parts than the answers",
+   "expected": "SCOPE_MISMATCH"
+  },
+  {
+   "id": "AC18",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a review that cites unknown evidence",
+   "expected": "UNKNOWN_REFERENCE"
+  },
+  {
+   "id": "AC19",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "an independent FAITHFUL review of RL.mode_convergence while its gap is open",
+   "expected": "OPEN_GAP"
+  },
+  {
+   "id": "AC20",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "the same after the gap is closed with a basis",
+   "expected": "FAITHFUL; kernel word unchanged"
+  },
+  {
+   "id": "AC21",
+   "stage": "003",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "the heat record as published",
+   "expected": "both statements UNREVIEWED; S2 lists its open gap"
+  },
+  {
+   "id": "AC22",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "RLT-EES-001 as published",
+   "expected": "PROVISIONAL; raw data and uncertainty missing; measured by Raphael Fischer; NOT_INDEPENDENTLY_VERIFIED"
+  },
+  {
+   "id": "AC23",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "standing ACCEPTED without a decision; PROVISIONAL or NO_DECISION beside an ACCEPTED decision",
+   "expected": "STANDING, three times"
+  },
+  {
+   "id": "AC24",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": true,
+   "case": "the SDK's synthetic spoke count, as published, and offered as a device observation",
+   "expected": "observation NONE_RECORDED; NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "AC25",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a synthetic instrument in a research record",
+   "expected": "NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "AC26",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "an import by reference without a size",
+   "expected": "REFERENCE_INCOMPLETE"
+  },
+  {
+   "id": "AC27",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "an import by reference that nobody fetched",
+   "expected": "NOT_FETCHED"
+  },
+  {
+   "id": "AC28",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "offered bytes with one byte changed, cut short, or longer",
+   "expected": "REFERENCE_MISMATCH, three times"
+  },
+  {
+   "id": "AC29",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "the right bytes under another file name",
+   "expected": "MATCH"
+  },
+  {
+   "id": "AC30",
+   "stage": "004",
+   "runs_on": "prototype",
+   "mandatory": false,
+   "case": "a /1-draft document given to the draft 2 reader",
+   "expected": "SCHEMA"
+  }
+ ]
+}
