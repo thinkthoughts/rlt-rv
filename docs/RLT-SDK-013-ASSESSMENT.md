@@ -25,7 +25,7 @@ Copying 006C into the SDK would also be wrong in four places, because the two re
 
 | | Finding | Evidence |
 |---|---|---|
-| **A1** | **The checker's identity is compared with itself unless the caller's user supplies it.** I altered a copy of the installed package so that contradictions read as agreement. Its default call returned `CONSISTENT` for Velvet C16. With the registered identity it returned `OTHER_CHECKER` | B03 |
+| **A1** | **The checker's identity is compared with itself unless the caller's user supplies it.** I altered a copy of the installed package so that contradictions read as agreement. Its default call returned `CONSISTENT` for Velvet C16. With the registered identity it returned `OTHER_CHECKER`. **Corrected the same day:** a checker that also states the registered identity still passes, so naming it is too weak ([006C amendment 005](https://github.com/thinkthoughts/rlt-rv/blob/rlt-rv-006c-registration/docs/RLT-RV-006C-AMENDMENT-005.md)) | B03 |
 | **A2** | A stored outcome has no public full test. I edited one from `CONTRADICTED` to `CONSISTENT` and renewed its digests; the public digest check passed. Only a private function sees the change | B05 |
 | **A3** | Its identity covers the whole `rlt_rv` package, so any added file gives a new one. The pin therefore belongs to one accepted build | B04 |
 | **A4** | Its registered limits stay: a hostile process of the same user can forge a report, and the operator's reading of the main theorem is unchecked | trust boundary |
@@ -50,7 +50,7 @@ A1 follows from the documented limit that "the checker states its own identity".
 - `lean --run` interprets. Calling that *compiled execution* would be wrong.
 - Velvet C16 imports Velvet, so repeating it needs a built Velvet as well. Until then it stays an open contradiction.
 - `TIMEOUT` already has four meanings in this path, and the SDK turns its own into a kernel outcome (S09).
-- One further observation concerns the frozen 006B2 candidate. It is filed apart, in [observation 001](RLT-SDK-013-OBSERVATION-001.md), since **the reviewer of 006B2 should seal the challenge before reading it**.
+- Questions about the frozen 006B2 candidate itself are handled apart: [acceptance hold](RLT-RV-006B2-ACCEPTANCE-HOLD.md).
 
 ## Propagation
 
@@ -64,6 +64,6 @@ On a workspace with a contradicted obligation, `reconcile`, `report` and `replay
 
 ## Method
 
-19 probes: 8 gaps, 8 facts the design must allow for, 3 properties that already hold, no errors. Two complete runs gave identical bytes. [Probes](evidence/rlt-sdk-013/probes/probes.py), [SDK results](evidence/rlt-sdk-013/probes/results-sdk-5b8a95e.json), [checker results](evidence/rlt-sdk-013/probes/results-checker-ddc92bc.json).
+19 probes, of which one is withheld: 7 gaps, 8 facts the design must allow for, 3 properties that already hold, no errors. Two complete runs gave identical bytes. [Probes](evidence/rlt-sdk-013/probes/probes.py), [SDK results](evidence/rlt-sdk-013/probes/results-sdk-5b8a95e.json), [checker results](evidence/rlt-sdk-013/probes/results-checker-ddc92bc.json).
 
 The probes used synthetic and public fixtures and replayed no proof. OxiLean and Nanoda were absent. The accepted test suites were left unrun, since no code changed. The author of 006B to 006C also wrote this assessment.

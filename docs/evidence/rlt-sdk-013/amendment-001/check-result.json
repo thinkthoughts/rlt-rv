@@ -1,0 +1,29 @@
+{
+ "added_controls": 54,
+ "added_mutants": 16,
+ "all_controls": 140,
+ "all_mutants": 44,
+ "entry_inputs": 1944,
+ "single_entry_cases": 23328,
+ "of_them_exit_0": 34,
+ "strict_combinations": 15,
+ "replay_combinations": 72,
+ "order": [
+  "D01",
+  "D03",
+  "D05",
+  "D07",
+  "D08",
+  "D09",
+  "D10",
+  "D02",
+  "D11",
+  "D04",
+  "D06",
+  "SDK-013",
+  "SDK-013-ACCEPT",
+  "RV-DEV-013",
+  "STUDIO-005"
+ ],
+ "problems": []
+}

@@ -10,7 +10,7 @@ import argparse, contextlib, dataclasses, hashlib, importlib.metadata, inspect, 
 from pathlib import Path
 from unittest import mock
 
-HERE, PROBES, A = Path(__file__).resolve().parent, [], None
+PROBES, A = [], None
 
 
 def probe(pid, part, target):
@@ -351,22 +351,7 @@ def b06(tmp):
     return "HANDLED" if list(got.values()) == want else "GAP", got
 
 
-@probe("B07", "checker", "A supported termination theorem is recognised in every genuine export of it")
-def b07(tmp):
-    """Two unedited exports of one compiled Lean 4.35.0 file; only the names listed for export differ. The comparison document is adapted to each
-    export and marked so: no second kernel ran on them. The statement check that decides here does not depend on that document."""
-    from rlt_rv.backends import lean_export
-    from rlt_rv.execution import caller
-    out = {}
-    for f in ("theorem-only", "ofnat-listed-first"):
-        raw = (HERE / f"exports/{f}.ndjson").read_bytes()
-        have, d = lean_export.read(HERE / f"exports/{f}.ndjson"), json.loads(fx("b2/Shapes.comparison.json"))
-        d["export"]["sha256"], d["rows"] = have.sha256, [r for r in d["rows"] if r["record"] in have.declarations]
-        for t in ("B2.count_five", "B2.count_all"):
-            o = caller.classify(*claim(tmp / (f + t), lean="b2/Shapes.lean", program="B2.count", theorem="B2.count_five", says=("equals", "some 5"), value="some 5", log=b"returned some 5\n",
-                                       inputs=[{"type": "Nat", "value": "5"}], contract={"mode": "total", "termination_theorem": t}, export=raw, doc=json.dumps(d).encode()))
-            out[f"{f}, {t}"] = [o.verdict, o.report["result"]["cases"][0]["returns_open_because"]]
-    return "GAP" if len({v[0] for v in out.values()}) > 1 else "HANDLED", out
+# B07 is withheld until the challenges of 006B2 and 006B3 are sealed: docs/RLT-RV-006B2-ACCEPTANCE-HOLD.md
 
 
 @probe("B08", "checker", "Two calls on one record give the same outcome apart from the invocation")

@@ -12,8 +12,9 @@
  "counterexamples": 14,
  "probes": {
   "FACT": 8,
-  "GAP": 8,
-  "HANDLED": 3
+  "GAP": 7,
+  "HANDLED": 3,
+  "WITHHELD": 1
  },
  "order": [
   "D01",
