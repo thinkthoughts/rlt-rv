@@ -1,0 +1,402 @@
+{
+ "summary": {
+  "prototype": 40,
+  "of": 40,
+  "failed": [],
+  "not_run": 27,
+  "wrong_readers_caught": 14,
+  "wrong_readers": 14
+ },
+ "controls": [
+  {
+   "id": "CL01",
+   "result": "PASS"
+  },
+  {
+   "id": "CL02",
+   "result": "PASS"
+  },
+  {
+   "id": "CL03",
+   "result": "PASS"
+  },
+  {
+   "id": "CL04",
+   "result": "PASS"
+  },
+  {
+   "id": "CL05",
+   "result": "PASS"
+  },
+  {
+   "id": "CL06",
+   "result": "PASS"
+  },
+  {
+   "id": "CL07",
+   "result": "PASS"
+  },
+  {
+   "id": "CL08",
+   "result": "PASS"
+  },
+  {
+   "id": "CO01",
+   "result": "PASS"
+  },
+  {
+   "id": "CO02",
+   "result": "PASS"
+  },
+  {
+   "id": "CO03",
+   "result": "PASS"
+  },
+  {
+   "id": "CO04",
+   "result": "PASS"
+  },
+  {
+   "id": "CO05",
+   "result": "PASS"
+  },
+  {
+   "id": "CO06",
+   "result": "PASS"
+  },
+  {
+   "id": "CO07",
+   "result": "PASS"
+  },
+  {
+   "id": "CO08",
+   "result": "PASS"
+  },
+  {
+   "id": "CO09",
+   "result": "PASS"
+  },
+  {
+   "id": "CO10",
+   "result": "PASS"
+  },
+  {
+   "id": "CO11",
+   "result": "PASS"
+  },
+  {
+   "id": "CO12",
+   "result": "PASS"
+  },
+  {
+   "id": "CO13",
+   "result": "PASS"
+  },
+  {
+   "id": "EV01",
+   "result": "PASS"
+  },
+  {
+   "id": "EV02",
+   "result": "PASS"
+  },
+  {
+   "id": "EV03",
+   "result": "PASS"
+  },
+  {
+   "id": "EV04",
+   "result": "PASS"
+  },
+  {
+   "id": "EV05",
+   "result": "PASS"
+  },
+  {
+   "id": "EV06",
+   "result": "PASS"
+  },
+  {
+   "id": "EV07",
+   "result": "PASS"
+  },
+  {
+   "id": "EV08",
+   "result": "PASS"
+  },
+  {
+   "id": "RQ01",
+   "result": "PASS"
+  },
+  {
+   "id": "RQ02",
+   "result": "PASS"
+  },
+  {
+   "id": "RQ03",
+   "result": "PASS"
+  },
+  {
+   "id": "RQ04",
+   "result": "PASS"
+  },
+  {
+   "id": "PR01",
+   "result": "PASS"
+  },
+  {
+   "id": "PR02",
+   "result": "PASS"
+  },
+  {
+   "id": "PR03",
+   "result": "PASS"
+  },
+  {
+   "id": "PR04",
+   "result": "PASS"
+  },
+  {
+   "id": "PR05",
+   "result": "PASS"
+  },
+  {
+   "id": "PR06",
+   "result": "PASS"
+  },
+  {
+   "id": "PR07",
+   "result": "PASS"
+  },
+  {
+   "id": "ST01",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST02",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST03",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST04",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST05",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST06",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST07",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST08",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST09",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST10",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST11",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST12",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST13",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST14",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST15",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST16",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST17",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST18",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST19",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "ST20",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV01",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV02",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV03",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV04",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV05",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV06",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "RV07",
+   "result": "NOT_RUN"
+  }
+ ],
+ "wrong_readers": [
+  {
+   "reader": "a self-review counts",
+   "must_fail": "CO01",
+   "failed": [
+    "CO01",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the better of two results wins",
+   "must_fail": "CO06",
+   "failed": [
+    "CO06",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a weaker formal statement passes",
+   "must_fail": "CO04",
+   "failed": [
+    "CL01",
+    "CO04",
+    "CO07",
+    "EV01",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a disagreeing convention is ignored",
+   "must_fail": "CO05",
+   "failed": [
+    "CO05",
+    "PR07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the stored result is believed",
+   "must_fail": "CO07",
+   "failed": [
+    "CO07"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "missing parts are accepted",
+   "must_fail": "CO08",
+   "failed": [
+    "CO08"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "an old review is kept",
+   "must_fail": "CO09",
+   "failed": [
+    "CO09"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a correspondence word replaces the kernel's",
+   "must_fail": "CO13",
+   "failed": [
+    "CO13"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a simulator counts as a device",
+   "must_fail": "EV03",
+   "failed": [
+    "EV03"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "complete fields give OBSERVED",
+   "must_fail": "EV05",
+   "failed": [
+    "EV05"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "the obligation's statement is not compared",
+   "must_fail": "EV08",
+   "failed": [
+    "EV08"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "digests are not checked",
+   "must_fail": "PR01",
+   "failed": [
+    "CL03",
+    "PR01"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "unlisted files are ignored",
+   "must_fail": "PR02",
+   "failed": [
+    "PR02"
+   ],
+   "caught": true
+  },
+  {
+   "reader": "a developer replay counts as independent",
+   "must_fail": "RQ02",
+   "failed": [
+    "RQ02"
+   ],
+   "caught": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "format": "rlt-studio/correspondence/1-draft",
+ "id": "RV-S1",
+ "claim_sha256": "efcd7019291274280825b71bb56e91beb222e4674aed9fc253ced6884921faad",
+ "statement": "S1",
+ "statement_text_sha256": "4916248a1c53dd0f7b788b542aef95d2daae94d572db7d91fd40f298e8a5b836",
+ "date": "2026-12-24",
+ "reviewer": {
+  "name": "Claude, developer session",
+  "relation": "formalization-author"
+ },
+ "items": [
+  {
+   "part": "P1",
+   "relation": "SAME",
+   "note": "Covers every m > 0 and κ > 0, and every way of assigning times to stages. Site 0 already separates the two."
+  }
+ ],
+ "context": [
+  {
+   "ref": "C1",
+   "agrees": true,
+   "note": "HeatSolution states the same equation, circle and sign."
+  },
+  {
+   "ref": "C2",
+   "agrees": true,
+   "note": "The theorem compares point values."
+  }
+ ],
+ "result": "FAITHFUL",
+ "basis": "Read against RLHeat.lean at the pinned commit."
+}

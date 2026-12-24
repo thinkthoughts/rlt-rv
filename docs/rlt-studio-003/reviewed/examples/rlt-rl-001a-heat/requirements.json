@@ -1,0 +1,41 @@
+{
+ "format": "rlt-studio/requirements/1-draft",
+ "claim_sha256": "efcd7019291274280825b71bb56e91beb222e4674aed9fc253ced6884921faad",
+ "items": [
+  {
+   "id": "R1",
+   "text": "A claim author or independent reader compares both theorems with the written claim.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null
+  },
+  {
+   "id": "R2",
+   "text": "Prove that the wave in S2 solves the heat equation, or state that step as a convention. S2 names the explicit formula and never mentions HeatSolution.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null
+  },
+  {
+   "id": "R3",
+   "text": "Record statement digests that ignore bound names and export order.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-011, extended"
+  },
+  {
+   "id": "R4",
+   "text": "Studio import of the 161,546,492-byte export, above its 64 MiB upload limit.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "Studio 004, import by reference"
+  },
+  {
+   "id": "R5",
+   "text": "Heat in any material.",
+   "state": "OUT_OF_SCOPE",
+   "basis": "The accepted record draws no conclusion about physical observations.",
+   "waits_for": null
+  }
+ ]
+}

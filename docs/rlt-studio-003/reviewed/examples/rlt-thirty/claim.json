@@ -1,0 +1,57 @@
+{
+ "format": "rlt-studio/claim/1-draft",
+ "id": "RLT-THIRTY",
+ "text": "Thirty is the product of 2, 3 and 5.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT SDK, synthetic arithmetic study",
+  "citation": "rlt-sdk 0.1.0.dev5, workspace example 'arithmetic'",
+  "locator": "sdk/src/rlt_sdk/workspace/examples/arithmetic/registration.json",
+  "sha256": null,
+  "wording": "paraphrase",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "2 × 3 × 5 equals 30",
+   "kind": "mathematical",
+   "bound": "exact"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "Numerals are decimal; × is multiplication of natural numbers.",
+   "basis": "RLT convention NAT-DEC"
+  }
+ ],
+ "definitions": [],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "axiom-set",
+   "text": "PEANO-ARITH, the axiom set named in the kernel's result"
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "system": "rlt",
+   "name": null,
+   "text": "30 = 2 × 3 × 5",
+   "identity": {
+    "scheme": "rlt-statement-sha256",
+    "value": "97847922aa6f967711b16afbbfb727830ab4a82a7f24ba647aab0f01902bc09e"
+   },
+   "parts": [
+    "P1"
+   ],
+   "assumptions": [
+    "A1"
+   ],
+   "obligation": "OB-PROVE"
+  }
+ ]
+}

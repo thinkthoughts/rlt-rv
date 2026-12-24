@@ -1,0 +1,41 @@
+{
+ "format": "rlt-studio/requirements/1-draft",
+ "claim_sha256": "8cb64e28e67b8c23bf898b4bb419a0d52c20c02c49603ccb03277d4140044932",
+ "items": [
+  {
+   "id": "R1",
+   "text": "The exact value of d_X: 8, 9 or 10.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RLT-QEC-002c"
+  },
+  {
+   "id": "R2",
+   "text": "The Z sector, and with it the code distance.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "obligation O-8"
+  },
+  {
+   "id": "R3",
+   "text": "Rebuild the upstream Lean theorem and list its axioms.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "obligation O-6"
+  },
+  {
+   "id": "R4",
+   "text": "Record strength and direction of each bound under an accepted rule.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-015"
+  },
+  {
+   "id": "R5",
+   "text": "Any device, qubit or error rate.",
+   "state": "OUT_OF_SCOPE",
+   "basis": "The study is mathematics and computation; no device was involved.",
+   "waits_for": null
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "sdk": "0.1.0.dev5",
+ "probes": [
+  {
+   "id": "S3-P01",
+   "question": "Can a claim record travel as an ordinary registered artifact?",
+   "observed": {
+    "overall": "OBLIGATIONS_SATISFIED",
+    "in_package": true,
+    "replay": "REPRODUCED"
+   },
+   "reading": "Yes. The accepted SDK pins, freezes, exports and replays it unchanged."
+  },
+  {
+   "id": "S3-P02",
+   "question": "What does the accepted SDK say about source fidelity?",
+   "observed": [
+    "NOT_ESTABLISHED"
+   ],
+   "reading": "One constant word. A correspondence verdict has no place in an SDK result today."
+  },
+  {
+   "id": "S3-P03",
+   "question": "A false written sentence is registered beside a true formal statement. Is it noticed?",
+   "observed": {
+    "question": "Is thirty-one the product of 2, 3 and 5?",
+    "formal": "30 = 2 \u00d7 3 \u00d7 5",
+    "native": "VERIFIED",
+    "obligation": "SATISFIED",
+    "overall": "OBLIGATIONS_SATISFIED"
+   },
+   "reading": "No, and by design: the sentence and the formula are never compared. This is the gap that correspondence review fills."
+  },
+  {
+   "id": "S3-P04",
+   "question": "Can a registration carry a correspondence field?",
+   "observed": "SCHEMA: registration: unknown field correspondence",
+   "reading": "Refused as unknown. The word cannot be smuggled into accepted formats."
+  },
+  {
+   "id": "S3-P05",
+   "question": "The claim is edited after registration. Is it acquired?",
+   "observed": "DIGEST_MISMATCH: artifact CLAIM: the file given has SHA-256 81e3ecdbd5472697ede14d17ca1059f5142521ce3fede69d509bb33bca3fc5ec and 105 byte",
+   "reading": "Refused. An edited claim needs an amendment, which is a new registration."
+  },
+  {
+   "id": "S3-P06",
+   "question": "Can a review be added to a frozen workspace?",
+   "observed": "UNEXPECTED_FILE: review.json was added after the freeze",
+   "reading": "No. Reviews arrive later, so they must live beside the workspace."
+  },
+  {
+   "id": "S3-P07",
+   "question": "Can a review be added inside an exported SDK package?",
+   "observed": "UNEXPECTED_FILE: review.json was added after the freeze",
+   "reading": "No. The portable record has to wrap the package, keeping its bytes."
+  }
+ ]
+}

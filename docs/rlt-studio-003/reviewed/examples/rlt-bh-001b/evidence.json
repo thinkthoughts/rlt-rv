@@ -1,0 +1,58 @@
+{
+ "format": "rlt-studio/evidence/1-draft",
+ "claim_sha256": "09716077e431f579cb58b561841bc49c4c0dd0fc60901d37fe0a29b9a215e2d7",
+ "items": [
+  {
+   "id": "E1",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P1"
+   ],
+   "text": "H1 CONFIRMED at all five sizes, under a rule fixed before the run.",
+   "native": {
+    "tool": "rlt/bh-001b/accept.py",
+    "status": "PASS, 49 of 49"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/fractal-neural-synthesis",
+   "commit": "e6edb63a473a07a20c7a04da36b35b1621da253d",
+   "artifact": {
+    "sha256": "1db6aa538f763be64103d771011f73c7038244e7c13d548a75f6e397e4bb9c44",
+    "bytes": 44517,
+    "locator": "rlt/bh-001b/evidence/results/b3.json"
+   },
+   "date": "2026-12-22",
+   "observation": null
+  },
+  {
+   "id": "E2",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P2"
+   ],
+   "text": "H2: YBE ADDS NOTHING at all five sizes.",
+   "native": {
+    "tool": "rlt/bh-001b/accept.py",
+    "status": "PASS, 49 of 49"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/fractal-neural-synthesis",
+   "commit": "e6edb63a473a07a20c7a04da36b35b1621da253d",
+   "artifact": {
+    "sha256": "1db6aa538f763be64103d771011f73c7038244e7c13d548a75f6e397e4bb9c44",
+    "bytes": 44517,
+    "locator": "rlt/bh-001b/evidence/results/b3.json"
+   },
+   "date": "2026-12-22",
+   "observation": null
+  }
+ ]
+}

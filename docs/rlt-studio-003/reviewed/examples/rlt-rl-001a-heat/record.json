@@ -1,0 +1,50 @@
+{
+ "format": "rlt-studio/research-record/1-draft",
+ "id": "RLT-RL-001A-HEAT",
+ "title": "Averaging neighbours and the classical heat equation",
+ "claim": {
+  "path": "claim.json",
+  "sha256": "efcd7019291274280825b71bb56e91beb222e4674aed9fc253ced6884921faad"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "0322884be35914f01cf2203e23fe09668c33ede72206dd853eeaf7344d82aa59"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "72be508f30fcfaf6b8a61f69f8270e3cf23a4e28f6366526557f52cb1df063d5"
+ },
+ "reviews": [
+  {
+   "path": "reviews/RV-S1.json",
+   "sha256": "f3ac255b3c6acba3d88a61adb48654f99abf9ae4ff78249a79c50833b15c75ad"
+  },
+  {
+   "path": "reviews/RV-S2.json",
+   "sha256": "1551ee92b5adec6ef7a68b3062141de11759c51e0731b17f74cb6b7345fd5539"
+  }
+ ],
+ "package": null,
+ "replays": [
+  {
+   "by": "Dan Hawkley, VPS",
+   "relation": "independent",
+   "result": "REPRODUCED",
+   "possession": "INSPECTED",
+   "native": "RL_ACCEPTANCE=PASS, 14 of 14 stages",
+   "date": "2026-12-21",
+   "scope": "Baseline, corrections, 33 Lean theorems, three engine configurations",
+   "reference": "https://github.com/thinkthoughts/InfinityTwo/tree/82c7a8ad0a7654259804ecd4226a5e289317b8cd/RLT-RL-001A/publication/2026-12-21",
+   "differences": []
+  }
+ ],
+ "acceptance": [
+  {
+   "decision": "ACCEPTED",
+   "by": "Dan Hawkley",
+   "date": "2026-12-21",
+   "scope": "The archive's finite formulas within the audited scope",
+   "reference": "https://github.com/thinkthoughts/InfinityTwo/blob/82c7a8ad0a7654259804ecd4226a5e289317b8cd/RLT-RL-001A/publication/2026-12-21/README.md"
+  }
+ ]
+}

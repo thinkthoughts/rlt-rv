@@ -1,0 +1,107 @@
+{
+ "format": "rlt-studio/claim/1-draft",
+ "id": "RLT-RL-001A-HEAT",
+ "text": "Repeated averaging of neighbours is not exactly the classical heat equation sampled at points. For a fixed wave it converges to it as the grid is refined.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT, on David Swanagon's InfinityTwo archive",
+  "citation": "RLT-RL-001A, research conclusions",
+  "locator": "https://github.com/thinkthoughts/InfinityTwo/blob/82c7a8ad0a7654259804ecd4226a5e289317b8cd/RLT-RL-001A/publication/2026-12-21/README.md",
+  "sha256": "4a4dde4be60af0317eab494fcd3ae256ef81b2e4b1d36cce9a872ae26d67cc0d",
+  "wording": "paraphrase",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "On 2m points, starting from 1 + cos(mx), no stage equals the sampled classical solution at any later time",
+   "kind": "mathematical",
+   "bound": "none"
+  },
+  {
+   "id": "P2",
+   "text": "For a wave with |nh| ≤ 1, the error against the classical solution is at most (2/3) n⁴ (κt) h²",
+   "kind": "mathematical",
+   "bound": "upper"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "The heat equation is u_t = κ u_xx on a circle of circumference 2π, with κ > 0.",
+   "basis": "RLHeat.lean, HeatSolution"
+  },
+  {
+   "id": "C2",
+   "text": "Agreement means equality of point samples at the grid positions.",
+   "basis": "CORRESPONDENCE.md"
+  },
+  {
+   "id": "C3",
+   "text": "Stage k is read as the time with κt = k h²/2.",
+   "basis": "CORRESPONDENCE.md"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "stage",
+   "meaning": "one application of u(i) → (u(i−1) + u(i+1)) / 2 at every position"
+  },
+  {
+   "id": "D2",
+   "term": "classical solution",
+   "meaning": "continuous down to t = 0, periodic, with the derivatives in the equation for t > 0"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "axiom-set",
+   "text": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "id": "A2",
+   "kind": "hypothesis",
+   "text": "|n h| ≤ 1, for P2"
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "system": "lean",
+   "name": "RL.no_stage_matches",
+   "text": "theorem no_stage_matches {m : ℕ} (hm : 0 < m) {κ : ℝ} (hκ : 0 < κ) {u : ℝ → ℝ → ℝ} (hu : HeatSolution κ u) (h0 : ∀ x, u x 0 = 1 + cos (m * x)) : (∀ i : ℤ, u (node m i) 0 = ((1 + 1 * alt i : ℚ) : ℝ)) ∧ ∀ t, 0 < t → ∀ k : ℕ, u (node m 0) t ≠ ((stages k (fun i => 1 + 1 * alt i) 0 : ℚ) : ℝ)",
+   "identity": {
+    "scheme": "source-file-sha256",
+    "value": "724e35f9fe9c24e1e6f821da9aab515acdb0911d948924234bed93a6d8fb5b4c"
+   },
+   "parts": [
+    "P1"
+   ],
+   "assumptions": [
+    "A1"
+   ],
+   "obligation": null
+  },
+  {
+   "id": "S2",
+   "system": "lean",
+   "name": "RL.mode_convergence",
+   "text": "theorem mode_convergence (n h φ : ℝ) (hnh : |n * h| ≤ 1) (k : ℕ) (i : ℤ) : |(stepR^[k] fun j => sin (n * (j * h) + φ)) i - exp (-(n ^ 2 * (k * h ^ 2 / 2))) * sin (n * (i * h) + φ)| ≤ 2 / 3 * n ^ 4 * (k * h ^ 2 / 2) * h ^ 2",
+   "identity": {
+    "scheme": "source-file-sha256",
+    "value": "724e35f9fe9c24e1e6f821da9aab515acdb0911d948924234bed93a6d8fb5b4c"
+   },
+   "parts": [
+    "P2"
+   ],
+   "assumptions": [
+    "A1",
+    "A2"
+   ],
+   "obligation": null
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-studio:correspondence:1-draft",
+ "title": "rlt-studio/correspondence/1-draft",
+ "description": "One person's reading of one formal statement against the written claim. It can neither raise nor lower a kernel verdict.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "claim_sha256",
+  "statement",
+  "statement_text_sha256",
+  "date",
+  "reviewer",
+  "items",
+  "context",
+  "result",
+  "basis"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-studio/correspondence/1-draft"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "claim_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "statement": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "statement_text_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "reviewer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "relation"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "relation": {
+     "enum": [
+      "formalization-author",
+      "claim-author",
+      "independent"
+     ]
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "part",
+     "relation",
+     "note"
+    ],
+    "properties": {
+     "part": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "relation": {
+      "enum": [
+       "SAME",
+       "FORMAL_STRONGER",
+       "FORMAL_WEAKER",
+       "DIFFERENT",
+       "UNMAPPED"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 2000
+  },
+  "context": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ref",
+     "agrees",
+     "note"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "agrees": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "result": {
+   "enum": [
+    "FAITHFUL",
+    "FAITHFUL_IN_PART",
+    "UNFAITHFUL"
+   ]
+  },
+  "basis": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 8000
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "format": "rlt-studio/requirements/1-draft",
+ "claim_sha256": "40eab670e16dbc65c0463407f780807b1d4d4cb412018b8f70018a5d588f6193",
+ "items": [
+  {
+   "id": "R1",
+   "text": "The socket's own log, with its digest. The table holds one value per run.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null
+  },
+  {
+   "id": "R2",
+   "text": "A stated uncertainty: device accuracy, firmware and calibration.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "the author"
+  },
+  {
+   "id": "R3",
+   "text": "An accepted rule for physical observations.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-014"
+  },
+  {
+   "id": "R4",
+   "text": "Independent replay of 001C, then an acceptance decision.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null
+  },
+  {
+   "id": "R5",
+   "text": "Permission before any data file is redistributed. RLT found no licence grant upstream.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "the author"
+  }
+ ]
+}

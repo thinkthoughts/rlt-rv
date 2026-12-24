@@ -1,0 +1,72 @@
+{
+ "format": "rlt-studio/claim/1-draft",
+ "id": "RLT-QEC-002",
+ "text": "In the X sector of the 90-qubit base complex, k = 8 and the smallest nontrivial cycle has weight between 8 and 10.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT, on the construction of the QECLean bb-distance-lean project",
+  "citation": "RLT-QEC-002b, section 8",
+  "locator": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md",
+  "sha256": "15b2f3376c2b2a3aa6e2629a1270eb945eba9dd0e3cf3abce922b7f1a0c9917f",
+  "wording": "paraphrase",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "k = 8",
+   "kind": "mathematical",
+   "bound": "exact"
+  },
+  {
+   "id": "P2",
+   "text": "d_X ≤ 10",
+   "kind": "mathematical",
+   "bound": "upper"
+  },
+  {
+   "id": "P3",
+   "text": "d_X ≥ 8",
+   "kind": "mathematical",
+   "bound": "lower"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "Arithmetic is modulo 2 over the group Z15 × Z3, with A = x⁹ + y + y² and B = 1 + x¹⁰ + x¹¹.",
+   "basis": "RLT-QEC-002b, section 1"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "d_X",
+   "meaning": "the smallest number of qubits in an X cycle that is not a boundary"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "scope",
+   "text": "The X sector only; the code distance also needs the Z sector."
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "system": "lean",
+   "name": "base_logical_floor",
+   "text": "baseCover.LogicalFloor 8",
+   "identity": null,
+   "parts": [
+    "P3"
+   ],
+   "assumptions": [
+    "A1"
+   ],
+   "obligation": null
+  }
+ ]
+}

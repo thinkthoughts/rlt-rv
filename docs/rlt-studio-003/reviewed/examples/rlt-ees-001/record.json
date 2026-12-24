@@ -1,0 +1,21 @@
+{
+ "format": "rlt-studio/research-record/1-draft",
+ "id": "RLT-EES-001",
+ "title": "Measured energy beside estimated energy",
+ "claim": {
+  "path": "claim.json",
+  "sha256": "40eab670e16dbc65c0463407f780807b1d4d4cb412018b8f70018a5d588f6193"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "7486b8a92175811a6fbaa855f4948842ed7ded8d85e125b6db7436a98f287b17"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "6cd1e09fa426e3b92960c52814aa7b084e737a6d199d9b57d4bdfeb7bc016980"
+ },
+ "reviews": [],
+ "package": null,
+ "replays": [],
+ "acceptance": []
+}

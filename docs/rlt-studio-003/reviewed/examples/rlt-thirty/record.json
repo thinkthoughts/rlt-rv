@@ -1,0 +1,26 @@
+{
+ "format": "rlt-studio/research-record/1-draft",
+ "id": "RLT-THIRTY",
+ "title": "Thirty from 2, 3 and 5",
+ "claim": {
+  "path": "claim.json",
+  "sha256": "00a0e5160a35832519093f72295b3d58e5771581c66e006137cfcbe0abd15c27"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "d8f781070b63431e30f8b7795267efdd1e3ca5e3fdcb35d6af9c85683e73f754"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "0d37b7069ed4a8920df52ab42b135a64f9002d505c4fac04ebe6a90412e4a32e"
+ },
+ "reviews": [],
+ "package": {
+  "path": "package.zip",
+  "sha256": "ad871e7881c608a8795ad1b83e721c30544e04d768b2d466da2ece7912ceac76",
+  "freeze_manifest_sha256": "7381f25cc887b93bb0009d482144e23f1349bf82868fffe086f5ab3b49a2d448",
+  "claim_path": "workspace/inputs/claim.json"
+ },
+ "replays": [],
+ "acceptance": []
+}

@@ -1,0 +1,41 @@
+{
+ "format": "rlt-studio/requirements/1-draft",
+ "claim_sha256": "09716077e431f579cb58b561841bc49c4c0dd0fc60901d37fe0a29b9a215e2d7",
+ "items": [
+  {
+   "id": "R1",
+   "text": "Inspect the archive of the independent run. Its result and digest are reported by the operator.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-003, extended"
+  },
+  {
+   "id": "R2",
+   "text": "H5, growth with sampling bias, stays NOT ESTABLISHED under its registered rule.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null
+  },
+  {
+   "id": "R3",
+   "text": "Derive the gap from κ. It is an empirical predictor under the tested conditions.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RLT-BH-001D, on hold"
+  },
+  {
+   "id": "R4",
+   "text": "A registered comparison that refuses non-finite values.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-006, extended"
+  },
+  {
+   "id": "R5",
+   "text": "Black holes, or any physical system.",
+   "state": "OUT_OF_SCOPE",
+   "basis": "The paper's physical readings were left unassessed.",
+   "waits_for": null
+  }
+ ]
+}

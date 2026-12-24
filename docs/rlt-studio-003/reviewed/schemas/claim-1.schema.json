@@ -1,0 +1,331 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-studio:claim:1-draft",
+ "title": "rlt-studio/claim/1-draft",
+ "description": "What was written, where, and under which conventions. It has no field for a status, a verdict or an acceptance.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "text",
+  "amends_sha256",
+  "source",
+  "parts",
+  "conventions",
+  "definitions",
+  "assumptions",
+  "statements"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-studio/claim/1-draft"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "text": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 8000
+  },
+  "amends_sha256": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "attribution",
+    "citation",
+    "locator",
+    "sha256",
+    "wording",
+    "may_publish"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "own",
+      "publication",
+      "repository",
+      "conversation"
+     ]
+    },
+    "attribution": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "citation": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "locator": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "wording": {
+     "enum": [
+      "verbatim",
+      "paraphrase"
+     ]
+    },
+    "may_publish": {
+     "type": "boolean"
+    }
+   }
+  },
+  "parts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text",
+     "kind",
+     "bound"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "kind": {
+      "enum": [
+       "mathematical",
+       "computational",
+       "physical"
+      ]
+     },
+     "bound": {
+      "enum": [
+       "none",
+       "lower",
+       "upper",
+       "exact",
+       "interval"
+      ]
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 2000
+  },
+  "conventions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text",
+     "basis"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "definitions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "term",
+     "meaning"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "term": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "meaning": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "kind": {
+      "enum": [
+       "hypothesis",
+       "axiom-set",
+       "model",
+       "scope"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "system",
+     "name",
+     "text",
+     "identity",
+     "parts",
+     "assumptions",
+     "obligation"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "system": {
+      "enum": [
+       "rlt",
+       "lean"
+      ]
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "identity": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "scheme",
+         "value"
+        ],
+        "properties": {
+         "scheme": {
+          "enum": [
+           "rlt-statement-sha256",
+           "rlt-rv-strict-digest",
+           "source-file-sha256"
+          ]
+         },
+         "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         }
+        }
+       }
+      ]
+     },
+     "parts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     },
+     "assumptions": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "minItems": 0,
+      "maxItems": 2000
+     },
+     "obligation": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       }
+      ]
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  }
+ }
+}

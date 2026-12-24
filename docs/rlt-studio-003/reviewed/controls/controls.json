@@ -1,0 +1,475 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "PROPOSED",
+ "controls": [
+  {
+   "id": "CL01",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "the five example records",
+   "expected": "read, exit 0"
+  },
+  {
+   "id": "CL02",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a status, verdict or accepted field in the claim record",
+   "expected": "SCHEMA"
+  },
+  {
+   "id": "CL03",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "the claim text is edited after its digest was recorded",
+   "expected": "DIGEST_MISMATCH"
+  },
+  {
+   "id": "CL04",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "the claim is edited and its digest updated, with older evidence kept",
+   "expected": "OTHER_CLAIM"
+  },
+  {
+   "id": "CL05",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "two parts with one id",
+   "expected": "DUPLICATE_ID"
+  },
+  {
+   "id": "CL06",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a statement that names an unknown part or assumption",
+   "expected": "UNKNOWN_REFERENCE"
+  },
+  {
+   "id": "CL07",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a duplicate key in any document",
+   "expected": "DUPLICATE_KEY"
+  },
+  {
+   "id": "CL08",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a claim without parts, or without a source",
+   "expected": "SCHEMA"
+  },
+  {
+   "id": "CO01",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "self-review only, result FAITHFUL",
+   "expected": "UNREVIEWED, with the self-review listed"
+  },
+  {
+   "id": "CO02",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "one independent FAITHFUL review",
+   "expected": "FAITHFUL; kernel word unchanged"
+  },
+  {
+   "id": "CO03",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "independent review with a part marked DIFFERENT, beside a proved statement",
+   "expected": "UNFAITHFUL; kernel stays ESTABLISHED"
+  },
+  {
+   "id": "CO04",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "independent review with a part marked FORMAL_WEAKER",
+   "expected": "FAITHFUL_IN_PART"
+  },
+  {
+   "id": "CO05",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a convention marked as disagreeing, all parts SAME",
+   "expected": "UNFAITHFUL"
+  },
+  {
+   "id": "CO06",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "two counted reviews with different results",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "CO07",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "the stored result is better than its items allow",
+   "expected": "RESULT_NOT_DERIVED"
+  },
+  {
+   "id": "CO08",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a review that leaves out one part",
+   "expected": "INCOMPLETE_REVIEW"
+  },
+  {
+   "id": "CO09",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a review of an earlier statement text",
+   "expected": "OTHER_STATEMENT"
+  },
+  {
+   "id": "CO10",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a review of an earlier claim text",
+   "expected": "OTHER_CLAIM"
+  },
+  {
+   "id": "CO11",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "all 20 pairs of kernel word and correspondence word",
+   "expected": "one sentence each; none says that the claim is proved, true or verified"
+  },
+  {
+   "id": "CO12",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "a word outside either list",
+   "expected": "UNKNOWN_WORD"
+  },
+  {
+   "id": "CO13",
+   "stage": "003",
+   "runs_on": "prototype",
+   "case": "an unproved statement with a FAITHFUL review",
+   "expected": "kernel stays NOT_ESTABLISHED; FAITHFUL"
+  },
+  {
+   "id": "EV01",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "imported kernel evidence without a package",
+   "expected": "NOT_RUN_HERE; the import is listed in its own words"
+  },
+  {
+   "id": "EV02",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "RECEIVED or INSPECTED without an artifact digest",
+   "expected": "NOTHING_HELD"
+  },
+  {
+   "id": "EV03",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a simulator or a model offered as an observation",
+   "expected": "NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "EV04",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "an observation without device, date, raw data, analysis or uncertainty, each alone",
+   "expected": "RECORDED_NOT_ESTABLISHED, naming the missing field"
+  },
+  {
+   "id": "EV05",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "an observation with all five fields",
+   "expected": "RECORDED_NOT_ESTABLISHED until RV-DEV-014 is accepted"
+  },
+  {
+   "id": "EV06",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "an empty lane",
+   "expected": "NONE_RECORDED"
+  },
+  {
+   "id": "EV07",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a proof without a strength, or an execution with one",
+   "expected": "LANE"
+  },
+  {
+   "id": "EV08",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "the obligation proves another statement than the one named",
+   "expected": "OTHER_STATEMENT"
+  },
+  {
+   "id": "RQ01",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a requirement closed without a basis",
+   "expected": "NO_BASIS"
+  },
+  {
+   "id": "RQ02",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "only a developer replay",
+   "expected": "independent replay NONE_RECORDED"
+  },
+  {
+   "id": "RQ03",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "an independent replay that DIFFERS, beside an ACCEPTED decision",
+   "expected": "both shown"
+  },
+  {
+   "id": "RQ04",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "no decision recorded",
+   "expected": "acceptance NONE_RECORDED"
+  },
+  {
+   "id": "PR01",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "one byte changed in each listed file",
+   "expected": "DIGEST_MISMATCH, every time"
+  },
+  {
+   "id": "PR02",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a file added that the record does not list",
+   "expected": "UNEXPECTED_FILE"
+  },
+  {
+   "id": "PR03",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a listed file removed",
+   "expected": "MISSING_FILE"
+  },
+  {
+   "id": "PR04",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a path that leaves the record, or a link",
+   "expected": "SCHEMA or LINK"
+  },
+  {
+   "id": "PR05",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "a package that holds another claim text",
+   "expected": "OTHER_CLAIM"
+  },
+  {
+   "id": "PR06",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "an overall verdict field in the record",
+   "expected": "SCHEMA"
+  },
+  {
+   "id": "PR07",
+   "stage": "004",
+   "runs_on": "prototype",
+   "case": "the page prototype and the reference reader, on every combination of relations",
+   "expected": "the same word"
+  },
+  {
+   "id": "ST01",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "the Studio 002 procedure on the new candidate, with its base moved",
+   "expected": "PASS, with no stage skipped"
+  },
+  {
+   "id": "ST02",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "sdk/ and src/ trees of the candidate",
+   "expected": "b891b732… and 94988075…, unchanged"
+  },
+  {
+   "id": "ST03",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "registering a workspace from a claim",
+   "expected": "claim.json is an artifact with its digest and an RLT-OP-005 obligation"
+  },
+  {
+   "id": "ST04",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "writing a claim or a review",
+   "expected": "starts no job, uses no checker, makes no outside request"
+  },
+  {
+   "id": "ST05",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "the claim says thirty-one and the formula says thirty (probe S3-P03)",
+   "expected": "kernel ESTABLISHED and correspondence UNREVIEWED side by side; UNFAITHFUL after an independent review"
+  },
+  {
+   "id": "ST06",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "a changed claim with a registered workspace",
+   "expected": "new claim record; the old workspace, evidence and reviews stay with the old text"
+  },
+  {
+   "id": "ST07",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "HTML, script, control characters and right-to-left text in every field",
+   "expected": "shown as text"
+  },
+  {
+   "id": "ST08",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "a request from another origin, or without the session key, on each new address",
+   "expected": "refused"
+  },
+  {
+   "id": "ST09",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "an existing Studio root with readings and workspaces",
+   "expected": "opens unchanged; no file rewritten"
+  },
+  {
+   "id": "ST10",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "both verdict panels at 360, 720 and 1280 px, in light and dark, by keyboard",
+   "expected": "no overflow, sufficient contrast, every control named"
+  },
+  {
+   "id": "ST11",
+   "stage": "003",
+   "runs_on": "Studio",
+   "case": "a sister.now draft opened after P2-B",
+   "expected": "fills text and question only; reading labels and identity stay out"
+  },
+  {
+   "id": "ST12",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "a 161,546,492-byte export, by reference from the command line",
+   "expected": "digest checked, no browser upload, memory need shown before any replay"
+  },
+  {
+   "id": "ST13",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "imported evidence next to a result executed here",
+   "expected": "different headings; an import never fills the kernel verdict"
+  },
+  {
+   "id": "ST14",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "an OxiLean rejection at low fuel (O3 finding F1)",
+   "expected": "fuel shown beside the native word; described as unresolved while F1 is open"
+  },
+  {
+   "id": "ST15",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "export of a frozen workspace with reviews",
+   "expected": "the SDK package inside is byte-identical to the SDK's own export"
+  },
+  {
+   "id": "ST16",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "export of an unfrozen or contradicted workspace",
+   "expected": "refused; or exported with the contradiction on the first line"
+  },
+  {
+   "id": "ST17",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "a record opened on another installation",
+   "expected": "read without running anything; replay needs that reviewer's own consent"
+  },
+  {
+   "id": "ST18",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "private paths, operator names and unselected files",
+   "expected": "listed before export; absent from the record unless chosen"
+  },
+  {
+   "id": "ST19",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "source marked as not for publication",
+   "expected": "text withheld from the export, digest kept, and the gap stated"
+  },
+  {
+   "id": "ST20",
+   "stage": "004",
+   "runs_on": "Studio",
+   "case": "the five example records, from claim to export and back",
+   "expected": "lanes and words equal to the reference reader"
+  },
+  {
+   "id": "RV01",
+   "stage": "005",
+   "runs_on": "RLT-RV-006C and the SDK path",
+   "case": "Velvet C16: an accepted theorem and a run that contradicts it",
+   "expected": "both kept; shown as RLT-RV reports it; Studio computes nothing"
+  },
+  {
+   "id": "RV02",
+   "stage": "005",
+   "runs_on": "RLT-RV-006C and the SDK path",
+   "case": "three events named TIMEOUT in one record",
+   "expected": "each with outcome type and provenance (gate CG1)"
+  },
+  {
+   "id": "RV03",
+   "stage": "005",
+   "runs_on": "RLT-RV-006C and the SDK path",
+   "case": "a checker that exits 1 without a complete report",
+   "expected": "a failure, never CONTRADICTED (finding 002)"
+  },
+  {
+   "id": "RV04",
+   "stage": "005",
+   "runs_on": "RV-DEV-014",
+   "case": "a complete device observation, and a simulator log renamed as one",
+   "expected": "the accepted rule's word; the log refused where its source is declared"
+  },
+  {
+   "id": "RV05",
+   "stage": "005",
+   "runs_on": "RV-DEV-015",
+   "case": "8 ≤ d_X ≤ 10 from a certificate and a reviewed argument",
+   "expected": "the weaker strength; no exact value"
+  },
+  {
+   "id": "RV06",
+   "stage": "005",
+   "runs_on": "RV-DEV-011",
+   "case": "a statement with renamed bound variables; a changed statement",
+   "expected": "same identity; different identity"
+  },
+  {
+   "id": "RV07",
+   "stage": "005",
+   "runs_on": "RV-DEV-016",
+   "case": "a native Lean result for a named theorem",
+   "expected": "fills the kernel verdict only with theorem, identity, axioms and Lean version"
+  }
+ ]
+}

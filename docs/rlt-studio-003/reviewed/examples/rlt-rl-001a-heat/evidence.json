@@ -1,0 +1,94 @@
+{
+ "format": "rlt-studio/evidence/1-draft",
+ "claim_sha256": "efcd7019291274280825b71bb56e91beb222e4674aed9fc253ced6884921faad",
+ "items": [
+  {
+   "id": "E1",
+   "lane": "proof",
+   "statement": "S1",
+   "parts": [
+    "P1"
+   ],
+   "text": "Accepted by Lean 4.37.0-rc1 and replayed by OxiLean and pinned Nanoda; only the three standard axioms.",
+   "native": {
+    "tool": "OxiLean 0.1.7, Nanoda pinned",
+    "status": "PASS, local and closure"
+   },
+   "strength": "KERNEL_CHECKED",
+   "trusts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "the shared Lean export"
+   ],
+   "run_by": "independent",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/InfinityTwo",
+   "commit": "74376ec1a459808162b7cea9d1899d0ca6efb852",
+   "artifact": {
+    "sha256": "647ab4a7a08cf4747f600258bc2da8a0fe2c6e32b92268ac07871f1d6d858f90",
+    "bytes": null,
+    "locator": "RLT-RL-001A/publication/2026-12-21/rlt-rl-001a-vps-20261221.tar.gz at 82c7a8ad0a76"
+   },
+   "date": "2026-12-21",
+   "observation": null
+  },
+  {
+   "id": "E2",
+   "lane": "proof",
+   "statement": "S2",
+   "parts": [
+    "P2"
+   ],
+   "text": "Accepted by Lean 4.37.0-rc1 and replayed by OxiLean and pinned Nanoda; only the three standard axioms.",
+   "native": {
+    "tool": "OxiLean 0.1.7, Nanoda pinned",
+    "status": "PASS, local and closure"
+   },
+   "strength": "KERNEL_CHECKED",
+   "trusts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "the shared Lean export"
+   ],
+   "run_by": "independent",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/InfinityTwo",
+   "commit": "74376ec1a459808162b7cea9d1899d0ca6efb852",
+   "artifact": {
+    "sha256": "647ab4a7a08cf4747f600258bc2da8a0fe2c6e32b92268ac07871f1d6d858f90",
+    "bytes": null,
+    "locator": "RLT-RL-001A/publication/2026-12-21/rlt-rl-001a-vps-20261221.tar.gz at 82c7a8ad0a76"
+   },
+   "date": "2026-12-21",
+   "observation": null
+  },
+  {
+   "id": "E3",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P2"
+   ],
+   "text": "The archive's own refinement run gives an error ratio of 16.0 from M = 64 to 256.",
+   "native": {
+    "tool": "E_heat.py",
+    "status": "259 of 259 checks, logs identical"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "independent",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/InfinityTwo",
+   "commit": "74376ec1a459808162b7cea9d1899d0ca6efb852",
+   "artifact": {
+    "sha256": "647ab4a7a08cf4747f600258bc2da8a0fe2c6e32b92268ac07871f1d6d858f90",
+    "bytes": null,
+    "locator": "RLT-RL-001A/publication/2026-12-21/rlt-rl-001a-vps-20261221.tar.gz at 82c7a8ad0a76"
+   },
+   "date": "2026-12-21",
+   "observation": null
+  }
+ ]
+}

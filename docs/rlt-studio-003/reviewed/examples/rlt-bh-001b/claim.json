@@ -1,0 +1,61 @@
+{
+ "format": "rlt-studio/claim/1-draft",
+ "id": "RLT-BH-001B",
+ "text": "In simulated circuits of 6 to 14 qubits, gates whose successive axes are perpendicular reach more entropy than gates whose axes are parallel. Satisfying the Yang–Baxter equation adds nothing measurable once the axes are fixed.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT, on Paper 7 v6.0 by Volkan Dagli and co-authors",
+  "citation": "RLT-BH-001B findings, H1 and H2, as read by the RLT-BH-001 report",
+  "locator": "https://github.com/thinkthoughts/fractal-neural-synthesis/blob/e6edb63a473a07a20c7a04da36b35b1621da253d/rlt/bh-001b/FINDINGS.md",
+  "sha256": "e38f49052c6ce490dc282238584dd3dec78beddd8d968c227eebb6016b143c7c",
+  "wording": "paraphrase",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "The entropy gap between overlap 0 and overlap 1 is 0.144, 0.234, 0.393, 0.512 and 0.672 nats at 6, 8, 10, 12 and 14 qubits",
+   "kind": "computational",
+   "bound": "none"
+  },
+  {
+   "id": "P2",
+   "text": "With overlap 0 fixed, satisfying the equation changes entropy by less than 10% of that gap",
+   "kind": "computational",
+   "bound": "upper"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "Entropy is half-cut entropy in nats, at depth equal to the qubit count.",
+   "basis": "REGISTRATION.md"
+  },
+  {
+   "id": "C2",
+   "text": "Rotations follow the paper's Cayley rule. With uniform sampling the effect vanishes.",
+   "basis": "REGISTRATION.md, H1c"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "axis overlap κ",
+   "meaning": "how closely the axes of successive gates on a shared qubit line up: 0 perpendicular, 1 parallel"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "scope",
+   "text": "Simulation with 24 gates per group and 64 fresh seeds per gate; 99% Welch intervals."
+  },
+  {
+   "id": "A2",
+   "kind": "model",
+   "text": "Ideal circuits. No device is modelled."
+  }
+ ],
+ "statements": []
+}

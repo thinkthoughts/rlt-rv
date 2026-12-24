@@ -1,0 +1,28 @@
+{
+ "format": "rlt-studio/correspondence/1-draft",
+ "id": "RV-S2",
+ "claim_sha256": "efcd7019291274280825b71bb56e91beb222e4674aed9fc253ced6884921faad",
+ "statement": "S2",
+ "statement_text_sha256": "a8710be19fabfa3cd8427f3978674a8c1d011f504ab3136012e88522c2d414fe",
+ "date": "2026-12-24",
+ "reviewer": {
+  "name": "Claude, developer session",
+  "relation": "formalization-author"
+ },
+ "items": [
+  {
+   "part": "P2",
+   "relation": "FORMAL_WEAKER",
+   "note": "The theorem bounds the distance to an explicit decaying wave. That this wave is the classical solution is left to the reader."
+  }
+ ],
+ "context": [
+  {
+   "ref": "C3",
+   "agrees": true,
+   "note": "k h²/2 stands where κt is meant."
+  }
+ ],
+ "result": "FAITHFUL_IN_PART",
+ "basis": "Read against RLHeat.lean at the pinned commit."
+}

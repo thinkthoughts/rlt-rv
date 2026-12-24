@@ -1,0 +1,144 @@
+{
+ "format": "rlt-studio/evidence/1-draft",
+ "claim_sha256": "8cb64e28e67b8c23bf898b4bb419a0d52c20c02c49603ccb03277d4140044932",
+ "items": [
+  {
+   "id": "E1",
+   "lane": "proof",
+   "statement": null,
+   "parts": [
+    "P1"
+   ],
+   "text": "Rank certificates for both boundary maps, 41 and 41, and a reviewed dimension argument.",
+   "native": {
+    "tool": "check_witness.py",
+    "status": "level V"
+   },
+   "strength": "CERTIFICATE_CHECKED",
+   "trusts": [
+    "the checking program and Python",
+    "a reviewed dimension argument"
+   ],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/rlt",
+   "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+   "artifact": {
+    "sha256": "edbef6f89ff2e4fb2cd4bbf5b61fc4d81bc75016d685d1e61d90251eee64273d",
+    "bytes": 553,
+    "locator": "research/qec-002b/MANIFEST.sha256"
+   },
+   "date": "2026-11-25",
+   "observation": null
+  },
+  {
+   "id": "E2",
+   "lane": "proof",
+   "statement": null,
+   "parts": [
+    "P2"
+   ],
+   "text": "One explicit cycle of weight 10, with a certificate that it is not a boundary.",
+   "native": {
+    "tool": "check_witness.py",
+    "status": "level V"
+   },
+   "strength": "CERTIFICATE_CHECKED",
+   "trusts": [
+    "the checking program and Python"
+   ],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/rlt",
+   "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+   "artifact": {
+    "sha256": "edbef6f89ff2e4fb2cd4bbf5b61fc4d81bc75016d685d1e61d90251eee64273d",
+    "bytes": 553,
+    "locator": "research/qec-002b/MANIFEST.sha256"
+   },
+   "date": "2026-11-25",
+   "observation": null
+  },
+  {
+   "id": "E3",
+   "lane": "proof",
+   "statement": null,
+   "parts": [
+    "P3"
+   ],
+   "text": "Every cycle of weight 7 or less is listed, and each is a boundary. That the list is complete rests on a reviewed argument.",
+   "native": {
+    "tool": "RLT-QEC-002a",
+    "status": "level R"
+   },
+   "strength": "REVIEWED_ARGUMENT",
+   "trusts": [
+    "the completeness argument",
+    "its match with the program"
+   ],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/rlt",
+   "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+   "artifact": {
+    "sha256": "839cb14e5a04a5f12b7adc2ea4829b5fe7a013c57102c6fd7a2837befc3ff8dd",
+    "bytes": 383,
+    "locator": "research/qec-002a/MANIFEST.sha256"
+   },
+   "date": "2026-11-25",
+   "observation": null
+  },
+  {
+   "id": "E4",
+   "lane": "proof",
+   "statement": "S1",
+   "parts": [
+    "P3"
+   ],
+   "text": "The upstream project states this bound as a Lean theorem. RLT has not rebuilt it.",
+   "native": {
+    "tool": "upstream report",
+    "status": "stated"
+   },
+   "strength": "REPORTED_BY_SOURCE",
+   "trusts": [
+    "the upstream report"
+   ],
+   "run_by": "claim-author",
+   "possession": "REPORTED",
+   "repository": "https://github.com/QECLean/bb-distance-lean",
+   "commit": "a83cafad4d041427af4ddb54085493d3f9dd02d2",
+   "artifact": null,
+   "date": "2026-11-25",
+   "observation": null
+  },
+  {
+   "id": "E5",
+   "lane": "execution",
+   "statement": null,
+   "parts": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "text": "Both reproductions ran again: 46 masks, ranks 41 and 41, k = 8, weight 10.",
+   "native": {
+    "tool": "reproduce.sh",
+    "status": "PASS"
+   },
+   "strength": null,
+   "trusts": [],
+   "run_by": "developer",
+   "possession": "INSPECTED",
+   "repository": "https://github.com/thinkthoughts/rlt",
+   "commit": "6514e29a59e2805b7feded176763318afe05b1d5",
+   "artifact": {
+    "sha256": "edbef6f89ff2e4fb2cd4bbf5b61fc4d81bc75016d685d1e61d90251eee64273d",
+    "bytes": 553,
+    "locator": "research/qec-002b/MANIFEST.sha256"
+   },
+   "date": "2026-12-23",
+   "observation": null
+  }
+ ]
+}
