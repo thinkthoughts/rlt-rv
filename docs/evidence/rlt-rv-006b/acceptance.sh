@@ -13,7 +13,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../../.." && pwd); mkdir -
 T=$OUT/stages.tsv; : > "$T"; V=$OUT/venv/bin/python; export PYTHONDONTWRITEBYTECODE=1; unset PYTHONPATH
 BASE=5b8a95e3541be478cee18e3a52305681daa41641; REG=77f6467ddf69d265434fd85ff40c27e5620c1b44; AMD=7b18cebe82debd0beca3b3606fad6cba4fcdb7a9
 O3=018f2148b21c1b20cedd353506b0706adef46b94; VELVET=ff041652e647fa088f84bde041e5508707eade4d
-stage() { n=$1; shift; "$@" > "$OUT/logs/$n.txt" 2>&1; c=$?; [ $c = 0 ] && s=PASS || s=FAIL; printf '%s\t%s\t%s\n' "$n" "$s" "$c" | tee -a "$T"; }
+stage() { name=$1; shift; "$@" > "$OUT/logs/$name.txt" 2>&1; c=$?; [ $c = 0 ] && s=PASS || s=FAIL; printf '%s\t%s\t%s\n' "$name" "$s" "$c" | tee -a "$T"; }
 g() { git -C "$ROOT" "$@"; }
 identity() {
   [ "$(g rev-parse HEAD)" = "$C006B" ] && [ -z "$(g status --porcelain)" ] || { echo "HEAD or worktree"; return 1; }
@@ -22,7 +22,7 @@ additions() {  # accepted files stay byte-identical; new files stay inside the r
   [ -z "$(g diff --name-only --diff-filter=a $BASE HEAD)" ] || { g diff --name-status --diff-filter=a $BASE HEAD; return 1; }
   bad=$(g diff --name-only $BASE HEAD | grep -vE '^(src/rlt_rv/execution/[a-z_]+\.py|(src/rlt_rv/data|spec)/execution-[a-z]+-1\.schema\.json|tests/test_execution_correspondence\.py|tests/data/execution/.+|docs/.+)$')
   [ -z "$bad" ] || { echo "$bad"; return 1; }
-  n=$(cat "$ROOT"/src/rlt_rv/execution/*.py | wc -l); echo "source lines $n"; [ "$n" -le 400 ]; }
+  lines=$(cat "$ROOT"/src/rlt_rv/execution/*.py | wc -l); echo "source lines $lines"; [ "$lines" -le 400 ]; }
 install() { python3 -m venv "$OUT/venv" && "$V" -m pip install -q "$ROOT" "$ROOT/sdk" && "$V" -m pip check; }
 registration() {  # registered before the code, unchanged since, and consistent with itself
   g diff --exit-code $REG HEAD -- docs/evidence/rlt-rv-006b/controls.json docs/evidence/rlt-rv-006b/check_registration.py docs/RLT-RV-006B-REGISTRATION.md || return 1
