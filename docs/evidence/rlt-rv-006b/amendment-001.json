@@ -1,0 +1,42 @@
+{
+ "format": "rlt-rv-006b/amendment/1",
+ "id": "001",
+ "registered": "2026-12-23",
+ "status": "REGISTERED BEFORE IMPLEMENTATION",
+ "leaves_unchanged": "controls.json: rules X1-X7, 49 controls, 10 mutants, every expected result",
+ "approved_by_dan": ["implementation", "CONTRADICTED as the correspondence failure status", "ids 006A and 006B", "RV-DEV-013 to 015 marked Assessed"],
+ "ties": {
+  "P1": "same program: the declaration name and the source digest agree between the record, the theorem's source and the run",
+  "P2": "for an export replay, the theorem's own statement names the program's declaration, as read from the export",
+  "C1": "separate termination evidence names the same theorem, the same contract mode and the same proof document digest",
+  "C2": "separate termination evidence covers a case only if it lists that case",
+  "T1": "termination rests on a theorem in the same proof document, accepted by every engine that ran, whose statement names the same program",
+  "effect": "P1 or P2 broken: rule X1. C1, C2 or T1 broken: the evidence counts as absent. A total contract whose termination theorem breaks T1 is decided as if it were unstated, without evidence (rule X6)"
+ },
+ "controls": [
+  {"id": "T01", "title": "termination evidence names another program", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "P1"},
+  {"id": "T02", "title": "termination evidence names the program at another source digest", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "P1"},
+  {"id": "T03", "title": "termination evidence names another theorem", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "C1"},
+  {"id": "T04", "title": "termination evidence names another contract mode", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "C1"},
+  {"id": "T05", "title": "termination evidence names another proof document", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "C1"},
+  {"id": "T06", "title": "termination evidence covers one of two agreeing cases", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "C2"},
+  {"id": "T07", "title": "termination theorem rejected in its closure", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "T1"},
+  {"id": "T08", "title": "termination theorem accepted, but its statement names another program", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "T1"},
+  {"id": "T09", "title": "total contract whose termination theorem names another program", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "T1"},
+  {"id": "T10", "title": "total contract whose termination theorem is rejected in its closure", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "T1"},
+  {"id": "T11", "title": "accepted theorem whose statement never names the program that ran", "expect": "NOT_ESTABLISHED", "exit": 3, "tie": "P2"},
+  {"id": "T12", "title": "contradicting run beside termination evidence for another program", "expect": "CONTRADICTED", "exit": 1, "tie": "P1"},
+  {"id": "T13", "title": "termination evidence with a missing field", "expect": "REFUSED", "exit": 2, "tie": "C1"},
+  {"id": "L01", "title": "a changed operator reading changes the result, while the proof block stays byte-identical and the reading stays marked as unchecked", "expect": "CONTRADICTED", "exit": 1, "tie": "reading"},
+  {"id": "L02", "title": "a reading without its text or its reader", "expect": "REFUSED", "exit": 2, "tie": "reading"},
+  {"id": "L03", "title": "axioms of a native Lean check are marked as stated, and those of an export replay as read from the export", "expect": "CONSISTENT", "exit": 0, "tie": "reading"}
+ ],
+ "mutants": [
+  {"id": "M11", "title": "termination evidence is used without the program tie", "detected_by": ["T01", "T02"]},
+  {"id": "M12", "title": "termination evidence is used without the contract tie", "detected_by": ["T03", "T04", "T05"]},
+  {"id": "M13", "title": "the termination theorem's statement goes unread", "detected_by": ["T08", "T09"]},
+  {"id": "M14", "title": "the termination theorem's outcome goes unread", "detected_by": ["T07", "T10"]},
+  {"id": "M15", "title": "case coverage of termination evidence is ignored", "detected_by": ["T06"]},
+  {"id": "M16", "title": "the theorem's statement goes unread", "detected_by": ["T11"]}
+ ]
+}
