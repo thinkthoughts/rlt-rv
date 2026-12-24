@@ -1,0 +1,348 @@
+{
+ "format": "rlt-rv-006b3/amendment/1",
+ "id": "001",
+ "registered": "2026-12-23",
+ "status": "REGISTERED BEFORE IMPLEMENTATION",
+ "amends": "docs/evidence/rlt-rv-006b3/controls.json at 054ed62ad9c14a7fd00ddfa113c87507e6b84543, which stays unchanged",
+ "retires": [
+  {
+   "id": "B12",
+   "why": "one status for verdict and refusal leaves nothing to compare; the report alone says which it is"
+  },
+  {
+   "id": "Y11",
+   "why": "its condition B12 is retired"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "B05",
+   "failure": "UNEXPECTED_STATUS",
+   "holds_when": "the exit status is 0"
+  }
+ ],
+ "bound_exit_statuses": {
+  "0": "a complete report is in place, with a verdict or a refusal: read it",
+  "64": "usage",
+  "70": "the checker failed and could say so; there is no report"
+ },
+ "replaces": [
+  {
+   "id": "E01",
+   "title": "process exits 0 and writes no report",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "E05",
+   "title": "process exits 20 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E06",
+   "title": "process exits 21 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I01",
+   "title": "valid report with a verdict, exit 0: the conventional success",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONSISTENT"
+  },
+  {
+   "id": "I02",
+   "title": "valid report with a verdict, exit 1",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I03",
+   "title": "valid report with a verdict, exit 2",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I04",
+   "title": "valid report with a verdict, exit 3",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I05",
+   "title": "valid report with a verdict, exit 21",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I06",
+   "title": "valid report with a verdict, exit 70",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I07",
+   "title": "valid refusal, exit 20",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I08",
+   "title": "valid refusal, exit 2",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I09",
+   "title": "exit 137, as a shell reports a killed process, with a valid report",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "P03",
+   "title": "SIGTERM after a complete, valid report",
+   "violates": [
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "P05",
+   "title": "time limit reached after a complete, valid report",
+   "violates": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TIMEOUT"
+  },
+  {
+   "id": "J05",
+   "title": "SystemExit(0) from inside the checker",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "J06",
+   "title": "SystemExit(20) from inside the checker, before a report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J09",
+   "title": "exception after the report is in place, before the exit",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W05",
+   "title": "a file already stands at the report path: it stays untouched",
+   "violates": [
+    "B05",
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W06",
+   "title": "killed after the file is in place, before the exit",
+   "violates": [
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "A03",
+   "title": "the bound command exits 0 for every report it completes, whether verdict or refusal, so the status cannot tell them apart"
+  }
+ ],
+ "adds": [
+  {
+   "id": "AA01",
+   "title": "agreeing, contradicting, open and refused records: exit 0 each time, and four different outcomes",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA02",
+   "title": "a wrapper that turns a crash into exit 0",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "AA03",
+   "title": "the same wrapper, with an earlier valid report at the report path",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "AA04",
+   "title": "another program that exits 0 and prints CONSISTENT",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "AA05",
+   "title": "the checker aborts (SIGABRT) and cannot report its own failure",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "AA06",
+   "title": "the checker's own handler for unexpected exceptions fails",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "AA07",
+   "title": "exit 0 with an unfinished report under its temporary name only",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "AA08",
+   "title": "a refusal with exit 0: the outcome is REFUSED, its verdict field is null",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA09",
+   "title": "`check --help` says that reading its exit status alone is deprecated and unsuitable for acceptance-grade verification; its output and statuses stay as they are",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA10",
+   "title": "syntax-tree scan of src, sdk and studio: only the caller starts the checker, and nothing maps an exit status of the checker to a verdict",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA11",
+   "title": "the developer evidence lists guarantees and known limitations separately, and keeps finding 002 open for 006B and 006B2",
+   "outcome": "PROPERTY"
+  }
+ ],
+ "mutants": {
+  "replaces": [
+   {
+    "id": "Y04",
+    "side": "caller",
+    "title": "the exit status goes unread",
+    "drops": "B05",
+    "detected_by": [
+     "I02",
+     "I03",
+     "I04",
+     "I05",
+     "I06",
+     "I07",
+     "I08",
+     "I09",
+     "J09"
+    ]
+   },
+   {
+    "id": "Y25",
+    "side": "checker",
+    "title": "the status of the bound command depends on the verdict",
+    "detected_by": [
+     "AA01"
+    ]
+   }
+  ],
+  "adds": [
+   {
+    "id": "Y27",
+    "side": "checker",
+    "title": "a refusal has a status of its own",
+    "detected_by": [
+     "AA01",
+     "AA08"
+    ]
+   },
+   {
+    "id": "Y28",
+    "side": "caller",
+    "title": "with exit 0, a missing report counts as CONSISTENT",
+    "detected_by": [
+     "E01",
+     "J05",
+     "AA02",
+     "AA04",
+     "AA07"
+    ]
+   }
+  ]
+ }
+}

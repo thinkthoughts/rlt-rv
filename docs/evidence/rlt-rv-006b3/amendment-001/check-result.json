@@ -1,0 +1,14 @@
+{
+ "replaced_controls": 20,
+ "added_controls": 11,
+ "controls_total": 119,
+ "conditions": 12,
+ "mutants_total": 27,
+ "combinations_of_conditions": 4096,
+ "combinations_that_let_the_report_decide": 1,
+ "conditions_backed_by_a_later_one": [
+  "B01",
+  "B04"
+ ],
+ "problems": []
+}

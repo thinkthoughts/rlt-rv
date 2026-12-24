@@ -1,0 +1,1320 @@
+{
+ "format": "rlt-rv-006b3/effective/1",
+ "from": [
+  "controls.json",
+  "amendment-001/amendment.json"
+ ],
+ "conditions": [
+  {
+   "id": "B01",
+   "failure": "RECORD_DIFFERS",
+   "holds_when": "before the start, the record on disk has the digest that the caller registered"
+  },
+  {
+   "id": "B02",
+   "failure": "NOT_STARTED",
+   "holds_when": "the checker process started"
+  },
+  {
+   "id": "B03",
+   "failure": "TIMEOUT",
+   "holds_when": "the process ended within the time limit"
+  },
+  {
+   "id": "B04",
+   "failure": "TERMINATED",
+   "holds_when": "the process ended by itself, without a signal"
+  },
+  {
+   "id": "B05",
+   "failure": "UNEXPECTED_STATUS",
+   "holds_when": "the exit status is 0"
+  },
+  {
+   "id": "B06",
+   "failure": "NO_REPORT",
+   "holds_when": "a regular file stands at the report path, which was empty when this invocation began"
+  },
+  {
+   "id": "B07",
+   "failure": "MALFORMED_REPORT",
+   "holds_when": "the file is within the size limit, one strict JSON document, and valid under execution-report-1.schema.json"
+  },
+  {
+   "id": "B08",
+   "failure": "DAMAGED_REPORT",
+   "holds_when": "the report's own digest matches its contents"
+  },
+  {
+   "id": "B09",
+   "failure": "OTHER_INVOCATION",
+   "holds_when": "the report names the identifier made for this invocation"
+  },
+  {
+   "id": "B10",
+   "failure": "OTHER_INPUTS",
+   "holds_when": "the report names the registered record digest, which in turn fixes every input file"
+  },
+  {
+   "id": "B11",
+   "failure": "OTHER_CHECKER",
+   "holds_when": "the report names the checker version and source digest that the caller expects"
+  },
+  {
+   "id": "B13",
+   "failure": "CONTRADICTORY_REPORT",
+   "holds_when": "the contents agree with each other, with rules X1 to X7 and with the registered record"
+  }
+ ],
+ "controls": [
+  {
+   "id": "V01",
+   "title": "agreeing record",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONSISTENT"
+  },
+  {
+   "id": "V02",
+   "title": "contradicting record",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONTRADICTED"
+  },
+  {
+   "id": "V03",
+   "title": "record with an open condition",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "V04",
+   "title": "registered record that names a file with another digest: the checker refuses it",
+   "violates": [],
+   "outcome": "REFUSED",
+   "detail": "DIGEST_MISMATCH"
+  },
+  {
+   "id": "V05",
+   "title": "several cases, one of them contradicted",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONTRADICTED"
+  },
+  {
+   "id": "V06",
+   "title": "megabytes of output on standard output and standard error beside a valid report",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONSISTENT"
+  },
+  {
+   "id": "E01",
+   "title": "process exits 0 and writes no report",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "E02",
+   "title": "process exits 1 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E03",
+   "title": "process exits 2 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E04",
+   "title": "process exits 3 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E05",
+   "title": "process exits 20 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E06",
+   "title": "process exits 21 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "E07",
+   "title": "process exits 70 and writes no report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "S01",
+   "title": "an earlier, valid report of the same record stands in for the new one",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "S02",
+   "title": "the same, where the earlier verdict differs from the current one",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "S03",
+   "title": "a report with the current identifier about another record",
+   "violates": [
+    "B10"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INPUTS"
+  },
+  {
+   "id": "S04",
+   "title": "the record changed after registration, before the start",
+   "violates": [
+    "B01",
+    "B10"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "RECORD_DIFFERS"
+  },
+  {
+   "id": "S05",
+   "title": "the record changed after the start, before the checker read it",
+   "violates": [
+    "B10"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INPUTS"
+  },
+  {
+   "id": "S06",
+   "title": "a report by another checker version",
+   "violates": [
+    "B11"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_CHECKER"
+  },
+  {
+   "id": "S07",
+   "title": "a report by the same version with other source",
+   "violates": [
+    "B11"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_CHECKER"
+  },
+  {
+   "id": "S08",
+   "title": "two invocations at the same time, with their reports exchanged",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "S09",
+   "title": "a report from an earlier invocation at the report path, and a process that writes nothing",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "S10",
+   "title": "an input file changed after registration, the record unchanged",
+   "violates": [],
+   "outcome": "REFUSED",
+   "detail": "DIGEST_MISMATCH"
+  },
+  {
+   "id": "M01",
+   "title": "empty file",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M02",
+   "title": "cut at every tenth of its length",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M03",
+   "title": "a second document after the first",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M04",
+   "title": "a repeated key, at the top and nested",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M05",
+   "title": "an unknown field",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M06",
+   "title": "a missing field, for every required field",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M07",
+   "title": "a wrong type, for every field",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M08",
+   "title": "unknown format name",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M09",
+   "title": "a bare execution-correspondence/2 result without its envelope",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M10",
+   "title": "bytes that are no UTF-8, and a lone surrogate",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M11",
+   "title": "larger than the size limit",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M12",
+   "title": "NaN or Infinity",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M13",
+   "title": "neither verdict nor refusal, and both together",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M14",
+   "title": "an identifier in the wrong form",
+   "violates": [
+    "B07"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "MALFORMED_REPORT"
+  },
+  {
+   "id": "M15",
+   "title": "valid JSON and schema, one value changed, digest unchanged",
+   "violates": [
+    "B08"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "DAMAGED_REPORT"
+  },
+  {
+   "id": "M16",
+   "title": "a symbolic link, a directory or a named pipe at the report path",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "D01",
+   "title": "overall result differs from what its cases give, all six combinations",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D02",
+   "title": "a case's result differs from what its rule gives",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D03",
+   "title": "a case's rule differs from the first rule that applies",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D04",
+   "title": "the inner exit field differs from the inner result",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D05",
+   "title": "a case of the record is missing",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D06",
+   "title": "a case the record lacks",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D07",
+   "title": "a case listed twice",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D08",
+   "title": "a value, reading or input that differs from the record",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D09",
+   "title": "the proof status differs from its closure outcomes",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D10",
+   "title": "the reading is marked as checked",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D11",
+   "title": "decided_by names other cases",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D12",
+   "title": "CONSISTENT while a returned result is open",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "D13",
+   "title": "the inner result digest is wrong while the report's own digest is right",
+   "violates": [
+    "B13"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CONTRADICTORY_REPORT"
+  },
+  {
+   "id": "I01",
+   "title": "valid report with a verdict, exit 0: the conventional success",
+   "violates": [],
+   "outcome": "VERDICT",
+   "detail": "CONSISTENT"
+  },
+  {
+   "id": "I02",
+   "title": "valid report with a verdict, exit 1",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I03",
+   "title": "valid report with a verdict, exit 2",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I04",
+   "title": "valid report with a verdict, exit 3",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I05",
+   "title": "valid report with a verdict, exit 21",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I06",
+   "title": "valid report with a verdict, exit 70",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I07",
+   "title": "valid refusal, exit 20",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I08",
+   "title": "valid refusal, exit 2",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "I09",
+   "title": "exit 137, as a shell reports a killed process, with a valid report",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "P01",
+   "title": "killed (SIGKILL) before a report",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "P02",
+   "title": "segmentation fault",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "P03",
+   "title": "SIGTERM after a complete, valid report",
+   "violates": [
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "P04",
+   "title": "time limit reached before a report",
+   "violates": [
+    "B03",
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TIMEOUT"
+  },
+  {
+   "id": "P05",
+   "title": "time limit reached after a complete, valid report",
+   "violates": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TIMEOUT"
+  },
+  {
+   "id": "P06",
+   "title": "the checker ends with a valid report, while a child of it holds its output open past the time limit",
+   "violates": [
+    "B03"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TIMEOUT"
+  },
+  {
+   "id": "P07",
+   "title": "executable missing",
+   "violates": [
+    "B02",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NOT_STARTED"
+  },
+  {
+   "id": "P08",
+   "title": "executable without permission to run",
+   "violates": [
+    "B02",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NOT_STARTED"
+  },
+  {
+   "id": "P09",
+   "title": "os._exit(1) in the middle of the check",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "P10",
+   "title": "memory limit reached",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J01",
+   "title": "RuntimeError in the decision",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J02",
+   "title": "MemoryError while the export is read",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J03",
+   "title": "RecursionError while the statement is read",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J04",
+   "title": "KeyboardInterrupt",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "J05",
+   "title": "SystemExit(0) from inside the checker",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "J06",
+   "title": "SystemExit(20) from inside the checker, before a report",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J07",
+   "title": "ImportError at start, before any handler exists",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J08",
+   "title": "exception while the report is assembled",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J09",
+   "title": "exception after the report is in place, before the exit",
+   "violates": [
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "J10",
+   "title": "unexpected exception in the caller while it judges a report",
+   "violates": [],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "CALLER_ERROR"
+  },
+  {
+   "id": "W01",
+   "title": "killed halfway through writing",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "W02",
+   "title": "disk full",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W03",
+   "title": "fsync fails",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W04",
+   "title": "putting the finished file in place fails",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W05",
+   "title": "a file already stands at the report path: it stays untouched",
+   "violates": [
+    "B05",
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "W06",
+   "title": "killed after the file is in place, before the exit",
+   "violates": [
+    "B04",
+    "B05"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "W07",
+   "title": "report folder removed during the run",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "AA02",
+   "title": "a wrapper that turns a crash into exit 0",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "AA03",
+   "title": "the same wrapper, with an earlier valid report at the report path",
+   "violates": [
+    "B09"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "OTHER_INVOCATION"
+  },
+  {
+   "id": "AA04",
+   "title": "another program that exits 0 and prints CONSISTENT",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  },
+  {
+   "id": "AA05",
+   "title": "the checker aborts (SIGABRT) and cannot report its own failure",
+   "violates": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "TERMINATED"
+  },
+  {
+   "id": "AA06",
+   "title": "the checker's own handler for unexpected exceptions fails",
+   "violates": [
+    "B05",
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "UNEXPECTED_STATUS"
+  },
+  {
+   "id": "AA07",
+   "title": "exit 0 with an unfinished report under its temporary name only",
+   "violates": [
+    "B06"
+   ],
+   "outcome": "EXECUTION_FAILURE",
+   "detail": "NO_REPORT"
+  }
+ ],
+ "properties": [
+  {
+   "id": "A01",
+   "title": "an outcome with EXECUTION_FAILURE or REFUSED carries no verdict: the field is null and says why"
+  },
+  {
+   "id": "A02",
+   "title": "using an outcome as true or false raises an error, for every kind of outcome"
+  },
+  {
+   "id": "A03",
+   "title": "the bound command exits 0 for every report it completes, whether verdict or refusal, so the status cannot tell them apart"
+  },
+  {
+   "id": "A04",
+   "title": "identifiers are 256 random bits, made by the caller, new for every invocation"
+  },
+  {
+   "id": "A05",
+   "title": "the report folder is new, private to the user, and removed afterwards; a failure keeps its evidence in the outcome: status, signal, duration, and the end of standard error"
+  },
+  {
+   "id": "A06",
+   "title": "standard output and standard error never influence the outcome, also when they contain a valid report"
+  },
+  {
+   "id": "A07",
+   "title": "specification v1.0.0 refuses VERDICT, REFUSED, EXECUTION_FAILURE and every failure code as a declaration outcome"
+  },
+  {
+   "id": "A08",
+   "title": "an execution failure leaves the kernel's outcome in the proof document untouched"
+  },
+  {
+   "id": "A09",
+   "title": "the outcome names invocation, record digest, checker version and source digest"
+  },
+  {
+   "id": "A10",
+   "title": "the caller never retries by itself"
+  },
+  {
+   "id": "A11",
+   "title": "after a time limit no process of the group is left"
+  },
+  {
+   "id": "AA01",
+   "title": "agreeing, contradicting, open and refused records: exit 0 each time, and four different outcomes",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA08",
+   "title": "a refusal with exit 0: the outcome is REFUSED, its verdict field is null",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA09",
+   "title": "`check --help` says that reading its exit status alone is deprecated and unsuitable for acceptance-grade verification; its output and statuses stay as they are",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA10",
+   "title": "syntax-tree scan of src, sdk and studio: only the caller starts the checker, and nothing maps an exit status of the checker to a verdict",
+   "outcome": "PROPERTY"
+  },
+  {
+   "id": "AA11",
+   "title": "the developer evidence lists guarantees and known limitations separately, and keeps finding 002 open for 006B and 006B2",
+   "outcome": "PROPERTY"
+  }
+ ],
+ "compatibility": [
+  {
+   "id": "K01",
+   "title": "`check` without binding: byte-identical output and equal exit status to 3ba94cb for every control of 006B and 006B2"
+  },
+  {
+   "id": "K02",
+   "title": "`check`: an unexpected exception exits 70 instead of 1, and prints no result"
+  },
+  {
+   "id": "K03",
+   "title": "`check --out`: an interrupted write leaves no file under the requested name; an existing file stays untouched"
+  },
+  {
+   "id": "K04",
+   "title": "`axioms`: the same output; an unexpected exception exits 70"
+  },
+  {
+   "id": "K05",
+   "title": "rules X1 to X7, claim/1, claim/2, termination/1, correspondence/1 and correspondence/2: byte-identical"
+  },
+  {
+   "id": "K06",
+   "title": "all controls and mutants of 006B and 006B2: same results"
+  },
+  {
+   "id": "K07",
+   "title": "candidate 3ba94cb, finding 002, and all documents, evidence and fixtures of 006A, 006B and 006B2: byte-identical"
+  },
+  {
+   "id": "K08",
+   "title": "every file of the accepted base 5b8a95e: byte-identical; its suites give the same results"
+  },
+  {
+   "id": "K09",
+   "title": "the reproduction script of finding 002, unchanged, on the new candidate: its injected error exits 70"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "Y01",
+   "side": "caller",
+   "title": "the record's digest before the start goes unread",
+   "drops": "B01",
+   "detected_by": [
+    "S04"
+   ]
+  },
+  {
+   "id": "Y02",
+   "side": "caller",
+   "title": "the time limit goes unread once a report exists",
+   "drops": "B03",
+   "detected_by": [
+    "P05",
+    "P06"
+   ]
+  },
+  {
+   "id": "Y03",
+   "side": "caller",
+   "title": "signals go unread",
+   "drops": "B04",
+   "detected_by": [
+    "P03",
+    "W06"
+   ]
+  },
+  {
+   "id": "Y04",
+   "side": "caller",
+   "title": "the exit status goes unread",
+   "drops": "B05",
+   "detected_by": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "J09"
+   ]
+  },
+  {
+   "id": "Y05",
+   "side": "caller",
+   "title": "any file type at the report path is followed",
+   "drops": "B06",
+   "detected_by": [
+    "M16"
+   ]
+  },
+  {
+   "id": "Y06",
+   "side": "caller",
+   "title": "the schema goes unread",
+   "drops": "B07",
+   "detected_by": [
+    "M05",
+    "M06",
+    "M07"
+   ]
+  },
+  {
+   "id": "Y07",
+   "side": "caller",
+   "title": "the report's own digest goes unread",
+   "drops": "B08",
+   "detected_by": [
+    "M15"
+   ]
+  },
+  {
+   "id": "Y08",
+   "side": "caller",
+   "title": "the identifier goes unread",
+   "drops": "B09",
+   "detected_by": [
+    "S01",
+    "S02",
+    "S08",
+    "S09"
+   ]
+  },
+  {
+   "id": "Y09",
+   "side": "caller",
+   "title": "the record digest in the report goes unread",
+   "drops": "B10",
+   "detected_by": [
+    "S03",
+    "S05"
+   ]
+  },
+  {
+   "id": "Y10",
+   "side": "caller",
+   "title": "the checker's identity goes unread",
+   "drops": "B11",
+   "detected_by": [
+    "S06",
+    "S07"
+   ]
+  },
+  {
+   "id": "Y12",
+   "side": "caller",
+   "title": "the contents are never compared",
+   "drops": "B13",
+   "detected_by": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13"
+   ]
+  },
+  {
+   "id": "Y13",
+   "side": "caller",
+   "title": "exit 1 without a report counts as CONTRADICTED",
+   "detected_by": [
+    "E02",
+    "P09"
+   ]
+  },
+  {
+   "id": "Y14",
+   "side": "caller",
+   "title": "exit 0 without a report counts as CONSISTENT",
+   "detected_by": [
+    "E01",
+    "J05"
+   ]
+  },
+  {
+   "id": "Y15",
+   "side": "caller",
+   "title": "any failure counts as NOT_ESTABLISHED",
+   "detected_by": [
+    "E04",
+    "M01",
+    "P01"
+   ]
+  },
+  {
+   "id": "Y16",
+   "side": "caller",
+   "title": "a failure counts as REFUSED",
+   "detected_by": [
+    "E03",
+    "P02"
+   ]
+  },
+  {
+   "id": "Y17",
+   "side": "caller",
+   "title": "an outcome is true when its verdict is CONSISTENT",
+   "detected_by": [
+    "A02"
+   ]
+  },
+  {
+   "id": "Y18",
+   "side": "caller",
+   "title": "the last verdict is kept after a failure",
+   "detected_by": [
+    "A01"
+   ]
+  },
+  {
+   "id": "Y19",
+   "side": "caller",
+   "title": "a report on standard output is accepted when the file is missing",
+   "detected_by": [
+    "A06"
+   ]
+  },
+  {
+   "id": "Y20",
+   "side": "caller",
+   "title": "the identifier is a counter or the time",
+   "detected_by": [
+    "A04"
+   ]
+  },
+  {
+   "id": "Y21",
+   "side": "caller",
+   "title": "only the process itself is stopped at the time limit, and its children go on",
+   "detected_by": [
+    "A11"
+   ]
+  },
+  {
+   "id": "Y22",
+   "side": "checker",
+   "title": "exceptions exit 1",
+   "detected_by": [
+    "K02",
+    "K09"
+   ]
+  },
+  {
+   "id": "Y23",
+   "side": "checker",
+   "title": "the report is written straight to its final name",
+   "detected_by": [
+    "W01",
+    "K03"
+   ]
+  },
+  {
+   "id": "Y24",
+   "side": "checker",
+   "title": "an existing report is replaced",
+   "detected_by": [
+    "W05"
+   ]
+  },
+  {
+   "id": "Y25",
+   "side": "checker",
+   "title": "the status of the bound command depends on the verdict",
+   "detected_by": [
+    "AA01"
+   ]
+  },
+  {
+   "id": "Y26",
+   "side": "checker",
+   "title": "the identifier is left out of the report's own digest",
+   "detected_by": [
+    "M15"
+   ]
+  },
+  {
+   "id": "Y27",
+   "side": "checker",
+   "title": "a refusal has a status of its own",
+   "detected_by": [
+    "AA01",
+    "AA08"
+   ]
+  },
+  {
+   "id": "Y28",
+   "side": "caller",
+   "title": "with exit 0, a missing report counts as CONSISTENT",
+   "detected_by": [
+    "E01",
+    "J05",
+    "AA02",
+    "AA04",
+    "AA07"
+   ]
+  }
+ ]
+}
