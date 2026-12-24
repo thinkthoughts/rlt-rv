@@ -3,8 +3,8 @@
  "about": "altered copies, each refused by check_amendment.py",
  "results": [
   "a registered control file altered: exit 1, a file of the registration changed",
-  "a registered control dropped: exit 1,",
-  "the measurer'\\''s rerun is enough: exit 1, MEASUREMENT_DOCUMENTED too early",
+  "a registered control dropped: exit 1, a registered control is gone",
+  "the measurer's rerun is enough: exit 1, MEASUREMENT_DOCUMENTED too early",
   "undecided counts as agreement: exit 1, corroborated without agreement",
   "measured number as plain mathematics: exit 1, a measured or simulated number passes unmarked",
   "physical claim as mathematics: exit 1, a physical claim passes as mathematics",

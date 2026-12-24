@@ -55,7 +55,7 @@ def main():
     need(subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=REG, capture_output=True).returncode == 0, "a file of the registration changed")
     need(len(C) == len(D["controls"]), "duplicate id"); need({c["id"] for c in base["controls"]} <= set(C), "a registered control is gone")
     rep = {r["id"]: r["registered"] for r in delta["replaced"]}
-    for c in base["controls"]: need(C[c["id"]] == c if c["id"] not in rep else rep[c["id"]] == c and C[c["id"]] != c, f"{c['id']}: changed without record")
+    for c in (c for c in base["controls"] if c["id"] in C): need(C[c["id"]] == c if c["id"] not in rep else rep[c["id"]] == c and C[c["id"]] != c, f"{c['id']}: changed without record")
     need(set(C) - {c["id"] for c in base["controls"]} == set(delta["added"]), "added controls differ from the record")
     # grades
     G = space(D["inputs"]); need({decide(c, D["rules"])[1] for c in G} == {r["id"] for r in D["rules"]}, "an idle grading rule")
