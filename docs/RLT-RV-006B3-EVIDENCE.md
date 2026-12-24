@@ -1,6 +1,6 @@
 # RLT-RV-006B3: developer evidence
 
-2026-12-23. **Developer evidence, held for independent acceptance.** Implements the [registration](RLT-RV-006B3-REGISTRATION.md) with [amendment 001](RLT-RV-006B3-AMENDMENT-001.md), both published before any code at `2c116d0a1f0960ac94c60d5042dca6ee8682f4d5`.
+2026-12-24. **Developer evidence, held for independent acceptance.** Candidate `ddc92bc129598c18226c4cfd149d57b24615c6d5`, stopped here. Implements the [registration](RLT-RV-006B3-REGISTRATION.md) with [amendment 001](RLT-RV-006B3-AMENDMENT-001.md), both published before any code at `2c116d0a1f0960ac94c60d5042dca6ee8682f4d5`.
 
 ## Result: preregistered controls
 
@@ -9,6 +9,10 @@
 | Controls | **116 of 119 as registered**, 3 recorded deviations |
 | Mutants detected | 27 of 27 |
 | 006B2's controls and mutants, 006B's controls and mutants | unchanged results |
+
+- [results.json](evidence/rlt-rv-006b3/results.json) is identical on Python 3.10.20 and 3.13.18. The new test file takes about 65 seconds (limit 120), and the package has 845 lines (limit 850).
+- The acceptance procedure passed 9 of 9 stages from a fresh clone as an ordinary user. RLT-RV suite: 319 run (285 + 34), OK, 17 skipped. SDK suite: 139 run, OK, 24 skipped, since optional tools were absent.
+- **`PASS` in that procedure means that the recorded results reproduce, including the three deviations below.**
 
 ### Three deviations
 
@@ -64,3 +68,15 @@ They take effect only with independent acceptance, and hold for callers that use
 - "Disk full" is produced with a file-size limit. Failures of `fsync` and of putting the file in place are injected. Everything about signals, time limits and memory is real.
 - The operator's statements stay unchecked, as in 006B2.
 - The author wrote the code, the controls and this review.
+
+## Independent acceptance
+
+About 35 minutes, of which the RLT-RV suite took 25 here. Linux, Python 3.10 or later, git and network access are enough.
+
+```sh
+git clone -b rlt-rv-006b3 https://github.com/thinkthoughts/rlt-rv rv006b3 && cd rv006b3
+git checkout ddc92bc129598c18226c4cfd149d57b24615c6d5
+C006B3=ddc92bc129598c18226c4cfd149d57b24615c6d5 sh docs/evidence/rlt-rv-006b3/acceptance.sh ~/rv006b3-acceptance
+```
+
+Expect nine `PASS` lines, `RLT_RV_006B3_ACCEPTANCE=PASS` and exit 0. The [acceptance record](RLT-RV-006B3-ACCEPTANCE-RECORD.md) keeps reproduction, reviewer challenge and final acceptance apart.
