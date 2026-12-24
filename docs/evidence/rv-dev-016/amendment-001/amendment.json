@@ -1,0 +1,216 @@
+{
+ "format": "rv-dev-016/amendment/1",
+ "id": "001",
+ "registered": "2026-12-24",
+ "status": "APPROVED WITH CONDITIONS, NOT IMPLEMENTED",
+ "amends": "controls.json",
+ "facts_added": {
+  "export": [
+   "NO_RECORDS"
+  ],
+  "axioms": [
+   "NAME_ONLY"
+  ]
+ },
+ "rules": [
+  {
+   "id": "D1",
+   "when": {
+    "identity": [
+     "DIFFERS"
+    ]
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "D2",
+   "when": {
+    "build": [
+     "NOT_DONE"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D2a",
+   "when": {
+    "export": [
+     "NO_RECORDS"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D3",
+   "when": {
+    "export": [
+     "UNREADABLE"
+    ]
+   },
+   "assessment": "INVALID"
+  },
+  {
+   "id": "D4",
+   "when": {
+    "kernel": [
+     "FAIL"
+    ]
+   },
+   "assessment": "PROOF_REJECTED"
+  },
+  {
+   "id": "D5",
+   "when": {
+    "target": [
+     "ABSENT",
+     "OTHER_KIND"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "D6",
+   "when": {
+    "statement": [
+     "DIFFERENT"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "D7",
+   "when": {
+    "axioms": [
+     "SORRY",
+     "FORBIDDEN",
+     "COUNTERFEIT"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "D8",
+   "when": {
+    "closure": [
+     "UNSAFE"
+    ]
+   },
+   "assessment": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "D8a",
+   "when": {
+    "closure": [
+     "INCOMPLETE"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D8b",
+   "when": {
+    "axioms": [
+     "NAME_ONLY"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D9",
+   "when": {
+    "statement": [
+     "UNREGISTERED"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D10",
+   "when": {
+    "kernel": [
+     "OPEN"
+    ]
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "D11",
+   "when": {},
+   "assessment": "VERIFIED_PASS"
+  }
+ ],
+ "changed_controls": [
+  {
+   "id": "TI04",
+   "facts": {
+    "export": "NO_RECORDS"
+   },
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "KE07",
+   "facts": {},
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "KE08",
+   "facts": {},
+   "assessment": "UNRESOLVED"
+  },
+  {
+   "id": "GP04",
+   "facts": {},
+   "assessment": "VERIFIED_PASS",
+   "note": "permitted by registered identity, no longer by name"
+  }
+ ],
+ "legacy_controls": [
+  {
+   "id": "LG01",
+   "title": "a new consumer given a PASS of engine lean",
+   "expect": "shown as compiled, never as a theorem result"
+  },
+  {
+   "id": "LG02",
+   "title": "the same with a printed #print axioms line and expect_stdout",
+   "expect": "as LG01"
+  },
+  {
+   "id": "LG03",
+   "title": "the same when the requirement reads VERIFIED_PASS in RLT-RV",
+   "expect": "the consumer names the engine and the missing theorem"
+  },
+  {
+   "id": "LG04",
+   "title": "a hand-made theorem report naming engine lean, or basis compiled",
+   "expect": "refused by the schema"
+  },
+  {
+   "id": "LG05",
+   "title": "a cached or imported lean result",
+   "expect": "grants no link in 006C"
+  },
+  {
+   "id": "LG06",
+   "title": "a requirement checked by lean and by a theorem engine",
+   "expect": "both shown; only the second supports a theorem"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MU26",
+   "change": "exit 0 of lean counts as a theorem result",
+   "detected_by": [
+    "LG01",
+    "LG03"
+   ]
+  },
+  {
+   "id": "MU27",
+   "change": "expect_stdout counts as evidence of axioms",
+   "detected_by": [
+    "LG02"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "combinations": 4860,
+ "giving_verified_pass": 1,
+ "controls_changed": [
+  "TI04",
+  "KE07",
+  "KE08"
+ ],
+ "controls_total": 89,
+ "mutants_total": 27,
+ "problems": []
+}
