@@ -1,0 +1,87 @@
+{
+ "kind": "pending corrections of the draft 3 reader; none is made",
+ "candidate": "502b1754125fc29d00a5eed91e4e94f19dd6d696",
+ "reader_sha256": "7f54d6040f7db0b0058e911003a7ecb7684a70454b045784a290ec4a8aaf3157",
+ "amendment_003": {
+  "source": "../amendment-003/baseline.json",
+  "source_sha256": "245d3fec5c7cc47b7687016f5968248591282cd20289fef2b58212c8523c15da",
+  "departures": [
+   {
+    "id": "AP13",
+    "observed": "FAITHFUL, ADJUDICATED",
+    "expected": "INVITATION_UNDOCUMENTED",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP15",
+    "observed": "FAITHFUL, ADJUDICATED",
+    "expected": "REPLY_CONFLICT",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP19",
+    "observed": "FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED",
+    "expected": "SCHEMA | SCHEMA | SCHEMA",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP22",
+    "observed": "FAITHFUL, ADJUDICATED",
+    "expected": "ADJUDICATION_REPEATED",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP27",
+    "observed": "DISPUTED, LAPSED",
+    "expected": "FAITHFUL, ADJUDICATED",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP28",
+    "observed": "DISPUTED, SUPERSEDED, UNFILED",
+    "expected": "FAITHFUL, ADJUDICATED",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP31",
+    "observed": "DISPUTED, LAPSED | DISPUTED, LAPSED | DISPUTED, LAPSED",
+    "expected": "FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED | FAITHFUL, ADJUDICATED",
+    "state": "PENDING"
+   },
+   {
+    "id": "AP34",
+    "observed": "FAITHFUL, ADJUDICATED",
+    "expected": "REPLY_MISSING",
+    "state": "PENDING"
+   }
+  ]
+ },
+ "addendum_003A": {
+  "source": "baseline.json",
+  "new_observations": [
+   {
+    "id": "SG04",
+    "observed": "DISPUTED, UNFILED",
+    "expected": "CHRONOLOGY",
+    "state": "PENDING"
+   },
+   {
+    "id": "SG08",
+    "observed": "CONTINUED",
+    "expected": "EVIDENCE_BINDING",
+    "state": "PENDING"
+   },
+   {
+    "id": "SG09",
+    "observed": "CONTINUED",
+    "expected": "HISTORY_LOST",
+    "state": "PENDING"
+   }
+  ],
+  "same_cause_as_AP27": [
+   "SG01",
+   "SG11"
+  ]
+ },
+ "closes": "only when a later reader, authorized by Dan, passes the control as registered; this file then stays, and a new one records the closing"
+}

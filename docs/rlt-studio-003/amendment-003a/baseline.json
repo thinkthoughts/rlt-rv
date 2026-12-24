@@ -1,0 +1,139 @@
+{
+ "kind": "developer observation of the unmodified draft 3 reader; no acceptance result",
+ "candidate": "502b1754125fc29d00a5eed91e4e94f19dd6d696",
+ "reader_sha256": "7f54d6040f7db0b0058e911003a7ecb7684a70454b045784a290ec4a8aaf3157",
+ "summary": {
+  "AS_POLICY": 7,
+  "DEPARTS": 5,
+  "NOT_RUN": 11
+ },
+ "controls": [
+  {
+   "id": "SG01",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, LAPSED; original listed",
+   "expected": "FAITHFUL, ADJUDICATED; original listed"
+  },
+  {
+   "id": "SG02",
+   "state": "AS_POLICY",
+   "observed": "SUPERSEDES",
+   "expected": "SUPERSEDES"
+  },
+  {
+   "id": "SG03",
+   "state": "AS_POLICY",
+   "observed": "HISTORY_LOST",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG04",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, UNFILED",
+   "expected": "CHRONOLOGY"
+  },
+  {
+   "id": "SG05",
+   "state": "AS_POLICY",
+   "observed": "SUPERSEDES",
+   "expected": "SUPERSEDES"
+  },
+  {
+   "id": "SG06",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "SG07",
+   "state": "AS_POLICY",
+   "observed": "OTHER_CLAIM | OTHER_STATEMENT",
+   "expected": "OTHER_CLAIM | OTHER_STATEMENT"
+  },
+  {
+   "id": "SG08",
+   "state": "DEPARTS",
+   "observed": "CONTINUED",
+   "expected": "EVIDENCE_BINDING"
+  },
+  {
+   "id": "SG09",
+   "state": "DEPARTS",
+   "observed": "CONTINUED",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG10",
+   "state": "AS_POLICY",
+   "observed": "HISTORY_LOST",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG11",
+   "state": "DEPARTS",
+   "observed": "DISPUTED, LAPSED",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "SG12",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG13",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG14",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG15",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG16",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG17",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG18",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG19",
+   "state": "AS_POLICY",
+   "observed": "DISPUTED",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "SG20",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG21",
+   "state": "NOT_RUN",
+   "why": "checked on: later draft"
+  },
+  {
+   "id": "SG22",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  },
+  {
+   "id": "SG23",
+   "state": "NOT_RUN",
+   "why": "checked on: review report"
+  }
+ ]
+}
