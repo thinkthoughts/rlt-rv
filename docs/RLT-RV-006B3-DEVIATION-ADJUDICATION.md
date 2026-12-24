@@ -6,9 +6,21 @@ Registered 2026-12-24. Candidate, unchanged: `ddc92bc129598c18226c4cfd149d57b246
 
 | Deviation | Dan's decision, 2026-12-24 | State of its conditions |
 |---|---|---|
-| **A07** | conditionally accepted | shown for today's code; open for 006C |
-| **D10** | **pending** | material supplied below |
-| **K03** | accepted as a documented legacy compatibility limitation, with conditions | first shown; second open until 006C exists |
+| **A07** | conditionally accepted | shown by the developer for today's code; the downstream part is a mandatory gate of 006C |
+| **D10** | **accepted**: `MALFORMED_REPORT` is the appropriate rejection code | none |
+| **K03** | accepted as a documented legacy compatibility limitation, with conditions | first shown by the developer; the second is a mandatory gate of 006C |
+
+All three are decided. The conditions of A07 and K03 are carried into 006C by its [amendment 004](https://github.com/thinkthoughts/rlt-rv/blob/rlt-rv-006c-registration/docs/RLT-RV-006C-AMENDMENT-004.md). **If 006C fails one, that deviation's acceptance lapses.**
+
+### Adjudication and verification are different things
+
+| | Adjudication, this record | Independent verification |
+|---|---|---|
+| Answers | can this known departure stand? | does the candidate behave as stated? |
+| Rests on | Dan's judgement and the developer's own demonstrations | a replay or a reviewer's own cases |
+| State | decided | **none received** |
+
+A decision here verifies nothing. The demonstrations below stay developer evidence until gates 1 and 3 of the [acceptance record](RLT-RV-006B3-ACCEPTANCE-RECORD.md) are complete.
 
 [Machine-readable record](evidence/rlt-rv-006b3-acceptance/adjudication.json). The demonstrations come from [one script](evidence/rlt-rv-006b3-acceptance/deviation_demonstrations.py) and its [output](evidence/rlt-rv-006b3-acceptance/deviation-demonstrations.json), run against an untouched checkout of the candidate. **They are the developer's own and were written after the results were known.** They are neither registered controls nor reviewer challenges.
 
@@ -36,14 +48,14 @@ Registered 2026-12-24. Candidate, unchanged: `ddc92bc129598c18226c4cfd149d57b246
 
 **The separation therefore holds while the outcome stays whole.** Code that copies `code` alone into an outcome field would confuse the two. Nothing in the candidate does so, since nothing uses the caller yet.
 
-**Still open: 006C will be the first user.** Its registered control XC01 already requires every failure code, `TIMEOUT` included, to block an entry. *Proposed for 006C, unregistered until Dan approves:*
+**Still open: 006C will be the first user.** Its registered control XC01 already requires every failure code, `TIMEOUT` included, to block an entry. *Approved by Dan on 2026-12-24, and registered as controls XC17 and XC18:*
 
 1. The three events above appear side by side in one reconciliation and stay distinct in every report.
-2. A failure code is stored and shown only together with its `kind`, and never enters a specification outcome field.
+2. A failure code is stored and shown only together with its `kind`, and never enters a specification outcome field. Dan added: a failure code always keeps its outcome type **and its provenance**.
 
 ## D10: which condition rejects the report
 
-**Decision pending.** Control D10 alters one field of a genuine report, `reading.checked`, from `false` to `true`, and renews the digests.
+**Accepted by Dan on 2026-12-24,** option 1 below. The registered expectation stays a miss. Control D10 alters one field of a genuine report, `reading.checked`, from `false` to `true`, and renews the digests.
 
 | | Registered | Observed |
 |---|---|---|
@@ -87,7 +99,7 @@ The new command, killed while writing, left no file under the report's name.
 
 **Condition 2: 006C cannot bypass the caller. Open.** 006C is unimplemented, so nothing can be shown yet. Sixteen controls and nine mutants against a bypass are registered in its [amendment 003](https://github.com/thinkthoughts/rlt-rv/blob/rlt-rv-006c-registration/docs/RLT-RV-006C-AMENDMENT-003.md). In the candidate itself, control AA10 confirms that only the caller starts the checker.
 
-*Reading for Dan to confirm:* 006C depends on an accepted 006B3, so waiting for condition 2 would block both. I treat it, and the open part of A07, as **conditions carried into 006C's acceptance**. If 006C fails them, the acceptance of K03 or A07 lapses.
+**Approved by Dan on 2026-12-24:** 006C depends on an accepted 006B3, so waiting for condition 2 would block both. It is therefore carried into 006C's acceptance as a mandatory gate, together with the open part of A07. If 006C fails them, the acceptance of K03 or A07 lapses.
 
 ## Changes to this record
 

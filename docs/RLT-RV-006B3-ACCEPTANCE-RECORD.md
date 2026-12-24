@@ -7,7 +7,7 @@ Opened 2026-12-24, before any independent result. Candidate, unchanged: `ddc92bc
 | Gate | Question | Decided by | Status |
 |---|---|---|---|
 | **1. Reproduction** | Does an independent run give the recorded results? | independent replay | PENDING |
-| **2. Deviation adjudication** | Can the three recorded deviations stand? | Dan | **PENDING:** A07 and K03 conditionally accepted, D10 open |
+| **2. Deviation adjudication** | Can the three recorded deviations stand? | Dan | **DECIDED 2026-12-24:** D10 accepted; A07 and K03 conditionally accepted, with conditions carried into 006C |
 | **3. Reviewer challenge** | Does the contract hold on at least 50 cases its author never saw? | reviewer's report | PENDING |
 | **4. Final acceptance** | Is the candidate accepted, with its limits? | Dan | PENDING |
 
@@ -32,7 +32,9 @@ The [adjudication record](RLT-RV-006B3-DEVIATION-ADJUDICATION.md) holds the deci
 | | |
 |---|---|
 | Original registered-control result | **116 of 119** |
-| Deviations | 3: two conditionally accepted, one pending |
+| Deviations | 3: one accepted, two conditionally accepted |
+
+**The decisions are judgements, and verify nothing.** No independent evidence has been received for this candidate.
 
 ## Gate 3: reviewer challenge
 
@@ -66,5 +68,6 @@ Considered after gates 1 to 3 are complete, and granted by none of them. The dec
 - **006C** stays unimplemented until 006B3 is accepted and Dan gives the go-ahead.
 - **RV-DEV-013** stays open.
 - The candidates of 006B, 006B2 and 006B3 stay unchanged.
+- **Development is frozen (Dan, 2026-12-24).** A further correction candidate, server work, a merge or a release waits until independent evidence warrants it.
 
 This version replaces the shorter record on branch `rlt-rv-006b3`, which had three parts and is kept as written.
