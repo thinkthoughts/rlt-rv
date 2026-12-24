@@ -1,0 +1,14 @@
+Q1 hand-written registry with unrecognized key: (0, 'VERIFIED')
+Q2 same registry, pinned: (0, 'VERIFIED')
+Q3 v2 schema, same list key, unpinned: (0, 'VERIFIED')
+Q4 v2 schema, pinned: (2, ['rlt-rv: error: ROSTER_INVALID: requirements/requirements.json is not an rlt-rv/requirements/v1 registry'])
+Q5 v2 schema under a new list key: (3, 'INCOMPLETE')
+Q6 v2 import (2, ["rlt-rv: error: r.json: unsupported schema 'rlt-rv/requirements/v2'"])
+Q6 unknown requirement key (0, ['registered 1 requirement(s); registry holds 1'])
+Q6 unknown top-level key (0, ['registered 1 requirement(s); registry holds 1'])
+Q6 misspelt mandatory (0, ['registered 1 requirement(s); registry holds 1'])
+   kept: {'requirements': [{'acceptance': '', 'fields': {}, 'id': 'R-1', 'mandatory': True, 'source': 'r.json#requirements[0]', 'title': '', 'verification': 'semantic'}], 'schema': 'rlt-rv/requirements/v1'}
+Q7 table with extra column (0, ['registered 1 requirement(s); registry holds 1'])
+   kept: {'acceptance': '', 'fields': {'contract': 'partial', 'title': 'x'}, 'id': 'R-1', 'mandatory': True, 'source': 'r.tsv:2', 'title': 'x', 'verification': 'semantic'}
+Q8 unknown check key and top-level key: (0, ['registered 1 independent check(s) for 1 requirement(s); 0 asset(s)']) (0, 'VERIFIED')
+Q9 accepted reader on a FAIL it cannot derive: (2, ['rlt-rv: error: RESULT_INCONSISTENT: the recorded overall FAIL disagrees with its own rows and gates (VERIFIED)'])

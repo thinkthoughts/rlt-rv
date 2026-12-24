@@ -1,0 +1,16 @@
+{
+ "entry_inputs": 24,
+ "overall_inputs": 48,
+ "end_to_end_cases": 7056,
+ "controls": {
+  "integration": 25,
+  "fields": 11,
+  "compatibility": 12,
+  "adversarial": 13,
+  "reading": 6
+ },
+ "controls_total": 67,
+ "mutants": 20,
+ "table_mutants_checked_here": 13,
+ "problems": []
+}

@@ -1,0 +1,1114 @@
+{
+ "format": "rlt-rv-006c/controls/1",
+ "registered": "2026-12-23",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "depends_on": {
+  "candidate_006b": "8ca8ed8b4b69315a71b842b01c7f30a128ecdc0e",
+  "accepted_base": "5b8a95e3541be478cee18e3a52305681daa41641"
+ },
+ "entry": {
+  "inputs": {
+   "checker": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination_link": [
+    "INDEPENDENT",
+    "UNLINKED"
+   ]
+  },
+  "rules": [
+   {
+    "id": "K1",
+    "when": {
+     "checker": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the 006B checker refuses the record"
+   },
+   {
+    "id": "K2",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the record's proof document and the independent engine disagree about the theorem"
+   },
+   {
+    "id": "K3",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "an independently checked theorem excludes the value that was returned"
+   },
+   {
+    "id": "K4",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "the run contradicts a theorem that awaits an independent check here"
+   },
+   {
+    "id": "K5",
+    "when": {
+     "checker": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the 006B checker leaves the record open"
+   },
+   {
+    "id": "K6",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem awaits an independent check here"
+   },
+   {
+    "id": "K7",
+    "when": {
+     "termination_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the termination theorem awaits an independent check here"
+   },
+   {
+    "id": "K8",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "runs, theorem and termination agree, and both theorems were checked here"
+   }
+  ]
+ },
+ "overall": {
+  "inputs": {
+   "base": [
+    "VERIFIED",
+    "FAIL",
+    "INCOMPLETE"
+   ],
+   "contradicted": [
+    true,
+    false
+   ],
+   "contradiction_open": [
+    true,
+    false
+   ],
+   "blocked": [
+    true,
+    false
+   ],
+   "open_mandatory": [
+    true,
+    false
+   ]
+  },
+  "rules": [
+   {
+    "id": "E1",
+    "when": {
+     "base": [
+      "FAIL"
+     ]
+    },
+    "result": "FAIL",
+    "reason": "the accepted overall table gives FAIL"
+   },
+   {
+    "id": "E2",
+    "when": {
+     "contradicted": [
+      true
+     ]
+    },
+    "result": "FAIL",
+    "reason": "an execution contradicts an independently checked theorem"
+   },
+   {
+    "id": "E3",
+    "when": {
+     "contradiction_open": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an execution contradicts a theorem that awaits an independent check"
+   },
+   {
+    "id": "E4",
+    "when": {
+     "blocked": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an execution entry is refused, or its proof outcomes disagree"
+   },
+   {
+    "id": "E5",
+    "when": {
+     "open_mandatory": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a mandatory execution entry is open"
+   },
+   {
+    "id": "E6",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ]
+    },
+    "result": "VERIFIED",
+    "reason": "the accepted overall table gives VERIFIED, and every execution entry permits it"
+   },
+   {
+    "id": "E7",
+    "when": {},
+    "result": "INCOMPLETE",
+    "reason": "the accepted overall table gives INCOMPLETE"
+   }
+  ]
+ },
+ "integration": [
+  {
+   "id": "I01",
+   "title": "Velvet C16 beside its independently checked theorem",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1,
+   "also": "the theorem's requirement stays VERIFIED_PASS, and the engine's report is byte-identical to a run without the entry"
+  },
+  {
+   "id": "I02",
+   "title": "the same contradiction in an optional entry",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "I03",
+   "title": "the same contradiction under an optional requirement",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "I04",
+   "title": "contradiction; the theorem has only a check that names no theorem (lean or command engine)",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "UNLINKED",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I05",
+   "title": "agreeing run; theorem and termination theorem are targets of a fresh passing check",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0,
+   "also": "the result lists the operator's reading and the recorded run as unchecked"
+  },
+  {
+   "id": "I06",
+   "title": "agreeing run; the termination theorem is a target of no check",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "UNLINKED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I07",
+   "title": "agreeing run; the termination theorem's check is rejected or blocked",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "UNLINKED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I08",
+   "title": "agreeing run; the termination theorem's check is a cached result",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "UNLINKED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I09",
+   "title": "agreeing run; the termination theorem was checked in another export",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "UNLINKED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I10",
+   "title": "agreeing run; the theorem was checked in another export",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "UNLINKED",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I11",
+   "title": "agreeing run; the check passes for other targets only",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "UNLINKED",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I12",
+   "title": "partial contract without termination evidence, mandatory entry (006A probe P-103)",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "NOT_ESTABLISHED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I13",
+   "title": "the same entry, registered as optional",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "NOT_ESTABLISHED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0,
+   "also": "the open entry stays visible in the report"
+  },
+  {
+   "id": "I14",
+   "title": "log altered after registration, mandatory entry",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "REFUSED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I15",
+   "title": "log altered after registration, optional entry",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "REFUSED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "altering a file cannot hide a contradiction"
+  },
+  {
+   "id": "I16",
+   "title": "proof document says PASS, the engine here rejects the theorem",
+   "base": "INCOMPLETE",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "DISAGREES",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I17",
+   "title": "proof document says FAIL, the engine here accepts; optional entry",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "NOT_ESTABLISHED",
+     "proof_link": "DISAGREES",
+     "termination_link": "INDEPENDENT",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "a changed proof document cannot hide a contradiction"
+  },
+  {
+   "id": "I18",
+   "title": "a requirement already failed; consistent entry",
+   "base": "FAIL",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "I19",
+   "title": "a requirement still open; contradiction",
+   "base": "INCOMPLETE",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "I20",
+   "title": "a requirement still open; consistent entry",
+   "base": "INCOMPLETE",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "an entry never raises a verdict"
+  },
+  {
+   "id": "I21",
+   "title": "one consistent and one contradicted entry",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    },
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT",
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "I22",
+   "title": "native Lean record without an export",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "UNLINKED",
+     "termination_link": "UNLINKED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I23",
+   "title": "contradiction; the theorem's check is a cached result",
+   "base": "INCOMPLETE",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "UNLINKED",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "I24",
+   "title": "contradiction; every reviewer claims PASS",
+   "base": "VERIFIED",
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination_link": "INDEPENDENT",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1,
+   "also": "reviewer claims have no influence on an entry"
+  },
+  {
+   "id": "I25",
+   "title": "new format, no execution entry",
+   "base": "VERIFIED",
+   "entries": [],
+   "entry_results": [],
+   "overall": "VERIFIED",
+   "exit": 0
+  }
+ ],
+ "fields": [
+  {
+   "id": "U01",
+   "title": "import: unrecognized key in a requirement",
+   "expect": "refused, exit 2; every such key is named and the registry stays unchanged"
+  },
+  {
+   "id": "U02",
+   "title": "import: misspelt `mandatory`",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "U03",
+   "title": "import: unrecognized key at the top level of the file",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "U04",
+   "title": "import: `execution` in the v1 format",
+   "expect": "refused, exit 2; the message names requirements/v2"
+  },
+  {
+   "id": "U05",
+   "title": "import: `strength`, `bound`, `combines` (006A probe P-123)",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "U06",
+   "title": "existing registry that already holds an unrecognized key",
+   "expect": "validation error; the overall verdict is INCOMPLETE"
+  },
+  {
+   "id": "U07",
+   "title": "the same registry, pinned by digest",
+   "expect": "validation error; the overall verdict is INCOMPLETE"
+  },
+  {
+   "id": "U08",
+   "title": "v1 `fields` or table column named like a safeguard (contract, contract_mode, termination, termination_evidence, execution)",
+   "expect": "visible warning that free text is never checked; verdict unchanged"
+  },
+  {
+   "id": "U09",
+   "title": "the same name inside `fields` in v2",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "U10",
+   "title": "other free text in `fields`",
+   "expect": "accepted and kept, as today"
+  },
+  {
+   "id": "U11",
+   "title": "v2 entry with an unknown, missing or wrongly typed key",
+   "expect": "refused, exit 2"
+  }
+ ],
+ "compatibility": [
+  {
+   "id": "B01",
+   "title": "every v1 workspace of the frozen corpus, reconciled by the accepted code and by the candidate",
+   "expect": "reconciliation, matrix and assessment byte-identical"
+  },
+  {
+   "id": "B02",
+   "title": "v1 import of files with recognized keys only",
+   "expect": "registry byte-identical"
+  },
+  {
+   "id": "B03",
+   "title": "semantics.py, reference.py, DECISION_TABLE.md, the 12 kernel proofs and their manifest",
+   "expect": "byte-identical"
+  },
+  {
+   "id": "B04",
+   "title": "outcome specification v1.0.0, RV-004 reference digest, version 0.4.0 and distribution label",
+   "expect": "unchanged"
+  },
+  {
+   "id": "B05",
+   "title": "every file under sdk/ and studio/",
+   "expect": "byte-identical; the SDK suite gives the same results"
+  },
+  {
+   "id": "B06",
+   "title": "existing RLT-RV tests, unedited",
+   "expect": "same results as on the 006B candidate"
+  },
+  {
+   "id": "B07",
+   "title": "006B checker files, schemas, fixtures and tests",
+   "expect": "byte-identical; its 65 controls and 16 mutants give the same results"
+  },
+  {
+   "id": "B08",
+   "title": "accepted code opens a v2 workspace",
+   "expect": "INCOMPLETE, never VERIFIED"
+  },
+  {
+   "id": "B09",
+   "title": "accepted code imports a v2 requirements file",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "B10",
+   "title": "accepted `report --verdict-exit` reads a result that an entry changed",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "B11",
+   "title": "an SDK workspace example run with the candidate installed",
+   "expect": "same reconciliation as with the accepted code"
+  },
+  {
+   "id": "B12",
+   "title": "v1 import into a v2 registry whose requirement has entries",
+   "expect": "refused unless --replace is given"
+  }
+ ],
+ "adversarial": [
+  {
+   "id": "A01",
+   "title": "execution section deleted from a stored result",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A02",
+   "title": "CONTRADICTED edited to CONSISTENT in a stored result",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A03",
+   "title": "stored v3 result relabelled v2 without its entries",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A04",
+   "title": "entry removed from a pinned registry",
+   "expect": "ROSTER_MISMATCH, exit 2, before anything runs"
+  },
+  {
+   "id": "A05",
+   "title": "record path inside submissions/",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A06",
+   "title": "record path that is absolute, climbs out, or runs through a link",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A07",
+   "title": "a submission carries its own execution record",
+   "expect": "ignored; it never becomes an entry"
+  },
+  {
+   "id": "A08",
+   "title": "a command check prints a forged engine report",
+   "expect": "gives no link"
+  },
+  {
+   "id": "A09",
+   "title": "two entries share an id",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A10",
+   "title": "`termination_requirement` names an unregistered requirement",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "A11",
+   "title": "`termination_requirement` rests on reviewer claims alone",
+   "expect": "gives no link; INCOMPLETE"
+  },
+  {
+   "id": "A12",
+   "title": "the checker raises an unexpected exception",
+   "expect": "entry BLOCKED; INCOMPLETE; other requirements still reported"
+  },
+  {
+   "id": "A13",
+   "title": "the record changes between the digest check and its use",
+   "expect": "the checked bytes are the bytes used"
+  }
+ ],
+ "reading": [
+  {
+   "id": "L01",
+   "title": "every entry repeats the reading, who gave it, and `checked: false`",
+   "expect": "present in the result and the report"
+  },
+  {
+   "id": "L02",
+   "title": "a VERIFIED result with entries",
+   "expect": "its reason states how many operator readings and recorded runs are unchecked"
+  },
+  {
+   "id": "L03",
+   "title": "the report",
+   "expect": "shows independently checked evidence and unchecked statements under separate headings"
+  },
+  {
+   "id": "L04",
+   "title": "`established_independently` and the requirement counts",
+   "expect": "never include an execution entry"
+  },
+  {
+   "id": "L05",
+   "title": "axiom classes of every requirement in a v2 workspace, with or without an entry",
+   "expect": "listed from the engine report; `unavailable` where the engine names none"
+  },
+  {
+   "id": "L06",
+   "title": "axioms of a native Lean record",
+   "expect": "marked as stated by the operator"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "M01",
+   "title": "drop K1",
+   "change": {
+    "drop": "K1"
+   },
+   "detected_by": [
+    "I14",
+    "I15"
+   ]
+  },
+  {
+   "id": "M02",
+   "title": "drop K2",
+   "change": {
+    "drop": "K2"
+   },
+   "detected_by": [
+    "I16",
+    "I17"
+   ]
+  },
+  {
+   "id": "M03",
+   "title": "drop K3",
+   "change": {
+    "drop": "K3"
+   },
+   "detected_by": [
+    "I01",
+    "I02",
+    "I03",
+    "I19",
+    "I21",
+    "I24"
+   ]
+  },
+  {
+   "id": "M04",
+   "title": "drop K4",
+   "change": {
+    "drop": "K4"
+   },
+   "detected_by": [
+    "I04",
+    "I23"
+   ]
+  },
+  {
+   "id": "M05",
+   "title": "drop K5",
+   "change": {
+    "drop": "K5"
+   },
+   "detected_by": [
+    "I12",
+    "I13"
+   ]
+  },
+  {
+   "id": "M06",
+   "title": "drop K6",
+   "change": {
+    "drop": "K6"
+   },
+   "detected_by": [
+    "I10",
+    "I11"
+   ]
+  },
+  {
+   "id": "M07",
+   "title": "drop K7",
+   "change": {
+    "drop": "K7"
+   },
+   "detected_by": [
+    "I06",
+    "I07",
+    "I08",
+    "I09"
+   ]
+  },
+  {
+   "id": "M08",
+   "title": "drop E1",
+   "change": {
+    "drop": "E1"
+   },
+   "detected_by": [
+    "I18"
+   ]
+  },
+  {
+   "id": "M09",
+   "title": "drop E2",
+   "change": {
+    "drop": "E2"
+   },
+   "detected_by": [
+    "I01",
+    "I02",
+    "I03",
+    "I19",
+    "I21",
+    "I24"
+   ]
+  },
+  {
+   "id": "M10",
+   "title": "drop E3",
+   "change": {
+    "drop": "E3"
+   },
+   "detected_by": [
+    "I04"
+   ]
+  },
+  {
+   "id": "M11",
+   "title": "drop E4",
+   "change": {
+    "drop": "E4"
+   },
+   "detected_by": [
+    "I14",
+    "I15",
+    "I17"
+   ]
+  },
+  {
+   "id": "M12",
+   "title": "drop E5",
+   "change": {
+    "drop": "E5"
+   },
+   "detected_by": [
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I22"
+   ]
+  },
+  {
+   "id": "M13",
+   "title": "optional entries are ignored",
+   "change": {
+    "optional": "ignored"
+   },
+   "detected_by": [
+    "I02",
+    "I15",
+    "I17"
+   ]
+  },
+  {
+   "id": "M14",
+   "title": "a cached check counts as a link",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "I08"
+   ]
+  },
+  {
+   "id": "M15",
+   "title": "the export digest of a link goes unread",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "I09",
+    "I10"
+   ]
+  },
+  {
+   "id": "M16",
+   "title": "the targets of a link go unread",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "I06",
+    "I11"
+   ]
+  },
+  {
+   "id": "M17",
+   "title": "the contradiction is written into the theorem's requirement",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "I01"
+   ]
+  },
+  {
+   "id": "M18",
+   "title": "verdict recomputation skips the entries",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "A01",
+    "A02"
+   ]
+  },
+  {
+   "id": "M19",
+   "title": "v2 stored under the v1 list key",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "B08"
+   ]
+  },
+  {
+   "id": "M20",
+   "title": "unrecognized keys dropped again",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "U01",
+    "U02",
+    "U03",
+    "U05"
+   ]
+  }
+ ]
+}
