@@ -1,0 +1,685 @@
+{
+ "format": "rlt-rv-006c/amendment/2",
+ "id": "005",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "authorized": "I1 to I4 only (Dan, 2026-12-24)",
+ "registry_field": {
+  "checker": {
+   "distribution": "label",
+   "version": "text",
+   "source_sha256": "64 hex",
+   "measured_by_sha256": "64 hex"
+  }
+ },
+ "entry": {
+  "inputs": {
+   "checker": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED",
+    "EXECUTION_FAILURE"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination": [
+    "BOUND",
+    "UNBOUND"
+   ],
+   "origin": [
+    "REPRODUCED",
+    "RECORDED",
+    "DIFFERS"
+   ],
+   "identity": [
+    "MEASURED_MATCH",
+    "MEASURED_DIFFERS",
+    "SELF_REPORTED"
+   ]
+  },
+  "rules": [
+   {
+    "id": "KX0",
+    "when": {
+     "checker": [
+      "EXECUTION_FAILURE"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the caller gave no verdict (amendment 003)"
+   },
+   {
+    "id": "KX1",
+    "when": {
+     "identity": [
+      "MEASURED_DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the installed checker differs from the registered one"
+   },
+   {
+    "id": "KX2",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ],
+     "checker": [
+      "CONSISTENT",
+      "NOT_ESTABLISHED",
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "only the checker itself vouches for its identity"
+   },
+   {
+    "id": "KA1",
+    "when": {
+     "checker": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the 006B checker refuses the record"
+   },
+   {
+    "id": "KA2",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the proof document and the independent engine disagree about the theorem"
+   },
+   {
+    "id": "KA3",
+    "when": {
+     "origin": [
+      "DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the program was run here and gave other output than the record"
+   },
+   {
+    "id": "KX3",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction found by a checker whose identity is unmeasured"
+   },
+   {
+    "id": "KA4",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ],
+     "origin": [
+      "REPRODUCED"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "a run reproduced here contradicts a theorem checked here"
+   },
+   {
+    "id": "KA5",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction whose theorem or run is still unchecked here"
+   },
+   {
+    "id": "KA6",
+    "when": {
+     "checker": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the 006B checker leaves the record open"
+   },
+   {
+    "id": "KA7",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem awaits an independent check here"
+   },
+   {
+    "id": "KA8",
+    "when": {
+     "termination": [
+      "UNBOUND"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "termination is unchecked here, or is not bound to this program, input domain and run"
+   },
+   {
+    "id": "KA9",
+    "when": {
+     "origin": [
+      "RECORDED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the run is recorded only; its digest shows unchanged bytes and nothing more"
+   },
+   {
+    "id": "KA10",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "theorem and termination were checked here, and the run was reproduced here"
+   }
+  ]
+ },
+ "overall": "unchanged: amendment 001",
+ "table_controls": [
+  {
+   "id": "IC01",
+   "title": "measured identity equals the registered one; everything agrees",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "IC02",
+   "title": "the measurement differs; the checker reports agreement",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_DIFFERS",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "IC03",
+   "title": "no measurement; the checker states the registered identity and reports agreement",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "SELF_REPORTED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "IC04",
+   "title": "the same in an optional entry",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "SELF_REPORTED",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "IC05",
+   "title": "no measurement; the checker reports a contradiction",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "SELF_REPORTED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "IC06",
+   "title": "measured; the checker reports a contradiction",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "IC07",
+   "title": "the measurement differs; the checker reports a contradiction",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_DIFFERS",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "IC08",
+   "title": "no measurement; an optional entry the checker leaves open",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "NOT_ESTABLISHED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "SELF_REPORTED",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "IJ01",
+   "item": "I1",
+   "title": "judging a stored outcome again",
+   "expect": "a public, pure function takes the report, the record's bytes, the registered digest, the invocation and the registered identity; it starts no process, reads no other file and writes nothing"
+  },
+  {
+   "id": "IJ02",
+   "item": "I1",
+   "title": "all 119 controls of 006B3, their reports given to this function",
+   "expect": "the same verdict or a failure wherever the caller judges a report; process conditions are taken from the stored process facts"
+  },
+  {
+   "id": "IJ03",
+   "item": "I1",
+   "title": "a stored CONTRADICTED edited to CONSISTENT, every digest renewed",
+   "expect": "refused with a typed failure; no verdict"
+  },
+  {
+   "id": "IJ04",
+   "item": "I1",
+   "title": "stored process facts missing, or naming a signal, a time limit or a status other than 0",
+   "expect": "a failure, whatever the report says"
+  },
+  {
+   "id": "IJ05",
+   "item": "I1",
+   "title": "the function's result",
+   "expect": "says `judged again from storage`; it never says that the checker ran, and counts as no reproduction"
+  },
+  {
+   "id": "IJ06",
+   "item": "I1",
+   "title": "RLT-RV's own reconciliation",
+   "expect": "still runs the caller every time; XC08 stands, and this function settles none of its entries"
+  },
+  {
+   "id": "IT01",
+   "item": "I2",
+   "title": "the entry rules",
+   "expect": "one importable, pure table with a format label and a digest; RLT-RV itself uses it"
+  },
+  {
+   "id": "IT02",
+   "item": "I2",
+   "title": "an unknown value, a missing input or an extra input",
+   "expect": "refused; no rule matches by default"
+  },
+  {
+   "id": "IT03",
+   "item": "I2",
+   "title": "a consumer adds rules of its own",
+   "expect": "allowed only where they turn a result into BLOCKED or CONTRADICTION_OPEN; the table's digest and the added rules are both named in the result"
+  },
+  {
+   "id": "IT04",
+   "item": "I2",
+   "title": "proof link from a theorem report",
+   "expect": "taken from the assessment, never from PASS, FAIL or BLOCKED: VERIFIED_PASS gives INDEPENDENT, PROOF_REJECTED and NOT_ESTABLISHED give DISAGREES, anything else UNLINKED"
+  },
+  {
+   "id": "IT05",
+   "item": "I2",
+   "title": "two engines report on one theorem and differ",
+   "expect": "DISAGREES; no majority and no preferred engine"
+  },
+  {
+   "id": "IT06",
+   "item": "I2",
+   "title": "axioms of a linked theorem",
+   "expect": "judged from the theorem report, which recognises a standard axiom by name and statement; a report that states no basis gives UNLINKED"
+  },
+  {
+   "id": "IT07",
+   "item": "I2",
+   "title": "dependencies of a linked theorem",
+   "expect": "the theorem report says that its closure includes the constants behind literals; without that statement UNLINKED"
+  },
+  {
+   "id": "IC09",
+   "item": "I3",
+   "title": "where the expected identity comes from",
+   "expect": "the `checker` field of the requirements registry, which --expect-requirements fixes from outside; missing in v2: refused, exit 2"
+  },
+  {
+   "id": "IC10",
+   "item": "I3",
+   "title": "an altered checker that states the registered identity",
+   "expect": "caught by the measurement; without one, IC03 applies"
+  },
+  {
+   "id": "IC11",
+   "item": "I3",
+   "title": "the measuring program",
+   "expect": "stands outside the package, imports nothing from it, runs isolated, and lists every file with its digest; its own digest is in the registry"
+  },
+  {
+   "id": "IC12",
+   "item": "I3",
+   "title": "extra, missing or replaced file, a link, or compiled code that would load instead of its source",
+   "expect": "MEASURED_DIFFERS"
+  },
+  {
+   "id": "IC13",
+   "item": "I3",
+   "title": "the measurement in a result",
+   "expect": "names path, file count, digest, the program that measured, and the time; a measurement of another path is SELF_REPORTED"
+  },
+  {
+   "id": "IC14",
+   "item": "I3",
+   "title": "the package changes between measurement and use",
+   "expect": "measured again after the checker ended; a difference gives MEASURED_DIFFERS"
+  },
+  {
+   "id": "IC15",
+   "item": "I3",
+   "title": "wording of a result",
+   "expect": "names what was measured and by what; the words trusted, authentic and secure never describe it"
+  },
+  {
+   "id": "IC16",
+   "item": "I3",
+   "title": "version equal and digests renewed, package altered",
+   "expect": "MEASURED_DIFFERS"
+  },
+  {
+   "id": "IL01",
+   "item": "I4",
+   "title": "a build that carries the lane",
+   "expect": "has a distribution label of its own; the accepted labels are never reused"
+  },
+  {
+   "id": "IL02",
+   "item": "I4",
+   "title": "results of v1 workspaces",
+   "expect": "byte-identical; `rlt_rv.__version__` keeps its value where accepted results contain it"
+  },
+  {
+   "id": "IL03",
+   "item": "I4",
+   "title": "a label alone",
+   "expect": "settles nothing: a build with the right label and other files is IC02"
+  },
+  {
+   "id": "IL04",
+   "item": "I4",
+   "title": "accepted SDK 0.1.0.dev5 beside the new build",
+   "expect": "its dependency on the accepted label fails to resolve; nothing silently picks the new build"
+  },
+  {
+   "id": "IL05",
+   "item": "I4",
+   "title": "another module enters rlt_rv later, such as a native engine",
+   "expect": "gives a new identity and needs a new registered one; the old pin is never widened"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MI01",
+   "title": "drop KX1",
+   "change": {
+    "drop": "KX1"
+   },
+   "detected_by": [
+    "IC02",
+    "IC07"
+   ]
+  },
+  {
+   "id": "MI02",
+   "title": "drop KX2",
+   "change": {
+    "drop": "KX2"
+   },
+   "detected_by": [
+    "IC03",
+    "IC04",
+    "IC08"
+   ]
+  },
+  {
+   "id": "MI03",
+   "title": "drop KX3",
+   "change": {
+    "drop": "KX3"
+   },
+   "detected_by": [
+    "IC05"
+   ]
+  },
+  {
+   "id": "MI04",
+   "title": "the identity in the report counts as measured",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IC03",
+    "IC10"
+   ]
+  },
+  {
+   "id": "MI05",
+   "title": "the package measures itself",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IC10",
+    "IC11"
+   ]
+  },
+  {
+   "id": "MI06",
+   "title": "version and label are compared, files are left out",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IC16",
+    "IL03"
+   ]
+  },
+  {
+   "id": "MI07",
+   "title": "the stored outcome is tested by its digests only",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IJ03"
+   ]
+  },
+  {
+   "id": "MI08",
+   "title": "stored process facts go unread",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IJ04"
+   ]
+  },
+  {
+   "id": "MI09",
+   "title": "a stored outcome settles an entry of RLT-RV",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IJ06"
+   ]
+  },
+  {
+   "id": "MI10",
+   "title": "PASS, FAIL and BLOCKED give the link",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IT04"
+   ]
+  },
+  {
+   "id": "MI11",
+   "title": "the majority of engines decides",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IT05"
+   ]
+  },
+  {
+   "id": "MI12",
+   "title": "axioms are recognised by name",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IT06"
+   ]
+  },
+  {
+   "id": "MI13",
+   "title": "measured once, before the start only",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "IC14"
+   ]
+  }
+ ],
+ "mandatory_gate": {
+  "id": "CG3",
+  "carries": "I3: externally registered and measured checker identity",
+  "controls": [
+   "IC01",
+   "IC02",
+   "IC03",
+   "IC04",
+   "IC05",
+   "IC06",
+   "IC07",
+   "IC08",
+   "IC09",
+   "IC10",
+   "IC11",
+   "IC12",
+   "IC13",
+   "IC14",
+   "IC15",
+   "IC16",
+   "IL03"
+  ],
+  "on_failure": "006C is not accepted"
+ }
+}

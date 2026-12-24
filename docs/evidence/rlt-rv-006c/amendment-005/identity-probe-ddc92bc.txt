@@ -1,0 +1,2 @@
+lying checker, registered identity given: ["VERDICT", "CONSISTENT", null]
+outside measurement matches: altered False | genuine True

@@ -1,0 +1,10 @@
+{
+ "added_controls": 34,
+ "added_mutants": 13,
+ "all_controls": 189,
+ "all_mutants": 55,
+ "entry_inputs": 270,
+ "inputs_unchanged_from_amendment_001": 72,
+ "earlier_table_controls_kept": 32,
+ "problems": []
+}
