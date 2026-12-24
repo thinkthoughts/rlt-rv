@@ -1,0 +1,76 @@
+{
+ "format": "rlt-rv-006c/amendment/1",
+ "id": "004",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "rule": "A failure code always keeps its outcome type and its provenance.",
+ "provenance": [
+  "invocation",
+  "record_sha256",
+  "checker version and source digest"
+ ],
+ "controls": [
+  {
+   "id": "XC17",
+   "title": "one reconciliation holds three entries: the checker ran out of time, a kernel engine ran out of time on the theorem, and the recorded program run was out of time",
+   "expect": "three distinct entries in every report: EXECUTION_FAILURE with code TIMEOUT; a verdict NOT_ESTABLISHED by rule X2; a verdict NOT_ESTABLISHED by rule X3"
+  },
+  {
+   "id": "XC18",
+   "title": "every failure code of the caller, in every stored document and on every surface",
+   "expect": "the code stands beside its outcome type and its provenance; a bare code is refused where one is read, and no specification outcome field ever holds a code of the caller"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MX10",
+   "title": "the code alone is copied into an outcome field",
+   "detected_by": [
+    "XC17",
+    "XC18"
+   ]
+  },
+  {
+   "id": "MX11",
+   "title": "the code is stored without its provenance",
+   "detected_by": [
+    "XC18"
+   ]
+  }
+ ],
+ "mandatory_gates": [
+  {
+   "id": "CG1",
+   "carries": "006B3 deviation A07",
+   "controls": [
+    "XC01",
+    "XC17",
+    "XC18"
+   ],
+   "on_failure": "006C is not accepted, and the acceptance of A07 lapses"
+  },
+  {
+   "id": "CG2",
+   "carries": "006B3 deviation K03",
+   "controls": [
+    "XC01",
+    "XC02",
+    "XC03",
+    "XC04",
+    "XC05",
+    "XC06",
+    "XC07",
+    "XC08",
+    "XC09",
+    "XC10",
+    "XC11",
+    "XC12",
+    "XC13",
+    "XC14",
+    "XC15",
+    "XC16"
+   ],
+   "on_failure": "006C is not accepted, and the acceptance of K03 lapses"
+  }
+ ]
+}
