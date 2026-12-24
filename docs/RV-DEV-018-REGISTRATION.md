@@ -19,7 +19,7 @@ The correction of A1 leaves this result as it is. Exports made by Lean itself ca
 
 1. **Edges.** A numeral literal rests on `Nat`. A string literal rests on `String`, `String.ofList` and `Char.ofNat`. Everything those rest on follows.
 2. The rule applies wherever a literal stands: statement, value, recursor rule, or any dependency.
-3. It is registered for Lean 4.32.0-rc1 to 4.37.1. For any other version the closure is `NOT_ASSESSED`.
+3. It holds for a registered table of Lean versions, starting with 4.35.0, 4.37.0 and 4.37.1. For any other version the closure is `NOT_ASSESSED` until its source has been checked.
 4. Reports state `dependencies`: `COMPLETE`, `INCOMPLETE` with the missing constants, or `NOT_ASSESSED`. **Only `COMPLETE` supports a pass.**
 5. **No engine may claim a complete dependency assessment before this rule is accepted.** This binds the native Lean engine (RV-DEV-016) and `rlt-rv/theorem-report/1`. A report without the field counts as `NOT_ASSESSED`.
 
