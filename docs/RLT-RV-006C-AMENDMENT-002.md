@@ -19,3 +19,7 @@ Consequences:
 - Once 006B2 is accepted, 006C is repinned and its controls are checked again before implementation.
 
 RV-DEV-013 stays open until both the RLT-RV and the SDK reconciliation paths are independently accepted.
+
+## Added 2026-12-23: 006B2 candidate
+
+006B2 now has a developer candidate, `3ba94cb77ba236e1ba57ca4bbb77c2c0b9b530ba`. **Its independent acceptance is pending**, so 006C stays unimplemented. The candidate adds the formats `execution-claim/2`, where each case states its inputs, and `execution-correspondence/2`. 006C's controls are checked against them after acceptance, before any code.
