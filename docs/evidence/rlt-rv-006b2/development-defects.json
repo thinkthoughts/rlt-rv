@@ -1,0 +1,17 @@
+{
+ "format": "rlt-rv-006b2/development-defects/1",
+ "candidate": "3ba94cb77ba236e1ba57ca4bbb77c2c0b9b530ba",
+ "preregistered": false,
+ "note": "Defects discovered after registration 1a5658e. Their tests were written with the fix, by the same author, and are excluded from the counts 64 and 17 in results.json. 'fails_without_fix' was observed by removing each fix from a copy of the candidate.",
+ "defects": [
+  {"id": "D1", "title": "a one-part name such as «Option.some» was read like the two-part Option.some", "where": "an unpublished draft of 006B2", "in_006b": false,
+   "effect": "false CONSISTENT", "test": "test_look_alike_names", "fails_without_fix": true},
+  {"id": "D2", "title": "U+2028 inside a string was taken for the end of a record", "where": "an unpublished draft of 006B2", "in_006b": false,
+   "effect": "crash, exit 1", "test": "test_line_separators_inside_strings", "fails_without_fix": true},
+  {"id": "D3", "title": "text without a UTF-8 form crashes the checker, with the exit status of CONTRADICTED", "where": "006B 8ca8ed8, and drafts of 006B2", "in_006b": true,
+   "effect": "crash, exit 1", "test": "test_unwritable_characters_are_refused", "fails_without_fix": true, "finding": "docs/RLT-RV-006B-FINDING-002.md"},
+  {"id": "D4", "title": "a variable outside its scope in a damaged export raised IndexError", "where": "an unpublished draft of 006B2", "in_006b": false,
+   "effect": "crash, exit 1", "test": "test_damaged_exports_never_crash", "fails_without_fix": true}
+ ],
+ "open_in_candidate": ["an unforeseen failure still exits 1, the status of CONTRADICTED (finding 002)"]
+}

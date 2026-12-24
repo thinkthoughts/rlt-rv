@@ -1,0 +1,13 @@
+{"case": "control", "exit": 0, "result": "CONSISTENT", "traceback": false, "says": ""}
+{"case": "surrogate in the theorem's value", "exit": 1, "result": null, "traceback": true, "says": "UnicodeEncodeError"}
+{"case": "surrogate in the reading", "exit": 1, "result": null, "traceback": true, "says": "UnicodeEncodeError"}
+{"case": "surrogate in a file path", "exit": 2, "result": null, "traceback": false, "says": "MISSING_FILE"}
+{"case": "NUL in a file path", "exit": 2, "result": null, "traceback": false, "says": "UNSAFE_PATH"}
+{"case": "very long file path", "exit": 2, "result": null, "traceback": false, "says": "OUTPUT"}
+{"case": "surrogate in an axiom name of the export", "exit": 2, "result": null, "traceback": false, "says": "INVALID_EXPORT"}
+{"case": "export cut in the middle", "exit": 2, "result": null, "traceback": false, "says": "INVALID_EXPORT"}
+{"case": "empty export", "exit": 2, "result": null, "traceback": false, "says": "INVALID_EXPORT"}
+{"case": "record nested 200000 deep", "exit": 2, "result": null, "traceback": false, "says": "INVALID_DOCUMENT"}
+{"case": "proof document with a number for a row", "exit": 2, "result": null, "traceback": false, "says": "INVALID_DOCUMENT"}
+{"case": "surrogate in an engine name", "exit": 2, "result": null, "traceback": false, "says": "INVALID_DOCUMENT"}
+{"case": "injected error", "exit": 1, "result": null, "traceback": true, "says": "RuntimeError"}
