@@ -1,0 +1,484 @@
+{
+ "format": "rv-dev-017/controls/1",
+ "registered": "2026-12-24",
+ "accepted_base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "rule": "rlt-rv/axiom-identity/1",
+ "pinned": {
+  "propext": "df74af1d82586071649238c1e89a88112956f96bf04f758ba5b83070bc389419",
+  "Classical.choice": "83e0b7e1cba06418379ae9bdec30be95852f88c370aa118d0c2c8d6370b4aa0a",
+  "Quot.sound": "a0286daa04d062ccbfd40424064f83fc117d6fd76da4240ca4f2864d901d8d44"
+ },
+ "rule_controls": [
+  {
+   "id": "CA01",
+   "title": "the three genuine axioms, statement by digest",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "id": "CA02",
+   "title": "the same, statement by challenge file",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "id": "CA03",
+   "title": "the same source exported by Lean 4.35.0 and 4.37.0",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "id": "CA04",
+   "title": "genuine axioms whose strict digests differ: other terms exported first, renamed variables, renumbered records",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "id": "CA05",
+   "title": "a counterfeit propext in the file, outside what the theorem rests on",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {}
+  },
+  {
+   "id": "CA06",
+   "title": "an axiom-free theorem, the SDK's own example",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {}
+  },
+  {
+   "id": "NE01",
+   "title": "propext states 2 + 2 = 5, statement by digest",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE02",
+   "title": "propext states 2 + 2 = 5, statement by a challenge whose records are all present",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE03",
+   "title": "Classical.choice states 2 + 2 = 5, both routes",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Classical.choice": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE04",
+   "title": "Quot.sound states 2 + 2 = 5, both routes",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Quot.sound": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE05",
+   "title": "propext without its hypothesis",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE06",
+   "title": "the words of propext over a one-directional Iff",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE07",
+   "title": "the words of propext over an Eq that always holds",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE08",
+   "title": "one counterfeit beside two genuine axioms",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "COUNTERFEIT"
+   }
+  },
+  {
+   "id": "NE09",
+   "title": "the words of Quot.sound over an altered Quot.mk",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "propext": "CANONICAL",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "COUNTERFEIT"
+   },
+   "stand_in_only": true
+  },
+  {
+   "id": "NE10",
+   "title": "propext over an Iff that the export leaves out",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "UNRESOLVED",
+   "basis": {
+    "propext": "NOT_ESTABLISHED",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL"
+   },
+   "stand_in_only": true
+  },
+  {
+   "id": "NE11",
+   "title": "a one-part name written `Classical.choice`",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {},
+   "note": "outside the permitted set"
+  },
+  {
+   "id": "NE12",
+   "title": "propext declared inside a namespace",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {},
+   "note": "outside the permitted set"
+  },
+  {
+   "id": "NE13",
+   "title": "a registered axiom about string literals, after Char.ofNat is altered",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Fx.wish": "DIFFERS"
+   },
+   "stand_in_only": true
+  },
+  {
+   "id": "RG01",
+   "title": "a declared axiom permitted by name alone",
+   "assessment": "UNRESOLVED",
+   "axiom_policy": "UNRESOLVED",
+   "basis": {
+    "Fx.wish": "NAME_ONLY"
+   }
+  },
+  {
+   "id": "RG02",
+   "title": "the same with its registered identity",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "Fx.wish": "REGISTERED"
+   }
+  },
+  {
+   "id": "RG03",
+   "title": "the registered identity belongs to another statement",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Fx.wish": "DIFFERS"
+   }
+  },
+  {
+   "id": "RG04",
+   "title": "the same words over a changed definition",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Fx.wish": "DIFFERS"
+   }
+  },
+  {
+   "id": "RG05",
+   "title": "the challenge declares the same axiom",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "Fx.wish": "CHALLENGE"
+   }
+  },
+  {
+   "id": "RG06",
+   "title": "the challenge declares the name with another statement",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {
+    "Fx.wish": "DIFFERS"
+   }
+  },
+  {
+   "id": "RG07",
+   "title": "native_decide's axiom permitted by name alone",
+   "assessment": "UNRESOLVED",
+   "axiom_policy": "UNRESOLVED",
+   "basis": {
+    "Fx.target._native.native_decide.ax_1_1": "NAME_ONLY"
+   }
+  },
+  {
+   "id": "RG08",
+   "title": "native_decide's axiom with its registered identity",
+   "assessment": "VERIFIED_PASS",
+   "axiom_policy": "SATISFIED",
+   "basis": {
+    "Fx.target._native.native_decide.ax_1_1": "REGISTERED"
+   }
+  },
+  {
+   "id": "RG09",
+   "title": "an identity for a name outside permitted_axioms",
+   "assessment": "INVALID",
+   "axiom_policy": null,
+   "basis": null
+  },
+  {
+   "id": "RG10",
+   "title": "an identity for a standard name",
+   "assessment": "INVALID",
+   "axiom_policy": null,
+   "basis": null
+  },
+  {
+   "id": "RG11",
+   "title": "an identity for sorryAx",
+   "assessment": "INVALID",
+   "axiom_policy": null,
+   "basis": null
+  },
+  {
+   "id": "RG12",
+   "title": "an identity that is no 64-digit digest",
+   "assessment": "INVALID",
+   "axiom_policy": null,
+   "basis": null
+  },
+  {
+   "id": "RG13",
+   "title": "sorry",
+   "assessment": "NOT_ESTABLISHED",
+   "axiom_policy": "FAILED",
+   "basis": {}
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "PR01",
+   "title": "RLT-RV's oxilean engine on NE01, with reject_as BLOCKED and FAIL",
+   "expect": "BLOCKED both times; the requirement stays unverified"
+  },
+  {
+   "id": "PR02",
+   "title": "a PASS stored under engine version 1",
+   "expect": "never reused by --cached; the check runs again and gives BLOCKED"
+  },
+  {
+   "id": "PR03",
+   "title": "OxiLean.verify of the unchanged SDK on NE01 and NE02",
+   "expect": "NOT_ESTABLISHED, passed is False"
+  },
+  {
+   "id": "PR04",
+   "title": "`rlt-sdk lean verify` on NE02",
+   "expect": "exit 1"
+  },
+  {
+   "id": "PR05",
+   "title": "an SDK research workspace that expects VERIFIED_PASS for NE02",
+   "expect": "the obligation is not met; axiom_policy reads FAILED"
+  },
+  {
+   "id": "PR06",
+   "title": "the report",
+   "expect": "lists identity and basis of every axiom, names the rule, and its digest covers both"
+  },
+  {
+   "id": "PR07",
+   "title": "`python -m rlt_rv.backends.axiom_identity EXPORT`",
+   "expect": "prints every axiom with identity and standing; exit 0, or 2 for an unreadable export"
+  },
+  {
+   "id": "KO01",
+   "title": "a report written before the correction",
+   "expect": "assessed as before; it shows no identities"
+  },
+  {
+   "id": "KO02",
+   "title": "a request without the new field",
+   "expect": "the same canonical bytes and digest as before"
+  },
+  {
+   "id": "KO03",
+   "title": "the accepted adapter reading a request with the new field",
+   "expect": "INVALID"
+  },
+  {
+   "id": "KO04",
+   "title": "the outcome specification",
+   "expect": "1.0.0 with its published digest"
+  },
+  {
+   "id": "KO05",
+   "title": "the second reader refuses the export",
+   "expect": "UNRESOLVED, never VERIFIED_PASS"
+  },
+  {
+   "id": "KO06",
+   "title": "files outside the registered boundary",
+   "expect": "byte-identical to 5b8a95e"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "AM01",
+   "change": "names alone decide",
+   "detected_by": [
+    "NE01",
+    "NE02",
+    "RG01"
+   ]
+  },
+  {
+   "id": "AM02",
+   "change": "the identity leaves out definitions",
+   "detected_by": [
+    "NE06",
+    "NE07",
+    "RG04"
+   ]
+  },
+  {
+   "id": "AM03",
+   "change": "the strict digest is pinned",
+   "detected_by": [
+    "CA04"
+   ]
+  },
+  {
+   "id": "AM04",
+   "change": "NAME_ONLY counts as satisfied",
+   "detected_by": [
+    "RG01",
+    "RG07"
+   ]
+  },
+  {
+   "id": "AM05",
+   "change": "NAME_ONLY counts as failed",
+   "detected_by": [
+    "RG01",
+    "RG07"
+   ]
+  },
+  {
+   "id": "AM06",
+   "change": "the engine version stays 1",
+   "detected_by": [
+    "PR02"
+   ]
+  },
+  {
+   "id": "AM07",
+   "change": "a registered identity is not compared",
+   "detected_by": [
+    "RG03",
+    "RG04",
+    "NE13"
+   ]
+  },
+  {
+   "id": "AM08",
+   "change": "a request may redefine a standard axiom",
+   "detected_by": [
+    "RG10"
+   ]
+  },
+  {
+   "id": "AM09",
+   "change": "only the first axiom is examined",
+   "detected_by": [
+    "NE08"
+   ]
+  },
+  {
+   "id": "AM10",
+   "change": "only the digest route is examined",
+   "detected_by": [
+    "NE02"
+   ]
+  },
+  {
+   "id": "AM11",
+   "change": "missing constants are ignored",
+   "detected_by": [
+    "NE10"
+   ]
+  },
+  {
+   "id": "AM12",
+   "change": "a refusal by the second reader permits",
+   "detected_by": [
+    "KO05"
+   ]
+  },
+  {
+   "id": "AM13",
+   "change": "constants behind literals are left out",
+   "detected_by": [
+    "NE13"
+   ]
+  },
+  {
+   "id": "AM14",
+   "change": "every axiom of the file is examined",
+   "detected_by": [
+    "CA05"
+   ]
+  },
+  {
+   "id": "AM15",
+   "change": "a challenge is not compared",
+   "detected_by": [
+    "RG06"
+   ]
+  }
+ ]
+}
