@@ -1,0 +1,55 @@
+{
+ "state": "PROVISIONAL",
+ "frozen": false,
+ "frozen_by": null,
+ "rule": "Freezing waits until amendment 001 is reviewed and Dan approves these exact digests.",
+ "semantics": [
+  {
+   "path": "SEMANTICS.md",
+   "bytes": 5563,
+   "sha256": "2fa13056751cf5c8168e6348689bb7a5b0b509e004b1a7e973537479bf99ce10"
+  },
+  {
+   "path": "amendment-001/AMENDMENT-001.md",
+   "bytes": 4719,
+   "sha256": "f04fee15e183bc9683a51ad0616a9ea53fde339e98acb334f7a663a116bd765b"
+  }
+ ],
+ "schemas": {
+  "schemas/claim-2-draft.schema.json": {
+   "format": "rlt-studio/claim/2-draft",
+   "bytes": 6162,
+   "sha256": "ee2bd72865e927d1c3b672d906ededfcf9013d9d6c3e68e1fff63f6d34652641",
+   "state": "PROVISIONAL",
+   "changed_by_amendment_001": false
+  },
+  "amendment-001/correspondence-3-draft.schema.json": {
+   "format": "rlt-studio/correspondence/3-draft",
+   "bytes": 6210,
+   "sha256": "7c538d3d195bb5a84fbe52654f762947b8ec42ab66bc13c943cab8906f554329",
+   "state": "PROVISIONAL",
+   "changed_by_amendment_001": true
+  },
+  "schemas/evidence-2-draft.schema.json": {
+   "format": "rlt-studio/evidence/2-draft",
+   "bytes": 5272,
+   "sha256": "c96f8635c599cfb687ea5697b8e264a23ba8e0b765eb3f8c9c1ea1ec91ef77bf",
+   "state": "PROVISIONAL",
+   "changed_by_amendment_001": false
+  },
+  "schemas/requirements-2-draft.schema.json": {
+   "format": "rlt-studio/requirements/2-draft",
+   "bytes": 1525,
+   "sha256": "aa72db8658c7c0bcfe9082d603e670fd6a2c477ff6c8255a5b75dab7836d3f0f",
+   "state": "PROVISIONAL",
+   "changed_by_amendment_001": false
+  },
+  "schemas/research-record-2-draft.schema.json": {
+   "format": "rlt-studio/research-record/2-draft",
+   "bytes": 5348,
+   "sha256": "c20ace2ec1ea5aec72cfbd85175358953a4a69bfd5ad62c6e24a2a356c7d6525",
+   "state": "PROVISIONAL",
+   "changed_by_amendment_001": false
+  }
+ }
+}

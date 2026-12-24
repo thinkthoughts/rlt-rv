@@ -1,0 +1,54 @@
+{
+ "format": "rlt-studio/research-record/2-draft",
+ "id": "RLT-RL-001A-HEAT",
+ "title": "Averaging neighbours and the classical heat equation",
+ "standing": {
+  "word": "ACCEPTED",
+  "note": "The finite formulas within the audited scope. The link from RL.mode_convergence to the classical equation is open and lies outside that acceptance."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "fd0aa3124b3498e0ead2b69fa90c6e8560b8b07aa120b1aad1a8d83141c5d516"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "9eb76d602179c0f56427a2510d5a81cf7ae1c5f5fe2e35290cc3509f79367fdc"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "35dac0a25363c91772530532706e515e6fa4b1f1fbb584723ef1170e9a0d5bad"
+ },
+ "reviews": [
+  {
+   "path": "reviews/RV-S1.json",
+   "sha256": "651425e4adb329f19cdd6af9d8e6bc30f90028fdd2faa235372be5958f8e1730"
+  },
+  {
+   "path": "reviews/RV-S2.json",
+   "sha256": "c057d2c57fd95012333741b6552dfcc33cfd41a85b4cb1fb5b4ec69f53217997"
+  }
+ ],
+ "package": null,
+ "replays": [
+  {
+   "by": "Dan Hawkley, VPS",
+   "relation": "independent",
+   "result": "REPRODUCED",
+   "possession": "INSPECTED",
+   "native": "RL_ACCEPTANCE=PASS, 14 of 14 stages",
+   "date": "2026-12-21",
+   "scope": "Baseline, corrections, 33 Lean theorems, three engine configurations",
+   "reference": "https://github.com/thinkthoughts/InfinityTwo/tree/82c7a8ad0a7654259804ecd4226a5e289317b8cd/RLT-RL-001A/publication/2026-12-21",
+   "differences": []
+  }
+ ],
+ "acceptance": [
+  {
+   "decision": "ACCEPTED",
+   "by": "Dan Hawkley",
+   "date": "2026-12-21",
+   "scope": "The archive's finite formulas within the audited scope",
+   "reference": "https://github.com/thinkthoughts/InfinityTwo/blob/82c7a8ad0a7654259804ecd4226a5e289317b8cd/RLT-RL-001A/publication/2026-12-21/README.md"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "format": "rlt-studio/requirements/2-draft",
+ "claim_sha256": "fd0aa3124b3498e0ead2b69fa90c6e8560b8b07aa120b1aad1a8d83141c5d516",
+ "items": [
+  {
+   "id": "R1",
+   "text": "A claim author or independent reader compares both theorems with the written claim.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null,
+   "blocks": []
+  },
+  {
+   "id": "R2",
+   "text": "Open question: does the explicit wave in RL.mode_convergence equal the classical solution at κt = k h²/2? The theorem bounds the distance to that wave and never mentions HeatSolution. A proof or an accepted convention is needed before P2 counts as shown for the classical heat equation.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null,
+   "blocks": [
+    "S2"
+   ]
+  },
+  {
+   "id": "R3",
+   "text": "Record statement digests that ignore bound names and export order.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "RV-DEV-011, extended",
+   "blocks": []
+  },
+  {
+   "id": "R4",
+   "text": "Studio import of the 161,546,492-byte export, above its 64 MiB upload limit.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": "Studio 004, import by reference",
+   "blocks": []
+  },
+  {
+   "id": "R5",
+   "text": "Heat in any material.",
+   "state": "OUT_OF_SCOPE",
+   "basis": "The accepted record draws no conclusion about physical observations.",
+   "waits_for": null,
+   "blocks": []
+  }
+ ]
+}
