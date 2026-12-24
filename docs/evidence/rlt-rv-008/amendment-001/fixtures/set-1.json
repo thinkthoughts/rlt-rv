@@ -1,0 +1,15 @@
+{
+ "format": "rlt-rv/observation-set/1-draft",
+ "id": "FIXTURE-SET",
+ "purpose": "fixture",
+ "records": [
+  "e8b46c4624c7d363a877b2341fee4874801f054cee217c6d1633afbfb5ca1360"
+ ],
+ "notes": [
+  "8dc9ad45da0a40b2cd22dd2742e792df292f268802833d16fae867ed3aa4dfee",
+  "91744b76b2470a1a9020b099990716616052192d47902a5d6341b980d306cd82",
+  "591a3879d59e8dd142b9a7ea1f1a685c846862add354f8062afb3af87e0b338b"
+ ],
+ "fitted_parameters": [],
+ "previous_set_sha256": null
+}

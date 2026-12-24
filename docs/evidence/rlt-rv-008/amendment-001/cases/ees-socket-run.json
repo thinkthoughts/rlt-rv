@@ -1,0 +1,212 @@
+{
+ "format": "rlt-rv/observation/2-draft",
+ "id": "EES-SOCKET-RUN",
+ "purpose": "research",
+ "statement": "During one ConvNeXtTiny run on 2026-05-12, the smart socket recorded 33516 J.",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "measurer": {
+  "id": "raphael-fischer",
+  "name": "Raphael Fischer",
+  "relation_to_claim": "claim-author"
+ },
+ "measurand": {
+  "quantity": "energy",
+  "unit": "J",
+  "subject": "the computer that ran the workload, at its mains socket",
+  "definition": "electrical energy drawn between the tracker's start and stop calls"
+ },
+ "event": {
+  "started": "2026-05-12T19:41:00.225000Z",
+  "ended": "2026-05-12T19:43:44.049000Z",
+  "place": null
+ },
+ "instrument": {
+  "model": "Nous A1T smart socket",
+  "specimen": null,
+  "firmware": null,
+  "resolution": {
+   "value": "36",
+   "unit": "J",
+   "basis": "inferred by RLT: all 480 published socket totals are multiples of 36 J, which is 0.01 Wh"
+  },
+  "notes": "named in the upstream README"
+ },
+ "calibration": null,
+ "conditions": [
+  {
+   "name": "processor",
+   "value": "13th Gen Intel(R) Core(TM) i9-13900K",
+   "unit": null
+  },
+  {
+   "name": "software",
+   "value": "Tensorflow 2.21.0",
+   "unit": null
+  },
+  {
+   "name": "batch size",
+   "value": "16",
+   "unit": null
+  },
+  {
+   "name": "room temperature",
+   "value": null,
+   "unit": null
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "SOCKET-LOG",
+   "holds": "raw",
+   "sha256": null,
+   "bytes": null,
+   "locator": "the socket's own log; not published",
+   "storage": "not-available",
+   "fields": [
+    {
+     "field": "energy counter",
+     "quantity": "energy",
+     "unit": "kWh",
+     "origin": "MEASURED",
+     "origin_basis": "described in the upstream README"
+    }
+   ],
+   "acquisition": {
+    "mode": "live",
+    "mode_basis": "the upstream README describes readings taken during the runs",
+    "path": [
+     {
+      "component": "Nous A1T smart socket",
+      "role": "sensor",
+      "version": null,
+      "processing": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "RUN-TABLE",
+   "holds": "table",
+   "sha256": "c078114510d089a6bc300329882ae80145f06a56ef9d2bdf32da14bfb1017e4e",
+   "bytes": 92677,
+   "locator": "https://github.com/thinkthoughts/ai-energy-validation at 5223aad770e96b9978106be13d013786f9ea3d61: results/imagenet_2026-05-12_14-37-36.csv",
+   "storage": "by-reference",
+   "fields": [
+    {
+     "field": "metrics.power_draw_total_gt",
+     "quantity": "energy",
+     "unit": "J",
+     "origin": "MEASURED",
+     "origin_basis": "experiments/imagenet/main.py multiplies the tracker's kWh by 3.6e6; the column name says power, the quantity is energy"
+    },
+    {
+     "field": "metrics.power_draw_total",
+     "quantity": "energy",
+     "unit": "J",
+     "origin": "MODELLED",
+     "origin_basis": "CodeCarbon's estimate for the same run"
+    }
+   ],
+   "acquisition": {
+    "mode": "live",
+    "mode_basis": "the upstream README describes readings taken during the runs",
+    "path": [
+     {
+      "component": "Nous A1T smart socket",
+      "role": "sensor",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "lamarr-energy-tracker",
+      "role": "acquisition-software",
+      "version": "0.1.2",
+      "processing": null
+     },
+     {
+      "component": "experiments/imagenet/main.py",
+      "role": "acquisition-software",
+      "version": "7e69f4af5b9b5ce6bd77fca6978f53af9fd3773f",
+      "processing": "scaling: kWh to J"
+     }
+    ]
+   }
+  }
+ ],
+ "transformations": [
+  {
+   "id": "T1",
+   "kind": "calculation",
+   "inputs": [
+    {
+     "from": "SOCKET-LOG",
+     "field": "energy counter"
+    }
+   ],
+   "output": {
+    "quantity": "energy",
+    "unit": "kWh"
+   },
+   "procedure": null,
+   "parameters": "difference of counter readings, inside lamarr-energy-tracker 0.1.2; its source is not pinned here",
+   "environment": null
+  },
+  {
+   "id": "T2",
+   "kind": "unit-conversion",
+   "inputs": [
+    {
+     "from": "T1",
+     "field": null
+    }
+   ],
+   "output": {
+    "quantity": "energy",
+    "unit": "J"
+   },
+   "procedure": {
+    "locator": "experiments/imagenet/main.py at 7e69f4af5b9b5ce6bd77fca6978f53af9fd3773f",
+    "sha256": "af3a479baa081a67da0f6cddf5d2234c89285090e83cfd57aacaf1ba8620bdc4"
+   },
+   "parameters": "times 3.6e6",
+   "environment": null
+  }
+ ],
+ "values": [
+  {
+   "id": "V1",
+   "from": "T2",
+   "field": null,
+   "value": "33516",
+   "unit": "J",
+   "summary": "single",
+   "n": 1,
+   "tolerance": "0",
+   "covers": "recorded-trials"
+  }
+ ],
+ "uncertainty": null,
+ "uncertainty_contributions": [
+  {
+   "source": "step of the recorded value",
+   "value": "36",
+   "unit": "J",
+   "basis": "inferred by RLT from the published totals; one contribution, not the uncertainty",
+   "evaluated_by": {
+    "id": "rlt-developer",
+    "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+   },
+   "from": "resolution",
+   "effect": "unknown",
+   "kind": "limits"
+  }
+ ],
+ "fixture_stands_for": null,
+ "attribution": "Measurement by Raphael Fischer, doi:10.1515/itit-2025-0031. RLT recorded it and took no measurement.",
+ "supersedes": null,
+ "manufacturer_accuracy": null
+}

@@ -1,0 +1,18 @@
+{
+ "format": "rlt-rv-008/self-check-bites/2",
+ "about": "altered copies, each refused by check_amendment.py",
+ "results": [
+  "a registered control file altered: exit 1, a file of the registration changed",
+  "a registered control dropped: exit 1,",
+  "the measurer'\\''s rerun is enough: exit 1, MEASUREMENT_DOCUMENTED too early",
+  "undecided counts as agreement: exit 1, corroborated without agreement",
+  "measured number as plain mathematics: exit 1, a measured or simulated number passes unmarked",
+  "physical claim as mathematics: exit 1, a physical claim passes as mathematics",
+  "calculation with units held back: exit 1, legitimate mathematics is held back",
+  "comparison number altered: exit 1, H03: AGREES",
+  "an accuracy invented for the EES socket: exit 1, ees-socket-run: an accuracy nobody published",
+  "the EES value altered: exit 1, ees-socket-run: values or digests changed",
+  "the simulator declared live: exit 1, marqov-simulator: mode",
+  "a differing run left out of the later set: exit 1, sets: the later one must only add"
+ ]
+}

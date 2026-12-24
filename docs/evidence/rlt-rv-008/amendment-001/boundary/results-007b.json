@@ -1,0 +1,50 @@
+{
+ "model": "ae3a71b0374bf987f66d84e61c463893a068e43d",
+ "examples": [
+  {
+   "example": "largest-of-many",
+   "007B": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT"
+   },
+   "boundary": "FINITE_TRIALS_ONLY"
+  },
+  {
+   "example": "load-times-time",
+   "007B": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT"
+   },
+   "boundary": "MATHEMATICAL"
+  },
+  {
+   "example": "reading-as-fact",
+   "007B": {
+    "result": "SUFFICIENT",
+    "reason": "NUMERICAL",
+    "strength": null
+   },
+   "boundary": "OUTSIDE_MATHEMATICS"
+  },
+  {
+   "example": "reading-converted",
+   "007B": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT"
+   },
+   "boundary": "CONDITIONAL_ON_MEASUREMENT"
+  },
+  {
+   "example": "reading-unlinked",
+   "007B": {
+    "result": "SUFFICIENT",
+    "reason": null,
+    "strength": "REVIEWED_ARGUMENT"
+   },
+   "boundary": "MEASUREMENT_UNLINKED"
+  }
+ ]
+}

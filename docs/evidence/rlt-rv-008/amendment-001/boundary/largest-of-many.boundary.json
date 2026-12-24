@@ -1,0 +1,19 @@
+{
+ "format": "rlt-rv/evidence-boundary/1-draft",
+ "strength_record_sha256": "0b90bdda4cee1b8bc9d03fefd829d9b0671637cdd1f51db28f2ac139a0e25831",
+ "stated_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "claim_kind": "PHYSICAL",
+ "claim_form": "UNIVERSAL",
+ "claim_basis": "a claim about every run, from a finite number of runs",
+ "numbers": [
+  {
+   "evidence": "e",
+   "from": "MEASURED",
+   "observation_sha256": "9abb23265a36592e0a9e297a4868be1a97008505a298a363884ef9b435e123e4",
+   "basis": "a claim about every run, from a finite number of runs"
+  }
+ ]
+}

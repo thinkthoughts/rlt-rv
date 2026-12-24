@@ -1,0 +1,32 @@
+{
+ "subjects": {
+  "33516 J in Wh": {
+   "kind": "value",
+   "domain": "rational"
+  }
+ },
+ "claim": {
+  "about": "33516 J in Wh",
+  "states": {
+   "rel": "eq",
+   "value": "931/100"
+  },
+  "required": "REVIEWED_ARGUMENT"
+ },
+ "evidence": [
+  {
+   "id": "e",
+   "about": "33516 J in Wh",
+   "states": {
+    "rel": "eq",
+    "value": "931/100"
+   },
+   "strength": "REVIEWED_ARGUMENT",
+   "basis": {
+    "kind": "argument",
+    "reviewed_by": "unit arithmetic, reviewed for this example"
+   },
+   "premises": []
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "format": "rlt-rv-008/status/2",
+ "state": "PROVISIONAL. Dan approved the semantics conditionally on 2026-12-24. Nothing is frozen until he approves these exact bytes.",
+ "replaces": "../STATUS.json for approval; the registered files stay",
+ "files": [
+  {
+   "path": "AMENDMENT-001.md",
+   "bytes": 10291,
+   "sha256": "5aff612efd84f6ce6dc84f10230f014fda8db2d767d12fba0ab6f0978750543b"
+  },
+  {
+   "path": "effective.json",
+   "bytes": 70613,
+   "sha256": "d598fb6f0c313b1c461618bd0520e3721dfac412621549a546738ef32eabb20c"
+  },
+  {
+   "path": "schemas/evidence-boundary-1-draft.schema.json",
+   "bytes": 1995,
+   "sha256": "bd88dfbab003d4d75b31f350d6993418bb85d42ab866ca4da68a663eaa77ccd1"
+  },
+  {
+   "path": "schemas/fitted-parameter-1-draft.schema.json",
+   "bytes": 4911,
+   "sha256": "60f44131ca054e4ce16b44b46d3cda7ffb6bc8d5fa75e1f9b8d79abc803cc1b1"
+  },
+  {
+   "path": "schemas/nonphysical-1-draft.schema.json",
+   "bytes": 1531,
+   "sha256": "e22baae69719c20bdb7e6c7e9412fc90cd231e926fba7b476c3f5a8aedbd78c1"
+  },
+  {
+   "path": "schemas/observation-2-draft.schema.json",
+   "bytes": 20918,
+   "sha256": "b109498edde036f4c1aea749210e3b82541a6dd63bbfcadfe1814dc2c0f40708"
+  },
+  {
+   "path": "schemas/observation-need-2-draft.schema.json",
+   "bytes": 1620,
+   "sha256": "083c54b6056278050927047adc58690b564dd4c5721167a11f948f67ab59607f"
+  },
+  {
+   "path": "schemas/observation-note-2-draft.schema.json",
+   "bytes": 12224,
+   "sha256": "a53f01034606911744ba476c03534fb19a720418c36154a84b74a12a3025101e"
+  },
+  {
+   "path": "schemas/observation-report-2-draft.schema.json",
+   "bytes": 8668,
+   "sha256": "a48d8301f2829c8d706fce6c2fb5223cdf2bdc6c59a7cc8a2ca87d995d5e3254"
+  },
+  {
+   "path": "schemas/observation-set-1-draft.schema.json",
+   "bytes": 1310,
+   "sha256": "b01b20e35f2c956ceaef0452c128976c7d92268bee0b0e97d10b4df5b3d69033"
+  }
+ ]
+}

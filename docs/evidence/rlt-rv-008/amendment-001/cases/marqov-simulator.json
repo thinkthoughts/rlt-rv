@@ -1,0 +1,89 @@
+{
+ "format": "rlt-rv/observation/2-draft",
+ "id": "MARQOV-SIMULATOR",
+ "purpose": "research",
+ "statement": "NEGATIVE CASE: a simulator comparison offered as an observation.",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "measurer": null,
+ "measurand": {
+  "quantity": "count",
+  "unit": "1",
+  "subject": null,
+  "definition": "agreements between simulators"
+ },
+ "event": {
+  "started": null,
+  "ended": null,
+  "place": null
+ },
+ "instrument": {
+  "model": null,
+  "specimen": null,
+  "firmware": null,
+  "resolution": null,
+  "notes": null
+ },
+ "calibration": null,
+ "conditions": [],
+ "artifacts": [
+  {
+   "id": "FILE",
+   "holds": "raw",
+   "sha256": "8473da03b1a1b218d9096f94f5adafa02daaa8526fea56665b3e177ca70a27e9",
+   "bytes": 3127,
+   "locator": "https://github.com/thinkthoughts/marqov-sdk at aaea56b0882a7d6db9d8e6ebf776ee9e3b590c55: research/marqov-001/001A/reference-observations.json",
+   "storage": "by-reference",
+   "fields": [
+    {
+     "field": "0.widen_executed",
+     "quantity": "count",
+     "unit": "1",
+     "origin": "SIMULATED",
+     "origin_basis": "RLT-MARQOV-001A compares simulators; the file's name contains the word observations"
+    }
+   ],
+   "acquisition": {
+    "mode": "simulation",
+    "mode_basis": "RLT-MARQOV-001A runs simulators only",
+    "path": [
+     {
+      "component": "state-vector simulators",
+      "role": "simulator",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "diff_harness.py",
+      "role": "program",
+      "version": null,
+      "processing": null
+     }
+    ]
+   }
+  }
+ ],
+ "transformations": [],
+ "values": [
+  {
+   "id": "V1",
+   "from": "FILE",
+   "field": "0.widen_executed",
+   "value": "205",
+   "unit": "1",
+   "summary": "count",
+   "n": 1,
+   "tolerance": "0",
+   "covers": "recorded-trials"
+  }
+ ],
+ "uncertainty": null,
+ "uncertainty_contributions": [],
+ "fixture_stands_for": null,
+ "attribution": "RLT-MARQOV-001A, simulator runs. No quantum device was used.",
+ "supersedes": null,
+ "manufacturer_accuracy": null
+}

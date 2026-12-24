@@ -1,0 +1,26 @@
+{
+ "format": "rlt-rv/observation-note/2-draft",
+ "record_sha256": "e8b46c4624c7d363a877b2341fee4874801f054cee217c6d1633afbfb5ca1360",
+ "by": {
+  "id": "invented-person-b",
+  "name": "Invented person B (test fixture)"
+ },
+ "date": "2000-01-02",
+ "id": "N2",
+ "output": "0.0125",
+ "kind": "recomputation",
+ "relation": "independent",
+ "relation_basis": "invented",
+ "value": "V1",
+ "started_from": "raw",
+ "inputs": [
+  {
+   "artifact": "RAW",
+   "sha256": "5830fc7b649dbadb5a62cc37033a6809d0c07fb7b3559d7a8a9287ff52b1ad11"
+  }
+ ],
+ "program_sha256": "c00b9de81067e0c2a742ae01d2671ee575de2445c7ba47aaae5bb4d4e85f0677",
+ "environment": "invented",
+ "unit": "m",
+ "log_sha256": "80914f0274ced542b3c64fd18666296efc1be86f90fc57f02ac5b46ed46d4489"
+}

@@ -1,0 +1,19 @@
+{
+ "format": "rlt-rv/evidence-boundary/1-draft",
+ "strength_record_sha256": "3c045c61889671ca2167b1a5ae4dceac4491b60a836cb8f4eac88cce106502c2",
+ "stated_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "claim_kind": "MATHEMATICAL",
+ "claim_form": "SPECIFIC",
+ "claim_basis": "100 W and one hour are assumed, and nothing was measured",
+ "numbers": [
+  {
+   "evidence": "e",
+   "from": "STIPULATED",
+   "observation_sha256": null,
+   "basis": "100 W and one hour are assumed, and nothing was measured"
+  }
+ ]
+}

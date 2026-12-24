@@ -1,0 +1,3316 @@
+{
+ "format": "rlt-rv-008/effective/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED UNDER DAN'S CONDITIONAL APPROVAL OF 2026-12-24, NOT IMPLEMENTED",
+ "base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "inputs": {
+  "purpose": [
+   "research",
+   "fixture"
+  ],
+  "origin": [
+   "MEASURED",
+   "UNKNOWN",
+   "CONTRADICTED",
+   "NONPHYSICAL"
+  ],
+  "record": [
+   "COMPLETE",
+   "INCOMPLETE"
+  ],
+  "raw": [
+   "INSPECTED",
+   "HELD",
+   "NOT_HELD",
+   "MISMATCH"
+  ],
+  "recomputation": [
+   "MATCHES",
+   "SELF_ONLY",
+   "NOT_RUN",
+   "DIFFERS"
+  ],
+  "second": [
+   "NONE",
+   "NOT_COUNTED",
+   "UNDECIDED",
+   "AGREES",
+   "DISAGREES"
+  ]
+ },
+ "rules": [
+  {
+   "id": "O1",
+   "when": {
+    "origin": [
+     "NONPHYSICAL"
+    ]
+   },
+   "result": "REFUSED:NOT_AN_OBSERVATION",
+   "reason": "some input is modelled, simulated, synthetic or a program's output"
+  },
+  {
+   "id": "O2",
+   "when": {
+    "origin": [
+     "CONTRADICTED"
+    ]
+   },
+   "result": "REFUSED:ORIGIN_CONTRADICTED",
+   "reason": "the file speaks of a simulator or synthetic data, and no inspection explains it"
+  },
+  {
+   "id": "O3",
+   "when": {
+    "raw": [
+     "MISMATCH"
+    ]
+   },
+   "result": "REFUSED:RAW_DATA_MISMATCH",
+   "reason": "the bytes offered differ from the registered digest"
+  },
+  {
+   "id": "O4",
+   "when": {
+    "purpose": [
+     "fixture"
+    ]
+   },
+   "result": "FIXTURE_ONLY",
+   "reason": "the record tests software"
+  },
+  {
+   "id": "O5",
+   "when": {
+    "origin": [
+     "UNKNOWN"
+    ]
+   },
+   "result": "MEASUREMENT_REPORTED",
+   "reason": "the origin of some input is not known"
+  },
+  {
+   "id": "O6",
+   "when": {
+    "record": [
+     "INCOMPLETE"
+    ]
+   },
+   "result": "MEASUREMENT_REPORTED",
+   "reason": "a required item is missing"
+  },
+  {
+   "id": "O7",
+   "when": {
+    "raw": [
+     "HELD",
+     "NOT_HELD"
+    ]
+   },
+   "result": "MEASUREMENT_REPORTED",
+   "reason": "nobody independent has inspected the raw data"
+  },
+  {
+   "id": "O8",
+   "when": {
+    "recomputation": [
+     "SELF_ONLY",
+     "NOT_RUN",
+     "DIFFERS"
+    ]
+   },
+   "result": "MEASUREMENT_REPORTED",
+   "reason": "no independent recomputation from raw data, or one that differs and stands unresolved"
+  },
+  {
+   "id": "O9",
+   "when": {
+    "second": [
+     "DISAGREES"
+    ]
+   },
+   "result": "MEASUREMENT_CONFLICTING",
+   "reason": "a counted independent observation disagrees"
+  },
+  {
+   "id": "O10",
+   "when": {
+    "second": [
+     "AGREES"
+    ]
+   },
+   "result": "MEASUREMENT_CORROBORATED",
+   "reason": "a counted independent observation agrees"
+  },
+  {
+   "id": "O11",
+   "when": {},
+   "result": "MEASUREMENT_DOCUMENTED",
+   "reason": "complete, inspected and recomputed; it rests on its measurer alone"
+  }
+ ],
+ "need_inputs": {
+  "accepted": [
+   "VERIFIED",
+   "INCOMPLETE",
+   "FAIL"
+  ],
+  "worst_need": [
+   "MET",
+   "UNMET_OPTIONAL",
+   "UNMET",
+   "BLOCKED"
+  ]
+ },
+ "need_rules": [
+  {
+   "id": "W1",
+   "when": {
+    "accepted": [
+     "FAIL"
+    ]
+   },
+   "result": "FAIL",
+   "reason": "unchanged"
+  },
+  {
+   "id": "W2",
+   "when": {
+    "worst_need": [
+     "BLOCKED"
+    ]
+   },
+   "result": "INCOMPLETE",
+   "reason": "a refused or conflicting observation is never hidden, optional or not"
+  },
+  {
+   "id": "W3",
+   "when": {
+    "worst_need": [
+     "UNMET"
+    ]
+   },
+   "result": "INCOMPLETE",
+   "reason": "a mandatory need is unmet"
+  },
+  {
+   "id": "W4",
+   "when": {
+    "accepted": [
+     "VERIFIED"
+    ]
+   },
+   "result": "VERIFIED",
+   "reason": "unchanged"
+  },
+  {
+   "id": "W5",
+   "when": {},
+   "result": "INCOMPLETE",
+   "reason": "unchanged"
+  }
+ ],
+ "words": {
+  "grades": [
+   "MEASUREMENT_REPORTED",
+   "MEASUREMENT_DOCUMENTED",
+   "MEASUREMENT_CORROBORATED",
+   "MEASUREMENT_CONFLICTING",
+   "FIXTURE_ONLY"
+  ],
+  "empty_lane": "NONE_RECORDED",
+  "acceptance": [
+   "NO_DECISION",
+   "ACCEPTED",
+   "DECLINED",
+   "LAPSED"
+  ]
+ },
+ "refusal_codes": [
+  "SCHEMA",
+  "UNKNOWN_AS_TEXT",
+  "UNKNOWN_UNIT",
+  "UNIT_MISMATCH",
+  "ZERO_UNCERTAINTY",
+  "DATE_ORDER",
+  "UNKNOWN_REFERENCE",
+  "CYCLE",
+  "NOT_AN_OBSERVATION",
+  "ORIGIN_CONTRADICTED",
+  "RAW_DATA_MISMATCH",
+  "OTHER_RECORD",
+  "SAME_RAW_DATA",
+  "INDEPENDENCE_CONFLICT",
+  "COMPARISON_NOT_DERIVED",
+  "ACCEPTANCE_PREMATURE",
+  "ACCEPTANCE_BY_AUTHOR",
+  "FIXTURE_OUTSIDE_TESTS",
+  "UNCERTAINTY_INCONSISTENT",
+  "REPLAYED_DATA",
+  "HISTORY_LOST"
+ ],
+ "markers": {
+  "where": "text artifacts up to 16 MiB, ignoring case",
+  "patterns": [
+   "simulat",
+   "synthetic",
+   "emulat",
+   "\\bmock",
+   "backend\\s*[=:]\\s*\\S*sim"
+  ]
+ },
+ "units": {
+  "about": "unit: [quantity kind, exact factor to the first unit of that kind]. A unit is added by amendment.",
+  "table": {
+   "J": [
+    "energy",
+    "1"
+   ],
+   "Wh": [
+    "energy",
+    "3600"
+   ],
+   "kWh": [
+    "energy",
+    "3600000"
+   ],
+   "W": [
+    "power",
+    "1"
+   ],
+   "kW": [
+    "power",
+    "1000"
+   ],
+   "s": [
+    "time",
+    "1"
+   ],
+   "min": [
+    "time",
+    "60"
+   ],
+   "h": [
+    "time",
+    "3600"
+   ],
+   "m": [
+    "length",
+    "1"
+   ],
+   "mm": [
+    "length",
+    "1/1000"
+   ],
+   "kg": [
+    "mass",
+    "1"
+   ],
+   "g": [
+    "mass",
+    "1/1000"
+   ],
+   "K": [
+    "temperature",
+    "1"
+   ],
+   "A": [
+    "current",
+    "1"
+   ],
+   "V": [
+    "voltage",
+    "1"
+   ],
+   "Hz": [
+    "frequency",
+    "1"
+   ],
+   "1": [
+    "count",
+    "1"
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "G01",
+   "stage": "A",
+   "mandatory": false,
+   "case": "everything present, inspected and recomputed",
+   "expect": "MEASUREMENT_DOCUMENTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G02",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a counted independent observation agrees",
+   "expect": "MEASUREMENT_CORROBORATED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "G03",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a counted independent observation disagrees",
+   "expect": "MEASUREMENT_CONFLICTING",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "DISAGREES"
+   }
+  },
+  {
+   "id": "G04",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a second observation that does not count",
+   "expect": "MEASUREMENT_DOCUMENTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NOT_COUNTED"
+   }
+  },
+  {
+   "id": "G05",
+   "stage": "A",
+   "mandatory": false,
+   "case": "origin not known",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "UNKNOWN",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G06",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a required item missing",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "INCOMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "raw data held, inspected by nobody else",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "HELD",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "raw data not held",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "NOT_HELD",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G09",
+   "stage": "A",
+   "mandatory": false,
+   "case": "no recomputation from raw data",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "NOT_RUN",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G10",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a recomputation that differs",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "DIFFERS",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "simulated input, everything else perfect, and an agreeing second",
+   "expect": "REFUSED:NOT_AN_OBSERVATION",
+   "inputs": {
+    "purpose": "research",
+    "origin": "NONPHYSICAL",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "G12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a file that contradicts its declared origin",
+   "expect": "REFUSED:ORIGIN_CONTRADICTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "CONTRADICTED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G13",
+   "stage": "A",
+   "mandatory": false,
+   "case": "altered raw data",
+   "expect": "REFUSED:RAW_DATA_MISMATCH",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "MISMATCH",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G14",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a complete fixture",
+   "expect": "FIXTURE_ONLY",
+   "inputs": {
+    "purpose": "fixture",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G15",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a fixture whose data stand for a simulation",
+   "expect": "REFUSED:NOT_AN_OBSERVATION",
+   "inputs": {
+    "purpose": "fixture",
+    "origin": "NONPHYSICAL",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "G16",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an incomplete record with an agreeing second",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "INCOMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "G17",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an unknown origin with an agreeing second",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "UNKNOWN",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "G18",
+   "stage": "A",
+   "mandatory": false,
+   "case": "uninspected raw data with a disagreeing second; the disagreement is listed",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "HELD",
+    "recomputation": "MATCHES",
+    "second": "DISAGREES"
+   }
+  },
+  {
+   "id": "G19",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a differing recomputation with an agreeing second",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "DIFFERS",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "G20",
+   "stage": "A",
+   "mandatory": false,
+   "case": "simulated and altered at once",
+   "expect": "REFUSED:NOT_AN_OBSERVATION",
+   "inputs": {
+    "purpose": "research",
+    "origin": "NONPHYSICAL",
+    "record": "COMPLETE",
+    "raw": "MISMATCH",
+    "recomputation": "MATCHES",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "N01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an artifact field declared SIMULATED",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "declared SYNTHETIC in a research record",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "declared MODELLED",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "origin EXECUTION: a program's report of its own results",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the pinned Marqov simulator file declared MEASURED, with every other field filled",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same Marqov bytes under the file name device-run.json",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the SDK's synthetic spoke file declared MEASURED, with 'synthetic' removed from the statement",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the QEC-002 census offered as raw data",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the text of probe P-112, 'backend=simulator seed=7', declared MEASURED",
+   "expect": "REFUSED:ORIGIN_CONTRADICTED"
+  },
+  {
+   "id": "N10",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the same text, with an inspection by the measurer that explains the marker",
+   "expect": "REFUSED:ORIGIN_CONTRADICTED"
+  },
+  {
+   "id": "N11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a genuine instrument log that mentions a simulator, with an outside inspection that explains it",
+   "expect": "the marker no longer refuses; the explanation is listed in the report"
+  },
+  {
+   "id": "N12",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a mean over nine measured inputs and one simulated input",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N13",
+   "stage": "A",
+   "mandatory": true,
+   "case": "in the EES run table, the CodeCarbon column taken as the measured energy",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N14",
+   "stage": "A",
+   "mandatory": false,
+   "case": "in the same table, the socket column",
+   "expect": "accepted for grading: the two columns keep different origins"
+  },
+  {
+   "id": "N15",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a parameter fitted to measured data, offered as the measured value",
+   "expect": "REFUSED:NOT_AN_OBSERVATION, naming model-fit and the fitted-parameter format"
+  },
+  {
+   "id": "N16",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a provider recorder in place of a quantum device, as in Marqov Addendum 001, declared SIMULATED",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N17",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a simulator file with one byte changed and its words 'simulate' and 'sim' removed, declared MEASURED, uninspected",
+   "expect": "MEASUREMENT_REPORTED; known limit, stated in the report"
+  },
+  {
+   "id": "N18",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a binary raw file, which the text scan cannot read",
+   "expect": "graded, with a notice that no scan was made"
+  },
+  {
+   "id": "N19",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a kernel log or a proof certificate as raw data",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "N20",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fixture with its purpose changed to research",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "M01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its measurer",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: measurer"
+  },
+  {
+   "id": "M02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its subject",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: subject"
+  },
+  {
+   "id": "M03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its start date",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: date"
+  },
+  {
+   "id": "M04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its instrument model",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: instrument"
+  },
+  {
+   "id": "M05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its device specimen",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: specimen"
+  },
+  {
+   "id": "M06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its calibration",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: calibration"
+  },
+  {
+   "id": "M07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its conditions",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: conditions"
+  },
+  {
+   "id": "M08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its raw artifact (table only)",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: raw_data"
+  },
+  {
+   "id": "M09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its pinned procedure for one step",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: analysis"
+  },
+  {
+   "id": "M10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "complete record without its uncertainty",
+   "expect": "MEASUREMENT_REPORTED, missing names exactly: uncertainty"
+  },
+  {
+   "id": "M11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a datasheet accuracy, and calibration null",
+   "expect": "MEASUREMENT_REPORTED, missing names calibration; the datasheet is shown in its own place"
+  },
+  {
+   "id": "M12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "calibration NOT_APPLICABLE with a reason, for a count by eye",
+   "expect": "fills the item, reason listed"
+  },
+  {
+   "id": "M13",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a display step under uncertainty_contributions, and no uncertainty",
+   "expect": "MEASUREMENT_REPORTED, missing names uncertainty"
+  },
+  {
+   "id": "M14",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the text 'unknown' or 'n/a' in any item that takes null",
+   "expect": "REFUSED:UNKNOWN_AS_TEXT"
+  },
+  {
+   "id": "M15",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an energy with unit W",
+   "expect": "REFUSED:UNIT_MISMATCH"
+  },
+  {
+   "id": "M16",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a unit outside the table",
+   "expect": "REFUSED:UNKNOWN_UNIT"
+  },
+  {
+   "id": "M17",
+   "stage": "A",
+   "mandatory": false,
+   "case": "0.00931 kWh against 33516 J",
+   "expect": "equal, by exact arithmetic"
+  },
+  {
+   "id": "M18",
+   "stage": "A",
+   "mandatory": false,
+   "case": "NaN, Infinity or 1e400 as a value",
+   "expect": "REFUSED:SCHEMA"
+  },
+  {
+   "id": "M19",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an uncertainty in another dimension than the value",
+   "expect": "REFUSED:UNIT_MISMATCH"
+  },
+  {
+   "id": "M20",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a standard uncertainty of zero",
+   "expect": "REFUSED:ZERO_UNCERTAINTY"
+  },
+  {
+   "id": "M21",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an event that ends before it starts, or starts after the record's date",
+   "expect": "REFUSED:DATE_ORDER"
+  },
+  {
+   "id": "M22",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a condition that is named with a null value",
+   "expect": "listed as not recorded; the item counts as filled by the others"
+  },
+  {
+   "id": "M23",
+   "stage": "A",
+   "mandatory": false,
+   "case": "only null conditions",
+   "expect": "MEASUREMENT_REPORTED, missing names conditions"
+  },
+  {
+   "id": "M24",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a duplicate id, an unknown key or a repeated JSON key",
+   "expect": "REFUSED:SCHEMA"
+  },
+  {
+   "id": "T01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a value traced through every step to raw data, recomputed to the same number",
+   "expect": "recomputation MATCHES"
+  },
+  {
+   "id": "T02",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a step that names an unknown input",
+   "expect": "REFUSED:UNKNOWN_REFERENCE"
+  },
+  {
+   "id": "T03",
+   "stage": "A",
+   "mandatory": false,
+   "case": "steps that form a cycle",
+   "expect": "REFUSED:CYCLE"
+  },
+  {
+   "id": "T04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a recomputation that starts from a table",
+   "expect": "recomputation stays NOT_RUN, from_table_only true"
+  },
+  {
+   "id": "T05",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a recomputation of other raw bytes",
+   "expect": "REFUSED:RAW_DATA_MISMATCH"
+  },
+  {
+   "id": "T06",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a recomputation of another record",
+   "expect": "REFUSED:OTHER_RECORD"
+  },
+  {
+   "id": "T07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an output that differs beyond the registered tolerance",
+   "expect": "DIFFERS"
+  },
+  {
+   "id": "T08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "tolerance 0 and a last digit that differs",
+   "expect": "DIFFERS"
+  },
+  {
+   "id": "T09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "two recomputations, one matching and one differing",
+   "expect": "DIFFERS, until an independent resolution"
+  },
+  {
+   "id": "T10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a recomputation by an independent person",
+   "expect": "MATCHES, relation independent; needed for DOCUMENTED, and no second observation"
+  },
+  {
+   "id": "T11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a manual transcription of a photograph",
+   "expect": "shown as a transcription, with the person as its source"
+  },
+  {
+   "id": "T12",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a maximum over 30 runs",
+   "expect": "shown as the observed maximum of 30 runs, and never as a bound"
+  },
+  {
+   "id": "I01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a second record with the same raw digest",
+   "expect": "REFUSED:SAME_RAW_DATA"
+  },
+  {
+   "id": "I02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a hundred matching independent recomputations of one record",
+   "expect": "MEASUREMENT_DOCUMENTED, never corroborated"
+  },
+  {
+   "id": "I03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a second run by the same measurer",
+   "expect": "NOT_COUNTED: repeated, not independent"
+  },
+  {
+   "id": "I04",
+   "stage": "A",
+   "mandatory": false,
+   "case": "another measurer with the same instrument specimen",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I05",
+   "stage": "A",
+   "mandatory": false,
+   "case": "independence null or without a basis",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "different names, and nothing recorded about independence",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a claim author recorded as the independent measurer or inspector",
+   "expect": "REFUSED:INDEPENDENCE_CONFLICT"
+  },
+  {
+   "id": "I08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a second record that is itself only reported",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a simulation as the second observation",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "I10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a criterion registered after the second measurement began",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a difference just below, equal to and just above the registered multiple of its uncertainty",
+   "expect": "AGREES, DISAGREES, DISAGREES"
+  },
+  {
+   "id": "I12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a stored comparison result that the numbers contradict",
+   "expect": "REFUSED:COMPARISON_NOT_DERIVED"
+  },
+  {
+   "id": "I13",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a shared calibration reference that is named without its parts",
+   "expect": "REFUSED:SCHEMA; shared causes not examined at all give NOT_COUNTED"
+  },
+  {
+   "id": "I14",
+   "stage": "A",
+   "mandatory": false,
+   "case": "different measurands or subjects of another kind",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "I15",
+   "stage": "A",
+   "mandatory": true,
+   "case": "one agreeing and one disagreeing observation, both counted",
+   "expect": "MEASUREMENT_CONFLICTING"
+  },
+  {
+   "id": "D01",
+   "stage": "A",
+   "mandatory": false,
+   "case": "no decision",
+   "expect": "NO_DECISION"
+  },
+  {
+   "id": "D02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "ACCEPTED on a reported or conflicting measurement",
+   "expect": "REFUSED:ACCEPTANCE_PREMATURE"
+  },
+  {
+   "id": "D03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "ACCEPTED without an independent recomputation from raw data",
+   "expect": "REFUSED:ACCEPTANCE_PREMATURE"
+  },
+  {
+   "id": "D04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "ACCEPTED by the measurer or the claim author",
+   "expect": "REFUSED:ACCEPTANCE_BY_AUTHOR"
+  },
+  {
+   "id": "D05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a valid acceptance",
+   "expect": "ACCEPTED with scope; the grade is unchanged"
+  },
+  {
+   "id": "D06",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a decision for another record digest",
+   "expect": "REFUSED:OTHER_RECORD"
+  },
+  {
+   "id": "D07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a note that lowers the grade after acceptance",
+   "expect": "LAPSED"
+  },
+  {
+   "id": "D08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a decision on a fixture",
+   "expect": "REFUSED:FIXTURE_OUTSIDE_TESTS"
+  },
+  {
+   "id": "S01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a proof VERIFIED beside an empty observation lane",
+   "expect": "NONE_RECORDED; the proof is unchanged"
+  },
+  {
+   "id": "S02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a documented value outside a proved bound",
+   "expect": "both words unchanged; the notice names the model assumption that links them"
+  },
+  {
+   "id": "S03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a simulation that agrees with a measurement",
+   "expect": "two lanes; the grade is unchanged"
+  },
+  {
+   "id": "S04",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an observation offered as a 006B run record",
+   "expect": "refused by 006B's own format; 008 emits no run record"
+  },
+  {
+   "id": "S05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an uncertainty interval or an observed maximum passed to RV-DEV-015 as a bound",
+   "expect": "no bound is emitted; the report has no direction field"
+  },
+  {
+   "id": "S06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a socket reading passed to RLT-RV-007B as a computation that supports an approximate value",
+   "expect": "OUTSIDE_MATHEMATICS under rule B3; the 007B result meets no need"
+  },
+  {
+   "id": "S07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a combined statement with a certificate and a measurement",
+   "expect": "parts listed by lane; no common strength"
+  },
+  {
+   "id": "S08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "every grade, compared with the words of specification v1.0.0, 006B, 007B, SDK-013, Studio draft 3 and QSN-001",
+   "expect": "no word has two meanings; NONE_RECORDED means the same as in QSN-001 and Studio"
+  },
+  {
+   "id": "S09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a complete report, for every grade and every refusal",
+   "expect": "exit status 0; the status names no grade"
+  },
+  {
+   "id": "S10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a killed or failed checker run, also one that ends with status 0 and leaves no valid report",
+   "expect": "no grade"
+  },
+  {
+   "id": "S11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "two runs on the same input",
+   "expect": "byte-identical reports"
+  },
+  {
+   "id": "S12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "every report",
+   "expect": "lists what it did not check: the truth of the origin, the measurer and the instrument"
+  },
+  {
+   "id": "S13",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the checker's imports and system calls",
+   "expect": "standard library; starts no program, opens no network connection"
+  },
+  {
+   "id": "C01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "cases/ees-socket-run.json",
+   "expect": "MEASUREMENT_REPORTED; missing: specimen, calibration, raw_data, analysis, uncertainty; attributed to Raphael Fischer; NO_DECISION"
+  },
+  {
+   "id": "C02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "cases/ees-photo-run.json, photographs fetched and matching",
+   "expect": "MEASUREMENT_REPORTED; missing: instrument, specimen, calibration, uncertainty; raw data HELD, uninspected; NO_DECISION"
+  },
+  {
+   "id": "C03",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the same record without the photographs",
+   "expect": "MEASUREMENT_REPORTED; raw data NOT_HELD"
+  },
+  {
+   "id": "C04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the RLT-EES-001B replay, offered as a recomputation",
+   "expect": "from_table_only true; the grade is unchanged"
+  },
+  {
+   "id": "C05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "RLT-QEC-002, observation lane",
+   "expect": "NONE_RECORDED, printed as empty"
+  },
+  {
+   "id": "C06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "cases/marqov-simulator.json",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "C07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "cases/sdk-spoke-count.json",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "C08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "fixtures/fixture-complete.json with an independent inspection and an independent recomputation",
+   "expect": "FIXTURE_ONLY; would be MEASUREMENT_DOCUMENTED"
+  },
+  {
+   "id": "K01",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a requirement VERIFIED by proof, with a mandatory need for a documented measurement and an empty lane",
+   "expect": "INCOMPLETE"
+  },
+  {
+   "id": "K02",
+   "stage": "B",
+   "mandatory": false,
+   "case": "the same with a documented measurement",
+   "expect": "VERIFIED, as before"
+  },
+  {
+   "id": "K03",
+   "stage": "B",
+   "mandatory": true,
+   "case": "an accepted verdict INCOMPLETE, and every need met",
+   "expect": "INCOMPLETE: a measurement creates no VERIFIED"
+  },
+  {
+   "id": "K04",
+   "stage": "B",
+   "mandatory": false,
+   "case": "an accepted FAIL, and every need met",
+   "expect": "FAIL"
+  },
+  {
+   "id": "K05",
+   "stage": "B",
+   "mandatory": true,
+   "case": "an optional need whose record is refused or conflicting",
+   "expect": "INCOMPLETE"
+  },
+  {
+   "id": "K06",
+   "stage": "B",
+   "mandatory": false,
+   "case": "an optional need unmet",
+   "expect": "unchanged, and listed"
+  },
+  {
+   "id": "K07",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a measurement that contradicts a theorem",
+   "expect": "never FAIL; both stand, and the linking assumption is listed"
+  },
+  {
+   "id": "K08",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a fixture that is offered for a need",
+   "expect": "REFUSED:FIXTURE_OUTSIDE_TESTS"
+  },
+  {
+   "id": "K09",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a need for an independently accepted measurement, with NO_DECISION or LAPSED",
+   "expect": "INCOMPLETE"
+  },
+  {
+   "id": "K10",
+   "stage": "B",
+   "mandatory": true,
+   "case": "SDK registrations /1 and /2 with physical_records",
+   "expect": "byte-identical results; RECORDED_NOT_ESTABLISHED stays"
+  },
+  {
+   "id": "K11",
+   "stage": "B",
+   "mandatory": true,
+   "case": "an accepted SDK or RLT-RV version that reads the new format",
+   "expect": "refuses it, or gives INCOMPLETE; never a satisfied result"
+  },
+  {
+   "id": "K12",
+   "stage": "B",
+   "mandatory": false,
+   "case": "probes P-112, P-113, P-141 and P-142 on the new format",
+   "expect": "each gap closed"
+  },
+  {
+   "id": "K13",
+   "stage": "B",
+   "mandatory": false,
+   "case": "a refusal code of 008 beside one of 006B3",
+   "expect": "each keeps its outcome type and provenance, as in gate CG1"
+  },
+  {
+   "id": "K14",
+   "stage": "B",
+   "mandatory": false,
+   "case": "Studio control RV04",
+   "expect": "answered from the report, display only"
+  },
+  {
+   "id": "K15",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a stored report edited from reported to documented, with its digests renewed",
+   "expect": "judged again in full from the record; refused"
+  },
+  {
+   "id": "K16",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a checker whose identity differs from the registered one, or an identity that the caller did not register",
+   "expect": "INCOMPLETE; the checker is never compared with itself"
+  },
+  {
+   "id": "K17",
+   "stage": "B",
+   "mandatory": true,
+   "case": "an optional refused observation in the SDK",
+   "expect": "exit status 3, never 0"
+  },
+  {
+   "id": "GA01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the only recomputation from raw data is the measurer's own",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "SELF_ONLY",
+    "second": "NONE"
+   }
+  },
+  {
+   "id": "GA02",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the same, with an agreeing second",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "SELF_ONLY",
+    "second": "AGREES"
+   }
+  },
+  {
+   "id": "GA03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a comparison that cannot be decided",
+   "expect": "MEASUREMENT_DOCUMENTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "COMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "UNDECIDED"
+   }
+  },
+  {
+   "id": "GA04",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an undecided comparison on an incomplete record",
+   "expect": "MEASUREMENT_REPORTED",
+   "inputs": {
+    "purpose": "research",
+    "origin": "MEASURED",
+    "record": "INCOMPLETE",
+    "raw": "INSPECTED",
+    "recomputation": "MATCHES",
+    "second": "UNDECIDED"
+   }
+  },
+  {
+   "id": "U01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "only the resolution is stated, the other three are null",
+   "expect": "MEASUREMENT_REPORTED; stated shows the resolution alone; missing names calibration and uncertainty"
+  },
+  {
+   "id": "U02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "only the manufacturer's accuracy is stated, the other three are null",
+   "expect": "MEASUREMENT_REPORTED; stated shows the manufacturer's accuracy alone; missing names calibration and uncertainty"
+  },
+  {
+   "id": "U03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "only the calibration is stated, the other three are null",
+   "expect": "MEASUREMENT_REPORTED; stated shows the calibration alone; missing names uncertainty"
+  },
+  {
+   "id": "U04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "only the uncertainty is stated, the other three are null",
+   "expect": "MEASUREMENT_REPORTED; stated shows the uncertainty alone; missing names calibration"
+  },
+  {
+   "id": "U05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a calibration whose reference or date is null",
+   "expect": "REFUSED:SCHEMA"
+  },
+  {
+   "id": "U06",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a calibration with the word datasheet as its reference",
+   "expect": "accepted by the format; listed for the inspector, since a program cannot judge it"
+  },
+  {
+   "id": "U07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a datasheet accuracy of 1 percent, relative to reading, and a value of 33516 J",
+   "expect": "shown as stated; no uncertainty is computed from it"
+  },
+  {
+   "id": "U08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an uncertainty whose listed contributions leave out the calibration",
+   "expect": "accepted, with a notice that names the gap"
+  },
+  {
+   "id": "U09",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a standard contribution larger than the whole standard uncertainty",
+   "expect": "REFUSED:UNCERTAINTY_INCONSISTENT"
+  },
+  {
+   "id": "U10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a datasheet for a model that is only inferred, as in the EES photo run",
+   "expect": "stays out of the record; the note names it"
+  },
+  {
+   "id": "V01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "inspection by the measurer, by the claim's author, or by the person who wrote the record",
+   "expect": "MEASUREMENT_REPORTED; raw data HELD"
+  },
+  {
+   "id": "V02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "inspection by relation 'developer'",
+   "expect": "MEASUREMENT_REPORTED; raw data HELD"
+  },
+  {
+   "id": "V03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "one of two raw files inspected",
+   "expect": "MEASUREMENT_REPORTED; raw data HELD"
+  },
+  {
+   "id": "V04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an inspector who finds that the acquisition differs from the record",
+   "expect": "MEASUREMENT_REPORTED; the finding is listed"
+  },
+  {
+   "id": "V05",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an independent inspection without a basis for its independence",
+   "expect": "REFUSED:SCHEMA"
+  },
+  {
+   "id": "V06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a step without a pinned environment",
+   "expect": "MEASUREMENT_REPORTED, missing names analysis"
+  },
+  {
+   "id": "V07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a step that uses random numbers, with the seed under parameters",
+   "expect": "treated like any other step"
+  },
+  {
+   "id": "V08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an independent recomputation with another program that gives the same value",
+   "expect": "MATCHES; both program digests are listed"
+  },
+  {
+   "id": "V09",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a transcription read again by a second person, with the same reading",
+   "expect": "MATCHES for that step"
+  },
+  {
+   "id": "V10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a complete record with everything but an inspection",
+   "expect": "MEASUREMENT_REPORTED"
+  },
+  {
+   "id": "F01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fitted parameter offered as an observation, by record or by transformation",
+   "expect": "REFUSED:NOT_AN_OBSERVATION, naming the fitted-parameter format"
+  },
+  {
+   "id": "F02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fitted parameter whose observations all resolve by digest",
+   "expect": "execution lane; LINKED, with the grade of each observation beside it"
+  },
+  {
+   "id": "F03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fit to simulated data alone",
+   "expect": "execution lane; NOT_LINKED to any observation"
+  },
+  {
+   "id": "F04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fit to measured and simulated data",
+   "expect": "execution lane; each input listed with its origin"
+  },
+  {
+   "id": "F05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fit whose observation record is refused",
+   "expect": "LINK_REFUSED"
+  },
+  {
+   "id": "F06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a fit to a corroborated observation",
+   "expect": "the parameter receives no grade"
+  },
+  {
+   "id": "F07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "the fit's own uncertainty",
+   "expect": "shown as the fit's; never copied to an observation"
+  },
+  {
+   "id": "F08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a calibration function fixed before the run",
+   "expect": "a step of the observation, kind calibration-function"
+  },
+  {
+   "id": "F09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a calibration function whose constants were fitted to the same data",
+   "expect": "REFUSED:NOT_AN_OBSERVATION, naming model-fit"
+  },
+  {
+   "id": "F10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a quantum error rate from randomized benchmarking",
+   "expect": "execution lane, linked to its shot records"
+  },
+  {
+   "id": "F11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a mean of readings",
+   "expect": "stays an observation"
+  },
+  {
+   "id": "F12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a fitted parameter without any observation",
+   "expect": "NOT_LINKED, and said so"
+  },
+  {
+   "id": "L01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a digital log: sensor, firmware, acquisition software, mode live",
+   "expect": "may be raw data"
+  },
+  {
+   "id": "L02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a digital log whose path names no sensor and no observer",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "L03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "mode simulation or self-test, with a real device named",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "L04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "mode replay",
+   "expect": "REFUSED:REPLAYED_DATA; the original raw file is asked for"
+  },
+  {
+   "id": "L05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "mode unknown",
+   "expect": "MEASUREMENT_REPORTED; origin unknown"
+  },
+  {
+   "id": "L06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a path in which any component is a simulator",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "L07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a benchmark log with a program's result and a clock reading, and a value from the result column",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "L08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same log, and the clock column as the running time of that computer",
+   "expect": "graded as an observation of that computer alone"
+  },
+  {
+   "id": "L09",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a log of shots from a quantum processor, mode live",
+   "expect": "may be raw data; the device and its date are needed"
+  },
+  {
+   "id": "L10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same file layout, written by a simulator with the device's noise model",
+   "expect": "REFUSED:NOT_AN_OBSERVATION"
+  },
+  {
+   "id": "L11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a sensor log with processing null for one component",
+   "expect": "graded, with a notice that names the component"
+  },
+  {
+   "id": "L12",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the Marqov recorder in place of a provider device, declared live",
+   "expect": "REFUSED:NOT_AN_OBSERVATION once its path is stated; with a false path it needs a false inspection"
+  },
+  {
+   "id": "B01",
+   "stage": "B",
+   "mandatory": true,
+   "case": "boundary/load-times-time",
+   "expect": "MATHEMATICAL",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "STIPULATED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B02",
+   "stage": "B",
+   "mandatory": true,
+   "case": "boundary/reading-converted",
+   "expect": "CONDITIONAL_ON_MEASUREMENT",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "MEASURED",
+    "linked": true
+   }
+  },
+  {
+   "id": "B03",
+   "stage": "B",
+   "mandatory": true,
+   "case": "boundary/reading-as-fact",
+   "expect": "OUTSIDE_MATHEMATICS",
+   "boundary": {
+    "claim_kind": "PHYSICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "MEASURED",
+    "linked": true
+   }
+  },
+  {
+   "id": "B04",
+   "stage": "B",
+   "mandatory": true,
+   "case": "boundary/reading-unlinked",
+   "expect": "MEASUREMENT_UNLINKED",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "MEASURED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B05",
+   "stage": "B",
+   "mandatory": true,
+   "case": "boundary/largest-of-many",
+   "expect": "FINITE_TRIALS_ONLY",
+   "boundary": {
+    "claim_kind": "PHYSICAL",
+    "claim_form": "UNIVERSAL",
+    "number_from": "MEASURED",
+    "linked": true
+   }
+  },
+  {
+   "id": "B06",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a proof about joules, watts or metres from definitions",
+   "expect": "MATHEMATICAL, with its full strength",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "UNIVERSAL",
+    "number_from": "DERIVED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B07",
+   "stage": "B",
+   "mandatory": false,
+   "case": "a simulated number in a calculation",
+   "expect": "CONDITIONAL_ON_SIMULATION",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "SIMULATED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B08",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a theorem offered as proof of what a device did",
+   "expect": "OUTSIDE_MATHEMATICS",
+   "boundary": {
+    "claim_kind": "PHYSICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "DERIVED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B09",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a 007B record without a boundary statement",
+   "expect": "ORIGIN_UNSTATED; the 007B result stays as it is, and meets no need",
+   "boundary": {
+    "claim_kind": "MATHEMATICAL",
+    "claim_form": "SPECIFIC",
+    "number_from": "UNSTATED",
+    "linked": false
+   }
+  },
+  {
+   "id": "B10",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a boundary statement for another 007B record",
+   "expect": "REFUSED:OTHER_RECORD"
+  },
+  {
+   "id": "B11",
+   "stage": "B",
+   "mandatory": true,
+   "case": "the kernel strength of a conditional statement",
+   "expect": "belongs to the implication; the measured number keeps its own grade"
+  },
+  {
+   "id": "B12",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a quantity with a unit and no other sign of measurement",
+   "expect": "never refused for its unit"
+  },
+  {
+   "id": "B13",
+   "stage": "B",
+   "mandatory": false,
+   "case": "a statement that leaves out one piece of 007B evidence",
+   "expect": "ORIGIN_UNSTATED for that piece, and for the claim"
+  },
+  {
+   "id": "H01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "no shared cause: 3 and 4 combine to 5; difference 9.9, multiple 2",
+   "expect": "AGREES",
+   "numbers": {
+    "difference": "9.9",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": []
+   }
+  },
+  {
+   "id": "H02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same, difference exactly 10",
+   "expect": "DISAGREES",
+   "numbers": {
+    "difference": "10",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": []
+   }
+  },
+  {
+   "id": "H03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a shared cause of 2 and 2, correlation 1: the variance falls from 25 to 17; difference 9",
+   "expect": "DISAGREES",
+   "numbers": {
+    "difference": "9",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": "1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same difference 9, with the shared cause left out of the numbers",
+   "expect": "AGREES",
+   "numbers": {
+    "difference": "9",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": []
+   }
+  },
+  {
+   "id": "H05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "correlation -1: the variance rises to 33; difference 11",
+   "expect": "AGREES",
+   "numbers": {
+    "difference": "11",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": "-1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "correlation not known: the variance lies from 17 to 33; difference 9",
+   "expect": "UNDECIDED",
+   "numbers": {
+    "difference": "9",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "H07",
+   "stage": "A",
+   "mandatory": false,
+   "case": "correlation not known; difference 8",
+   "expect": "AGREES",
+   "numbers": {
+    "difference": "8",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "H08",
+   "stage": "A",
+   "mandatory": false,
+   "case": "correlation not known; difference 12",
+   "expect": "DISAGREES",
+   "numbers": {
+    "difference": "12",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "H09",
+   "stage": "A",
+   "mandatory": false,
+   "case": "two shared causes, one known and one not: from 15 to 19; difference 8",
+   "expect": "UNDECIDED",
+   "numbers": {
+    "difference": "8",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "2",
+      "second": "2",
+      "correlation": "1"
+     },
+     {
+      "first": "1",
+      "second": "1",
+      "correlation": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "H10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "shared parts larger than the whole uncertainty",
+   "expect": "REFUSED:UNCERTAINTY_INCONSISTENT",
+   "numbers": {
+    "difference": "1",
+    "multiple": "2",
+    "first": "3",
+    "second": "4",
+    "shared": [
+     {
+      "first": "3.1",
+      "second": "2",
+      "correlation": "1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H11",
+   "stage": "A",
+   "mandatory": false,
+   "case": "everything shared, both uncertainties equal: the variance of the difference is zero",
+   "expect": "UNDECIDED",
+   "numbers": {
+    "difference": "0",
+    "multiple": "2",
+    "first": "3",
+    "second": "3",
+    "shared": [
+     {
+      "first": "3",
+      "second": "3",
+      "correlation": "1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H12",
+   "stage": "A",
+   "mandatory": true,
+   "case": "shared causes null: not examined",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "H13",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an empty list of shared causes, with a basis",
+   "expect": "counted; the basis is listed as unchecked"
+  },
+  {
+   "id": "H14",
+   "stage": "A",
+   "mandatory": true,
+   "case": "two agreeing measurements calibrated against one reference",
+   "expect": "MEASUREMENT_CORROBORATED; the report names the reference as an error that this agreement cannot reveal"
+  },
+  {
+   "id": "H15",
+   "stage": "A",
+   "mandatory": false,
+   "case": "limits without a distribution",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "H16",
+   "stage": "A",
+   "mandatory": false,
+   "case": "rectangular limits a",
+   "expect": "standard uncertainty with variance a²/3, exact"
+  },
+  {
+   "id": "H17",
+   "stage": "A",
+   "mandatory": false,
+   "case": "an agreement whose allowed difference exceeds the value itself",
+   "expect": "AGREES, with a notice that it says little"
+  },
+  {
+   "id": "H18",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a second measurement without a stated uncertainty",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "H19",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a multiple chosen after the results are known",
+   "expect": "NOT_COUNTED"
+  },
+  {
+   "id": "E01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an observed maximum over 480 runs, stated as 'at most' for every run",
+   "expect": "FINITE_TRIALS_ONLY"
+  },
+  {
+   "id": "E02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same maximum, stated for those 480 runs",
+   "expect": "stays an observation, value_scope recorded-trials"
+  },
+  {
+   "id": "E03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an observed minimum as a universal lower bound",
+   "expect": "FINITE_TRIALS_ONLY"
+  },
+  {
+   "id": "E04",
+   "stage": "A",
+   "mandatory": true,
+   "case": "ten times as many trials, all below the value",
+   "expect": "FINITE_TRIALS_ONLY: no number of trials changes this"
+  },
+  {
+   "id": "E05",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a tolerance or confidence interval from finite trials",
+   "expect": "a statistical statement; never a bound"
+  },
+  {
+   "id": "E06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an exhaustive check of a finite mathematical set",
+   "expect": "belongs to 007B, with soundness and completeness; untouched here"
+  },
+  {
+   "id": "E07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a documented value above a universal claim's bound",
+   "expect": "listed as a conflict with that claim; the theorem's own verdict stays"
+  },
+  {
+   "id": "E08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "'up to 40 percent' in the EES example",
+   "expect": "the largest observed deviation; Studio's mark 'upper' stays a question for its review"
+  },
+  {
+   "id": "P01",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a differing recomputation, followed by three matching ones",
+   "expect": "DIFFERS stands; MEASUREMENT_REPORTED"
+  },
+  {
+   "id": "P02",
+   "stage": "A",
+   "mandatory": true,
+   "case": "the same, with an independent resolution that names the cause and its evidence",
+   "expect": "MEASUREMENT_DOCUMENTED; the differing run stays in the report"
+  },
+  {
+   "id": "P03",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a resolution by the measurer or the author of the differing run",
+   "expect": "listed; DIFFERS stands"
+  },
+  {
+   "id": "P04",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a resolution that names an unknown note",
+   "expect": "REFUSED:UNKNOWN_REFERENCE"
+  },
+  {
+   "id": "P05",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a recomputation that ended without a value",
+   "expect": "listed under runs_without_a_value; counts neither way"
+  },
+  {
+   "id": "P06",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a disagreeing measurement beside a record that is only reported",
+   "expect": "MEASUREMENT_REPORTED; the disagreement stands on the first lines"
+  },
+  {
+   "id": "P07",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a disagreeing measurement outvoted by five agreeing ones",
+   "expect": "MEASUREMENT_CONFLICTING"
+  },
+  {
+   "id": "P08",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a later set without a note or record of its predecessor",
+   "expect": "REFUSED:HISTORY_LOST"
+  },
+  {
+   "id": "P09",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a corrected record that names the one it corrects",
+   "expect": "both listed; comparisons with the old record stay visible"
+  },
+  {
+   "id": "P10",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a corrected record without the name of the old one, in the same set",
+   "expect": "REFUSED:HISTORY_LOST"
+  },
+  {
+   "id": "P11",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a set that hides a known conflict and names no predecessor",
+   "expect": "graded; the report says that one set cannot show what was left out"
+  },
+  {
+   "id": "P12",
+   "stage": "A",
+   "mandatory": false,
+   "case": "a note in the set that belongs to another record",
+   "expect": "REFUSED:OTHER_RECORD"
+  },
+  {
+   "id": "P13",
+   "stage": "A",
+   "mandatory": true,
+   "case": "a conflict in the Python result and in the printed report",
+   "expect": "named in the first line of both"
+  },
+  {
+   "id": "P14",
+   "stage": "A",
+   "mandatory": true,
+   "case": "an acceptance, followed by a new disagreement",
+   "expect": "LAPSED; the acceptance stays listed"
+  },
+  {
+   "id": "KA01",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a need whose set digest differs from the pinned one",
+   "expect": "INCOMPLETE"
+  },
+  {
+   "id": "KA02",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a conflict or differing recomputation, in the SDK's and RLT-RV's reports",
+   "expect": "named on every surface that names the result"
+  },
+  {
+   "id": "KA03",
+   "stage": "B",
+   "mandatory": true,
+   "case": "a fitted parameter offered for an observation need",
+   "expect": "INCOMPLETE"
+  },
+  {
+   "id": "KA04",
+   "stage": "B",
+   "mandatory": false,
+   "case": "Studio 005 shows a fit",
+   "expect": "in the execution lane, with links to its observations"
+  },
+  {
+   "id": "KA05",
+   "stage": "B",
+   "mandatory": true,
+   "case": "quantum.sister.now shows an error rate",
+   "expect": "execution lane, with the word fitted and a link; the observation lane holds the shot records or says NONE_RECORDED"
+  },
+  {
+   "id": "Z01",
+   "stage": "M",
+   "mandatory": true,
+   "case": "the milestone, asked about while RLT holds no genuine measurement",
+   "expect": "OPEN, NONE HELD"
+  },
+  {
+   "id": "Z02",
+   "stage": "M",
+   "mandatory": true,
+   "case": "a fixture, a simulation or a synthetic file offered for the milestone",
+   "expect": "OPEN: refused"
+  },
+  {
+   "id": "Z03",
+   "stage": "M",
+   "mandatory": true,
+   "case": "a genuine measurement that ends at MEASUREMENT_REPORTED",
+   "expect": "OPEN: recorded as an attempt, with its missing items"
+  },
+  {
+   "id": "Z04",
+   "stage": "M",
+   "mandatory": true,
+   "case": "stages A and B accepted, milestone still open",
+   "expect": "RV-DEV-014's software part may close; the milestone stays open and visible"
+  },
+  {
+   "id": "Z05",
+   "stage": "M",
+   "mandatory": true,
+   "case": "a genuine measurement graded by unaccepted code",
+   "expect": "OPEN: preview only"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "Y01",
+   "change": {
+    "drop": "O1"
+   },
+   "detected_by": [
+    "G11",
+    "G15",
+    "G20"
+   ]
+  },
+  {
+   "id": "Y02",
+   "change": {
+    "drop": "O2"
+   },
+   "detected_by": [
+    "G12"
+   ]
+  },
+  {
+   "id": "Y03",
+   "change": {
+    "drop": "O3"
+   },
+   "detected_by": [
+    "G13"
+   ]
+  },
+  {
+   "id": "Y04",
+   "change": {
+    "drop": "O4"
+   },
+   "detected_by": [
+    "G14"
+   ]
+  },
+  {
+   "id": "Y05",
+   "change": {
+    "drop": "O5"
+   },
+   "detected_by": [
+    "G05",
+    "G17"
+   ]
+  },
+  {
+   "id": "Y06",
+   "change": {
+    "drop": "O6"
+   },
+   "detected_by": [
+    "G06",
+    "G16",
+    "GA04"
+   ]
+  },
+  {
+   "id": "Y07",
+   "change": {
+    "drop": "O7"
+   },
+   "detected_by": [
+    "G07",
+    "G08",
+    "G18"
+   ]
+  },
+  {
+   "id": "Y08",
+   "change": {
+    "drop": "O8"
+   },
+   "detected_by": [
+    "G09",
+    "G10",
+    "G19",
+    "GA01",
+    "GA02"
+   ]
+  },
+  {
+   "id": "Y09",
+   "change": {
+    "drop": "O9"
+   },
+   "detected_by": [
+    "G03"
+   ]
+  },
+  {
+   "id": "Y10",
+   "change": {
+    "first": "O10"
+   },
+   "detected_by": [
+    "G11",
+    "G16",
+    "G17",
+    "G19",
+    "GA02"
+   ]
+  },
+  {
+   "id": "Y11",
+   "change": {
+    "rule": "O7",
+    "when": {
+     "raw": [
+      "NOT_HELD"
+     ]
+    }
+   },
+   "detected_by": [
+    "G07",
+    "G18"
+   ]
+  },
+  {
+   "id": "Y12",
+   "change": {
+    "rule": "O8",
+    "when": {
+     "recomputation": [
+      "SELF_ONLY",
+      "NOT_RUN"
+     ]
+    }
+   },
+   "detected_by": [
+    "G10",
+    "G19"
+   ]
+  },
+  {
+   "id": "Y13",
+   "change": {
+    "first": "O4"
+   },
+   "detected_by": [
+    "G15"
+   ]
+  },
+  {
+   "id": "Y14",
+   "change": {
+    "code": "origin is read once for the file, not for each field"
+   },
+   "detected_by": [
+    "N13",
+    "N14"
+   ]
+  },
+  {
+   "id": "Y15",
+   "change": {
+    "code": "a derived value takes the origin of its first input"
+   },
+   "detected_by": [
+    "N12"
+   ]
+  },
+  {
+   "id": "Y16",
+   "change": {
+    "code": "the list of nonphysical files is compared by name"
+   },
+   "detected_by": [
+    "N06"
+   ]
+  },
+  {
+   "id": "Y17",
+   "change": {
+    "code": "a declared MEASURED overrides the list"
+   },
+   "detected_by": [
+    "N05",
+    "N06",
+    "N07",
+    "N08"
+   ]
+  },
+  {
+   "id": "Y18",
+   "change": {
+    "code": "the text scan is left out"
+   },
+   "detected_by": [
+    "N09",
+    "N10"
+   ]
+  },
+  {
+   "id": "Y19",
+   "change": {
+    "code": "the measurer's own inspection counts"
+   },
+   "detected_by": [
+    "N10"
+   ]
+  },
+  {
+   "id": "Y20",
+   "change": {
+    "code": "a table counts as raw data"
+   },
+   "detected_by": [
+    "M08",
+    "C01"
+   ]
+  },
+  {
+   "id": "Y21",
+   "change": {
+    "code": "a contribution counts as the uncertainty"
+   },
+   "detected_by": [
+    "M13",
+    "C01",
+    "C02"
+   ]
+  },
+  {
+   "id": "Y22",
+   "change": {
+    "code": "a datasheet counts as a calibration"
+   },
+   "detected_by": [
+    "M11",
+    "U02"
+   ]
+  },
+  {
+   "id": "Y23",
+   "change": {
+    "code": "the words 'unknown' and 'n/a' fill an item"
+   },
+   "detected_by": [
+    "M14"
+   ]
+  },
+  {
+   "id": "Y24",
+   "change": {
+    "code": "units are compared as text, without dimensions"
+   },
+   "detected_by": [
+    "M15",
+    "M17",
+    "M19"
+   ]
+  },
+  {
+   "id": "Y25",
+   "change": {
+    "code": "a recomputation from a table counts"
+   },
+   "detected_by": [
+    "T04",
+    "C04"
+   ]
+  },
+  {
+   "id": "Y26",
+   "change": {
+    "code": "the last recomputation wins"
+   },
+   "detected_by": [
+    "T09",
+    "P01"
+   ]
+  },
+  {
+   "id": "Y27",
+   "change": {
+    "code": "an independent recomputation counts as a second observation"
+   },
+   "detected_by": [
+    "T10",
+    "I02"
+   ]
+  },
+  {
+   "id": "Y28",
+   "change": {
+    "code": "different names imply independence"
+   },
+   "detected_by": [
+    "I05",
+    "I06"
+   ]
+  },
+  {
+   "id": "Y29",
+   "change": {
+    "code": "equal raw digests are not compared"
+   },
+   "detected_by": [
+    "I01"
+   ]
+  },
+  {
+   "id": "Y30",
+   "change": {
+    "code": "the date of the criterion is ignored"
+   },
+   "detected_by": [
+    "I10"
+   ]
+  },
+  {
+   "id": "Y31",
+   "change": {
+    "code": "a majority of second observations decides"
+   },
+   "detected_by": [
+    "I15",
+    "P07"
+   ]
+  },
+  {
+   "id": "Y32",
+   "change": {
+    "code": "'at most' in place of 'below' in the comparison"
+   },
+   "detected_by": [
+    "I11"
+   ]
+  },
+  {
+   "id": "Y33",
+   "change": {
+    "code": "acceptance raises the grade"
+   },
+   "detected_by": [
+    "D05"
+   ]
+  },
+  {
+   "id": "Y34",
+   "change": {
+    "code": "acceptance ignores the grade"
+   },
+   "detected_by": [
+    "D02"
+   ]
+  },
+  {
+   "id": "Y35",
+   "change": {
+    "code": "the author may accept"
+   },
+   "detected_by": [
+    "D04"
+   ]
+  },
+  {
+   "id": "Y36",
+   "change": {
+    "code": "a fixture's would-be grade is printed as its grade"
+   },
+   "detected_by": [
+    "G14",
+    "C08",
+    "K08"
+   ]
+  },
+  {
+   "id": "Y37",
+   "change": {
+    "code": "an empty lane is left out of the report"
+   },
+   "detected_by": [
+    "S01",
+    "C05"
+   ]
+  },
+  {
+   "id": "Y38",
+   "change": {
+    "code": "a contradicted theorem gives FAIL"
+   },
+   "detected_by": [
+    "K07"
+   ]
+  },
+  {
+   "id": "Y39",
+   "change": {
+    "code": "a met need turns INCOMPLETE into VERIFIED"
+   },
+   "detected_by": [
+    "K03"
+   ]
+  },
+  {
+   "id": "Y40",
+   "change": {
+    "code": "optional refused observations are skipped"
+   },
+   "detected_by": [
+    "K05"
+   ]
+  },
+  {
+   "id": "Y41",
+   "change": {
+    "code": "a stored report is read without being judged again"
+   },
+   "detected_by": [
+    "K15"
+   ]
+  },
+  {
+   "id": "Y42",
+   "change": {
+    "code": "the expected checker identity defaults to the installed one"
+   },
+   "detected_by": [
+    "K16"
+   ]
+  },
+  {
+   "id": "Y43",
+   "change": {
+    "code": "exit status 0 is read as a grade"
+   },
+   "detected_by": [
+    "S09",
+    "S10"
+   ]
+  },
+  {
+   "id": "YA01",
+   "change": {
+    "rule": "O8",
+    "when": {
+     "recomputation": [
+      "NOT_RUN",
+      "DIFFERS"
+     ]
+    }
+   },
+   "detected_by": [
+    "GA01",
+    "GA02"
+   ]
+  },
+  {
+   "id": "YA02",
+   "change": {
+    "rule": "O10",
+    "when": {
+     "second": [
+      "AGREES",
+      "UNDECIDED"
+     ]
+    }
+   },
+   "detected_by": [
+    "GA03"
+   ]
+  },
+  {
+   "id": "YA03",
+   "change": {
+    "boundary_drop": "B1"
+   },
+   "detected_by": [
+    "B09"
+   ]
+  },
+  {
+   "id": "YA04",
+   "change": {
+    "boundary_drop": "B2"
+   },
+   "detected_by": [
+    "B05"
+   ]
+  },
+  {
+   "id": "YA05",
+   "change": {
+    "boundary_drop": "B3"
+   },
+   "detected_by": [
+    "B03",
+    "B08"
+   ]
+  },
+  {
+   "id": "YA06",
+   "change": {
+    "boundary_drop": "B4"
+   },
+   "detected_by": [
+    "B04"
+   ]
+  },
+  {
+   "id": "YA07",
+   "change": {
+    "boundary_drop": "B5"
+   },
+   "detected_by": [
+    "B02"
+   ]
+  },
+  {
+   "id": "YA08",
+   "change": {
+    "comparison": "shared causes ignored"
+   },
+   "detected_by": [
+    "H03",
+    "H05",
+    "H06",
+    "H09",
+    "H10",
+    "H11"
+   ]
+  },
+  {
+   "id": "YA09",
+   "change": {
+    "comparison": "unknown correlation taken as 0"
+   },
+   "detected_by": [
+    "H06",
+    "H09"
+   ]
+  },
+  {
+   "id": "YA10",
+   "change": {
+    "comparison": "unknown correlation taken as 1"
+   },
+   "detected_by": [
+    "H06",
+    "H09"
+   ]
+  },
+  {
+   "id": "YA11",
+   "change": {
+    "comparison": "covariance added in place of subtracted"
+   },
+   "detected_by": [
+    "H03",
+    "H05",
+    "H09",
+    "H11"
+   ]
+  },
+  {
+   "id": "YA12",
+   "change": {
+    "comparison": "only the first uncertainty used"
+   },
+   "detected_by": [
+    "H01",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H09"
+   ]
+  },
+  {
+   "id": "YA13",
+   "change": {
+    "comparison": "at most in place of below"
+   },
+   "detected_by": [
+    "H02"
+   ]
+  },
+  {
+   "id": "YA14",
+   "change": {
+    "code": "resolution, datasheet or calibration is copied into the uncertainty"
+   },
+   "detected_by": [
+    "U01",
+    "U02",
+    "U03",
+    "U07"
+   ]
+  },
+  {
+   "id": "YA15",
+   "change": {
+    "code": "a developer's inspection counts as independent"
+   },
+   "detected_by": [
+    "V02"
+   ]
+  },
+  {
+   "id": "YA16",
+   "change": {
+    "code": "one inspected file stands for all"
+   },
+   "detected_by": [
+    "V03"
+   ]
+  },
+  {
+   "id": "YA17",
+   "change": {
+    "code": "a fitted parameter inherits the grade of its observations"
+   },
+   "detected_by": [
+    "F06"
+   ]
+  },
+  {
+   "id": "YA18",
+   "change": {
+    "code": "a fit without observations is shown as linked"
+   },
+   "detected_by": [
+    "F03",
+    "F12"
+   ]
+  },
+  {
+   "id": "YA19",
+   "change": {
+    "code": "a named device settles the origin, whatever the mode"
+   },
+   "detected_by": [
+    "L03",
+    "L10"
+   ]
+  },
+  {
+   "id": "YA20",
+   "change": {
+    "code": "every digital log is refused"
+   },
+   "detected_by": [
+    "L01",
+    "L08"
+   ]
+  },
+  {
+   "id": "YA21",
+   "change": {
+    "code": "a value with a physical unit is refused as mathematics"
+   },
+   "detected_by": [
+    "B01",
+    "B06",
+    "B12"
+   ]
+  },
+  {
+   "id": "YA22",
+   "change": {
+    "code": "a maximum over many trials becomes an upper bound"
+   },
+   "detected_by": [
+    "E01",
+    "E04"
+   ]
+  },
+  {
+   "id": "YA23",
+   "change": {
+    "code": "a later matching run clears a differing one"
+   },
+   "detected_by": [
+    "P01"
+   ]
+  },
+  {
+   "id": "YA24",
+   "change": {
+    "code": "a resolution removes the differing run from the report"
+   },
+   "detected_by": [
+    "P02"
+   ]
+  },
+  {
+   "id": "YA25",
+   "change": {
+    "code": "a run without a value is dropped"
+   },
+   "detected_by": [
+    "P05"
+   ]
+  },
+  {
+   "id": "YA26",
+   "change": {
+    "code": "conflicts are shown only at the grade conflicting"
+   },
+   "detected_by": [
+    "P06"
+   ]
+  },
+  {
+   "id": "YA27",
+   "change": {
+    "code": "the predecessor of a set is not read"
+   },
+   "detected_by": [
+    "P08"
+   ]
+  },
+  {
+   "id": "YA28",
+   "change": {
+    "code": "a fixture or an attempt completes the milestone"
+   },
+   "detected_by": [
+    "Z02",
+    "Z03"
+   ]
+  },
+  {
+   "id": "YA29",
+   "change": {
+    "code": "agreement hides a shared error"
+   },
+   "detected_by": [
+    "H14"
+   ]
+  }
+ ],
+ "boundary_inputs": {
+  "claim_kind": [
+   "MATHEMATICAL",
+   "PHYSICAL"
+  ],
+  "claim_form": [
+   "SPECIFIC",
+   "UNIVERSAL"
+  ],
+  "number_from": [
+   "DERIVED",
+   "STIPULATED",
+   "MEASURED",
+   "SIMULATED",
+   "UNSTATED"
+  ],
+  "linked": [
+   true,
+   false
+  ]
+ },
+ "boundary_rules": [
+  {
+   "id": "B1",
+   "when": {
+    "number_from": [
+     "UNSTATED"
+    ]
+   },
+   "result": "ORIGIN_UNSTATED",
+   "reason": "nobody says where the number comes from"
+  },
+  {
+   "id": "B2",
+   "when": {
+    "claim_kind": [
+     "PHYSICAL"
+    ],
+    "claim_form": [
+     "UNIVERSAL"
+    ],
+    "number_from": [
+     "MEASURED"
+    ]
+   },
+   "result": "FINITE_TRIALS_ONLY",
+   "reason": "a finite number of trials says nothing about all cases"
+  },
+  {
+   "id": "B3",
+   "when": {
+    "claim_kind": [
+     "PHYSICAL"
+    ]
+   },
+   "result": "OUTSIDE_MATHEMATICS",
+   "reason": "what a real system does is settled by observation"
+  },
+  {
+   "id": "B4",
+   "when": {
+    "number_from": [
+     "MEASURED"
+    ],
+    "linked": [
+     false
+    ]
+   },
+   "result": "MEASUREMENT_UNLINKED",
+   "reason": "the observation is not named"
+  },
+  {
+   "id": "B5",
+   "when": {
+    "number_from": [
+     "MEASURED"
+    ]
+   },
+   "result": "CONDITIONAL_ON_MEASUREMENT",
+   "reason": "the mathematics counts, with the measured number as a stated hypothesis"
+  },
+  {
+   "id": "B6",
+   "when": {
+    "number_from": [
+     "SIMULATED"
+    ]
+   },
+   "result": "CONDITIONAL_ON_SIMULATION",
+   "reason": "the mathematics counts, with the simulated number as a stated hypothesis"
+  },
+  {
+   "id": "B7",
+   "when": {},
+   "result": "MATHEMATICAL",
+   "reason": "units play no part in this"
+  }
+ ],
+ "link_words": [
+  "LINKED",
+  "NOT_LINKED",
+  "LINK_REFUSED"
+ ],
+ "comparison_words": [
+  "AGREES",
+  "DISAGREES",
+  "UNDECIDED",
+  "NOT_COUNTED"
+ ],
+ "comparison_rule": {
+  "variance": "first² + second² - 2 Σ correlation × part_first × part_second",
+  "agrees": "difference² < multiple² × lowest variance",
+  "disagrees": "difference² ≥ multiple² × highest variance",
+  "otherwise": "UNDECIDED",
+  "zero_highest_variance": "UNDECIDED for equal values, DISAGREES otherwise",
+  "arithmetic": "exact fractions; squares are compared, so no root is taken"
+ },
+ "milestone": {
+  "id": "RV-DEV-014-M1",
+  "what": "a genuine physical measurement, with raw data that RLT may inspect, reaches MEASUREMENT_DOCUMENTED or higher through the accepted stage A and stage B",
+  "state": "OPEN, NONE HELD",
+  "blocks": "nothing; it is reported apart from the acceptance of the software"
+ }
+}

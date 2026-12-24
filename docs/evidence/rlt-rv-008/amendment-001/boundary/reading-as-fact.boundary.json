@@ -1,0 +1,19 @@
+{
+ "format": "rlt-rv/evidence-boundary/1-draft",
+ "strength_record_sha256": "c26e82278de13f33f879cdc70dfaf9dea08a1dc2796472e3e284460f1d233de0",
+ "stated_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "claim_kind": "PHYSICAL",
+ "claim_form": "SPECIFIC",
+ "claim_basis": "says what a real computer used",
+ "numbers": [
+  {
+   "evidence": "e",
+   "from": "MEASURED",
+   "observation_sha256": "9abb23265a36592e0a9e297a4868be1a97008505a298a363884ef9b435e123e4",
+   "basis": "says what a real computer used"
+  }
+ ]
+}

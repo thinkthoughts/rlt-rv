@@ -1,0 +1,33 @@
+{
+ "subjects": {
+  "joules used in the EES run": {
+   "kind": "value",
+   "domain": "real"
+  }
+ },
+ "claim": {
+  "about": "joules used in the EES run",
+  "states": {
+   "rel": "approx",
+   "value": "33516",
+   "tolerance": "36"
+  },
+  "required": null
+ },
+ "evidence": [
+  {
+   "id": "e",
+   "about": "joules used in the EES run",
+   "states": {
+    "rel": "approx",
+    "value": "33516",
+    "tolerance": "36"
+   },
+   "strength": null,
+   "basis": {
+    "kind": "computation"
+   },
+   "premises": []
+  }
+ ]
+}

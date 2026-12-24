@@ -1,0 +1,24 @@
+{
+ "grading_combinations": 1280,
+ "boundary_combinations": 40,
+ "comparison_grid_cases": 864,
+ "controls": 249,
+ "registered_before": 137,
+ "added": 112,
+ "replaced": 10,
+ "removed": 0,
+ "stage": {
+  "A": 209,
+  "B": 35,
+  "M": 5
+ },
+ "mandatory": 152,
+ "mutants": 72,
+ "mutants_checked_here": 26,
+ "mutants_waiting_for_code": 46,
+ "schemas": 8,
+ "example_files_valid": 20,
+ "bad_variants_refused": 32,
+ "observations_held_by_rlt": 0,
+ "problems": []
+}

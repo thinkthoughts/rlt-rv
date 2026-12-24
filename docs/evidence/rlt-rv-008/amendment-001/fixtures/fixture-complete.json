@@ -1,0 +1,140 @@
+{
+ "format": "rlt-rv/observation/2-draft",
+ "id": "FIXTURE-COMPLETE",
+ "purpose": "fixture",
+ "statement": "TEST FIXTURE: an invented length, to exercise every field.",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "measurer": {
+  "id": "invented-person-a",
+  "name": "Invented person A (test fixture)",
+  "relation_to_claim": "other"
+ },
+ "measurand": {
+  "quantity": "length",
+  "unit": "m",
+  "subject": "an invented rod",
+  "definition": "stop reading minus start reading"
+ },
+ "event": {
+  "started": "2000-01-01",
+  "ended": "2000-01-01",
+  "place": "nowhere"
+ },
+ "instrument": {
+  "model": "invented ruler",
+  "specimen": "FIXTURE-0",
+  "firmware": null,
+  "resolution": {
+   "value": "0.5",
+   "unit": "mm",
+   "basis": "invented"
+  },
+  "notes": null
+ },
+ "calibration": {
+  "state": "CALIBRATED",
+  "reference": "invented certificate",
+  "date": "2000-01-01",
+  "basis": "invented"
+ },
+ "conditions": [
+  {
+   "name": "temperature",
+   "value": "20",
+   "unit": "degC"
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "RAW",
+   "holds": "raw",
+   "sha256": "5830fc7b649dbadb5a62cc37033a6809d0c07fb7b3559d7a8a9287ff52b1ad11",
+   "bytes": 75,
+   "locator": "fixture-raw.csv",
+   "storage": "embedded",
+   "fields": [
+    {
+     "field": "mm",
+     "quantity": "length",
+     "unit": "mm",
+     "origin": "SYNTHETIC",
+     "origin_basis": "written by make_cases.py"
+    }
+   ],
+   "acquisition": {
+    "mode": "simulation",
+    "mode_basis": "written by make_cases.py",
+    "path": [
+     {
+      "component": "make_cases.py",
+      "role": "program",
+      "version": null,
+      "processing": null
+     }
+    ]
+   }
+  }
+ ],
+ "transformations": [
+  {
+   "id": "T1",
+   "kind": "calculation",
+   "inputs": [
+    {
+     "from": "RAW",
+     "field": "mm"
+    }
+   ],
+   "output": {
+    "quantity": "length",
+    "unit": "m"
+   },
+   "procedure": {
+    "locator": "fixture-procedure.txt",
+    "sha256": "c00b9de81067e0c2a742ae01d2671ee575de2445c7ba47aaae5bb4d4e85f0677"
+   },
+   "parameters": "stop minus start, divided by 1000",
+   "environment": "invented"
+  }
+ ],
+ "values": [
+  {
+   "id": "V1",
+   "from": "T1",
+   "field": null,
+   "value": "0.0125",
+   "unit": "m",
+   "summary": "single",
+   "n": 1,
+   "tolerance": "0",
+   "covers": "recorded-trials"
+  }
+ ],
+ "uncertainty": {
+  "value": "0.0005",
+  "unit": "m",
+  "kind": "standard",
+  "coverage_factor": null,
+  "basis": "invented",
+  "evaluated_by": {
+   "id": "invented-person-a",
+   "name": "Invented person A (test fixture)"
+  },
+  "distribution": "normal"
+ },
+ "uncertainty_contributions": [],
+ "fixture_stands_for": "MEASURED",
+ "attribution": "Invented for tests by RLT.",
+ "supersedes": null,
+ "manufacturer_accuracy": {
+  "form": "absolute",
+  "value": "0.2",
+  "unit": "mm",
+  "stated_conditions": "invented",
+  "source": "invented datasheet"
+ }
+}

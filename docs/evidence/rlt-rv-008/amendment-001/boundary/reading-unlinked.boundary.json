@@ -1,0 +1,19 @@
+{
+ "format": "rlt-rv/evidence-boundary/1-draft",
+ "strength_record_sha256": "ea2e094dd0f3a9bc4fc87b17510cec0741e6bdfdb334b31ab631f584e5480bbb",
+ "stated_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "claim_kind": "MATHEMATICAL",
+ "claim_form": "SPECIFIC",
+ "claim_basis": "a measured number whose observation is not named",
+ "numbers": [
+  {
+   "evidence": "e",
+   "from": "MEASURED",
+   "observation_sha256": null,
+   "basis": "a measured number whose observation is not named"
+  }
+ ]
+}

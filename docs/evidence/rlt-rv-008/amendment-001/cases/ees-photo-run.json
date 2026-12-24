@@ -1,0 +1,244 @@
+{
+ "format": "rlt-rv/observation/2-draft",
+ "id": "EES-PHOTO-RUN",
+ "purpose": "research",
+ "statement": "During one ConvNeXtTiny run on 2025-09-12, the energy meter's display advanced by 0.012 kWh.",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "measurer": {
+  "id": "raphael-fischer",
+  "name": "Raphael Fischer",
+  "relation_to_claim": "claim-author"
+ },
+ "measurand": {
+  "quantity": "energy",
+  "unit": "kWh",
+  "subject": "the computer that ran the workload, at its mains socket",
+  "definition": "difference between the displays photographed before and after the run"
+ },
+ "event": {
+  "started": "2025-09-12T15:07:05.714000Z",
+  "ended": "2025-09-12T15:10:03.037000Z",
+  "place": null
+ },
+ "instrument": {
+  "model": null,
+  "specimen": null,
+  "firmware": null,
+  "resolution": {
+   "value": "0.001",
+   "unit": "kWh",
+   "basis": "RLT-EES-001C: display step below 10 kWh"
+  },
+  "notes": "RLT-EES-001 infers the model EM0003; the author has not confirmed it. A datasheet accuracy of 1 percent belongs to that inferred model, so it is not entered"
+ },
+ "calibration": null,
+ "conditions": [
+  {
+   "name": "processor",
+   "value": "13th Gen Intel(R) Core(TM) i9-13900K",
+   "unit": null
+  },
+  {
+   "name": "software",
+   "value": "Tensorflow 2.20.0",
+   "unit": null
+  },
+  {
+   "name": "batch size",
+   "value": "16",
+   "unit": null
+  },
+  {
+   "name": "room temperature",
+   "value": null,
+   "unit": null
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "PHOTO-START",
+   "holds": "raw",
+   "sha256": "189473a382d31883092081e32f427cbeda0bc2350e40a5168efe7ad556749cc7",
+   "bytes": 54029,
+   "locator": "https://github.com/thinkthoughts/ai-energy-validation at 5223aad770e96b9978106be13d013786f9ea3d61: results/old_logs/imagenet_120_2025-09-12_09-25-19/391091c3c18e42678d17d9be50215474_capture_start.jpg",
+   "storage": "by-reference",
+   "fields": [
+    {
+     "field": "display",
+     "quantity": "energy",
+     "unit": "kWh",
+     "origin": "MEASURED",
+     "origin_basis": "photograph of the meter, as described upstream"
+    }
+   ],
+   "acquisition": {
+    "mode": "live",
+    "mode_basis": "the upstream README describes readings taken during the runs",
+    "path": [
+     {
+      "component": "energy meter with a display, model not confirmed",
+      "role": "sensor",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "webcam",
+      "role": "converter",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "save_webcam_image in experiments/imagenet/util.py",
+      "role": "acquisition-software",
+      "version": null,
+      "processing": "one frame saved"
+     }
+    ]
+   }
+  },
+  {
+   "id": "PHOTO-STOP",
+   "holds": "raw",
+   "sha256": "e4fac089c98ea3a2225742a426c56ecbcea2175f7b273a951a9dd7af7bf9f704",
+   "bytes": 57793,
+   "locator": "https://github.com/thinkthoughts/ai-energy-validation at 5223aad770e96b9978106be13d013786f9ea3d61: results/old_logs/imagenet_120_2025-09-12_09-25-19/391091c3c18e42678d17d9be50215474_capture_stop.jpg",
+   "storage": "by-reference",
+   "fields": [
+    {
+     "field": "display",
+     "quantity": "energy",
+     "unit": "kWh",
+     "origin": "MEASURED",
+     "origin_basis": "photograph of the meter, as described upstream"
+    }
+   ],
+   "acquisition": {
+    "mode": "live",
+    "mode_basis": "the upstream README describes readings taken during the runs",
+    "path": [
+     {
+      "component": "energy meter with a display, model not confirmed",
+      "role": "sensor",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "webcam",
+      "role": "converter",
+      "version": null,
+      "processing": null
+     },
+     {
+      "component": "save_webcam_image in experiments/imagenet/util.py",
+      "role": "acquisition-software",
+      "version": null,
+      "processing": "one frame saved"
+     }
+    ]
+   }
+  }
+ ],
+ "transformations": [
+  {
+   "id": "R1",
+   "kind": "transcription",
+   "inputs": [
+    {
+     "from": "PHOTO-START",
+     "field": "display"
+    }
+   ],
+   "output": {
+    "quantity": "energy",
+    "unit": "kWh"
+   },
+   "procedure": {
+    "locator": "util/image_analysis.py",
+    "sha256": "5e2a83964236ded4329436e40da5614fad69b26c1195c4c58af872592ecc1172"
+   },
+   "parameters": "marked manual by the author: 7.978",
+   "environment": null
+  },
+  {
+   "id": "R2",
+   "kind": "transcription",
+   "inputs": [
+    {
+     "from": "PHOTO-STOP",
+     "field": "display"
+    }
+   ],
+   "output": {
+    "quantity": "energy",
+    "unit": "kWh"
+   },
+   "procedure": {
+    "locator": "util/image_analysis.py",
+    "sha256": "5e2a83964236ded4329436e40da5614fad69b26c1195c4c58af872592ecc1172"
+   },
+   "parameters": "marked manual by the author: 7.990",
+   "environment": null
+  },
+  {
+   "id": "D1",
+   "kind": "calculation",
+   "inputs": [
+    {
+     "from": "R1",
+     "field": null
+    },
+    {
+     "from": "R2",
+     "field": null
+    }
+   ],
+   "output": {
+    "quantity": "energy",
+    "unit": "kWh"
+   },
+   "procedure": {
+    "locator": "util/image_analysis.py",
+    "sha256": "5e2a83964236ded4329436e40da5614fad69b26c1195c4c58af872592ecc1172"
+   },
+   "parameters": "stop minus start",
+   "environment": null
+  }
+ ],
+ "values": [
+  {
+   "id": "V1",
+   "from": "D1",
+   "field": null,
+   "value": "0.012",
+   "unit": "kWh",
+   "summary": "single",
+   "n": 1,
+   "tolerance": "0",
+   "covers": "recorded-trials"
+  }
+ ],
+ "uncertainty": null,
+ "uncertainty_contributions": [
+  {
+   "source": "step of the display",
+   "value": "0.001",
+   "unit": "kWh",
+   "basis": "RLT-EES-001C, conditional bound for a truncating display; one contribution, not the uncertainty",
+   "evaluated_by": {
+    "id": "rlt-developer",
+    "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+   },
+   "from": "resolution",
+   "effect": "unknown",
+   "kind": "limits"
+  }
+ ],
+ "fixture_stands_for": null,
+ "attribution": "Measurement by Raphael Fischer, doi:10.1515/itit-2025-0031. The photographs stay in his repository; RLT found no licence there and copies none.",
+ "supersedes": null,
+ "manufacturer_accuracy": null
+}

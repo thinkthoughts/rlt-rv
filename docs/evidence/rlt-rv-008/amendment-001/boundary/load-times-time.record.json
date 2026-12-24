@@ -1,0 +1,32 @@
+{
+ "subjects": {
+  "joules used by a 100 W load in one hour": {
+   "kind": "value",
+   "domain": "rational"
+  }
+ },
+ "claim": {
+  "about": "joules used by a 100 W load in one hour",
+  "states": {
+   "rel": "eq",
+   "value": "360000"
+  },
+  "required": "REVIEWED_ARGUMENT"
+ },
+ "evidence": [
+  {
+   "id": "e",
+   "about": "joules used by a 100 W load in one hour",
+   "states": {
+    "rel": "eq",
+    "value": "360000"
+   },
+   "strength": "REVIEWED_ARGUMENT",
+   "basis": {
+    "kind": "argument",
+    "reviewed_by": "unit arithmetic, reviewed for this example"
+   },
+   "premises": []
+  }
+ ]
+}

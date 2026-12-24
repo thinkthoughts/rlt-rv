@@ -1,0 +1,83 @@
+{
+ "format": "rlt-rv/observation/2-draft",
+ "id": "SDK-SPOKE-COUNT",
+ "purpose": "research",
+ "statement": "NEGATIVE CASE: Thirty spokes were counted once each (synthetic).",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "measurer": null,
+ "measurand": {
+  "quantity": "count",
+  "unit": "1",
+  "subject": null,
+  "definition": "spokes of a wheel that does not exist"
+ },
+ "event": {
+  "started": null,
+  "ended": null,
+  "place": null
+ },
+ "instrument": {
+  "model": null,
+  "specimen": null,
+  "firmware": null,
+  "resolution": null,
+  "notes": null
+ },
+ "calibration": null,
+ "conditions": [],
+ "artifacts": [
+  {
+   "id": "OBSERVATIONS",
+   "holds": "raw",
+   "sha256": "7584bbebde24818622878f8b6f30dd496b3cc0e1c40299df34c836c3e7ed7204",
+   "bytes": 23,
+   "locator": "https://github.com/thinkthoughts/rlt-rv at 5b8a95e3541be478cee18e3a52305681daa41641: sdk/src/rlt_sdk/workspace/examples/evidence/materials/inputs/record/observations.csv",
+   "storage": "by-reference",
+   "fields": [
+    {
+     "field": "spoke",
+     "quantity": "count",
+     "unit": "1",
+     "origin": "SYNTHETIC",
+     "origin_basis": "the SDK's example calls it synthetic"
+    }
+   ],
+   "acquisition": {
+    "mode": "simulation",
+    "mode_basis": "the SDK example calls it synthetic",
+    "path": [
+     {
+      "component": "make-workspace-examples.py",
+      "role": "program",
+      "version": null,
+      "processing": null
+     }
+    ]
+   }
+  }
+ ],
+ "transformations": [],
+ "values": [
+  {
+   "id": "V1",
+   "from": "OBSERVATIONS",
+   "field": "spoke",
+   "value": "30",
+   "unit": "1",
+   "summary": "count",
+   "n": 1,
+   "tolerance": "0",
+   "covers": "recorded-trials"
+  }
+ ],
+ "uncertainty": null,
+ "uncertainty_contributions": [],
+ "fixture_stands_for": null,
+ "attribution": "RLT SDK example data.",
+ "supersedes": null,
+ "manufacturer_accuracy": null
+}

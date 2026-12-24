@@ -1,0 +1,39 @@
+{
+ "format": "rlt-rv/fitted-parameter/1-draft",
+ "id": "FIXTURE-FIT",
+ "purpose": "fixture",
+ "lane": "execution",
+ "statement": "TEST FIXTURE: an invented slope fitted to invented readings.",
+ "recorded_by": {
+  "id": "rlt-developer",
+  "name": "RLT developer session (Claude, directed by Dan Hawkley)"
+ },
+ "recorded_on": "2026-12-24",
+ "parameter": {
+  "quantity": "slope",
+  "unit": "1",
+  "value": "1.5",
+  "uncertainty": null
+ },
+ "model": {
+  "description": "invented straight line",
+  "assumptions": [
+   "invented"
+  ],
+  "goodness_of_fit": null
+ },
+ "procedure": {
+  "locator": "fixture-procedure.txt",
+  "sha256": "c00b9de81067e0c2a742ae01d2671ee575de2445c7ba47aaae5bb4d4e85f0677",
+  "environment": "invented"
+ },
+ "observations": [
+  {
+   "record_sha256": "e8b46c4624c7d363a877b2341fee4874801f054cee217c6d1633afbfb5ca1360",
+   "values": [
+    "V1"
+   ]
+  }
+ ],
+ "other_inputs": []
+}

@@ -1,0 +1,16 @@
+{
+ "format": "rlt-rv/observation-note/2-draft",
+ "record_sha256": "e8b46c4624c7d363a877b2341fee4874801f054cee217c6d1633afbfb5ca1360",
+ "by": {
+  "id": "invented-person-b",
+  "name": "Invented person B (test fixture)"
+ },
+ "date": "2000-01-02",
+ "id": "N5",
+ "kind": "resolution",
+ "relation": "independent",
+ "relation_basis": "invented",
+ "of_note_sha256": "591a3879d59e8dd142b9a7ea1f1a685c846862add354f8062afb3af87e0b338b",
+ "cause": "invented: the run used another file",
+ "evidence_sha256": "80914f0274ced542b3c64fd18666296efc1be86f90fc57f02ac5b46ed46d4489"
+}

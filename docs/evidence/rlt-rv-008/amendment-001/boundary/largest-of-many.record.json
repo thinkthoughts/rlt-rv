@@ -1,0 +1,32 @@
+{
+ "subjects": {
+  "largest deviation of any run, percent": {
+   "kind": "value",
+   "domain": "real"
+  }
+ },
+ "claim": {
+  "about": "largest deviation of any run, percent",
+  "states": {
+   "rel": "le",
+   "value": "40"
+  },
+  "required": "REVIEWED_ARGUMENT"
+ },
+ "evidence": [
+  {
+   "id": "e",
+   "about": "largest deviation of any run, percent",
+   "states": {
+    "rel": "le",
+    "value": "40"
+   },
+   "strength": "REVIEWED_ARGUMENT",
+   "basis": {
+    "kind": "argument",
+    "reviewed_by": "NEGATIVE CASE: read off a finite set of runs"
+   },
+   "premises": []
+  }
+ ]
+}
