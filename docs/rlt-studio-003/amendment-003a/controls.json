@@ -1,0 +1,213 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_READER",
+ "controls": [
+  {
+   "id": "SG01",
+   "kind": "positive",
+   "mandatory": true,
+   "rule": "A1, A2",
+   "checked_on": "reader",
+   "case": "after adjudication: the reviewer's displayed name is corrected by a new entry",
+   "expected": "FAITHFUL, ADJUDICATED; the original is listed with its own id"
+  },
+  {
+   "id": "SG02",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "A1",
+   "checked_on": "reader",
+   "case": "a correction whose original is absent from the record",
+   "expected": "SUPERSEDES"
+  },
+  {
+   "id": "SG03",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "A1",
+   "checked_on": "reader",
+   "case": "a later record holds the original with the name changed in place",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG04",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "A4",
+   "checked_on": "reader",
+   "case": "a correction dated before its original",
+   "expected": "CHRONOLOGY"
+  },
+  {
+   "id": "SG05",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "A2",
+   "checked_on": "reader",
+   "case": "a correction that changes reviewer.id",
+   "expected": "SUPERSEDES"
+  },
+  {
+   "id": "SG06",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "A5",
+   "checked_on": "reader",
+   "case": "after adjudication: a correction that also changes the evidence references",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "SG07",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "A5",
+   "checked_on": "reader",
+   "case": "a correction bound to another claim digest; to another statement version",
+   "expected": "OTHER_CLAIM; OTHER_STATEMENT"
+  },
+  {
+   "id": "SG08",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "A5",
+   "checked_on": "reader",
+   "case": "a later record keeps the id of an evidence item that a review names, and changes its artifact digest",
+   "expected": "EVIDENCE_BINDING"
+  },
+  {
+   "id": "SG09",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "A4",
+   "checked_on": "reader",
+   "case": "a later record holds the same reviews in another order",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG10",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "A7",
+   "checked_on": "reader",
+   "case": "a later record holds an answer with its date changed",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG11",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "A6",
+   "checked_on": "reader",
+   "case": "after adjudication: two administrative corrections in a row",
+   "expected": "FAITHFUL, ADJUDICATED"
+  },
+  {
+   "id": "SG12",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "B1",
+   "checked_on": "later draft",
+   "case": "a late reply whose text claims new evidence, with nothing else filed",
+   "expected": "ADJUDICATED; the route is shown; the content is named as undecided"
+  },
+  {
+   "id": "SG13",
+   "kind": "positive",
+   "mandatory": true,
+   "rule": "B4",
+   "checked_on": "later draft",
+   "case": "a complete reopening request from the objector",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "SG14",
+   "kind": "positive",
+   "mandatory": false,
+   "rule": "B4",
+   "checked_on": "later draft",
+   "case": "a complete reopening request from the counted independent reviewer",
+   "expected": "DISPUTED, LAPSED"
+  },
+  {
+   "id": "SG15",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B4",
+   "checked_on": "later draft",
+   "case": "a request without an evidence digest; without a reason why it is material",
+   "expected": "ADJUDICATED, REQUEST_INCOMPLETE with the missing field, twice"
+  },
+  {
+   "id": "SG16",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B4",
+   "checked_on": "later draft",
+   "case": "a complete request from a person without a standing; the same after adoption by an author",
+   "expected": "ADJUDICATED, AWAITING_ADOPTION; DISPUTED, LAPSED"
+  },
+  {
+   "id": "SG17",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B4",
+   "checked_on": "later draft",
+   "case": "a request whose evidence was already named in the adjudicated state",
+   "expected": "ADJUDICATED, ALREADY_CONSIDERED"
+  },
+  {
+   "id": "SG18",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B6",
+   "checked_on": "later draft",
+   "case": "a later record leaves out a request",
+   "expected": "HISTORY_LOST"
+  },
+  {
+   "id": "SG19",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B2",
+   "checked_on": "reader",
+   "case": "after adjudication: the objector supersedes the objection with a further stated discrepancy",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "SG20",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "B5",
+   "checked_on": "later draft",
+   "case": "reopened by a request, then adjudicated without a finding on that request",
+   "expected": "FINDING_INCOMPLETE"
+  },
+  {
+   "id": "SG21",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "B5",
+   "checked_on": "later draft",
+   "case": "independent FAITHFUL, adjudicated FAITHFUL_IN_PART, then a complete request that speaks for FAITHFUL",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "SG22",
+   "kind": "negative",
+   "mandatory": true,
+   "rule": "ledgers",
+   "checked_on": "review report",
+   "case": "60 Part B cases of which one tests a rule changed by amendment 003",
+   "expected": "INCOMPLETE"
+  },
+  {
+   "id": "SG23",
+   "kind": "negative",
+   "mandatory": false,
+   "rule": "ledgers",
+   "checked_on": "review report",
+   "case": "a Part B result signed by a model session alone",
+   "expected": "INCOMPLETE"
+  }
+ ]
+}
