@@ -59,7 +59,7 @@ The table assumes runs that agree with the main theorem. Where a run returned a 
 
 Exits: `CONSISTENT` 0, `CONTRADICTED` 1, refused 2, `NOT_ESTABLISHED` 3. **Exit 1 counts as `CONTRADICTED` only together with a result document that says so.**
 
-Proposed rule, for Dan's decision: one critical or major observation holds acceptance of 006B2. Fewer challenges than the stated minimum give an incomplete review.
+**Rule, approved by Dan on 2026-12-23:** one substantiated critical or major finding holds acceptance of 006B2. The [acceptance record](RLT-RV-006B2-ACCEPTANCE-RECORD.md) says what substantiated means. Fewer challenges than the stated minimum give an incomplete review.
 
 ## Report, one entry per challenge
 
