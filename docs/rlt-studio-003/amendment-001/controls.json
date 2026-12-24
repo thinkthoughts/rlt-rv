@@ -1,0 +1,258 @@
+{
+ "format": "rlt-studio/controls/1-draft",
+ "state": "REGISTERED_BEFORE_READER",
+ "supersedes": {
+  "AC08": [
+   "AM03",
+   "AM04",
+   "AM05"
+  ]
+ },
+ "controls": [
+  {
+   "id": "AM01",
+   "rule": "A1",
+   "mandatory": false,
+   "case": "a claim author reviews somebody else's formalization, FAITHFUL, no independent review",
+   "expected": "UNREVIEWED, review listed"
+  },
+  {
+   "id": "AM02",
+   "rule": "A1",
+   "mandatory": false,
+   "case": "the same review recorded as independent",
+   "expected": "INDEPENDENCE_CONFLICT"
+  },
+  {
+   "id": "AM03",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "independent FAITHFUL; UNFAITHFUL with a stated discrepancy, from either author role",
+   "expected": "DISPUTED, twice"
+  },
+  {
+   "id": "AM04",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "independent FAITHFUL; author FAITHFUL_IN_PART with a stated discrepancy",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "AM05",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "independent FAITHFUL; author UNFAITHFUL or FAITHFUL_IN_PART without a discrepancy",
+   "expected": "FAITHFUL; objection listed as UNSUPPORTED with its rationale"
+  },
+  {
+   "id": "AM06",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "the author supersedes an unsupported objection with a stated discrepancy",
+   "expected": "DISPUTED; both reviews kept"
+  },
+  {
+   "id": "AM07",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "the author withdraws a stated objection",
+   "expected": "FAITHFUL; the objection and its rationale kept"
+  },
+  {
+   "id": "AM08",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "a discrepancy without each of its four fields",
+   "expected": "SCHEMA, four times"
+  },
+  {
+   "id": "AM09",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "a discrepancy about a part marked SAME, about agreeing context, or about an unknown reference",
+   "expected": "DISCREPANCY_MISMATCH, three times"
+  },
+  {
+   "id": "AM10",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "a discrepancy whose two texts are equal apart from case and spacing",
+   "expected": "DISCREPANCY_EMPTY"
+  },
+  {
+   "id": "AM11",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "independent UNFAITHFUL; author FAITHFUL",
+   "expected": "UNFAITHFUL"
+  },
+  {
+   "id": "AM12",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "a stated objection and no independent review",
+   "expected": "UNREVIEWED; objection shown"
+  },
+  {
+   "id": "AM13",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "a stated objection to a convention, all parts SAME",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "AM14",
+   "rule": "A2",
+   "mandatory": false,
+   "case": "two independent reviews that differ, no discrepancy records",
+   "expected": "DISPUTED"
+  },
+  {
+   "id": "AM15",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "strengthened conclusion only",
+   "expected": "FORMAL_STRONGER, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM16",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "fewer assumptions only",
+   "expected": "FORMAL_STRONGER, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM17",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "wider scope only",
+   "expected": "FORMAL_STRONGER, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM18",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "an added assumption only",
+   "expected": "FORMAL_WEAKER, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM19",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "a changed assumption only",
+   "expected": "DIFFERENT, UNFAITHFUL"
+  },
+  {
+   "id": "AM20",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "narrower scope; shifted scope",
+   "expected": "FORMAL_WEAKER, FAITHFUL_IN_PART; DIFFERENT, UNFAITHFUL"
+  },
+  {
+   "id": "AM21",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "a stronger conclusion under an added assumption",
+   "expected": "MIXED, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM22",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "all 64 combinations of the three dimensions",
+   "expected": "FAITHFUL for exactly one, all SAME"
+  },
+  {
+   "id": "AM23",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "FORMAL_STRONGER stored with FAITHFUL",
+   "expected": "RESULT_NOT_DERIVED"
+  },
+  {
+   "id": "AM24",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "relation SAME stored while one dimension differs, for each dimension",
+   "expected": "RELATION_NOT_DERIVED, three times"
+  },
+  {
+   "id": "AM25",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "entailment ARGUED or KERNEL_CHECKED beside FORMAL_STRONGER",
+   "expected": "FAITHFUL_IN_PART, twice"
+  },
+  {
+   "id": "AM26",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "entailment claimed beside an added assumption, or a different conclusion",
+   "expected": "ENTAILMENT_CONFLICT, twice"
+  },
+  {
+   "id": "AM27",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "a real kernel result: the claim is 1 + 30 = 30 + 1, the statement is ∀x. 1 + x = x + 1, proved under a listed assumption",
+   "expected": "kernel ESTABLISHED_UNDER_ASSUMPTIONS; MIXED, FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM28",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "the exact statement 30 = 2 × 3 × 5, independently reviewed as SAME",
+   "expected": "ESTABLISHED and FAITHFUL"
+  },
+  {
+   "id": "AM29",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "one part SAME, one part stronger",
+   "expected": "FAITHFUL_IN_PART"
+  },
+  {
+   "id": "AM30",
+   "rule": "A3",
+   "mandatory": false,
+   "case": "a comparison without each dimension; an UNMAPPED part with a comparison",
+   "expected": "SCHEMA, three times; RELATION_NOT_DERIVED"
+  },
+  {
+   "id": "AM31",
+   "rule": "all",
+   "mandatory": true,
+   "case": "the 31-against-30 record, before and after an independent review",
+   "expected": "ESTABLISHED and UNREVIEWED; ESTABLISHED and UNFAITHFUL"
+  },
+  {
+   "id": "AM32",
+   "rule": "all",
+   "mandatory": true,
+   "case": "the amended heat record",
+   "expected": "both statements UNREVIEWED; S2 keeps its open gap and refuses an independent FAITHFUL"
+  },
+  {
+   "id": "AM33",
+   "rule": "all",
+   "mandatory": false,
+   "case": "a /2-draft review given to the amended reader",
+   "expected": "SCHEMA"
+  },
+  {
+   "id": "AM34",
+   "rule": "all",
+   "mandatory": true,
+   "case": "the four other published example records and both control records",
+   "expected": "the same verdicts as published"
+  },
+  {
+   "id": "AM35",
+   "rule": "all",
+   "mandatory": false,
+   "case": "the JavaScript copy of the rules, on all 64 combinations and on all pairs of reviews with and without discrepancies",
+   "expected": "the same words"
+  }
+ ]
+}
