@@ -1,0 +1,319 @@
+{
+ "format": "rv-dev-017/results-oxilean/1",
+ "rule": {
+  "CA01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "CA02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "CA03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 2
+  },
+  "CA04": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 2
+  },
+  "CA05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "CA06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "NE01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Classical.choice": "COUNTERFEIT"
+    }
+   },
+   "runs": 2
+  },
+  "NE04": {
+   "as_registered": false,
+   "observed": {
+    "assessment": "PROOF_REJECTED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Quot.sound": "COUNTERFEIT"
+    }
+   },
+   "runs": 2
+  },
+  "NE05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE07": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE08": {
+   "as_registered": false,
+   "observed": {
+    "assessment": "PROOF_REJECTED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "COUNTERFEIT",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "NE11": {
+   "as_registered": false,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "NE12": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "RG01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "UNRESOLVED",
+    "axiom_policy": "UNRESOLVED",
+    "basis": {
+     "Fx.wish": "NAME_ONLY"
+    }
+   },
+   "runs": 1
+  },
+  "RG02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.wish": "REGISTERED"
+    }
+   },
+   "runs": 1
+  },
+  "RG03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG04": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.wish": "CHALLENGE"
+    }
+   },
+   "runs": 1
+  },
+  "RG06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG07": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "UNRESOLVED",
+    "axiom_policy": "UNRESOLVED",
+    "basis": {
+     "Fx.target._native.native_decide.ax_1_1": "NAME_ONLY"
+    }
+   },
+   "runs": 1
+  },
+  "RG08": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.target._native.native_decide.ax_1_1": "REGISTERED"
+    }
+   },
+   "runs": 1
+  },
+  "RG09": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG10": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG11": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG12": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 4
+  },
+  "RG13": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {}
+   },
+   "runs": 1
+  }
+ },
+ "summary": {
+  "rule_controls": "26 of 29"
+ }
+}

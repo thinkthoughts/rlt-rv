@@ -1,0 +1,511 @@
+{
+ "behaviour": {
+  "KO01": true,
+  "KO02": true,
+  "KO03": true,
+  "KO04": true,
+  "KO05": true,
+  "KO06": true,
+  "PR01": true,
+  "PR02": true,
+  "PR03": true,
+  "PR04": true,
+  "PR05": true,
+  "PR06": true,
+  "PR07": true
+ },
+ "format": "rv-dev-017/results/1",
+ "mutants": {
+  "AM01": {
+   "noticed": [
+    "NE01",
+    "NE02",
+    "RG01"
+   ],
+   "registered": [
+    "NE01",
+    "NE02",
+    "RG01"
+   ]
+  },
+  "AM02": {
+   "noticed": [
+    "NE06",
+    "NE07",
+    "RG04"
+   ],
+   "registered": [
+    "NE06",
+    "NE07",
+    "RG04"
+   ]
+  },
+  "AM03": {
+   "noticed": [
+    "CA04"
+   ],
+   "registered": [
+    "CA04"
+   ]
+  },
+  "AM04": {
+   "noticed": [
+    "RG01",
+    "RG07"
+   ],
+   "registered": [
+    "RG01",
+    "RG07"
+   ]
+  },
+  "AM05": {
+   "noticed": [
+    "RG01",
+    "RG07"
+   ],
+   "registered": [
+    "RG01",
+    "RG07"
+   ]
+  },
+  "AM06": {
+   "noticed": [
+    "PR02"
+   ],
+   "registered": [
+    "PR02"
+   ]
+  },
+  "AM07": {
+   "noticed": [
+    "RG03",
+    "RG04",
+    "NE13"
+   ],
+   "registered": [
+    "RG03",
+    "RG04",
+    "NE13"
+   ]
+  },
+  "AM08": {
+   "noticed": [
+    "RG10"
+   ],
+   "registered": [
+    "RG10"
+   ]
+  },
+  "AM09": {
+   "noticed": [
+    "NE08"
+   ],
+   "registered": [
+    "NE08"
+   ]
+  },
+  "AM10": {
+   "noticed": [
+    "NE02"
+   ],
+   "registered": [
+    "NE02"
+   ]
+  },
+  "AM11": {
+   "noticed": [
+    "NE10"
+   ],
+   "registered": [
+    "NE10"
+   ]
+  },
+  "AM12": {
+   "noticed": [
+    "KO05"
+   ],
+   "registered": [
+    "KO05"
+   ]
+  },
+  "AM13": {
+   "noticed": [
+    "NE13"
+   ],
+   "registered": [
+    "NE13"
+   ]
+  },
+  "AM14": {
+   "noticed": [
+    "CA05"
+   ],
+   "registered": [
+    "CA05"
+   ]
+  },
+  "AM15": {
+   "noticed": [
+    "RG06"
+   ],
+   "registered": [
+    "RG06"
+   ]
+  }
+ },
+ "rule": {
+  "CA01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "CA02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "CA03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 2
+  },
+  "CA04": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 3
+  },
+  "CA05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "CA06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "NE01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Classical.choice": "COUNTERFEIT"
+    }
+   },
+   "runs": 2
+  },
+  "NE04": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Quot.sound": "COUNTERFEIT"
+    }
+   },
+   "runs": 2
+  },
+  "NE05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE07": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "propext": "COUNTERFEIT"
+    }
+   },
+   "runs": 1
+  },
+  "NE08": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "COUNTERFEIT",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "NE09": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "COUNTERFEIT",
+     "propext": "CANONICAL"
+    }
+   },
+   "runs": 1
+  },
+  "NE10": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "UNRESOLVED",
+    "basis": {
+     "Classical.choice": "CANONICAL",
+     "Quot.sound": "CANONICAL",
+     "propext": "NOT_ESTABLISHED"
+    }
+   },
+   "runs": 1
+  },
+  "NE11": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "NE12": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {}
+   },
+   "runs": 1
+  },
+  "NE13": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG01": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "UNRESOLVED",
+    "axiom_policy": "UNRESOLVED",
+    "basis": {
+     "Fx.wish": "NAME_ONLY"
+    }
+   },
+   "runs": 1
+  },
+  "RG02": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.wish": "REGISTERED"
+    }
+   },
+   "runs": 1
+  },
+  "RG03": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG04": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG05": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.wish": "CHALLENGE"
+    }
+   },
+   "runs": 1
+  },
+  "RG06": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {
+     "Fx.wish": "DIFFERS"
+    }
+   },
+   "runs": 1
+  },
+  "RG07": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "UNRESOLVED",
+    "axiom_policy": "UNRESOLVED",
+    "basis": {
+     "Fx.target._native.native_decide.ax_1_1": "NAME_ONLY"
+    }
+   },
+   "runs": 1
+  },
+  "RG08": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "VERIFIED_PASS",
+    "axiom_policy": "SATISFIED",
+    "basis": {
+     "Fx.target._native.native_decide.ax_1_1": "REGISTERED"
+    }
+   },
+   "runs": 1
+  },
+  "RG09": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG10": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG11": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 1
+  },
+  "RG12": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "INVALID",
+    "axiom_policy": null,
+    "basis": null
+   },
+   "runs": 4
+  },
+  "RG13": {
+   "as_registered": true,
+   "observed": {
+    "assessment": "NOT_ESTABLISHED",
+    "axiom_policy": "FAILED",
+    "basis": {}
+   },
+   "runs": 1
+  }
+ },
+ "summary": {
+  "behaviour_controls": "13 of 13",
+  "mutants": "15 of 15",
+  "rule_controls": "32 of 32"
+ }
+}

@@ -15,8 +15,10 @@ in itself. A run counts only when every requirement below is established:
     target_verified           the backend verified each target's own record
     dependency_closure        every record in each target's dependency closure (computed by RLT)
                               is verified, and every constant it names is declared
-    axiom_policy              the closure's axioms are permitted (sorryAx never is), and it holds
-                              no unsafe or partial declaration
+    axiom_policy              the closure's axioms are permitted (sorryAx never is) and are the axioms
+                              meant: a permitted name is held to a canonical, registered or challenge
+                              identity (RV-DEV-017, axiom_identity); the closure holds no unsafe or
+                              partial declaration
     statement_correspondence  each target states the registered statement: either a challenge
                               export (checked by OxiLean ``--compare`` AND by RLT's structural
                               digests, which must agree) or a registered statement-closure digest
@@ -50,7 +52,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from . import lean_export
+from . import axiom_identity, lean_export
 from .lean_export import ExportError
 from ..strictjson import loads as strict_loads_json
 
@@ -135,7 +137,7 @@ def _is_str_or_null(v) -> bool:
 def validate_request(req: dict) -> list[str]:
     """Static validation of a backend request. Unknown fields are errors (fail closed)."""
     errs = _exact_keys(req, {"format", "backend", "export", "targets", "permitted_axioms"},
-                       {"challenge", "limits", "kinds", "id"}, "request")
+                       {"challenge", "limits", "kinds", "id", "axiom_identities"}, "request")
     if errs:
         return errs
     if req["format"] != REQUEST_FORMAT:
@@ -191,6 +193,16 @@ def validate_request(req: dict) -> list[str]:
         errs.append("permitted_axioms must be a list of distinct names")
     elif SORRY in pa:
         errs.append("sorryAx cannot be a permitted axiom (it admits any statement)")
+    if "axiom_identities" in req:
+        ai = req["axiom_identities"]
+        if not isinstance(ai, dict) or not all(isinstance(v, str) and _HEX64.match(v) for v in ai.values()):
+            errs.append("axiom_identities must map names to 64 lowercase hex digits")
+        elif isinstance(pa, list):
+            for n in sorted(ai):
+                if n in axiom_identity.CANONICAL or n == SORRY:
+                    errs.append(f"axiom_identities: {n} cannot be redefined by a request")
+                elif n not in pa:
+                    errs.append(f"axiom_identities: {n} is not a permitted axiom")
     if "kinds" in req and (not isinstance(req["kinds"], list) or not set(req["kinds"]) <= {"thm", "def", "opaque", "axiom", "inductive"}):
         errs.append("kinds must be a list drawn from thm, def, opaque, axiom, inductive")
     if "limits" in req:
@@ -546,6 +558,7 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
     kinds = set(req.get("kinds", ["thm"]))
     permitted = set(req["permitted_axioms"])
     cmp = doc.get("compare")
+    known = None  # identities of the permitted axioms, read once and only when a target rests on one
     for tgt in req["targets"]:
         name = tgt["name"]
         tr: dict = {}
@@ -593,10 +606,10 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
             tr["axiom_policy"] = _req(FAILED, f"rests on axioms outside the permitted set: {forbidden}", **ax)
         elif unsafe:
             tr["axiom_policy"] = _req(FAILED, f"closure holds unsafe or partial declarations {unsafe[:10]}", **ax)
-        elif missing:
-            tr["axiom_policy"] = _req(UNRESOLVED, "closure incomplete (undeclared constants)", **ax)
         else:
-            tr["axiom_policy"] = _req(SATISFIED, f"axioms {axioms or 'none'} within the permitted set", **ax)
+            if axioms and known is None:
+                known = _axiom_identities(req, exp_path, ch_path)
+            tr["axiom_policy"] = _axioms(axioms, known, req.get("axiom_identities", {}), missing, ax)
         if cmp is not None and tr["axiom_policy"]["status"] == SATISFIED and set(cmp["axioms_used"]) != set(axioms):
             report["disagreements"].append({"kind": "axiom_closure", "target": name, "rlt": axioms,
                                             "backend": sorted(cmp["axioms_used"])})
@@ -609,6 +622,33 @@ def verify(req: dict, *, base_dir: str | Path | None = None) -> dict:
                                          for k in sorted({x["outcome"] for x in outcomes.values()})},
                               "records": len(exp.records)}
     return finish()
+
+
+def _axiom_identities(req: dict, export: str, challenge: str | None) -> tuple:
+    """(identities in the export, identities in the challenge, why they could not be read)."""
+    permitted = set(req["permitted_axioms"])
+    try:
+        return (axiom_identity.identities(export, permitted, req["export"]["sha256"]),
+                axiom_identity.identities(challenge, permitted, req["challenge"]["sha256"]) if challenge else {}, None)
+    except (OSError, axiom_identity.reader.ExportError) as exc:
+        return {}, {}, str(exc)
+
+
+def _axioms(axioms: list, known: tuple | None, registered: dict, missing: set, facts: dict) -> dict:
+    """The policy for axioms whose names are permitted. A name alone never establishes permission (RV-DEV-017)."""
+    found, challenge, problem = known or ({}, {}, None)
+    rows = axiom_identity.judge(axioms, found, registered, challenge)
+    facts = {**facts, "axiom_rule": axiom_identity.RULE, "identities": rows}
+    by = {s: sorted(n for n, r in rows.items() if axiom_identity.STANDING[r["basis"]] == s) for s in (FAILED, UNRESOLVED)}
+    if by[FAILED]:
+        return _req(FAILED, f"rests on axioms that state something else than their permitted names: {by[FAILED]}", **facts)
+    if missing:
+        return _req(UNRESOLVED, "closure incomplete (undeclared constants)", **facts)
+    if by[UNRESOLVED]:
+        why = f"identities unreadable: {problem}"[:300] if problem else "permitted by name, without an established identity"
+        return _req(UNRESOLVED, f"{why}: {by[UNRESOLVED]}", **facts)
+    return _req(SATISFIED, f"axioms {axioms or 'none'} within the permitted set, each with its established identity"
+                if axioms else "axioms none within the permitted set", **facts)
 
 
 def _consistency(doc: dict, code: int, req: dict, exp) -> list[str]:
@@ -734,7 +774,7 @@ class OxileanEngine:
 
     name = "oxilean"
     requires_exec = True
-    version = "1"
+    version = "2"  # 2: axioms by identity (RV-DEV-017); results bound to version 1 are never reused
     kinds = ("semantic",)
 
     def inputs(self, spec: dict) -> list[str]:
