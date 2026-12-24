@@ -87,14 +87,16 @@
   {
    "id": "D12",
    "what": "RV-DEV-018: closures complete for literals (finding A2), accepted",
-   "pin": null,
-   "state": "ID RESERVED in the RV-DEV-016 workstream; registration to come from there",
-   "needs": []
+   "pin": "branch rv-dev-018-literal-closure, registration at 6e07ebea516165b0c1a298c616eb5fc35df7f40f",
+   "state": "REGISTERED FOR REVIEW in the RV-DEV-016 workstream",
+   "needs": [
+    "D10"
+   ]
   },
   {
    "id": "D11",
    "what": "rlt-rv/theorem-report/1 defined and reviewed",
-   "pin": "7abe8239668fea7b4ce8c1e1e7c653aad72d9384",
+   "pin": "RV-DEV-016 amendment 001 at b90572a44c5c27c2d9098d669f14b2940be9ce9e",
    "state": "DEVELOPMENT APPROVED (Dan) in the RV-DEV-016 workstream; undefined so far",
    "needs": [
     "D10",

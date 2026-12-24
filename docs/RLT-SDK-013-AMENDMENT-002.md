@@ -47,7 +47,8 @@ An operation that is refused exits 2, and one that fails 70.
 | Item | State |
 |---|---|
 | A1 | [RV-DEV-017](https://github.com/thinkthoughts/rlt-rv/blob/0f57dd4eae6c880246a530a71ba0fc468b31f713/docs/RV-DEV-017-REGISTRATION.md), registered in the RV-DEV-016 workstream |
-| A2 | RV-DEV-018, ID reserved there |
+| A2 | [RV-DEV-018](https://github.com/thinkthoughts/rlt-rv/blob/6e07ebea516165b0c1a298c616eb5fc35df7f40f/docs/RV-DEV-018-REGISTRATION.md), registered there; follows RV-DEV-017 |
+| Theorem report | [RV-DEV-016 amendment 001](https://github.com/thinkthoughts/rlt-rv/blob/b90572a44c5c27c2d9098d669f14b2940be9ce9e/docs/RV-DEV-016-AMENDMENT-001.md), which lists this path among its consumers |
 | History in RLT-RV | [RLT-RV-009](https://github.com/thinkthoughts/rlt-rv/blob/43862350fd0788a9c97fba0eab2e2014f3d32a21/docs/RLT-RV-009-REGISTRATION.md), a proposal with the same resolution rule and record format |
 
 **This work opens no correction of its own for A1 or A2.** It reads their results. [dependencies.json](evidence/rlt-sdk-013/amendment-002/dependencies.json) is current.
