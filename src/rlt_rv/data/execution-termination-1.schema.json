@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:execution-termination:1",
+ "title": "rlt-rv/execution-termination/1",
+ "description": "Separate termination evidence, bound to one program, one contract and named cases.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "program",
+  "contract",
+  "theorem",
+  "cases"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/execution-termination/1"
+  },
+  "program": {
+   "$ref": "#/$defs/program"
+  },
+  "contract": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "theorem",
+    "mode",
+    "proof_document_sha256"
+   ],
+   "properties": {
+    "theorem": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "mode": {
+     "enum": [
+      "partial",
+      "unstated"
+     ]
+    },
+    "proof_document_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "theorem": {
+   "type": "string",
+   "pattern": "\\S"
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+   }
+  }
+ },
+ "$defs": {
+  "program": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "declaration",
+    "source_sha256"
+   ],
+   "properties": {
+    "declaration": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  }
+ }
+}

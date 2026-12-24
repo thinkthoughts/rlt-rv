@@ -1,0 +1,16 @@
+{
+ "basis": "native_source",
+ "engine": "lean",
+ "format": "rlt-rv/declaration-outcomes/1",
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "outcomes": {
+  "RLT.Velvet001A.S3": {
+   "outcome": "PASS"
+  }
+ },
+ "source_sha256": "54f373432085b4f8973d69abf7691d45b2a8a95f99a1c5637bab5e8b8ba1f191"
+}

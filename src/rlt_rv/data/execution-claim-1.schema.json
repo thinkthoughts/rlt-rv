@@ -1,0 +1,249 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-rv:execution-claim:1",
+ "title": "rlt-rv/execution-claim/1",
+ "description": "A theorem and recorded runs of one program (RLT-RV-006B). The checker adds rules a schema cannot say.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "program",
+  "proof",
+  "contract",
+  "reading",
+  "cases"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-rv/execution-claim/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+  },
+  "program": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "declaration",
+    "source"
+   ],
+   "properties": {
+    "declaration": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "source": {
+     "$ref": "#/$defs/file"
+    }
+   }
+  },
+  "proof": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "basis",
+    "theorem",
+    "program",
+    "document"
+   ],
+   "properties": {
+    "basis": {
+     "enum": [
+      "export_replay",
+      "native_source"
+     ]
+    },
+    "theorem": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "program": {
+     "$ref": "#/$defs/program"
+    },
+    "document": {
+     "$ref": "#/$defs/file"
+    },
+    "export": {
+     "$ref": "#/$defs/file"
+    },
+    "source": {
+     "$ref": "#/$defs/file"
+    },
+    "axioms": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "\\S"
+     }
+    }
+   }
+  },
+  "contract": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "partial",
+      "total",
+      "unstated"
+     ]
+    },
+    "termination_theorem": {
+     "type": "string",
+     "pattern": "\\S"
+    }
+   }
+  },
+  "reading": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text",
+    "by"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "by": {
+     "type": "string"
+    }
+   }
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/case"
+   }
+  },
+  "termination": {
+   "$ref": "#/$defs/file"
+  }
+ },
+ "$defs": {
+  "file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "program": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "declaration",
+    "source_sha256"
+   ],
+   "properties": {
+    "declaration": {
+     "type": "string",
+     "pattern": "\\S"
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "case": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "theorem_says",
+    "run"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "theorem_says": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "relation",
+      "value"
+     ],
+     "properties": {
+      "relation": {
+       "enum": [
+        "equals",
+        "excludes"
+       ]
+      },
+      "value": {
+       "type": "string"
+      }
+     }
+    },
+    "run": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "program",
+      "status"
+     ],
+     "properties": {
+      "program": {
+       "$ref": "#/$defs/program"
+      },
+      "status": {
+       "enum": [
+        "RETURNED",
+        "TIMEOUT",
+        "CRASHED",
+        "NOT_RUN"
+       ]
+      },
+      "log": {
+       "$ref": "#/$defs/file"
+      },
+      "printed": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "number",
+        "prefix",
+        "value",
+        "suffix"
+       ],
+       "properties": {
+        "number": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "prefix": {
+         "type": "string"
+        },
+        "value": {
+         "type": "string"
+        },
+        "suffix": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
