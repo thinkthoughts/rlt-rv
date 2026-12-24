@@ -1,0 +1,205 @@
+{
+ "format": "rv-dev-018/controls/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "accepted_base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "literals": {
+  "natVal": [
+   "Nat"
+  ],
+  "strVal": [
+   "String",
+   "String.ofList",
+   "Char.ofNat"
+  ]
+ },
+ "controls": [
+  {
+   "id": "LC01",
+   "title": "a proof over a string literal, genuine export",
+   "expect": "VERIFIED_PASS; String, String.ofList, Char.ofNat and all they rest on are in the closure"
+  },
+  {
+   "id": "LC02",
+   "title": "a proof over a numeral literal, genuine export",
+   "expect": "VERIFIED_PASS; Nat is in the closure"
+  },
+  {
+   "id": "LC03",
+   "title": "a proof without literals",
+   "expect": "the same closure as before, byte for byte"
+  },
+  {
+   "id": "LC04",
+   "title": "String.ofList rests on sorryAx (LitSorry.ndjson)",
+   "expect": "NOT_ESTABLISHED; axioms list sorryAx"
+  },
+  {
+   "id": "LC05",
+   "title": "Char.ofNat rests on a declared axiom",
+   "expect": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "LC06",
+   "title": "String.ofList rests on an axiom that is only named propext",
+   "expect": "NOT_ESTABLISHED, once RV-DEV-017 is accepted"
+  },
+  {
+   "id": "LC07",
+   "title": "the literal stands in the theorem's statement",
+   "expect": "as LC04"
+  },
+  {
+   "id": "LC08",
+   "title": "the literal stands only in the proof",
+   "expect": "as LC04"
+  },
+  {
+   "id": "LC09",
+   "title": "the literal stands in a definition two steps below",
+   "expect": "as LC04"
+  },
+  {
+   "id": "LC10",
+   "title": "the literal stands in a recursor rule",
+   "expect": "as LC04"
+  },
+  {
+   "id": "LC11",
+   "title": "String.ofList missing from the export",
+   "expect": "never VERIFIED_PASS; dependencies INCOMPLETE and the constant named"
+  },
+  {
+   "id": "LC12",
+   "title": "Char.ofNat missing from the export",
+   "expect": "as LC11"
+  },
+  {
+   "id": "LC13",
+   "title": "Nat missing beside a raw numeral",
+   "expect": "as LC11"
+  },
+  {
+   "id": "LC14",
+   "title": "the kernel rejected String.ofList",
+   "expect": "PROOF_REJECTED, by dependency"
+  },
+  {
+   "id": "LC15",
+   "title": "the kernel left String.ofList unsupported",
+   "expect": "UNRESOLVED, by dependency"
+  },
+  {
+   "id": "LC16",
+   "title": "String.ofList is unsafe or partial",
+   "expect": "NOT_ESTABLISHED"
+  },
+  {
+   "id": "LC17",
+   "title": "an export from a Lean version outside the registered table",
+   "expect": "dependencies NOT_ASSESSED; never COMPLETE"
+  },
+  {
+   "id": "LC18",
+   "title": "both RLT readers on every fixture",
+   "expect": "the same closure"
+  },
+  {
+   "id": "LC19",
+   "title": "statement_closure_sha256 of every accepted export",
+   "expect": "unchanged"
+  },
+  {
+   "id": "LC20",
+   "title": "a report without the field `dependencies`",
+   "expect": "read as NOT_ASSESSED by every new consumer"
+  },
+  {
+   "id": "LC21",
+   "title": "an engine that claims COMPLETE while a literal's constants are absent",
+   "expect": "the claim is refused"
+  },
+  {
+   "id": "LC22",
+   "title": "accepted suites and stored results",
+   "expect": "suites unchanged; results of an earlier engine version never reused"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "LM01",
+   "change": "string literals add nothing",
+   "detected_by": [
+    "LC04",
+    "LC07",
+    "LC08"
+   ]
+  },
+  {
+   "id": "LM02",
+   "change": "numerals add nothing",
+   "detected_by": [
+    "LC13"
+   ]
+  },
+  {
+   "id": "LM03",
+   "change": "only the statement is searched for literals",
+   "detected_by": [
+    "LC08"
+   ]
+  },
+  {
+   "id": "LM04",
+   "change": "only the theorem's own record is searched",
+   "detected_by": [
+    "LC09"
+   ]
+  },
+  {
+   "id": "LM05",
+   "change": "recursor rules are skipped",
+   "detected_by": [
+    "LC10"
+   ]
+  },
+  {
+   "id": "LM06",
+   "change": "String.ofList is added without what it rests on",
+   "detected_by": [
+    "LC04",
+    "LC05"
+   ]
+  },
+  {
+   "id": "LM07",
+   "change": "a missing constant is ignored",
+   "detected_by": [
+    "LC11",
+    "LC12",
+    "LC13"
+   ]
+  },
+  {
+   "id": "LM08",
+   "change": "an unknown Lean version counts as complete",
+   "detected_by": [
+    "LC17"
+   ]
+  },
+  {
+   "id": "LM09",
+   "change": "the registered statement digests change",
+   "detected_by": [
+    "LC19"
+   ]
+  },
+  {
+   "id": "LM10",
+   "change": "a missing field counts as complete",
+   "detected_by": [
+    "LC20"
+   ]
+  }
+ ]
+}

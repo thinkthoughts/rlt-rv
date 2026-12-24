@@ -1,0 +1,16 @@
+{
+ "Lit": {
+  "assessment": "VERIFIED_PASS",
+  "axioms_reported": [],
+  "String.ofList in closure": false,
+  "axioms behind String.ofList": []
+ },
+ "LitSorry": {
+  "assessment": "VERIFIED_PASS",
+  "axioms_reported": [],
+  "String.ofList in closure": false,
+  "axioms behind String.ofList": [
+   "sorryAx"
+  ]
+ }
+}
