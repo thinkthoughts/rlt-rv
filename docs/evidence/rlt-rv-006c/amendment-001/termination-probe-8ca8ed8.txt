@@ -1,0 +1,5 @@
+no evidence: NOT_ESTABLISHED, termination evidence used: False
+a theorem of divergence as termination evidence: CONSISTENT, termination evidence used: True
+a theorem about something else as termination evidence: CONSISTENT, termination evidence used: True
+a theorem about another program (006B control T08): NOT_ESTABLISHED, termination evidence used: False
+a theorem about input 5 for a case the operator labels input 7: CONSISTENT, termination evidence used: True

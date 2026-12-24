@@ -1,0 +1,20 @@
+{
+ "entry_inputs": 72,
+ "overall_inputs": 96,
+ "end_to_end_cases": 125280,
+ "original_integration_controls_kept": 25,
+ "added_controls": {
+  "BA": 16,
+  "CA": 4,
+  "DA": 15,
+  "NA": 12,
+  "PA": 14,
+  "VA": 9
+ },
+ "added_controls_total": 70,
+ "all_controls": 137,
+ "added_mutants": 11,
+ "all_mutants": 31,
+ "table_mutants_checked_here": 5,
+ "problems": []
+}
