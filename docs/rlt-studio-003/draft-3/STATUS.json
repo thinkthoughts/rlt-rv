@@ -1,0 +1,95 @@
+{
+ "state": "PROVISIONAL",
+ "frozen": false,
+ "frozen_by": null,
+ "rule": "Freezing waits for Studio 002 acceptance, SISTER-P2-B, the independent review of draft 3, and Dan's approval of these exact digests.",
+ "semantics": {
+  "contract": {
+   "path": "SEMANTICS.md",
+   "bytes": 9420,
+   "sha256": "18be8f19741160d50ff408050c003b37f9b079449603851c3ee0a285787793e7"
+  },
+  "registered_texts": [
+   {
+    "path": "../SEMANTICS.md",
+    "bytes": 5563,
+    "sha256": "2fa13056751cf5c8168e6348689bb7a5b0b509e004b1a7e973537479bf99ce10"
+   },
+   {
+    "path": "../amendment-001/AMENDMENT-001.md",
+    "bytes": 4719,
+    "sha256": "f04fee15e183bc9683a51ad0616a9ea53fde339e98acb334f7a663a116bd765b"
+   },
+   {
+    "path": "AMENDMENT-002.md",
+    "bytes": 4765,
+    "sha256": "1d8a52e8ea316a300aa12844401ed3e1f13b6bdfa588faef3f5b762428704166"
+   },
+   {
+    "path": "ADDENDUM-002A.md",
+    "bytes": 1871,
+    "sha256": "d9946ca3fec9baa24f7c14b9f5e433ff8f8a396cb049f8fc0e122b50fcfbbbcb"
+   }
+  ]
+ },
+ "schemas": [
+  {
+   "format": "rlt-studio/claim/2-draft",
+   "path": "schemas/claim-2-draft.schema.json",
+   "bytes": 6162,
+   "sha256": "ee2bd72865e927d1c3b672d906ededfcf9013d9d6c3e68e1fff63f6d34652641",
+   "state": "PROVISIONAL",
+   "bytes_unchanged_since": "6f0b44df (docs/rlt-studio-003/schemas)"
+  },
+  {
+   "format": "rlt-studio/evidence/2-draft",
+   "path": "schemas/evidence-2-draft.schema.json",
+   "bytes": 5272,
+   "sha256": "c96f8635c599cfb687ea5697b8e264a23ba8e0b765eb3f8c9c1ea1ec91ef77bf",
+   "state": "PROVISIONAL",
+   "bytes_unchanged_since": "6f0b44df (docs/rlt-studio-003/schemas)"
+  },
+  {
+   "format": "rlt-studio/requirements/2-draft",
+   "path": "schemas/requirements-2-draft.schema.json",
+   "bytes": 1525,
+   "sha256": "aa72db8658c7c0bcfe9082d603e670fd6a2c477ff6c8255a5b75dab7836d3f0f",
+   "state": "PROVISIONAL",
+   "bytes_unchanged_since": "6f0b44df (docs/rlt-studio-003/schemas)"
+  },
+  {
+   "format": "rlt-studio/correspondence/3-draft",
+   "path": "schemas/correspondence-3-draft.schema.json",
+   "bytes": 6210,
+   "sha256": "7c538d3d195bb5a84fbe52654f762947b8ec42ab66bc13c943cab8906f554329",
+   "state": "PROVISIONAL",
+   "bytes_unchanged_since": "cdaf0758 (amendment-001)"
+  },
+  {
+   "format": "rlt-studio/research-record/3-draft",
+   "path": "schemas/research-record-3-draft.schema.json",
+   "bytes": 11226,
+   "sha256": "627fe86a8a9fdef9bf2678eaefae8fb420ad3b6ca9fdb867636c63f9bf481604",
+   "state": "PROVISIONAL",
+   "bytes_unchanged_since": "new in draft 3"
+  }
+ ],
+ "approval_groups": [
+  {
+   "before": "Studio 003",
+   "digests": [
+    "SEMANTICS.md",
+    "claim",
+    "correspondence"
+   ]
+  },
+  {
+   "before": "Studio 004",
+   "digests": [
+    "evidence",
+    "requirements",
+    "research-record"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "rlt-studio/correspondence/3-draft",
+ "id": "RV-S2",
+ "claim_sha256": "fd0aa3124b3498e0ead2b69fa90c6e8560b8b07aa120b1aad1a8d83141c5d516",
+ "source_version": "82c7a8ad0a7654259804ecd4226a5e289317b8cd",
+ "statement": "S2",
+ "statement_text_sha256": "a8710be19fabfa3cd8427f3978674a8c1d011f504ab3136012e88522c2d414fe",
+ "statement_version": "74376ec1a459808162b7cea9d1899d0ca6efb852",
+ "date": "2026-12-24",
+ "supersedes": null,
+ "reviewer": {
+  "id": "claude-developer",
+  "name": "Claude, developer session",
+  "kind": "model",
+  "role": "formalization-author"
+ },
+ "independence": {
+  "independent": false,
+  "basis": "Wrote the formalization under review.",
+  "recorded_by": "Claude, developer session"
+ },
+ "scope": {
+  "parts": [
+   "P2"
+  ],
+  "left_out": "Whether the missing relationship is true."
+ },
+ "items": [
+  {
+   "part": "P2",
+   "relation": "FORMAL_WEAKER",
+   "note": "The theorem bounds the distance to an explicit decaying wave. That this wave is the classical solution is left to the reader.",
+   "comparison": {
+    "conclusion": "WEAKER",
+    "assumptions": "SAME",
+    "scope": "SAME"
+   },
+   "entailment": {
+    "state": "NOT_SHOWN",
+    "basis": "The missing relationship is requirement R2."
+   }
+  }
+ ],
+ "context": [
+  {
+   "ref": "C3",
+   "agrees": true,
+   "note": "k h²/2 stands where κt is meant."
+  }
+ ],
+ "result": "FAITHFUL_IN_PART",
+ "rationale": "Read against RLHeat.lean at the pinned commit. wave1_solution covers 1 + cos(mx); no theorem there covers the wave used here.",
+ "evidence_refs": [
+  "E2"
+ ],
+ "discrepancies": [
+  {
+   "ref": "P2",
+   "claim_says": "The bound is against the classical solution.",
+   "statement_says": "The bound is against an explicit decaying wave.",
+   "why_material": "A reader would conclude that convergence to the classical heat equation is proved. No theorem in RLHeat.lean connects this wave to that equation."
+  }
+ ]
+}

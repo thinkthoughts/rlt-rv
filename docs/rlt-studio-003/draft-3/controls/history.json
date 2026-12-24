@@ -1,0 +1,25 @@
+{
+ "superseded": [
+  {
+   "id": "AC08",
+   "case": "independent FAITHFUL, author UNFAITHFUL or FAITHFUL_IN_PART",
+   "expected": "DISPUTED",
+   "registered_at": "9d0c8a8",
+   "original_result": {
+    "result": "PASS",
+    "commit": "6f0b44df7120f0e31ab96e725284222569fb908c",
+    "file": "controls/results.json",
+    "sha256": "2f5c58ef9d0e07936d468bf806c9fefa68df392b0fcf67c688ee2c870ff7a543"
+   },
+   "original_reader_run_again": "PASS",
+   "superseded_on": "2026-12-24",
+   "superseded_by": [
+    "AM03",
+    "AM04",
+    "AM05"
+   ],
+   "reason": "Dan's clarification of C1: an objection disputes only when it states a material discrepancy.",
+   "draft_3_result": "SUPERSEDED: the bare objection leaves FAITHFUL and is listed as UNSUPPORTED"
+  }
+ ]
+}

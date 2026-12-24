@@ -1,0 +1,73 @@
+{
+ "format": "rlt-studio/correspondence/3-draft",
+ "id": "RV-AUTHOR",
+ "claim_sha256": "a692a957281fc393171b99b410e3d2cd5089a4de06630b4501be34d7e97bb73d",
+ "source_version": "2026-12-24",
+ "statement": "S1",
+ "statement_text_sha256": "3f0cceb71f977b1a0d08187eea89e7a9fa86c22955873ce4b80d0a26e924fcd9",
+ "statement_version": "rlt-sdk 0.1.0.dev5, sdk tree b891b732f38908e7a93205c196e2c1a8d0fdbe64; kernel 06763c72114953a9b1f2251b8e7d993aae9674a6",
+ "date": "2026-12-01",
+ "supersedes": null,
+ "reviewer": {
+  "id": "claim-author-1",
+  "name": "Synthetic claim author",
+  "kind": "person",
+  "role": "claim-author"
+ },
+ "independence": {
+  "independent": false,
+  "basis": "Invented for this control.",
+  "recorded_by": "RLT Studio roadmap"
+ },
+ "scope": {
+  "parts": [
+   "P1",
+   "P2"
+  ],
+  "left_out": null
+ },
+ "items": [
+  {
+   "part": "P1",
+   "relation": "SAME",
+   "note": "The same product.",
+   "comparison": {
+    "conclusion": "SAME",
+    "assumptions": "SAME",
+    "scope": "SAME"
+   },
+   "entailment": {
+    "state": "NOT_SHOWN",
+    "basis": "Nothing is claimed."
+   }
+  },
+  {
+   "part": "P2",
+   "relation": "UNMAPPED",
+   "note": "The formula is a product and says nothing about primes.",
+   "comparison": null,
+   "entailment": {
+    "state": "NOT_SHOWN",
+    "basis": "Nothing is claimed."
+   }
+  }
+ ],
+ "context": [],
+ "result": "FAITHFUL_IN_PART",
+ "rationale": "Only the product is stated.",
+ "evidence_refs": [],
+ "discrepancies": [
+  {
+   "ref": "P2",
+   "claim_says": "2, 3 and 5 are prime, and no other prime divides 30.",
+   "statement_says": "30 equals 2 × 3 × 5.",
+   "why_material": "A reader would believe that primality and completeness were checked."
+  },
+  {
+   "ref": "P2",
+   "claim_says": "The factors are named as a set.",
+   "statement_says": "The factors are multiplied in the order 2, 3, 5.",
+   "why_material": "A reader might think that the order matters."
+  }
+ ]
+}

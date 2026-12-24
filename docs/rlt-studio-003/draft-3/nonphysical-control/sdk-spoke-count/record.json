@@ -1,0 +1,33 @@
+{
+ "format": "rlt-studio/research-record/3-draft",
+ "id": "CT-SPOKES",
+ "title": "Nonphysical control: the SDK's synthetic spoke count",
+ "standing": {
+  "word": "NO_DECISION",
+  "note": "Synthetic by construction. Nobody counted anything."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "35152c22a14d1490c0886a752fd9e19b8e1d25b2e90e28b27fcef4765051a6ea"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "b17e05d9bd7e393ee4f40f8fb9919ce2fccfc4ce775c0aaa9af8ea4e3fd6ba1f"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "bfcc0c34fdd1ed4dc39cff29a878be5d8dd07d50a91b8075fe0b17cf207c3bf2"
+ },
+ "reviews": [],
+ "package": {
+  "path": "package.zip",
+  "sha256": "dc2b82c178630a382884ff0fe96a184a8f19ec8f25fc4518283855b812a674ca",
+  "freeze_manifest_sha256": "5a00e045f977811975d827bd90109d3a13fb23c67817a9b3abad80d9083b2953",
+  "claim_path": "workspace/inputs/claim.json"
+ },
+ "replays": [],
+ "acceptance": [],
+ "previous_record_sha256": "fc31eddcbbfde18424e4d4ca837d5ac7749a0b81d2dce3ea5f841e11eba70ed6",
+ "open_disputes_before": [],
+ "disputes": []
+}

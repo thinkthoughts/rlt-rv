@@ -1,0 +1,64 @@
+{
+ "format": "rlt-studio/correspondence/3-draft",
+ "id": "RV-READER",
+ "claim_sha256": "a692a957281fc393171b99b410e3d2cd5089a4de06630b4501be34d7e97bb73d",
+ "source_version": "2026-12-24",
+ "statement": "S1",
+ "statement_text_sha256": "3f0cceb71f977b1a0d08187eea89e7a9fa86c22955873ce4b80d0a26e924fcd9",
+ "statement_version": "rlt-sdk 0.1.0.dev5, sdk tree b891b732f38908e7a93205c196e2c1a8d0fdbe64; kernel 06763c72114953a9b1f2251b8e7d993aae9674a6",
+ "date": "2026-12-01",
+ "supersedes": null,
+ "reviewer": {
+  "id": "reader-1",
+  "name": "Synthetic independent reader",
+  "kind": "person",
+  "role": "independent-reader"
+ },
+ "independence": {
+  "independent": true,
+  "basis": "Invented for this control.",
+  "recorded_by": "RLT Studio roadmap"
+ },
+ "scope": {
+  "parts": [
+   "P1",
+   "P2"
+  ],
+  "left_out": null
+ },
+ "items": [
+  {
+   "part": "P1",
+   "relation": "SAME",
+   "note": "The same product.",
+   "comparison": {
+    "conclusion": "SAME",
+    "assumptions": "SAME",
+    "scope": "SAME"
+   },
+   "entailment": {
+    "state": "NOT_SHOWN",
+    "basis": "Nothing is claimed."
+   }
+  },
+  {
+   "part": "P2",
+   "relation": "SAME",
+   "note": "Read as a prime factorization.",
+   "comparison": {
+    "conclusion": "SAME",
+    "assumptions": "SAME",
+    "scope": "SAME"
+   },
+   "entailment": {
+    "state": "NOT_SHOWN",
+    "basis": "Nothing is claimed."
+   }
+  }
+ ],
+ "context": [],
+ "result": "FAITHFUL",
+ "rationale": "The formula looks like the prime factorization of 30.",
+ "evidence_refs": [],
+ "discrepancies": []
+}

@@ -1,0 +1,35 @@
+{
+ "format": "rlt-studio/claim/2-draft",
+ "nature": "synthetic-control",
+ "id": "CT-SPOKES",
+ "text": "A supplied file states that thirty spokes were counted once each.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT SDK, synthetic evidence study",
+  "citation": "rlt-sdk 0.1.0.dev5, workspace example 'evidence', record PH-COUNT",
+  "version": "rlt-sdk 0.1.0.dev5, sdk tree b891b732f38908e7a93205c196e2c1a8d0fdbe64",
+  "locator": "sdk/src/rlt_sdk/workspace/examples/evidence/registration.json",
+  "sha256": null,
+  "wording": "paraphrase",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "The registered file is present with its registered bytes",
+   "kind": "computational",
+   "bound": "none"
+  }
+ ],
+ "conventions": [],
+ "definitions": [],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "scope",
+   "text": "The file is invented. It describes no wheel, device or event."
+  }
+ ],
+ "statements": []
+}

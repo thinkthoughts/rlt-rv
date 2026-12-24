@@ -1,0 +1,14 @@
+{
+ "format": "rlt-studio/requirements/2-draft",
+ "claim_sha256": "35152c22a14d1490c0886a752fd9e19b8e1d25b2e90e28b27fcef4765051a6ea",
+ "items": [
+  {
+   "id": "R1",
+   "text": "Any physical count.",
+   "state": "OUT_OF_SCOPE",
+   "basis": "The data are synthetic.",
+   "waits_for": null,
+   "blocks": []
+  }
+ ]
+}

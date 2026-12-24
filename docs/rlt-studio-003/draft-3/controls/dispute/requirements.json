@@ -1,0 +1,14 @@
+{
+ "format": "rlt-studio/requirements/2-draft",
+ "claim_sha256": "a692a957281fc393171b99b410e3d2cd5089a4de06630b4501be34d7e97bb73d",
+ "items": [
+  {
+   "id": "R1",
+   "text": "State and prove that 2, 3 and 5 are prime and that no other prime divides 30.",
+   "state": "OPEN",
+   "basis": null,
+   "waits_for": null,
+   "blocks": []
+  }
+ ]
+}

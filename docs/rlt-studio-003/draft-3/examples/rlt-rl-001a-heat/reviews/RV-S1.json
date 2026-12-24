@@ -1,0 +1,62 @@
+{
+ "format": "rlt-studio/correspondence/3-draft",
+ "id": "RV-S1",
+ "claim_sha256": "fd0aa3124b3498e0ead2b69fa90c6e8560b8b07aa120b1aad1a8d83141c5d516",
+ "source_version": "82c7a8ad0a7654259804ecd4226a5e289317b8cd",
+ "statement": "S1",
+ "statement_text_sha256": "4916248a1c53dd0f7b788b542aef95d2daae94d572db7d91fd40f298e8a5b836",
+ "statement_version": "74376ec1a459808162b7cea9d1899d0ca6efb852",
+ "date": "2026-12-24",
+ "supersedes": null,
+ "reviewer": {
+  "id": "claude-developer",
+  "name": "Claude, developer session",
+  "kind": "model",
+  "role": "formalization-author"
+ },
+ "independence": {
+  "independent": false,
+  "basis": "Wrote the formalization under review.",
+  "recorded_by": "Claude, developer session"
+ },
+ "scope": {
+  "parts": [
+   "P1"
+  ],
+  "left_out": "The proof itself, which is the kernel's question."
+ },
+ "items": [
+  {
+   "part": "P1",
+   "relation": "FORMAL_STRONGER",
+   "note": "The theorem separates the two at site 0 alone, for every stage and every later time. The claim says only that some site differs.",
+   "comparison": {
+    "conclusion": "STRONGER",
+    "assumptions": "SAME",
+    "scope": "SAME"
+   },
+   "entailment": {
+    "state": "ARGUED",
+    "basis": "If no stage agrees at site 0 at any later time, no stage equals all samples."
+   }
+  }
+ ],
+ "context": [
+  {
+   "ref": "C1",
+   "agrees": true,
+   "note": "HeatSolution states the same equation, circle and sign."
+  },
+  {
+   "ref": "C2",
+   "agrees": true,
+   "note": "The theorem compares point values."
+  }
+ ],
+ "result": "FAITHFUL_IN_PART",
+ "rationale": "Read again under amendment 001. Equation, circle, starting profile and time range are the same. The conclusion says more than the claim, so the recorded result changes from FAITHFUL to FAITHFUL_IN_PART. The author raises no objection to the claim.",
+ "evidence_refs": [
+  "E1"
+ ],
+ "discrepancies": []
+}

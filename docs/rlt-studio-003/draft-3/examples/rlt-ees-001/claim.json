@@ -1,0 +1,47 @@
+{
+ "format": "rlt-studio/claim/2-draft",
+ "nature": "research",
+ "id": "RLT-EES-001",
+ "text": "Software estimates of the energy used by AI workloads can differ from measured energy by up to 40 percent.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "publication",
+  "attribution": "Raphael Fischer",
+  "citation": "Ground-Truthing AI Energy Consumption, it – Information Technology, 2026, doi:10.1515/itit-2025-0031",
+  "locator": "https://github.com/raphischer/ai-energy-validation/tree/e9bb6bc112096e960ad3516925645c64faccdedf",
+  "sha256": null,
+  "wording": "paraphrase",
+  "may_publish": true,
+  "version": "published article; repository e9bb6bc112096e960ad3516925645c64faccdedf"
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "Measured and estimated energy differ by up to 40 percent in the author's experiments",
+   "kind": "physical",
+   "bound": "upper"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "Measured energy is the reading of an external socket or meter over one run.",
+   "basis": "upstream README"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "D1",
+   "term": "estimate",
+   "meaning": "the energy that CodeCarbon reports for the same run"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "model",
+   "text": "The socket's accuracy and calibration are unknown to RLT."
+  }
+ ],
+ "statements": []
+}

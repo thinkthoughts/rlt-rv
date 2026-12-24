@@ -1,0 +1,48 @@
+{
+ "format": "rlt-studio/research-record/3-draft",
+ "id": "RLT-QEC-002",
+ "title": "The smallest hidden error in a 90-qubit base complex",
+ "standing": {
+  "word": "ACCEPTED",
+  "note": "X sector of the base complex, as recorded in RLT-QEC-002b."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "734dfa4c4164d0b9dd88f2b40ec0d41a0fa1d41db5bb00eeb0f547409f8801ec"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "9b6afe61256875618f40eed8bc3f2ecba7e97b872c4b494681514f3bac231a94"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "87cf8a961f44e8badf488d0532dab756651a81028db6d4fb969c7f463b163938"
+ },
+ "reviews": [],
+ "package": null,
+ "replays": [
+  {
+   "by": "ChatGPT execution audit",
+   "relation": "independent",
+   "result": "REPRODUCED",
+   "possession": "REPORTED",
+   "native": "ACCEPT, with two nonblocking findings",
+   "date": "2026-11-25",
+   "scope": "Revision 3 at 444844c. Both findings were addressed afterwards, in Revision 4.",
+   "reference": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md",
+   "differences": []
+  }
+ ],
+ "acceptance": [
+  {
+   "decision": "ACCEPTED",
+   "by": "RLT, as recorded in RLT-QEC-002b",
+   "date": "2026-11-25",
+   "scope": "X sector of the base complex; O-1 to O-8 stay open",
+   "reference": "https://github.com/thinkthoughts/rlt/blob/6514e29a59e2805b7feded176763318afe05b1d5/docs/RLT-QEC-002b.md"
+  }
+ ],
+ "previous_record_sha256": "7c9a7d06050fe98dfc01ed21037c529c1618d8b87b7ea7dd8cc1e411456eaf50",
+ "open_disputes_before": [],
+ "disputes": []
+}

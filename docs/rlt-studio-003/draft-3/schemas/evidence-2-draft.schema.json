@@ -1,0 +1,274 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:rlt-studio:evidence:2-draft",
+ "title": "rlt-studio/evidence/2-draft",
+ "description": "Imported results, in the words of the tool that gave them. Imported means: this Studio did not run it.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "claim_sha256",
+  "items"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-studio/evidence/2-draft"
+  },
+  "claim_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "lane",
+     "statement",
+     "parts",
+     "text",
+     "native",
+     "strength",
+     "trusts",
+     "run_by",
+     "possession",
+     "repository",
+     "commit",
+     "artifact",
+     "date",
+     "observation"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+     },
+     "lane": {
+      "enum": [
+       "proof",
+       "execution",
+       "observation"
+      ]
+     },
+     "statement": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+       }
+      ]
+     },
+     "parts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "native": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "tool",
+       "status"
+      ],
+      "properties": {
+       "tool": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8000
+       },
+       "status": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8000
+       }
+      }
+     },
+     "strength": {
+      "enum": [
+       "KERNEL_CHECKED",
+       "CERTIFICATE_CHECKED",
+       "REVIEWED_ARGUMENT",
+       "REPORTED_BY_SOURCE",
+       null
+      ]
+     },
+     "trusts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 8000
+      },
+      "minItems": 0,
+      "maxItems": 2000
+     },
+     "run_by": {
+      "enum": [
+       "claim-author",
+       "developer",
+       "independent"
+      ]
+     },
+     "possession": {
+      "enum": [
+       "REPORTED",
+       "RECEIVED",
+       "INSPECTED"
+      ]
+     },
+     "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+     },
+     "commit": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+     },
+     "artifact": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "sha256",
+         "bytes",
+         "locator",
+         "storage"
+        ],
+        "properties": {
+         "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "bytes": {
+          "type": [
+           "integer",
+           "null"
+          ],
+          "minimum": 0
+         },
+         "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+         },
+         "storage": {
+          "enum": [
+           "embedded",
+           "by-reference",
+           "digest-only"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "observation": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "measured_by",
+         "instrument",
+         "device",
+         "date",
+         "raw_data_sha256",
+         "analysis",
+         "uncertainty"
+        ],
+        "properties": {
+         "measured_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+         },
+         "instrument": {
+          "enum": [
+           "device",
+           "simulator",
+           "model",
+           "synthetic"
+          ]
+         },
+         "device": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "minLength": 1,
+          "maxLength": 8000
+         },
+         "date": {
+          "anyOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+           }
+          ]
+         },
+         "raw_data_sha256": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+         },
+         "analysis": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "minLength": 1,
+          "maxLength": 8000
+         },
+         "uncertainty": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "minLength": 1,
+          "maxLength": 8000
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 2000
+  }
+ }
+}

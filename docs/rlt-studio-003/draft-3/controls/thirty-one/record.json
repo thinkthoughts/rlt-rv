@@ -1,0 +1,33 @@
+{
+ "format": "rlt-studio/research-record/3-draft",
+ "id": "CT-THIRTY-ONE",
+ "title": "Mandatory control: a false claim beside a true theorem",
+ "standing": {
+  "word": "NO_DECISION",
+  "note": "Negative control. The claim is false on purpose."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "f17b0b1f683ac61fdbd76ecbf496de33ea9a2903f4dbb761293e886bc8628f8b"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "38b75c4efb208d562539acd7959ad8d109eb7725c7bf1fd977519203aa121794"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "f2c49c55d5d7679a525c2d89c39aaba4397bf242e1f51b32998b7e21fcce1cac"
+ },
+ "reviews": [],
+ "package": {
+  "path": "package.zip",
+  "sha256": "b620e29fcece52d2504ea25e571876241cc92e15cff217c1a94a4645518dede6",
+  "freeze_manifest_sha256": "d0f30a628923c261915124bd6a8a88232359c6a09bc831b6b8db1e53cc25dbcf",
+  "claim_path": "workspace/inputs/claim.json"
+ },
+ "replays": [],
+ "acceptance": [],
+ "previous_record_sha256": "2e6d9ac36ce99af2daab6f97c549d5ec044da90795b0566a17abedeaebf47e37",
+ "open_disputes_before": [],
+ "disputes": []
+}

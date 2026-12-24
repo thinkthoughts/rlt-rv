@@ -1,0 +1,108 @@
+{
+ "format": "rlt-studio/research-record/3-draft",
+ "id": "CT-DISPUTE",
+ "title": "Worked example: a dispute, from objection to decision",
+ "standing": {
+  "word": "NO_DECISION",
+  "note": "Synthetic control. The kernel result is real; every reviewer, date and opinion is invented."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "a692a957281fc393171b99b410e3d2cd5089a4de06630b4501be34d7e97bb73d"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "780059af040b6346876f6149c03cd9e60823c568fdafb22ef1965f5d6b9ad5d2"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "72f2ca1fb10229239178270de49dcc8b071e52fbbab5c04917cb6ae634389b0e"
+ },
+ "reviews": [
+  {
+   "path": "reviews/RV-READER.json",
+   "sha256": "3541e7c76441b0d51bd47bccba007309612ff960efd979ce33ec58572426dcee"
+  },
+  {
+   "path": "reviews/RV-AUTHOR.json",
+   "sha256": "03196bf706503e1ad7f6d3432fee0f202410d111cfe3c9d8a6ab49cb6983c2eb"
+  }
+ ],
+ "package": {
+  "path": "package.zip",
+  "sha256": "2946ee05a7c7788a180a1d0d348349eaf24187780f05d6f844a6468c5f7bbda7",
+  "freeze_manifest_sha256": "98da2db6f06bee9560f2c19bcfc9406cfdcdbd3082f2601ee3a0dadcd7b866e2",
+  "claim_path": "workspace/inputs/claim.json"
+ },
+ "replays": [],
+ "acceptance": [],
+ "previous_record_sha256": null,
+ "open_disputes_before": [],
+ "disputes": [
+  {
+   "id": "D1",
+   "statement": "S1",
+   "objection_sha256": "03196bf706503e1ad7f6d3432fee0f202410d111cfe3c9d8a6ab49cb6983c2eb",
+   "opened": "2026-12-02",
+   "answers": [
+    {
+     "discrepancy": 1,
+     "by": "reader-1",
+     "date": "2026-12-03",
+     "answer": "NOT_ACCEPTED",
+     "reason": "Everybody knows that 2, 3 and 5 are prime.",
+     "evidence_refs": []
+    },
+    {
+     "discrepancy": 2,
+     "by": "reader-1",
+     "date": "2026-12-03",
+     "answer": "NOT_ACCEPTED",
+     "reason": "Order leaves a product unchanged.",
+     "evidence_refs": []
+    }
+   ],
+   "replies": [
+    {
+     "invited": "2026-12-03",
+     "date": "2026-12-05",
+     "state": "MAINTAINED",
+     "text": "That the primes are well known is no part of the statement."
+    }
+   ],
+   "adjudications": [
+    {
+     "adjudicator": {
+      "id": "adjudicator-1",
+      "name": "Synthetic adjudicator",
+      "kind": "person"
+     },
+     "independence": {
+      "independent": true,
+      "basis": "Invented for this control. Wrote no claim, statement or review here.",
+      "recorded_by": "RLT Studio roadmap"
+     },
+     "date": "2026-12-08",
+     "reviews_sha256": [
+      "3541e7c76441b0d51bd47bccba007309612ff960efd979ce33ec58572426dcee",
+      "03196bf706503e1ad7f6d3432fee0f202410d111cfe3c9d8a6ab49cb6983c2eb"
+     ],
+     "findings": [
+      {
+       "discrepancy": 1,
+       "finding": "UPHELD",
+       "reason": "The statement contains no word about primes."
+      },
+      {
+       "discrepancy": 2,
+       "finding": "NOT_UPHELD",
+       "reason": "The claim and the statement give the same product in any order."
+      }
+     ],
+     "result": "FAITHFUL_IN_PART",
+     "rationale": "The product is covered. Primality and completeness are left to the reader."
+    }
+   ]
+  }
+ ]
+}

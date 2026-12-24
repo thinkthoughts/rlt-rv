@@ -1,0 +1,28 @@
+{
+ "format": "rlt-studio/research-record/3-draft",
+ "id": "RLT-EES-001",
+ "title": "Measured energy beside estimated energy",
+ "standing": {
+  "word": "PROVISIONAL",
+  "note": "Approved on 2026-12-24 as an attributed, provisional observation example. RLT has accepted no result of this study and has verified none of its physical measurements."
+ },
+ "claim": {
+  "path": "claim.json",
+  "sha256": "c11b7d0b49b6d0cf990662e4ddc8d5f8093a2eae7e55da5baa2f8d1a8da7876b"
+ },
+ "evidence": {
+  "path": "evidence.json",
+  "sha256": "c1a11850ca6095f0baf7ce7480f56a1883ba1cceffaeb897c997eebad92788ff"
+ },
+ "requirements": {
+  "path": "requirements.json",
+  "sha256": "d77269f148698dd16cba9c37f0bc915e33d9560d4831c5466ac16408e834d1d8"
+ },
+ "reviews": [],
+ "package": null,
+ "replays": [],
+ "acceptance": [],
+ "previous_record_sha256": "b536bd77d133444906cac05616b5639eb961ab25bac6a128289d755d4500c055",
+ "open_disputes_before": [],
+ "disputes": []
+}

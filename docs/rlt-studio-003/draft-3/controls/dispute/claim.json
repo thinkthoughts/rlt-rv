@@ -1,0 +1,67 @@
+{
+ "format": "rlt-studio/claim/2-draft",
+ "nature": "synthetic-control",
+ "id": "CT-DISPUTE",
+ "text": "Thirty is the product of 2, 3 and 5, and these are exactly its prime factors.",
+ "amends_sha256": null,
+ "source": {
+  "kind": "own",
+  "attribution": "RLT Studio roadmap",
+  "citation": "Semantics amendment 002, worked example",
+  "version": "2026-12-24",
+  "locator": "docs/rlt-studio-003/draft-3/controls/make_dispute.py",
+  "sha256": null,
+  "wording": "verbatim",
+  "may_publish": true
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "text": "30 is the product of 2, 3 and 5",
+   "kind": "mathematical",
+   "bound": "exact"
+  },
+  {
+   "id": "P2",
+   "text": "2, 3 and 5 are prime, and no other prime divides 30",
+   "kind": "mathematical",
+   "bound": "none"
+  }
+ ],
+ "conventions": [
+  {
+   "id": "C1",
+   "text": "Numerals are decimal; × is multiplication of natural numbers.",
+   "basis": "RLT convention NAT-DEC"
+  }
+ ],
+ "definitions": [],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "axiom-set",
+   "text": "PEANO-ARITH, the axiom set named in the kernel's result"
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "system": "rlt",
+   "name": null,
+   "version": "rlt-sdk 0.1.0.dev5, sdk tree b891b732f38908e7a93205c196e2c1a8d0fdbe64; kernel 06763c72114953a9b1f2251b8e7d993aae9674a6",
+   "text": "30 = 2 × 3 × 5",
+   "identity": {
+    "scheme": "rlt-statement-sha256",
+    "value": "97847922aa6f967711b16afbbfb727830ab4a82a7f24ba647aab0f01902bc09e"
+   },
+   "parts": [
+    "P1",
+    "P2"
+   ],
+   "assumptions": [
+    "A1"
+   ],
+   "obligation": "OB-PROVE"
+  }
+ ]
+}
