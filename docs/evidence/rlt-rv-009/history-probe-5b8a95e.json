@@ -1,0 +1,17 @@
+{
+ "H1 same registration, run again": {
+  "first": "FAIL",
+  "second": "VERIFIED",
+  "files that showed the failure": [
+   "independent/logs/R-1.0.command.log"
+  ],
+  "files that still show it": [],
+  "file list unchanged": true
+ },
+ "H2 registry replaced after a failure": {
+  "first": "FAIL",
+  "second": "VERIFIED",
+  "files that still show the failure": [],
+  "copies of the first registry": []
+ }
+}

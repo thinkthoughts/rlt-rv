@@ -1,0 +1,1227 @@
+{
+ "format": "rlt-rv-006c/amendment/1",
+ "id": "001",
+ "registered": "2026-12-23",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "amends": "docs/evidence/rlt-rv-006c/controls.json at 1a73a80c3f1bebe6bed1d107078002c90b61a69a, which stays unchanged",
+ "reads_original_controls_with": {
+  "origin": "REPRODUCED",
+  "pinned": true,
+  "termination_link": {
+   "INDEPENDENT": "BOUND",
+   "UNLINKED": "UNBOUND"
+  }
+ },
+ "replaces": {
+  "B12": "`--replace` from v2 to v1 is refused as well (DA14)",
+  "A03": "extended by DA11 to DA13"
+ },
+ "entry": {
+  "inputs": {
+   "checker": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination": [
+    "BOUND",
+    "UNBOUND"
+   ],
+   "origin": [
+    "REPRODUCED",
+    "RECORDED",
+    "DIFFERS"
+   ]
+  },
+  "rules": [
+   {
+    "id": "KA1",
+    "when": {
+     "checker": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the 006B checker refuses the record"
+   },
+   {
+    "id": "KA2",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the proof document and the independent engine disagree about the theorem"
+   },
+   {
+    "id": "KA3",
+    "when": {
+     "origin": [
+      "DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the program was run here and gave other output than the record"
+   },
+   {
+    "id": "KA4",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ],
+     "origin": [
+      "REPRODUCED"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "a run reproduced here contradicts a theorem checked here"
+   },
+   {
+    "id": "KA5",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction whose theorem or run is still unchecked here"
+   },
+   {
+    "id": "KA6",
+    "when": {
+     "checker": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the 006B checker leaves the record open"
+   },
+   {
+    "id": "KA7",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem awaits an independent check here"
+   },
+   {
+    "id": "KA8",
+    "when": {
+     "termination": [
+      "UNBOUND"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "termination is unchecked here, or is not bound to this program, input domain and run"
+   },
+   {
+    "id": "KA9",
+    "when": {
+     "origin": [
+      "RECORDED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the run is recorded only; its digest shows unchanged bytes and nothing more"
+   },
+   {
+    "id": "KA10",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "theorem and termination were checked here, and the run was reproduced here"
+   }
+  ]
+ },
+ "overall": {
+  "inputs": {
+   "base": [
+    "VERIFIED",
+    "FAIL",
+    "INCOMPLETE"
+   ],
+   "contradicted": [
+    true,
+    false
+   ],
+   "contradiction_open": [
+    true,
+    false
+   ],
+   "blocked": [
+    true,
+    false
+   ],
+   "open_mandatory": [
+    true,
+    false
+   ],
+   "pinned": [
+    true,
+    false
+   ]
+  },
+  "rules": [
+   {
+    "id": "EA1",
+    "when": {
+     "base": [
+      "FAIL"
+     ]
+    },
+    "result": "FAIL",
+    "reason": "the accepted overall table gives FAIL"
+   },
+   {
+    "id": "EA2",
+    "when": {
+     "contradicted": [
+      true
+     ]
+    },
+    "result": "FAIL",
+    "reason": "an established contradiction"
+   },
+   {
+    "id": "EA3",
+    "when": {
+     "contradiction_open": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an unresolved contradiction, mandatory or optional"
+   },
+   {
+    "id": "EA4",
+    "when": {
+     "blocked": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a blocked entry, mandatory or optional"
+   },
+   {
+    "id": "EA5",
+    "when": {
+     "open_mandatory": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a mandatory entry is unresolved"
+   },
+   {
+    "id": "EA6",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ],
+     "pinned": [
+      false
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the registries were not pinned by externally supplied digests"
+   },
+   {
+    "id": "EA7",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ]
+    },
+    "result": "VERIFIED",
+    "reason": "acceptance grade: accepted table VERIFIED, registries pinned, every entry permits it"
+   },
+   {
+    "id": "EA8",
+    "when": {},
+    "result": "INCOMPLETE",
+    "reason": "the accepted overall table gives INCOMPLETE"
+   }
+  ]
+ },
+ "table_controls": [
+  {
+   "id": "PA01",
+   "title": "contradiction, theorem checked here, run recorded only (Velvet C16 as archived)",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "the 006B status CONTRADICTED is still shown"
+  },
+  {
+   "id": "PA02",
+   "title": "the same contradiction with the run reproduced here",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "PA03",
+   "title": "agreeing run, recorded only, mandatory",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA04",
+   "title": "agreeing run, recorded only, optional",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0,
+   "also": "listed as optional and unresolved in every report"
+  },
+  {
+   "id": "PA05",
+   "title": "agreeing run, reproduced here",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "PA06",
+   "title": "the program run here prints another value than the record",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "DIFFERS",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA07",
+   "title": "the same difference, optional entry",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "DIFFERS",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA08",
+   "title": "forged log with a correct digest",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA09",
+   "title": "the reproducing check is a cached result",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA10",
+   "title": "the reproducing check binds another program source digest",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA11",
+   "title": "the registered input is absent from the reproducing check's arguments",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "PA12",
+   "title": "the reproducing check times out or crashes",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA01",
+   "title": "proved theorem that the program never returns: `stuck i = none`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "006B accepts this one; see termination_probe.py"
+  },
+  {
+   "id": "BA02",
+   "title": "proved theorem that names the program and states something else: `unused ≠ some 0`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "006B accepts this one; see termination_probe.py"
+  },
+  {
+   "id": "BA03",
+   "title": "proved termination theorem of another program",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA04",
+   "title": "right program name in another export or at another source digest",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA05",
+   "title": "theorem with a hypothesis: `∀ n, n < 5 → count n = some n`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA06",
+   "title": "theorem at another input: `count 5 = some 5` for a run with input 7",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3,
+   "also": "006B accepts this one; see termination_probe.py"
+  },
+  {
+   "id": "BA07",
+   "title": "theorem at this input: `count 5 = some 5` for a run with input 5",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "BA08",
+   "title": "theorem for every input: `∀ n, count n = some n`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "BA09",
+   "title": "existence for every input: `∀ n, ∃ v, count n = some v`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "BA10",
+   "title": "another function wrapped around the program: `f (count n) = some n`",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA11",
+   "title": "one argument fixed: `∀ a, g a 3 = some a` for a run with inputs 1 and 4",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA12",
+   "title": "implication, disjunction or conjunction around the equation",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA13",
+   "title": "native Lean record, whose statement cannot be read here",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "BA14",
+   "title": "contradiction beside an unbound termination theorem",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "UNBOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1,
+   "also": "a contradiction needs no termination evidence"
+  },
+  {
+   "id": "NA01",
+   "title": "everything agrees, registries unpinned",
+   "base": "VERIFIED",
+   "pinned": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "NA02",
+   "title": "requirements pinned, checks registry present and unpinned",
+   "base": "VERIFIED",
+   "pinned": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "NA03",
+   "title": "both pinned",
+   "base": "VERIFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "NA04",
+   "title": "mandatory entry removed from the registry, unpinned",
+   "base": "VERIFIED",
+   "pinned": false,
+   "entries": [],
+   "entry_results": [],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "NA05",
+   "title": "v2 without entries, unpinned",
+   "base": "VERIFIED",
+   "pinned": false,
+   "entries": [],
+   "entry_results": [],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "NA06",
+   "title": "established contradiction, unpinned",
+   "base": "VERIFIED",
+   "pinned": false,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "PA13",
+   "title": "wording of a recorded run in every report",
+   "expect": "`recorded: digest matches; origin unchecked`; the words verified and reproduced are absent from that line"
+  },
+  {
+   "id": "PA14",
+   "title": "wording of a reproduced run in every report",
+   "expect": "`reproduced here by <requirement> check <n>`, with the note that the operator registered that command"
+  },
+  {
+   "id": "BA15",
+   "title": "binding section with a missing field",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "BA16",
+   "title": "one theorem at input 5 for three cases with inputs 5, 6, 7",
+   "expect": "only the first case is bound; the entry stays open"
+  },
+  {
+   "id": "NA07",
+   "title": "mandatory entry removed, the original pin supplied",
+   "expect": "ROSTER_MISMATCH, exit 2, before anything runs"
+  },
+  {
+   "id": "NA08",
+   "title": "mandatory entry made optional, the original pin supplied",
+   "expect": "ROSTER_MISMATCH, exit 2"
+  },
+  {
+   "id": "NA09",
+   "title": "`termination_requirement`, binding or reproducing check changed, the original pins supplied",
+   "expect": "ROSTER_MISMATCH, exit 2"
+  },
+  {
+   "id": "NA10",
+   "title": "`report --verdict-exit` on a stored v3 VERIFIED without the pins",
+   "expect": "exit 3; the message asks for the pins"
+  },
+  {
+   "id": "NA11",
+   "title": "`report --verdict-exit` on a stored v3 VERIFIED with another pin",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "NA12",
+   "title": "`report --verdict-exit` on a stored v3 VERIFIED with the right pins",
+   "expect": "exit 0"
+  },
+  {
+   "id": "DA01",
+   "title": "duplicate key in an imported v2 file, at any depth",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA02",
+   "title": "duplicate key in a stored registry",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA03",
+   "title": "duplicate key in a record, proof document or evidence file",
+   "expect": "entry BLOCKED; INCOMPLETE"
+  },
+  {
+   "id": "DA04",
+   "title": "duplicate key in a stored result",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA05",
+   "title": "imported file with an unknown schema label",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA06",
+   "title": "stored registry with an unknown schema label",
+   "expect": "refused, exit 2; today the label is ignored"
+  },
+  {
+   "id": "DA07",
+   "title": "`requirements_v2` without a schema label",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA08",
+   "title": "v2 label with the v1 list name",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA09",
+   "title": "v1 label with the v2 list name",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA10",
+   "title": "both list names in one file",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA11",
+   "title": "stored result with an unknown schema label",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "DA12",
+   "title": "v2 registry rewritten as v1, original pin supplied",
+   "expect": "ROSTER_MISMATCH, exit 2"
+  },
+  {
+   "id": "DA13",
+   "title": "v2 registry rewritten as v1, unpinned",
+   "expect": "refused, exit 2: the workspace records that it holds v2"
+  },
+  {
+   "id": "DA14",
+   "title": "v1 file imported over a v2 registry with --replace",
+   "expect": "refused, exit 2; a new workspace is needed"
+  },
+  {
+   "id": "DA15",
+   "title": "registry and workspace marker both rewritten as v1, unpinned",
+   "expect": "a v1 result, which never carries `grade: acceptance`"
+  },
+  {
+   "id": "CA01",
+   "title": "a second engine that supplies `rlt-rv/theorem-report/1`",
+   "expect": "gives links exactly as OxiLean does"
+  },
+  {
+   "id": "CA02",
+   "title": "an engine without that report, such as `lean`",
+   "expect": "gives no link"
+  },
+  {
+   "id": "CA03",
+   "title": "a theorem report without closure outcome, export digest or engine identity",
+   "expect": "gives no link"
+  },
+  {
+   "id": "CA04",
+   "title": "the lane's source text",
+   "expect": "names no engine"
+  },
+  {
+   "id": "VA01",
+   "title": "reconciliation.json: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA02",
+   "title": "matrix.tsv: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA03",
+   "title": "matrix.md: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA04",
+   "title": "assessment.json: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA05",
+   "title": "assessment.md: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA06",
+   "title": "command-line summary: one mandatory and one optional unresolved entry",
+   "expect": "two separate lists, `unresolved mandatory` and `unresolved optional`, each naming its entries and reasons"
+  },
+  {
+   "id": "VA07",
+   "title": "VERIFIED with optional unresolved entries",
+   "expect": "the reason names each of them"
+  },
+  {
+   "id": "VA08",
+   "title": "empty lists",
+   "expect": "shown as `none` on all six surfaces"
+  },
+  {
+   "id": "VA09",
+   "title": "open contradiction or blocked entry, optional",
+   "expect": "listed under its own heading as withholding VERIFIED, and in neither unresolved list"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "MA01",
+   "title": "drop KA3",
+   "change": {
+    "drop": "KA3"
+   },
+   "detected_by": [
+    "PA06",
+    "PA07"
+   ]
+  },
+  {
+   "id": "MA02",
+   "title": "a recorded contradiction counts as established",
+   "change": {
+    "rule": "KA4",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ]
+    }
+   },
+   "detected_by": [
+    "PA01"
+   ]
+  },
+  {
+   "id": "MA03",
+   "title": "drop KA8",
+   "change": {
+    "drop": "KA8"
+   },
+   "detected_by": [
+    "PA11",
+    "BA01",
+    "BA02",
+    "BA03",
+    "BA04",
+    "BA05",
+    "BA06",
+    "BA10",
+    "BA11",
+    "BA12",
+    "BA13"
+   ]
+  },
+  {
+   "id": "MA04",
+   "title": "drop KA9",
+   "change": {
+    "drop": "KA9"
+   },
+   "detected_by": [
+    "PA03",
+    "PA04",
+    "PA08",
+    "PA09",
+    "PA10",
+    "PA12"
+   ]
+  },
+  {
+   "id": "MA05",
+   "title": "drop EA6",
+   "change": {
+    "drop": "EA6"
+   },
+   "detected_by": [
+    "NA01",
+    "NA02",
+    "NA04",
+    "NA05"
+   ]
+  },
+  {
+   "id": "MA06",
+   "title": "naming the program is enough for termination, as in 006B",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "BA01",
+    "BA02",
+    "BA06"
+   ]
+  },
+  {
+   "id": "MA07",
+   "title": "the stated input goes unread",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "BA06",
+    "BA11",
+    "BA16"
+   ]
+  },
+  {
+   "id": "MA08",
+   "title": "a requirements pin alone is enough",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "NA02"
+   ]
+  },
+  {
+   "id": "MA09",
+   "title": "the stored schema label goes unread, as today",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "DA06",
+    "DA08"
+   ]
+  },
+  {
+   "id": "MA10",
+   "title": "links are given by engine name",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "CA01",
+    "CA04"
+   ]
+  },
+  {
+   "id": "MA11",
+   "title": "optional and mandatory unresolved entries share one list",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "VA01",
+    "VA02",
+    "VA03",
+    "VA04",
+    "VA05",
+    "VA06"
+   ]
+  }
+ ]
+}

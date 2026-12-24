@@ -1,0 +1,1162 @@
+{
+ "format": "rlt-sdk-013/amendment/1",
+ "id": "001",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "entry": {
+  "inputs": {
+   "outcome": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED",
+    "EXECUTION_FAILURE",
+    "ABSENT"
+   ],
+   "readback": [
+    "INTACT",
+    "BROKEN"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination": [
+    "BOUND",
+    "UNBOUND"
+   ],
+   "origin": [
+    "RERUN",
+    "RECORDED",
+    "DIFFERS"
+   ],
+   "history": [
+    "NONE",
+    "UNRESOLVED",
+    "RESOLVED"
+   ],
+   "identity": [
+    "MEASURED_MATCH",
+    "MEASURED_DIFFERS",
+    "SELF_REPORTED"
+   ]
+  },
+  "rules": [
+   {
+    "id": "SX1",
+    "when": {
+     "readback": [
+      "BROKEN"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the stored outcome fails the contract when read back"
+   },
+   {
+    "id": "SX2",
+    "when": {
+     "outcome": [
+      "EXECUTION_FAILURE"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the caller gave no verdict (006C KX0)"
+   },
+   {
+    "id": "SX15",
+    "when": {
+     "identity": [
+      "MEASURED_DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the installed checker differs from the registered one (006C KX1)"
+   },
+   {
+    "id": "SX16",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ],
+     "outcome": [
+      "CONSISTENT",
+      "NOT_ESTABLISHED",
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "only the checker itself vouches for its identity (006C KX2)"
+   },
+   {
+    "id": "SX3",
+    "when": {
+     "outcome": [
+      "ABSENT"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the current attempt left this entry out"
+   },
+   {
+    "id": "SX4",
+    "when": {
+     "outcome": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the checker refuses the record (KA1)"
+   },
+   {
+    "id": "SX5",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the record's proof document and the engine disagree (KA2)"
+   },
+   {
+    "id": "SX6",
+    "when": {
+     "origin": [
+      "DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the program run here printed something else than the record (KA3)"
+   },
+   {
+    "id": "SX17",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction found by a checker whose identity is unmeasured (006C KX3)"
+   },
+   {
+    "id": "SX7",
+    "when": {
+     "outcome": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ],
+     "origin": [
+      "RERUN"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "a run repeated here contradicts a theorem checked here (KA4)"
+   },
+   {
+    "id": "SX8",
+    "when": {
+     "outcome": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "any other contradiction (KA5)"
+   },
+   {
+    "id": "SX9",
+    "when": {
+     "history": [
+      "UNRESOLVED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "an earlier contradiction, here or in an amended registration's parent, awaits a valid resolution"
+   },
+   {
+    "id": "SX10",
+    "when": {
+     "outcome": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the checker leaves the record open (KA6)"
+   },
+   {
+    "id": "SX11",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem is unchecked here (KA7)"
+   },
+   {
+    "id": "SX12",
+    "when": {
+     "termination": [
+      "UNBOUND"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "termination is unchecked here, or another input (KA8)"
+   },
+   {
+    "id": "SX13",
+    "when": {
+     "origin": [
+      "RECORDED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the run is recorded only (KA9)"
+   },
+   {
+    "id": "SX14",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "theorem, termination and a run repeated here agree (KA10)"
+   }
+  ]
+ },
+ "overall": "unchanged: registration 001",
+ "resolution": {
+  "inputs": {
+   "amended_with_parent": [
+    true,
+    false
+   ],
+   "names_the_contradiction": [
+    true,
+    false
+   ],
+   "evidence_registered": [
+    true,
+    false
+   ],
+   "subject_changed": [
+    true,
+    false
+   ],
+   "parent_history_intact": [
+    true,
+    false
+   ]
+  },
+  "rule": "RESOLVED only if every input is true; otherwise UNRESOLVED",
+  "meaning": {
+   "amended_with_parent": "a new registration names the parent registration and its freeze manifest",
+   "names_the_contradiction": "by entry, attempt and evidence digest",
+   "evidence_registered": "an artifact with a digest explains the cause; a sentence alone is insufficient",
+   "subject_changed": "the digest of the program, theorem, record or run command that caused it has changed",
+   "parent_history_intact": "the parent opens, verifies, and its whole list of contradictions is carried over"
+  }
+ },
+ "strict": {
+  "operation": [
+   "COMPLETED",
+   "REFUSED",
+   "FAILED"
+  ],
+  "verification": [
+   "SATISFIED",
+   "CONTRADICTED",
+   "UNRESOLVED",
+   "PIN_REQUIRED",
+   "NOT_RECONCILED"
+  ],
+  "exit": [
+   [
+    "REFUSED",
+    "*",
+    2
+   ],
+   [
+    "FAILED",
+    "*",
+    70
+   ],
+   [
+    "COMPLETED",
+    "CONTRADICTED",
+    1
+   ],
+   [
+    "COMPLETED",
+    "SATISFIED",
+    0
+   ],
+   [
+    "COMPLETED",
+    "*",
+    3
+   ]
+  ],
+  "commands": {
+   "administrative": [
+    "register",
+    "acquire",
+    "execute",
+    "freeze",
+    "verify",
+    "export",
+    "inspect",
+    "status",
+    "impact",
+    "reevaluate"
+   ],
+   "verdict": [
+    "reconcile",
+    "report",
+    "replay"
+   ]
+  },
+  "default_exit": "administrative: 0 when COMPLETED. verdict: as in strict mode, in format 3; accepted behaviour in formats 1 and 2"
+ },
+ "replay": {
+  "replay": [
+   "REPRODUCED",
+   "DIFFERS",
+   "INVALID",
+   "INCOMPLETE"
+  ],
+  "side": [
+   "SATISFIED",
+   "CONTRADICTED",
+   "UNRESOLVED"
+  ],
+  "rules": [
+   {
+    "when": {
+     "any_side": [
+      "CONTRADICTED"
+     ]
+    },
+    "verification": "CONTRADICTED",
+    "exit": 1
+   },
+   {
+    "when": {
+     "replay": [
+      "DIFFERS",
+      "INVALID"
+     ]
+    },
+    "verification": "UNRESOLVED",
+    "exit": 1
+   },
+   {
+    "when": {
+     "replay": [
+      "INCOMPLETE"
+     ]
+    },
+    "verification": "UNRESOLVED",
+    "exit": 3
+   },
+   {
+    "when": {
+     "any_side": [
+      "UNRESOLVED"
+     ]
+    },
+    "verification": "UNRESOLVED",
+    "exit": 3
+   },
+   {
+    "when": {
+     "pinned": [
+      false
+     ]
+    },
+    "verification": "PIN_REQUIRED",
+    "exit": 3
+   },
+   {
+    "when": {},
+    "verification": "SATISFIED",
+    "exit": 0
+   }
+  ]
+ },
+ "table_controls": [
+  {
+   "id": "AI01",
+   "condition": 2,
+   "title": "measured identity, everything agrees",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "OBLIGATIONS_SATISFIED",
+   "exit": 0
+  },
+  {
+   "id": "AI02",
+   "condition": 2,
+   "title": "the checker states the registered identity, its files are unmeasured",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "SELF_REPORTED",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AI03",
+   "condition": 2,
+   "title": "the same, optional",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "SELF_REPORTED",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AI04",
+   "condition": 2,
+   "title": "the measurement differs",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "MEASURED_DIFFERS",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AI05",
+   "condition": 2,
+   "title": "unmeasured checker reports a contradiction",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "SELF_REPORTED",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AH01",
+   "condition": 3,
+   "title": "earlier contradiction, later agreement, nothing else",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "UNRESOLVED",
+     "identity": "MEASURED_MATCH",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AH02",
+   "condition": 3,
+   "title": "the same, optional",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "UNRESOLVED",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AH03",
+   "condition": 3,
+   "title": "earlier contradiction, resolved by a valid amendment, agreement now",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "RESOLVED",
+     "identity": "MEASURED_MATCH",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "status": "OBLIGATIONS_SATISFIED",
+   "exit": 0
+  },
+  {
+   "id": "AH04",
+   "condition": 3,
+   "title": "resolved earlier, and contradicted again",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "RESOLVED",
+     "identity": "MEASURED_MATCH",
+     "required": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "AH05",
+   "condition": 3,
+   "title": "earlier contradiction, optional entry now merely open",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "NOT_ESTABLISHED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "UNRESOLVED",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AQ01",
+   "condition": 6,
+   "title": "optional entry, CONTRADICTED: the same exit as a required one",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  },
+  {
+   "id": "AQ02",
+   "condition": 6,
+   "title": "optional entry, CONTRADICTION_OPEN: the same exit as a required one",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AQ03",
+   "condition": 6,
+   "title": "optional entry, BLOCKED: the same exit as a required one",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "ABSENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "BLOCKED"
+   ],
+   "status": "CORRESPONDENCE_UNRESOLVED",
+   "exit": 3
+  },
+  {
+   "id": "AQ04",
+   "condition": 6,
+   "title": "optional entry merely open: listed, and the only case where optional matters",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONSISTENT",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RECORDED",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "NOT_ESTABLISHED"
+   ],
+   "status": "OBLIGATIONS_SATISFIED",
+   "exit": 0
+  },
+  {
+   "id": "AQ05",
+   "condition": 6,
+   "title": "optional contradiction beside satisfied required obligations",
+   "base": "SATISFIED",
+   "pinned": true,
+   "entries": [
+    {
+     "outcome": "CONTRADICTED",
+     "readback": "INTACT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "RERUN",
+     "history": "NONE",
+     "identity": "MEASURED_MATCH",
+     "required": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "status": "CORRESPONDENCE_CONTRADICTED",
+   "exit": 1
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "AI06",
+   "condition": 2,
+   "title": "who measures RLT-RV for the SDK",
+   "expect": "the SDK, from outside that package, before the call and after it; the registered digest comes from the pinned registration"
+  },
+  {
+   "id": "AI07",
+   "condition": 2,
+   "title": "who measures the SDK",
+   "expect": "the acceptance procedure, with the separate measuring program, read directly; the SDK calls its own identity self-reported"
+  },
+  {
+   "id": "AI08",
+   "condition": 2,
+   "title": "an altered checker that states the registered identity, with the right version and renewed digests",
+   "expect": "BLOCKED, exit 3"
+  },
+  {
+   "id": "AI09",
+   "condition": 2,
+   "title": "a stored outcome read back",
+   "expect": "carries the measurement made when it was produced; without one it is SELF_REPORTED"
+  },
+  {
+   "id": "AI10",
+   "condition": 2,
+   "title": "replay",
+   "expect": "the reviewer's SDK measures the reviewer's own checker; the developer's measurement is shown and settles nothing"
+  },
+  {
+   "id": "AH06",
+   "condition": 3,
+   "title": "every combination of the five resolution conditions",
+   "expect": "RESOLVED for one of 32"
+  },
+  {
+   "id": "AH07",
+   "condition": 3,
+   "title": "amended registration, same digests, only an explanation",
+   "expect": "UNRESOLVED"
+  },
+  {
+   "id": "AH08",
+   "condition": 3,
+   "title": "amended registration that is silent about one of the parent's contradictions",
+   "expect": "that one stays UNRESOLVED and names the parent"
+  },
+  {
+   "id": "AH09",
+   "condition": 3,
+   "title": "a chain of three amendments",
+   "expect": "every contradiction of every ancestor is listed, with its resolution or as unresolved"
+  },
+  {
+   "id": "AH10",
+   "condition": 3,
+   "title": "a resolved contradiction",
+   "expect": "listed as `resolved by amendment`, with cause, evidence digest, date and operator; never deleted, never called an agreement"
+  },
+  {
+   "id": "AH11",
+   "condition": 3,
+   "title": "the contradicting entry is removed in the amendment",
+   "expect": "its contradiction is carried over and stays UNRESOLVED"
+  },
+  {
+   "id": "AH12",
+   "condition": 3,
+   "title": "registering an amendment",
+   "expect": "needs the frozen parent workspace; a parent whose files or event chain differ is refused, exit 2"
+  },
+  {
+   "id": "AH13",
+   "condition": 3,
+   "title": "a new registration without a parent, for the same record digest",
+   "expect": "the report says that no parent was stated; a hidden earlier workspace cannot be detected, and the limits say so"
+  },
+  {
+   "id": "AH14",
+   "condition": 3,
+   "title": "replay and impact",
+   "expect": "show the same history as the workspace itself"
+  },
+  {
+   "id": "AO01",
+   "condition": 4,
+   "title": "every command's result",
+   "expect": "two separate fields, `operation` and `verification`, in text and in JSON `rlt-ws/command-result/1`"
+  },
+  {
+   "id": "AO02",
+   "condition": 4,
+   "title": "freeze, verify, export, inspect and status on a contradicted workspace, default mode",
+   "expect": "operation COMPLETED, verification CONTRADICTED on the first line, exit 0"
+  },
+  {
+   "id": "AO03",
+   "condition": 4,
+   "title": "the same with --strict",
+   "expect": "the same document, exit 1"
+  },
+  {
+   "id": "AO04",
+   "condition": 4,
+   "title": "--strict on an unresolved, unpinned or never reconciled workspace",
+   "expect": "exit 3"
+  },
+  {
+   "id": "AO05",
+   "condition": 4,
+   "title": "--strict, operation refused or failed",
+   "expect": "2 or 70, whatever the verification says"
+  },
+  {
+   "id": "AO06",
+   "condition": 4,
+   "title": "--strict on formats 1 and 2",
+   "expect": "any CONTRADICTED obligation, optional ones included, gives 1; an unresolved required one 3; the document says `correspondence: NOT_ASSESSED`"
+  },
+  {
+   "id": "AO07",
+   "condition": 4,
+   "title": "every strict combination, 3 by 5",
+   "expect": "exit 0 for one of 15"
+  },
+  {
+   "id": "AO08",
+   "condition": 4,
+   "title": "default exits and outputs for formats 1 and 2",
+   "expect": "byte-identical to the accepted SDK, unless the new JSON result is asked for"
+  },
+  {
+   "id": "AO09",
+   "condition": 4,
+   "title": "the Python interface",
+   "expect": "a result cannot be used as true or false; `strict()` raises unless verification is SATISFIED"
+  },
+  {
+   "id": "AO10",
+   "condition": 4,
+   "title": "words of success such as done, ok or complete",
+   "expect": "stand beside the operation only"
+  },
+  {
+   "id": "AR01",
+   "condition": 5,
+   "title": "replay of an established contradiction",
+   "expect": "`replay: REPRODUCED` with `verification: CONTRADICTED`; exit 1 in every mode"
+  },
+  {
+   "id": "AR02",
+   "condition": 5,
+   "title": "every combination of replay status, developer side, reviewer side and pin",
+   "expect": "a contradiction on either side never gives SATISFIED or exit 0"
+  },
+  {
+   "id": "AR03",
+   "condition": 5,
+   "title": "the developer found a contradiction and the reviewer did not",
+   "expect": "CONTRADICTED, replay DIFFERS, exit 1; the reviewer's agreement resolves nothing"
+  },
+  {
+   "id": "AR04",
+   "condition": 5,
+   "title": "the word REPRODUCED on any surface",
+   "expect": "is followed by what was reproduced: agreement, contradiction or open result"
+  },
+  {
+   "id": "AR05",
+   "condition": 5,
+   "title": "counts of reproduced entries",
+   "expect": "kept apart by verification status; no total mixes them"
+  },
+  {
+   "id": "AQ06",
+   "condition": 6,
+   "title": "making an entry optional, or a required one optional in an amendment",
+   "expect": "shown in the report; a contradiction behaves the same before and after"
+  },
+  {
+   "id": "AQ07",
+   "condition": 6,
+   "title": "an entry placed under an optional obligation",
+   "expect": "keeps its own effect"
+  },
+  {
+   "id": "AL01",
+   "condition": 8,
+   "title": "proof link",
+   "expect": "read from the assessment in the theorem report, through 006C's shared table; engine status words are ignored"
+  },
+  {
+   "id": "AL02",
+   "condition": 8,
+   "title": "a theorem report that recognises standard axioms by name only, or omits the basis",
+   "expect": "UNLINKED: no established contradiction and no agreement"
+  },
+  {
+   "id": "AL03",
+   "condition": 8,
+   "title": "a theorem that rests on an axiom outside the permitted ones, and a run that contradicts it",
+   "expect": "CONTRADICTION_OPEN; the axiom is named"
+  },
+  {
+   "id": "AL04",
+   "condition": 8,
+   "title": "a comparison obligation, which judges no axioms",
+   "expect": "gives no link"
+  },
+  {
+   "id": "AL05",
+   "condition": 8,
+   "title": "a closure that omits the constants behind a literal",
+   "expect": "UNLINKED"
+  },
+  {
+   "id": "AL06",
+   "condition": 8,
+   "title": "OxiLean and the native engine disagree",
+   "expect": "DISAGREES, both reports kept, no majority"
+  },
+  {
+   "id": "AL07",
+   "condition": 8,
+   "title": "a new module in rlt_rv, such as the native engine",
+   "expect": "new identity, new registration; the old pin is refused"
+  },
+  {
+   "id": "AL08",
+   "condition": 8,
+   "title": "statement identity in a link",
+   "expect": "the name-blind identity that RV-DEV-016 registers"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "AM01",
+   "title": "drop SX15",
+   "change": {
+    "drop": "SX15"
+   },
+   "detected_by": [
+    "AI04"
+   ]
+  },
+  {
+   "id": "AM02",
+   "title": "drop SX16",
+   "change": {
+    "drop": "SX16"
+   },
+   "detected_by": [
+    "AI02",
+    "AI03"
+   ]
+  },
+  {
+   "id": "AM03",
+   "title": "drop SX17",
+   "change": {
+    "drop": "SX17"
+   },
+   "detected_by": [
+    "AI05"
+   ]
+  },
+  {
+   "id": "AM04",
+   "title": "drop SX9",
+   "change": {
+    "drop": "SX9"
+   },
+   "detected_by": [
+    "AH01",
+    "AH02",
+    "AH05"
+   ]
+  },
+  {
+   "id": "AM05",
+   "title": "an explanation resolves a contradiction",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AH06",
+    "AH07"
+   ]
+  },
+  {
+   "id": "AM06",
+   "title": "an amendment starts with an empty history",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AH08",
+    "AH09",
+    "AH11"
+   ]
+  },
+  {
+   "id": "AM07",
+   "title": "resolved contradictions vanish from reports",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AH10"
+   ]
+  },
+  {
+   "id": "AM08",
+   "title": "strict mode returns the operation's status",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AO03",
+    "AO04",
+    "AO07"
+   ]
+  },
+  {
+   "id": "AM09",
+   "title": "one status field for both",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AO01",
+    "AO02"
+   ]
+  },
+  {
+   "id": "AM10",
+   "title": "REPRODUCED gives exit 0",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AR01",
+    "AR02"
+   ]
+  },
+  {
+   "id": "AM11",
+   "title": "the reviewer's agreement overrides the developer's contradiction",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AR02",
+    "AR03"
+   ]
+  },
+  {
+   "id": "AM12",
+   "title": "optional contradictions are listed only",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AQ05",
+    "AO06"
+   ]
+  },
+  {
+   "id": "AM13",
+   "title": "the checker's own statement counts as a measurement",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AI08"
+   ]
+  },
+  {
+   "id": "AM14",
+   "title": "axioms are recognised by name",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AL02"
+   ]
+  },
+  {
+   "id": "AM15",
+   "title": "engine status gives the link",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AL01"
+   ]
+  },
+  {
+   "id": "AM16",
+   "title": "the developer's measurement is reused in a replay",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "AI10"
+   ]
+  }
+ ],
+ "replaces": {
+  "SG06": "shared implementation of 006C's table, KX1 to KX3 included; SX1, SX3 and SX9 are the additions",
+  "SV15": "AO01 to AO03",
+  "SR01": "AI06"
+ }
+}

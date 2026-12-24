@@ -1,0 +1,907 @@
+{
+ "format": "rlt-rv-009/controls/1",
+ "registered": "2026-12-24",
+ "status": "PROPOSAL REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "entry": {
+  "inputs": {
+   "checker": [
+    "CONSISTENT",
+    "CONTRADICTED",
+    "NOT_ESTABLISHED",
+    "REFUSED",
+    "EXECUTION_FAILURE"
+   ],
+   "proof_link": [
+    "INDEPENDENT",
+    "UNLINKED",
+    "DISAGREES"
+   ],
+   "termination": [
+    "BOUND",
+    "UNBOUND"
+   ],
+   "origin": [
+    "REPRODUCED",
+    "RECORDED",
+    "DIFFERS"
+   ],
+   "identity": [
+    "MEASURED_MATCH",
+    "MEASURED_DIFFERS",
+    "SELF_REPORTED"
+   ],
+   "history": [
+    "NONE",
+    "UNRESOLVED",
+    "RESOLVED"
+   ]
+  },
+  "rules": [
+   {
+    "id": "KX0",
+    "when": {
+     "checker": [
+      "EXECUTION_FAILURE"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the caller gave no verdict (amendment 003)"
+   },
+   {
+    "id": "KX1",
+    "when": {
+     "identity": [
+      "MEASURED_DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the installed checker differs from the registered one"
+   },
+   {
+    "id": "KX2",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ],
+     "checker": [
+      "CONSISTENT",
+      "NOT_ESTABLISHED",
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "only the checker itself vouches for its identity"
+   },
+   {
+    "id": "KA1",
+    "when": {
+     "checker": [
+      "REFUSED"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the 006B checker refuses the record"
+   },
+   {
+    "id": "KA2",
+    "when": {
+     "proof_link": [
+      "DISAGREES"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the proof document and the independent engine disagree about the theorem"
+   },
+   {
+    "id": "KA3",
+    "when": {
+     "origin": [
+      "DIFFERS"
+     ]
+    },
+    "result": "BLOCKED",
+    "reason": "the program was run here and gave other output than the record"
+   },
+   {
+    "id": "KX3",
+    "when": {
+     "identity": [
+      "SELF_REPORTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction found by a checker whose identity is unmeasured"
+   },
+   {
+    "id": "KA4",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ],
+     "proof_link": [
+      "INDEPENDENT"
+     ],
+     "origin": [
+      "REPRODUCED"
+     ]
+    },
+    "result": "CONTRADICTED",
+    "reason": "a run reproduced here contradicts a theorem checked here"
+   },
+   {
+    "id": "KA5",
+    "when": {
+     "checker": [
+      "CONTRADICTED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "a contradiction whose theorem or run is still unchecked here"
+   },
+   {
+    "id": "KH1",
+    "when": {
+     "history": [
+      "UNRESOLVED"
+     ]
+    },
+    "result": "CONTRADICTION_OPEN",
+    "reason": "an earlier contradiction of this entry awaits a valid resolution"
+   },
+   {
+    "id": "KA6",
+    "when": {
+     "checker": [
+      "NOT_ESTABLISHED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the 006B checker leaves the record open"
+   },
+   {
+    "id": "KA7",
+    "when": {
+     "proof_link": [
+      "UNLINKED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the theorem awaits an independent check here"
+   },
+   {
+    "id": "KA8",
+    "when": {
+     "termination": [
+      "UNBOUND"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "termination is unchecked here, or is not bound to this program, input domain and run"
+   },
+   {
+    "id": "KA9",
+    "when": {
+     "origin": [
+      "RECORDED"
+     ]
+    },
+    "result": "NOT_ESTABLISHED",
+    "reason": "the run is recorded only; its digest shows unchanged bytes and nothing more"
+   },
+   {
+    "id": "KA10",
+    "when": {},
+    "result": "CONSISTENT",
+    "reason": "theorem and termination were checked here, and the run was reproduced here"
+   }
+  ]
+ },
+ "overall": {
+  "inputs": {
+   "base": [
+    "VERIFIED",
+    "FAIL",
+    "INCOMPLETE"
+   ],
+   "contradicted": [
+    true,
+    false
+   ],
+   "contradiction_open": [
+    true,
+    false
+   ],
+   "blocked": [
+    true,
+    false
+   ],
+   "open_mandatory": [
+    true,
+    false
+   ],
+   "pinned": [
+    true,
+    false
+   ],
+   "history_state": [
+    "PINNED",
+    "UNPINNED",
+    "BROKEN"
+   ],
+   "orphan_unresolved": [
+    true,
+    false
+   ]
+  },
+  "rules": [
+   {
+    "id": "EA1",
+    "when": {
+     "base": [
+      "FAIL"
+     ]
+    },
+    "result": "FAIL",
+    "reason": "the accepted overall table gives FAIL"
+   },
+   {
+    "id": "EA2",
+    "when": {
+     "contradicted": [
+      true
+     ]
+    },
+    "result": "FAIL",
+    "reason": "an established contradiction"
+   },
+   {
+    "id": "EH1",
+    "when": {
+     "history_state": [
+      "BROKEN"
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the history is missing, altered or shorter than the digest supplied from outside"
+   },
+   {
+    "id": "EH2",
+    "when": {
+     "orphan_unresolved": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an unresolved contradiction belongs to an entry that the registry has dropped"
+   },
+   {
+    "id": "EH3",
+    "when": {
+     "history_state": [
+      "UNPINNED"
+     ],
+     "base": [
+      "VERIFIED"
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "no history digest came from outside"
+   },
+   {
+    "id": "EA3",
+    "when": {
+     "contradiction_open": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an unresolved contradiction, mandatory or optional"
+   },
+   {
+    "id": "EA4",
+    "when": {
+     "blocked": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a blocked entry, mandatory or optional"
+   },
+   {
+    "id": "EA5",
+    "when": {
+     "open_mandatory": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a mandatory entry is unresolved"
+   },
+   {
+    "id": "EA6",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ],
+     "pinned": [
+      false
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the registries were not pinned by externally supplied digests"
+   },
+   {
+    "id": "EA7",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ]
+    },
+    "result": "VERIFIED",
+    "reason": "acceptance grade: accepted table VERIFIED, registries pinned, every entry permits it"
+   },
+   {
+    "id": "EA8",
+    "when": {},
+    "result": "INCOMPLETE",
+    "reason": "the accepted overall table gives INCOMPLETE"
+   }
+  ]
+ },
+ "resolution": {
+  "inputs": {
+   "registry_amended": [
+    true,
+    false
+   ],
+   "names_the_contradiction": [
+    true,
+    false
+   ],
+   "evidence_registered": [
+    true,
+    false
+   ],
+   "subject_changed": [
+    true,
+    false
+   ],
+   "history_intact": [
+    true,
+    false
+   ]
+  },
+  "rule": "RESOLVED only if every input is true; otherwise UNRESOLVED",
+  "corresponds_to_sdk": {
+   "registry_amended": "amended_with_parent",
+   "names_the_contradiction": "names_the_contradiction",
+   "evidence_registered": "evidence_registered",
+   "subject_changed": "subject_changed",
+   "history_intact": "parent_history_intact"
+  }
+ },
+ "table_controls": [
+  {
+   "id": "HE01",
+   "title": "no history, everything agrees",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "NONE",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "HE02",
+   "title": "contradiction, then the same registration run again until it agrees",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "UNRESOLVED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE03",
+   "title": "the same in an optional entry",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "UNRESOLVED",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE04",
+   "title": "earlier contradiction, valid resolution, agreement now",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "RESOLVED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "VERIFIED",
+   "exit": 0
+  },
+  {
+   "id": "HE05",
+   "title": "resolved, and contradicted again",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "RESOLVED",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  },
+  {
+   "id": "HE06",
+   "title": "an earlier contradiction in an entry that is now merely open, optional",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "NOT_ESTABLISHED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "UNRESOLVED",
+     "mandatory": false
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTION_OPEN"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE07",
+   "title": "the entry was removed from the registry, its contradiction unresolved",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": true,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "NONE",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE08",
+   "title": "all entries were removed",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "PINNED",
+   "orphan_unresolved": true,
+   "entries": [],
+   "entry_results": [],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE09",
+   "title": "the history folder was deleted",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "BROKEN",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "NONE",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE10",
+   "title": "the history digest was left out of the command",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "UNPINNED",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONSISTENT",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "NONE",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONSISTENT"
+   ],
+   "overall": "INCOMPLETE",
+   "exit": 3
+  },
+  {
+   "id": "HE11",
+   "title": "an established contradiction beside a broken history",
+   "base": "VERIFIED",
+   "pinned": true,
+   "history_state": "BROKEN",
+   "orphan_unresolved": false,
+   "entries": [
+    {
+     "checker": "CONTRADICTED",
+     "proof_link": "INDEPENDENT",
+     "termination": "BOUND",
+     "origin": "REPRODUCED",
+     "identity": "MEASURED_MATCH",
+     "history": "NONE",
+     "mandatory": true
+    }
+   ],
+   "entry_results": [
+    "CONTRADICTED"
+   ],
+   "overall": "FAIL",
+   "exit": 1
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "HR01",
+   "title": "an entry gives CONTRADICTED or CONTRADICTION_OPEN",
+   "expect": "one record is appended before any report is written; if that fails, the command fails and writes no report"
+  },
+  {
+   "id": "HR02",
+   "title": "contents of a record",
+   "expect": "entry and requirement, result and rule, case ids and values, digests of registries, record, program, theorem, export and run command, checker identity and its measurement, invocation, proof and termination links, time, and the operator's label"
+  },
+  {
+   "id": "HR03",
+   "title": "original evidence",
+   "expect": "checker report, record, logs, output of the repeated run and theorem report are copied under their SHA-256; originals stay where they are"
+  },
+  {
+   "id": "HR04",
+   "title": "evidence above the size limit, or gone",
+   "expect": "the record keeps the digest and says NOT_HELD; it is never dropped"
+  },
+  {
+   "id": "HR05",
+   "title": "scope",
+   "expect": "the record says which cases contradict, for which inputs, and that other cases are unaffected"
+  },
+  {
+   "id": "HR06",
+   "title": "the same contradiction again",
+   "expect": "a further occurrence of the same item, with its own evidence; counts and dates stay visible"
+  },
+  {
+   "id": "HR07",
+   "title": "a recorded contradiction, later repeated and established",
+   "expect": "the same item; both grades are listed, the stronger one leads"
+  },
+  {
+   "id": "HR08",
+   "title": "blocked, refused, failed and open entries",
+   "expect": "make no contradiction record"
+  },
+  {
+   "id": "HR09",
+   "title": "a run stopped after the checker answered and before the record was written",
+   "expect": "the attempt marker left behind is shown as an interrupted attempt, naming its entries"
+  },
+  {
+   "id": "HS01",
+   "title": "every combination of the five resolution conditions",
+   "expect": "RESOLVED for one of 32; the same rule as RLT-SDK-013"
+  },
+  {
+   "id": "HS02",
+   "title": "an explanation, with program, theorem, record and command unchanged",
+   "expect": "UNRESOLVED"
+  },
+  {
+   "id": "HS03",
+   "title": "a resolution",
+   "expect": "a new record: item, cause, evidence digest, old and new subject digests, old and new registry digests, date, operator; the contradiction record keeps its bytes"
+  },
+  {
+   "id": "HS04",
+   "title": "a resolution with a narrower scope than the contradiction",
+   "expect": "resolves the named cases only; the item stays UNRESOLVED until all are covered"
+  },
+  {
+   "id": "HS05",
+   "title": "a contradiction with the resolved subject's digests appears again",
+   "expect": "reopened; the earlier resolution stays listed as reopened, with the date"
+  },
+  {
+   "id": "HS06",
+   "title": "a reviewer's submission, or a file inside it, offers a resolution",
+   "expect": "ignored and reported; only the pinned registry can resolve"
+  },
+  {
+   "id": "HS07",
+   "title": "resolved items in reports",
+   "expect": "listed as `resolved by amendment`, never as agreement, and never left out"
+  },
+  {
+   "id": "HT01",
+   "title": "one byte altered in any record, or a record removed from the middle",
+   "expect": "EH1; the broken place is named"
+  },
+  {
+   "id": "HT02",
+   "title": "the newest records removed, chain otherwise intact",
+   "expect": "caught by the digest from outside; without that digest EH3 applies"
+  },
+  {
+   "id": "HT03",
+   "title": "history folder replaced by one from another workspace",
+   "expect": "EH1; the first record names the workspace"
+  },
+  {
+   "id": "HT04",
+   "title": "--expect-history NONE where a history exists, or a digest where none does",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "HT05",
+   "title": "registry imported with --replace, entry renamed, or v2 rewritten",
+   "expect": "the history stays; its items keep the old entry id"
+  },
+  {
+   "id": "HT06",
+   "title": "two reconciliations at the same time",
+   "expect": "one is refused; no record is lost"
+  },
+  {
+   "id": "HC01",
+   "title": "v1 workspaces",
+   "expect": "byte-identical; no history folder, no new wording"
+  },
+  {
+   "id": "HC02",
+   "title": "contradictions from before this feature",
+   "expect": "the report states when the history begins; nothing is reconstructed or implied"
+  },
+  {
+   "id": "HC03",
+   "title": "every report surface",
+   "expect": "unresolved and resolved items under headings of their own, `none` when empty; the head digest to keep outside"
+  },
+  {
+   "id": "HC04",
+   "title": "--no-checks, --cached and `report --verdict-exit`",
+   "expect": "apply the history exactly as a full run"
+  },
+  {
+   "id": "HC05",
+   "title": "ordinary requirements that failed earlier",
+   "expect": "unchanged and unrecorded; the report says that the history covers execution entries only"
+  },
+  {
+   "id": "HC06",
+   "title": "the record format",
+   "expect": "shared with RLT-SDK-013; histories of RLT-RV and the SDK are never merged or copied silently"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "HM01",
+   "title": "drop KH1",
+   "change": {
+    "drop": "KH1"
+   },
+   "detected_by": [
+    "HE02",
+    "HE03",
+    "HE06"
+   ]
+  },
+  {
+   "id": "HM02",
+   "title": "drop EH1",
+   "change": {
+    "drop": "EH1"
+   },
+   "detected_by": [
+    "HE09"
+   ]
+  },
+  {
+   "id": "HM03",
+   "title": "drop EH2",
+   "change": {
+    "drop": "EH2"
+   },
+   "detected_by": [
+    "HE07",
+    "HE08"
+   ]
+  },
+  {
+   "id": "HM04",
+   "title": "drop EH3",
+   "change": {
+    "drop": "EH3"
+   },
+   "detected_by": [
+    "HE10"
+   ]
+  },
+  {
+   "id": "HM05",
+   "title": "the history is written after the reports",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HR01"
+   ]
+  },
+  {
+   "id": "HM06",
+   "title": "a later agreement deletes the record",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HR06",
+    "HS07"
+   ]
+  },
+  {
+   "id": "HM07",
+   "title": "an explanation is enough",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HS01",
+    "HS02"
+   ]
+  },
+  {
+   "id": "HM08",
+   "title": "removing the entry removes its history",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HT05",
+    "HE07"
+   ]
+  },
+  {
+   "id": "HM09",
+   "title": "a submission can resolve",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HS06"
+   ]
+  },
+  {
+   "id": "HM10",
+   "title": "oversized evidence drops the record",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HR04"
+   ]
+  },
+  {
+   "id": "HM11",
+   "title": "a resolution covers every case, whatever it names",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HS04"
+   ]
+  },
+  {
+   "id": "HM12",
+   "title": "the chain is tested without the outside digest",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HT02"
+   ]
+  }
+ ]
+}
