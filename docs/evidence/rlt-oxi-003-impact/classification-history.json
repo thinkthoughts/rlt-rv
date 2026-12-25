@@ -1,0 +1,264 @@
+{
+ "format": "rlt-oxi-003/classification-history/1",
+ "date": "2026-12-24",
+ "first_pass": "first-pass.json, unchanged",
+ "entries": [
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L02/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L03/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L04/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L05/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L07/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L08/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L09/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-a/live/L10/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L02/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L03/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L04/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L05/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L07/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L08/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L09/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-003/developer/part-b/live/L10/evidence.json",
+   "defect": "I2",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "no success rests on this evidence set, so nothing was checked against I2"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-primary.json",
+   "defect": "G3",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "synthetic engines or a run without kernels"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-sensitivity.json",
+   "defect": "G3",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "synthetic engines or a run without kernels"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/live-no-backends/matrix-primary.json",
+   "defect": "G3",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "synthetic engines or a run without kernels"
+  },
+  {
+   "record": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/live-no-backends/matrix-sensitivity.json",
+   "defect": "G3",
+   "from": "CONFIRMED_UNAFFECTED",
+   "to": "NOT_APPLICABLE",
+   "rule": "impact amendment 001, section 2",
+   "reason": "synthetic engines or a run without kernels"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002-correction-001/reproduction/report.json · OX-PASS · developer",
+   "defect": "G7",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 3",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002-correction-001/reproduction/report.json · EN-COMPARE · developer",
+   "defect": "G3",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002-correction-001/reproduction/report.json · EN-COMPARE · developer",
+   "defect": "G1",
+   "from": "not in scope",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 4",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean-backend-absent.json · OX-PASS · reviewer",
+   "defect": "G7",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 3",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean-backend-absent.json · EN-COMPARE · reviewer",
+   "defect": "G3",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean-backend-absent.json · EN-COMPARE · reviewer",
+   "defect": "G1",
+   "from": "not in scope",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 4",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · OX-PASS · developer",
+   "defect": "G7",
+   "from": "UNASSESSED",
+   "to": "CONFIRMED_AFFECTED",
+   "rule": "impact amendment 001, section 3",
+   "reason": "complete package read, freeze manifest bfdac6d0; L2 to L5 hold, L1 is missing"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · OX-PASS · reviewer",
+   "defect": "G7",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 3",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · EN-COMPARE · developer",
+   "defect": "G3",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001",
+   "reason": "Nanoda states pinned with a measured digest; the build records are absent from the package"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · EN-COMPARE · developer",
+   "defect": "G1",
+   "from": "not in scope",
+   "to": "CONFIRMED_UNAFFECTED",
+   "rule": "impact amendment 001, section 4",
+   "reason": "complete package read, freeze manifest bfdac6d0"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · EN-COMPARE · reviewer",
+   "defect": "G3",
+   "from": "UNASSESSED",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001",
+   "reason": "the workspace behind this summary is unpublished"
+  },
+  {
+   "record": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json · EN-COMPARE · reviewer",
+   "defect": "G1",
+   "from": "not in scope",
+   "to": "UNASSESSED",
+   "rule": "impact amendment 001, section 4",
+   "reason": "the workspace behind this summary is unpublished"
+  }
+ ],
+ "unchanged": "every first-pass class not named here stands as recorded; no first-pass record was assessed for G1 except those named"
+}
