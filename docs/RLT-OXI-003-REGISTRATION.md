@@ -106,3 +106,7 @@ Agreement of kernels says that these programs accepted these bytes. It shows nei
 ## Amendment 001, 2026-12-24, before the live targets were run
 
 [live.json](evidence/rlt-oxi-003/live.json) registers nine targets for the real kernels, L01 to L09. L09 offers the patched Nanoda under the name of the pinned one. `controls.json` and `corpus.json` are unchanged.
+
+## Amendment 002, 2026-12-24, after the first run of the live targets
+
+**L08 deviates and stays recorded.** It was registered as `NOT_ESTABLISHED` for an unpermitted axiom. Both kernels reject that proof, as the accepted O2 matrix already says, so `REJECTED` comes first. The error was in the registration. L10 covers the intended case and is registered before it is run: a record that both kernels accept and that is itself an unpermitted axiom.

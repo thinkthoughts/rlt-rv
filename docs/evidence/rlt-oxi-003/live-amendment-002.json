@@ -1,0 +1,24 @@
+{
+ "id": "RLT-OXI-003 live targets, amendment 002",
+ "registered": "2026-12-24, before it was run",
+ "cases": [
+  {
+   "id": "L10",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson",
+   "target": "KGuardCollision.A",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "cells": {
+     "oxilean": "PASS",
+     "nanoda": "PASS"
+    }
+   }
+  }
+ ]
+}
