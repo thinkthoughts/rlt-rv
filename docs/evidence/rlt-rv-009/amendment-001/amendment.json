@@ -1,0 +1,808 @@
+{
+ "format": "rlt-rv-009/amendment/1",
+ "id": "001",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "entry": "unchanged: proposal 001",
+ "state": {
+  "inputs": {
+   "marker": [
+    true,
+    false
+   ],
+   "history": [
+    "INTACT",
+    "MISSING",
+    "ALTERED"
+   ],
+   "anchor": [
+    "NOT_GIVEN",
+    "INSIDE_WORKSPACE",
+    "NO_LINE",
+    "EQUAL",
+    "BEHIND",
+    "MISMATCH"
+   ],
+   "relatives": [
+    "NONE",
+    "NAMED_CLEAN",
+    "UNNAMED",
+    "OPEN"
+   ],
+   "origin": [
+    "GENESIS",
+    "ADOPTED"
+   ],
+   "interruption": [
+    "NONE",
+    "ACKNOWLEDGED",
+    "UNACKNOWLEDGED"
+   ]
+  },
+  "meaning": {
+   "marker": "a run or a recovery began and never finished",
+   "anchor": "the newest line for this workspace in the anchor file: EQUAL to the newest record; BEHIND, the history continues past it; MISMATCH, it is unknown to the history",
+   "relatives": "other workspaces in the anchor file that share a registry or execution-record digest: NAMED_CLEAN, named by this history and free of unresolved contradictions; UNNAMED, unmentioned; OPEN, with an unresolved contradiction, named or unnamed",
+   "origin": "GENESIS, history from creation on; ADOPTED, history added to an older workspace"
+  },
+  "rules": [
+   {
+    "id": "ST1",
+    "when": {
+     "marker": [
+      true
+     ]
+    },
+    "state": "INTERRUPTED"
+   },
+   {
+    "id": "ST2",
+    "when": {
+     "history": [
+      "MISSING",
+      "ALTERED"
+     ]
+    },
+    "state": "BROKEN"
+   },
+   {
+    "id": "ST3",
+    "when": {
+     "anchor": [
+      "MISMATCH"
+     ]
+    },
+    "state": "BROKEN"
+   },
+   {
+    "id": "ST4",
+    "when": {
+     "relatives": [
+      "UNNAMED",
+      "OPEN"
+     ]
+    },
+    "state": "RESET_SUSPECTED"
+   },
+   {
+    "id": "ST5",
+    "when": {
+     "anchor": [
+      "NOT_GIVEN",
+      "INSIDE_WORKSPACE",
+      "NO_LINE",
+      "BEHIND"
+     ]
+    },
+    "state": "UNANCHORED"
+   },
+   {
+    "id": "ST6",
+    "when": {
+     "origin": [
+      "ADOPTED"
+     ]
+    },
+    "state": "ADOPTED"
+   },
+   {
+    "id": "ST7",
+    "when": {
+     "interruption": [
+      "UNACKNOWLEDGED"
+     ]
+    },
+    "state": "INTERRUPTED"
+   },
+   {
+    "id": "ST8",
+    "when": {},
+    "state": "ANCHORED"
+   }
+  ]
+ },
+ "overall": {
+  "inputs": {
+   "base": [
+    "VERIFIED",
+    "FAIL",
+    "INCOMPLETE"
+   ],
+   "contradicted": [
+    true,
+    false
+   ],
+   "contradiction_open": [
+    true,
+    false
+   ],
+   "blocked": [
+    true,
+    false
+   ],
+   "open_mandatory": [
+    true,
+    false
+   ],
+   "pinned": [
+    true,
+    false
+   ],
+   "history_state": [
+    "ANCHORED",
+    "UNANCHORED",
+    "ADOPTED",
+    "RESET_SUSPECTED",
+    "INTERRUPTED",
+    "BROKEN"
+   ],
+   "orphan_unresolved": [
+    true,
+    false
+   ]
+  },
+  "rules": [
+   {
+    "id": "EA1",
+    "when": {
+     "base": [
+      "FAIL"
+     ]
+    },
+    "result": "FAIL",
+    "reason": "the accepted overall table gives FAIL"
+   },
+   {
+    "id": "EA2",
+    "when": {
+     "contradicted": [
+      true
+     ]
+    },
+    "result": "FAIL",
+    "reason": "an established contradiction"
+   },
+   {
+    "id": "EH1",
+    "when": {
+     "history_state": [
+      "BROKEN",
+      "RESET_SUSPECTED"
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the history is missing, altered, shorter than its anchor, or possibly started afresh"
+   },
+   {
+    "id": "EH2",
+    "when": {
+     "orphan_unresolved": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an unresolved contradiction belongs to an entry that the registry has dropped"
+   },
+   {
+    "id": "EH4",
+    "when": {
+     "history_state": [
+      "INTERRUPTED"
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a history write was interrupted, or an interruption is unacknowledged"
+   },
+   {
+    "id": "EH3",
+    "when": {
+     "history_state": [
+      "UNANCHORED",
+      "ADOPTED"
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the history lacks a current outside anchor, or began after the workspace"
+   },
+   {
+    "id": "EA3",
+    "when": {
+     "contradiction_open": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "an unresolved contradiction, mandatory or optional"
+   },
+   {
+    "id": "EA4",
+    "when": {
+     "blocked": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a blocked entry, mandatory or optional"
+   },
+   {
+    "id": "EA5",
+    "when": {
+     "open_mandatory": [
+      true
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "a mandatory entry is unresolved"
+   },
+   {
+    "id": "EA6",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ],
+     "pinned": [
+      false
+     ]
+    },
+    "result": "INCOMPLETE",
+    "reason": "the registries were not pinned by externally supplied digests"
+   },
+   {
+    "id": "EA7",
+    "when": {
+     "base": [
+      "VERIFIED"
+     ]
+    },
+    "result": "VERIFIED",
+    "reason": "acceptance grade: accepted table VERIFIED, registries pinned, every entry permits it"
+   },
+   {
+    "id": "EA8",
+    "when": {},
+    "result": "INCOMPLETE",
+    "reason": "the accepted overall table gives INCOMPLETE"
+   }
+  ]
+ },
+ "table_controls": [
+  {
+   "id": "HA01",
+   "title": "newest record equals its outside anchor, everything agrees",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "ANCHORED",
+   "overall": "VERIFIED"
+  },
+  {
+   "id": "HA02",
+   "title": "no anchor file given",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "NOT_GIVEN",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "UNANCHORED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HA03",
+   "title": "the anchor file lies inside the workspace, or links into it",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "INSIDE_WORKSPACE",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "UNANCHORED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HA04",
+   "title": "the anchor file has no line for this workspace",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "NO_LINE",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "UNANCHORED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HA05",
+   "title": "records were added since the last anchor",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "BEHIND",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "UNANCHORED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HA06",
+   "title": "the newest records were removed, or an older copy was restored",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "MISMATCH",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "BROKEN",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HA07",
+   "title": "established contradiction without an anchor",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "NOT_GIVEN",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": true,
+   "state": "UNANCHORED",
+   "overall": "FAIL"
+  },
+  {
+   "id": "HX01",
+   "title": "history folder deleted, anchor line present",
+   "facts": {
+    "marker": false,
+    "history": "MISSING",
+    "anchor": "MISMATCH",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "BROKEN",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HX02",
+   "title": "history folder deleted, no anchor given",
+   "facts": {
+    "marker": false,
+    "history": "MISSING",
+    "anchor": "NOT_GIVEN",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "BROKEN",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HX03",
+   "title": "whole workspace recreated under the same registry, and anchored",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "UNNAMED",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "RESET_SUSPECTED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HX04",
+   "title": "successor names its predecessor, which has an unresolved contradiction",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "OPEN",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "RESET_SUSPECTED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HX05",
+   "title": "successor names its predecessor, everything there is resolved",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NAMED_CLEAN",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "ANCHORED",
+   "overall": "VERIFIED"
+  },
+  {
+   "id": "HX06",
+   "title": "history added to an older workspace",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NONE",
+    "origin": "ADOPTED",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "ADOPTED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HW01",
+   "title": "a run stopped at any step",
+   "facts": {
+    "marker": true,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "NONE"
+   },
+   "contradicted": false,
+   "state": "INTERRUPTED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HW02",
+   "title": "recovered, the interruption unacknowledged",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "UNACKNOWLEDGED"
+   },
+   "contradicted": false,
+   "state": "INTERRUPTED",
+   "overall": "INCOMPLETE"
+  },
+  {
+   "id": "HW03",
+   "title": "recovered, acknowledged in the pinned registry, then a complete run",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "EQUAL",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "ACKNOWLEDGED"
+   },
+   "contradicted": false,
+   "state": "ANCHORED",
+   "overall": "VERIFIED"
+  },
+  {
+   "id": "HW04",
+   "title": "recovered, and the anchor still at the earlier record",
+   "facts": {
+    "marker": false,
+    "history": "INTACT",
+    "anchor": "BEHIND",
+    "relatives": "NONE",
+    "origin": "GENESIS",
+    "interruption": "ACKNOWLEDGED"
+   },
+   "contradicted": false,
+   "state": "UNANCHORED",
+   "overall": "INCOMPLETE"
+  }
+ ],
+ "behaviour_controls": [
+  {
+   "id": "HA08",
+   "title": "who writes the anchor file",
+   "expect": "the operator. RLT-RV prints a receipt line and never writes, creates or repairs the file"
+  },
+  {
+   "id": "HA09",
+   "title": "contents of a line",
+   "expect": "workspace id, sequence number, newest record digest, number of unresolved contradictions, registry and execution-record digests, digest of the line before"
+  },
+  {
+   "id": "HA10",
+   "title": "anchor file with a broken chain, a duplicate or an earlier sequence number after a later one",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "HA11",
+   "title": "where the anchor file is stored",
+   "expect": "reported as stated by the operator, `storage unverified`; the acceptance procedure names a store that the workspace's user cannot rewrite"
+  },
+  {
+   "id": "HA12",
+   "title": "a run that adds a record",
+   "expect": "prints the new receipt, says that the anchor is behind, and never exits 0"
+  },
+  {
+   "id": "HX07",
+   "title": "--expect-history NONE",
+   "expect": "withdrawn; the option is refused, exit 2. A new workspace is anchored at its genesis record"
+  },
+  {
+   "id": "HX08",
+   "title": "init in a folder that holds a workspace, or any part of one",
+   "expect": "refused; nothing is overwritten"
+  },
+  {
+   "id": "HX09",
+   "title": "a command that clears, truncates, rewrites or renumbers history",
+   "expect": "does not exist"
+  },
+  {
+   "id": "HX10",
+   "title": "adopting history where the anchor file already has a line for the workspace or a relative",
+   "expect": "refused, exit 2"
+  },
+  {
+   "id": "HX11",
+   "title": "an independent replay in a workspace of its own",
+   "expect": "names the original as a relative; the same rules hold, so an unresolved contradiction there holds this one back"
+  },
+  {
+   "id": "HX12",
+   "title": "two copies of a workspace continue separately",
+   "expect": "only the anchored line is EQUAL; the other copy is MISMATCH"
+  },
+  {
+   "id": "HX13",
+   "title": "a workspace that starts without relatives",
+   "expect": "the report says `no earlier workspace found in the anchor file supplied`; it never says that none exists"
+  },
+  {
+   "id": "HW05",
+   "title": "order of a write",
+   "expect": "marker, withdrawal of old reports, stored outcome, evidence, record, reports, removal of the marker; each step reaches the disk before the next begins"
+  },
+  {
+   "id": "HW06",
+   "title": "any command while the marker is present",
+   "expect": "`report` and `reconcile` are refused, exit 3; status shows INTERRUPTED"
+  },
+  {
+   "id": "HW07",
+   "title": "reports of an earlier run",
+   "expect": "withdrawn before the new run's first check; an interrupted run leaves no VERIFIED report in place"
+  },
+  {
+   "id": "HW08",
+   "title": "recovery",
+   "expect": "an explicit command; it turns every stored outcome that shows a contradiction into a record, adds an interruption record, and deletes nothing"
+  },
+  {
+   "id": "HW09",
+   "title": "recovery interrupted, once or again",
+   "expect": "can be repeated; no record is lost or doubled"
+  },
+  {
+   "id": "HW10",
+   "title": "an interruption before the outcome was stored",
+   "expect": "outcome shown as UNKNOWN; held until acknowledged by digest in the pinned registry and followed by a complete run"
+  },
+  {
+   "id": "HW11",
+   "title": "full disk, refused write, or a write that reads back differently",
+   "expect": "the command fails, exit 70; the marker stays; no report is written"
+  },
+  {
+   "id": "HW12",
+   "title": "a partly written record or evidence file",
+   "expect": "never read as a record; kept aside and named by the recovery"
+  },
+  {
+   "id": "HW13",
+   "title": "repeated interruptions",
+   "expect": "each has its own record; the count stays visible"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "HN01",
+   "title": "drop ST1",
+   "change": {
+    "drop_state": "ST1"
+   },
+   "detected_by": [
+    "HW01"
+   ]
+  },
+  {
+   "id": "HN02",
+   "title": "drop ST2",
+   "change": {
+    "drop_state": "ST2"
+   },
+   "detected_by": [
+    "HX02"
+   ]
+  },
+  {
+   "id": "HN03",
+   "title": "drop ST3",
+   "change": {
+    "drop_state": "ST3"
+   },
+   "detected_by": [
+    "HA06"
+   ]
+  },
+  {
+   "id": "HN04",
+   "title": "drop ST4",
+   "change": {
+    "drop_state": "ST4"
+   },
+   "detected_by": [
+    "HX03",
+    "HX04"
+   ]
+  },
+  {
+   "id": "HN05",
+   "title": "drop ST5",
+   "change": {
+    "drop_state": "ST5"
+   },
+   "detected_by": [
+    "HA02",
+    "HA03",
+    "HA04",
+    "HA05",
+    "HA07",
+    "HW04"
+   ]
+  },
+  {
+   "id": "HN06",
+   "title": "drop ST6",
+   "change": {
+    "drop_state": "ST6"
+   },
+   "detected_by": [
+    "HX06"
+   ]
+  },
+  {
+   "id": "HN07",
+   "title": "drop ST7",
+   "change": {
+    "drop_state": "ST7"
+   },
+   "detected_by": [
+    "HW02"
+   ]
+  },
+  {
+   "id": "HN08",
+   "title": "drop EH4",
+   "change": {
+    "drop_overall": "EH4"
+   },
+   "detected_by": [
+    "HW01",
+    "HW02"
+   ]
+  },
+  {
+   "id": "HN09",
+   "title": "the record is written after the reports",
+   "change": {
+    "order": "record_last"
+   },
+   "detected_by": [
+    "HW05",
+    "HW07"
+   ]
+  },
+  {
+   "id": "HN10",
+   "title": "the marker is removed before the record is written",
+   "change": {
+    "order": "marker_first"
+   },
+   "detected_by": [
+    "HW05"
+   ]
+  },
+  {
+   "id": "HN11",
+   "title": "old reports stay in place during a run",
+   "change": {
+    "order": "reports_kept"
+   },
+   "detected_by": [
+    "HW07"
+   ]
+  },
+  {
+   "id": "HN12",
+   "title": "recovery discards stored outcomes",
+   "change": {
+    "recover": "discard"
+   },
+   "detected_by": [
+    "HW08"
+   ]
+  },
+  {
+   "id": "HN13",
+   "title": "RLT-RV updates the anchor file itself",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HA08"
+   ]
+  },
+  {
+   "id": "HN14",
+   "title": "NONE is accepted for a folder without history",
+   "change": {
+    "code": true
+   },
+   "detected_by": [
+    "HX07"
+   ]
+  }
+ ],
+ "replaces": {
+  "HT02": "HA05 and HA06",
+  "HT04": "HX07; NONE is withdrawn",
+  "HR09": "HW01 to HW13",
+  "HE10": "HA02, the same result"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "added_controls": 38,
+ "added_mutants": 14,
+ "all_controls": 77,
+ "all_mutants": 26,
+ "state_inputs": 864,
+ "anchored": 4,
+ "overall_inputs": 1152,
+ "interruption_points": 64,
+ "problems": []
+}
