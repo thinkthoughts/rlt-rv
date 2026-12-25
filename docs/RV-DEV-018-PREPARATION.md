@@ -48,6 +48,8 @@ sh docs/evidence/rv-dev-018/preparation/replay.sh ~/rv-dev-018-out
 
 Git and Python 3.10 or later; no packages, Lean or OxiLean. The last line is `RV_DEV_018_PREPARATION=PASS`. This confirms the baseline and accepts no code.
 
+Developer replay from a fresh GitHub clone at `5d87ecbc669086d4b705ad7a1f8a355b9ff1962f`, as an ordinary user: PASS in 41 s on 2 cores.
+
 ## Next
 
 1. Independent acceptance of RV-DEV-017, by its [handoff](https://github.com/thinkthoughts/rlt-rv/blob/rv-dev-017-axiom-identity/docs/RV-DEV-017-HANDOFF.md).
