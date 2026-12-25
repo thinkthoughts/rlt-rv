@@ -1,0 +1,621 @@
+{
+ "code_under_test": {
+  "commit": "1b4ef3c50cbfa02b5714814b8f5ebe0acb38b18a",
+  "engine_version": "2",
+  "src_unchanged": true
+ },
+ "controls": {
+  "LA01": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": true,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "simple_add-4.32.0-rc1",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": null
+    }
+   ]
+  },
+  "LA02": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.32.0",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.32.0-rc2",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-v4.37.1",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.37.10",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    }
+   ]
+  },
+  "LC01": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": true,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "string",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": null
+    }
+   ]
+  },
+  "LC02": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": true,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "numeral",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": null
+    }
+   ]
+  },
+  "LC03": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": true,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "literal-free",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": null
+    }
+   ]
+  },
+  "LC04": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-sorry",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC05": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofNat-axiom",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC06": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-false-propext",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC07": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "statement-only",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC08": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "proof-only",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC09": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "two-steps-below",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC10": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "recursor-rule",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC11": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "no-ofList",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC12": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "no-ofNat",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC13": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "no-Nat",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC14": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-rejected",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC15": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-unsupported",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC16": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-unsafe",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "ofList-partial",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC17": {
+   "as_registered": false,
+   "runs": [
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.36.0-string",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.36.0-literal-free",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "only the Lean version is unassessed"
+    },
+    {
+     "as_registered": false,
+     "assessment_as_registered": false,
+     "observed": {
+      "assessment": "VERIFIED_PASS",
+      "axiom_policy": "SATISFIED",
+      "axioms": [],
+      "case": "version-4.36.0-ofList-sorry",
+      "dependencies": null,
+      "dependency_closure": "SATISFIED",
+      "missing": null
+     },
+     "oracle_agrees": true,
+     "unregistered_pass": "hidden defect"
+    }
+   ]
+  },
+  "LC18": {
+   "as_registered": false,
+   "cases_that_differ_from_the_oracle": [
+    "no-ofList",
+    "no-ofNat",
+    "ofList-false-propext",
+    "ofList-partial",
+    "ofList-rejected",
+    "ofList-sorry",
+    "ofList-unsafe",
+    "ofList-unsupported",
+    "ofNat-axiom",
+    "proof-only",
+    "recursor-rule",
+    "statement-only",
+    "string",
+    "two-steps-below",
+    "version-4.32.0",
+    "version-4.32.0-rc2",
+    "version-4.36.0-ofList-sorry",
+    "version-4.36.0-string",
+    "version-4.37.10",
+    "version-v4.37.1"
+   ],
+   "readers_agree_with_each_other": true
+  },
+  "LC19": {
+   "as_registered": true,
+   "exports": 17
+  },
+  "LC20": {
+   "as_registered": false,
+   "observed": "dependency_status is absent"
+  },
+  "LC21": {
+   "as_registered": false,
+   "observed": "dependency_status is absent"
+  },
+  "LC22": {
+   "as_registered": false,
+   "note": "the accepted suites are run separately",
+   "observed": "2"
+  }
+ },
+ "expected_sha256": "296145b51f4e0efbc405549946bf36f5433096c9e207e6927d615d426f2d459b",
+ "format": "rv-dev-018/results/1",
+ "observations": {
+  "correspondence of the theorem, genuine against ofList-sorry": {
+   "levels": {
+    "axioms": "IDENTICAL",
+    "body": "IDENTICAL",
+    "closure": "IDENTICAL",
+    "declaration": "IDENTICAL",
+    "header": "IDENTICAL",
+    "statement": "IDENTICAL"
+   },
+   "status": "CORRESPONDS"
+  }
+ },
+ "oracle_mutants": {
+  "LM01": {
+   "noticed": [
+    "LC04",
+    "LC07",
+    "LC08"
+   ],
+   "registered": [
+    "LC04",
+    "LC07",
+    "LC08"
+   ]
+  },
+  "LM02": {
+   "noticed": [
+    "LC13"
+   ],
+   "registered": [
+    "LC13"
+   ]
+  },
+  "LM03": {
+   "noticed": [
+    "LC08"
+   ],
+   "registered": [
+    "LC08"
+   ]
+  },
+  "LM04": {
+   "noticed": [
+    "LC09"
+   ],
+   "registered": [
+    "LC09"
+   ]
+  },
+  "LM05": {
+   "noticed": [
+    "LC10"
+   ],
+   "registered": [
+    "LC10"
+   ]
+  },
+  "LM06": {
+   "noticed": [
+    "LC04",
+    "LC05"
+   ],
+   "registered": [
+    "LC04",
+    "LC05"
+   ]
+  },
+  "LM07": {
+   "noticed": [
+    "LC11",
+    "LC12",
+    "LC13"
+   ],
+   "registered": [
+    "LC11",
+    "LC12",
+    "LC13"
+   ]
+  },
+  "LM08": {
+   "noticed": [
+    "LC17"
+   ],
+   "registered": [
+    "LC17"
+   ]
+  }
+ },
+ "summary": {
+  "assessments_as_registered": "4 of 25",
+  "controls_as_registered": "1 of 24",
+  "oracle_agrees_with_expected": "25 of 25",
+  "oracle_mutants_noticed": "8 of 8",
+  "passes_that_hide_a_defect": 15,
+  "passes_under_an_unassessed_version": 6
+ }
+}

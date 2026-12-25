@@ -1,0 +1,91 @@
+{
+ "format": "rv-dev-018/statement-digests/1",
+ "computed_at": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "exports": {
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson": {
+   "export_sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+   "declarations": 39,
+   "statement_digests_sha256": "ae27ef44b09e5ba129bb0dfa6c00b8591d02b6298f979e9404d12a617c102a4d"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-redefined.ndjson": {
+   "export_sha256": "c3fa59dfaf6d768692c6464c6504c53b210d303b98376e879b1da86f79ebe1ba",
+   "declarations": 39,
+   "statement_digests_sha256": "0a282d02946d528f787fe5cbfa1bf09e34c35f909ce08ca2aa2e3133738c46b9"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-wrong.ndjson": {
+   "export_sha256": "c92cf057c78f8b00fb6a5671b7b42168573a17ded4f869f95fded291d20597dd",
+   "declarations": 39,
+   "statement_digests_sha256": "6a4a9b46f95ccf30eb6737b73079f936227285d3f9b6807a4e8f59bcc197d761"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge.ndjson": {
+   "export_sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+   "declarations": 39,
+   "statement_digests_sha256": "ae27ef44b09e5ba129bb0dfa6c00b8591d02b6298f979e9404d12a617c102a4d"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.invalid-term.ndjson": {
+   "export_sha256": "602b8f1d89fd185a650c1f5689e9b252130a7ed569d224353d9fce1dc1a2ce34",
+   "declarations": 38,
+   "statement_digests_sha256": "cbdc39423269d4c7b2ad2a4d5ee83dcf797a991d3705be50539b68c01a9e455d"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson": {
+   "export_sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be",
+   "declarations": 38,
+   "statement_digests_sha256": "cbdc39423269d4c7b2ad2a4d5ee83dcf797a991d3705be50539b68c01a9e455d"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson": {
+   "export_sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f",
+   "declarations": 9,
+   "statement_digests_sha256": "827796d7a037fed4680a053ad3d98f758dc04743a16225b7e83fc4695b9be31a"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/upstream.ProjRecIndexed.ndjson": {
+   "export_sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b",
+   "declarations": 44,
+   "statement_digests_sha256": "b43a5a7f49a2fef1b1abdb29f27d2e1ad48bb70f088fa2e296ced43c42d23080"
+  },
+  "sdk/src/rlt_sdk/demos/data/lean/upstream.RecRuleJunk.ndjson": {
+   "export_sha256": "9f88927a96df3c7b439b1d6441e199b0f9e1504a9d8d7a29dad468b0bd3cc8a9",
+   "declarations": 27,
+   "statement_digests_sha256": "e1863157d09012327b9d8b84e80208b5aa1c48a6436e6371973152b845b2275d"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson": {
+   "export_sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+   "declarations": 8,
+   "statement_digests_sha256": "e49be4d3afec9524ea0c79b01c3c077252a4c105509a700ca090b6aba1f99234"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProj-N2-field-out-of-range.ndjson": {
+   "export_sha256": "99c1b4963ceba55e121ec97521eb22b19dd8d2e27df1ce3d6bedf26e8d1f04f1",
+   "declarations": 8,
+   "statement_digests_sha256": "e49be4d3afec9524ea0c79b01c3c077252a4c105509a700ca090b6aba1f99234"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProj-N3-not-an-inductive.ndjson": {
+   "export_sha256": "b7e861ba35a08a2c6fa9246f547dce1047fb29534986c8027673397eff7a8f4b",
+   "declarations": 8,
+   "statement_digests_sha256": "e49be4d3afec9524ea0c79b01c3c077252a4c105509a700ca090b6aba1f99234"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProj-control.ndjson": {
+   "export_sha256": "7d0e881b6fea41199f9d771c519fbd2006fdfc6ecaf264f4110ed93ee52b9f08",
+   "declarations": 8,
+   "statement_digests_sha256": "886426bd4384a26f1a9a1bffb974e189d45246752c6db06d6b018dd4163b65de"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProj.ndjson": {
+   "export_sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085",
+   "declarations": 8,
+   "statement_digests_sha256": "e49be4d3afec9524ea0c79b01c3c077252a4c105509a700ca090b6aba1f99234"
+  },
+  "src/rlt_rv/data/nanoda/IndexedProjParam.ndjson": {
+   "export_sha256": "65d7f6623f9595274394d501a808f91fe990284cae583073e764a94bbe47fde6",
+   "declarations": 17,
+   "statement_digests_sha256": "d2e3daafe54a07fec1bb9e78282567a3144d09b40fd422dae0a265d509f8f0eb"
+  },
+  "src/rlt_rv/data/nanoda/ProjRecIndexed.ndjson": {
+   "export_sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b",
+   "declarations": 44,
+   "statement_digests_sha256": "b43a5a7f49a2fef1b1abdb29f27d2e1ad48bb70f088fa2e296ced43c42d23080"
+  },
+  "tests/data/correspondence/RLT001.ndjson": {
+   "export_sha256": "8a745f90fc1067286d0e74908f75de93ad61d508b93542e42be06457da0d2288",
+   "declarations": 102,
+   "statement_digests_sha256": "f163adbced0d97d9234e1471a1a3fb44ab6b9232d757957c9d0e2f9598681b74"
+  }
+ }
+}
