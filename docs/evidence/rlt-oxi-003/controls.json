@@ -1,0 +1,810 @@
+{
+ "id": "RLT-OXI-003",
+ "registered": "2026-12-24",
+ "status": "REGISTERED",
+ "base": "5b8a95e3541be478cee18e3a52305681daa41641",
+ "outcome_spec": {
+  "version": "1.0.0",
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+ },
+ "controls": [
+  {
+   "id": "P01",
+   "category": "positive",
+   "title": "two required kernels accept the target and its closure; scope kernel",
+   "expect": {
+    "status": "ACCEPTED",
+    "exit": 0
+   }
+  },
+  {
+   "id": "P02",
+   "category": "positive",
+   "title": "the same in scope full: axiom identity and literal closure stay open",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "reasons": [
+     "RV-DEV-017",
+     "RV-DEV-018"
+    ]
+   }
+  },
+  {
+   "id": "P03",
+   "category": "positive",
+   "title": "an optional engine is absent; the required one accepts",
+   "expect": {
+    "status": "ACCEPTED",
+    "exit": 0,
+    "uncovered": [
+     "nanoda"
+    ]
+   }
+  },
+  {
+   "id": "O01",
+   "category": "outcome",
+   "title": "both kernels reject the target",
+   "expect": {
+    "status": "REJECTED",
+    "exit": 1
+   }
+  },
+  {
+   "id": "O02",
+   "category": "outcome",
+   "title": "one kernel lacks a feature for the target, the other accepts",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "oxilean",
+     "UNSUPPORTED/feature"
+    ]
+   }
+  },
+  {
+   "id": "O03",
+   "category": "outcome",
+   "title": "a resource limit on a dependency only",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "closure": [
+     "oxilean",
+     "UNSUPPORTED/resource_limit"
+    ]
+   }
+  },
+  {
+   "id": "O04",
+   "category": "outcome",
+   "title": "one kernel passes its deadline",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "TIMEOUT"
+    ]
+   }
+  },
+  {
+   "id": "O05",
+   "category": "outcome",
+   "title": "one kernel crashes without a report",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "oxilean",
+     "ERROR/execution_failure"
+    ]
+   }
+  },
+  {
+   "id": "O06",
+   "category": "outcome",
+   "title": "one kernel refuses the export",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "ERROR/export_incompatibility"
+    ]
+   }
+  },
+  {
+   "id": "O07",
+   "category": "outcome",
+   "title": "one kernel rejects, the other lacks a feature",
+   "expect": {
+    "status": "REJECTED",
+    "exit": 1
+   }
+  },
+  {
+   "id": "M01",
+   "category": "missing result",
+   "title": "exit 0, target without a verdict",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "oxilean",
+     "ERROR/missing_evidence"
+    ]
+   }
+  },
+  {
+   "id": "M02",
+   "category": "missing result",
+   "title": "exit 0, a dependency without a verdict",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "closure": [
+     "oxilean",
+     "ERROR/missing_evidence"
+    ]
+   }
+  },
+  {
+   "id": "M03",
+   "category": "missing result",
+   "title": "exit 0 and an empty report",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "ERROR/missing_evidence"
+    ]
+   }
+  },
+  {
+   "id": "M04",
+   "category": "missing result",
+   "title": "a malformed report",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "oxilean",
+     "ERROR/execution_failure"
+    ]
+   }
+  },
+  {
+   "id": "M05",
+   "category": "missing result",
+   "title": "an export that declares nothing",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1
+   }
+  },
+  {
+   "id": "T01",
+   "category": "identity",
+   "title": "executable differs from the digest pinned in the request; it is never run",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "NOT_RUN/engine_unavailable"
+    ],
+    "identity": [
+     "nanoda",
+     "MISMATCH"
+    ],
+    "never_run": true
+   }
+  },
+  {
+   "id": "T02",
+   "category": "identity",
+   "title": "Nanoda without a build record",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "identity": [
+     "nanoda",
+     "NOT_ESTABLISHED"
+    ],
+    "never_run": true
+   }
+  },
+  {
+   "id": "T03",
+   "category": "identity",
+   "title": "OxiLean build record names another toolchain",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "identity": [
+     "oxilean",
+     "MISMATCH"
+    ],
+    "never_run": true
+   }
+  },
+  {
+   "id": "T04",
+   "category": "identity",
+   "title": "the patched Nanoda offered as the pinned one",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "identity": [
+     "nanoda",
+     "MISMATCH"
+    ],
+    "never_run": true
+   }
+  },
+  {
+   "id": "T05",
+   "category": "identity",
+   "title": "the executable changes while it runs",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "ERROR/execution_failure"
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "category": "identity",
+   "title": "a required engine is absent",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "NOT_RUN/engine_unavailable"
+    ],
+    "identity": [
+     "nanoda",
+     "ABSENT"
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "category": "identity",
+   "title": "the export changes while a kernel reads it",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "nanoda",
+     "ERROR/execution_failure"
+    ]
+   }
+  },
+  {
+   "id": "Q01",
+   "category": "request",
+   "title": "an engine without a registered profile (doppio)",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "no registered profile"
+    ]
+   }
+  },
+  {
+   "id": "Q02",
+   "category": "request",
+   "title": "both Nanoda variants as two engines",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "same family"
+    ]
+   }
+  },
+  {
+   "id": "Q03",
+   "category": "request",
+   "title": "Lean's module check as declaration evidence",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "RV-DEV-016"
+    ]
+   }
+  },
+  {
+   "id": "Q04",
+   "category": "request",
+   "title": "an engine without a pinned digest",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "executable_sha256"
+    ]
+   }
+  },
+  {
+   "id": "Q05",
+   "category": "request",
+   "title": "sorryAx as a permitted axiom",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "sorryAx"
+    ]
+   }
+  },
+  {
+   "id": "Q06",
+   "category": "request",
+   "title": "export bytes differ from the registered digest",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "export"
+    ]
+   }
+  },
+  {
+   "id": "Q07",
+   "category": "request",
+   "title": "no required engine",
+   "expect": {
+    "status": "INVALID",
+    "exit": 2,
+    "reasons": [
+     "required"
+    ]
+   }
+  },
+  {
+   "id": "W01",
+   "category": "future engine",
+   "title": "a whole-file checker exits 0, profile supplied by the caller",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "cell": [
+     "whole",
+     "ERROR/missing_evidence"
+    ]
+   }
+  },
+  {
+   "id": "W02",
+   "category": "future engine",
+   "title": "a per-declaration engine under a supplied profile accepts everything",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "reasons": [
+     "profile is not registered"
+    ]
+   }
+  },
+  {
+   "id": "G01",
+   "category": "aggregation",
+   "title": "two targets, one accepted and one unsupported",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "counts": {
+     "ACCEPTED": 1,
+     "INCOMPLETE": 1
+    }
+   }
+  },
+  {
+   "id": "G02",
+   "category": "aggregation",
+   "title": "two targets, one rejected and one incomplete",
+   "expect": {
+    "status": "REJECTED",
+    "exit": 1,
+    "counts": {
+     "REJECTED": 1,
+     "INCOMPLETE": 1
+    }
+   }
+  },
+  {
+   "id": "G03",
+   "category": "aggregation",
+   "title": "a target the export lacks",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1
+   }
+  },
+  {
+   "id": "G04",
+   "category": "aggregation",
+   "title": "a record outside the target's closure has no verdict; the count shows it",
+   "expect": {
+    "status": "ACCEPTED",
+    "exit": 0,
+    "coverage": [
+     "oxilean",
+     22,
+     23
+    ]
+   }
+  },
+  {
+   "id": "D01",
+   "category": "disagreement",
+   "title": "one required kernel accepts, the other rejects",
+   "expect": {
+    "status": "DISAGREEMENT",
+    "exit": 1
+   }
+  },
+  {
+   "id": "D02",
+   "category": "disagreement",
+   "title": "an optional kernel rejects what the required one accepts",
+   "expect": {
+    "status": "DISAGREEMENT",
+    "exit": 1
+   }
+  },
+  {
+   "id": "A01",
+   "category": "axioms",
+   "title": "both kernels accept a proof that rests on sorryAx",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "sorryAx"
+    ]
+   }
+  },
+  {
+   "id": "A02",
+   "category": "axioms",
+   "title": "an axiom outside the permitted set",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "KGuardCollision.A"
+    ]
+   }
+  },
+  {
+   "id": "A03",
+   "category": "axioms",
+   "title": "a reported axiom list leaves out one that the closure holds",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "reported"
+    ]
+   }
+  },
+  {
+   "id": "A04",
+   "category": "axioms",
+   "title": "a reported axiom list names one that the closure lacks",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "reported"
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "category": "axioms",
+   "title": "an export with literals: dependency assessment stays open and says so",
+   "expect": {
+    "status": "ACCEPTED",
+    "exit": 0,
+    "dependencies": "NOT_ASSESSED",
+    "literals": true
+   }
+  },
+  {
+   "id": "S01",
+   "category": "statement",
+   "title": "registered statement digest differs",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "statement"
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "category": "statement",
+   "title": "no registered statement, scope full",
+   "expect": {
+    "status": "INCOMPLETE",
+    "exit": 3,
+    "reasons": [
+     "statement"
+    ]
+   }
+  }
+ ],
+ "evidence_controls": [
+  {
+   "id": "E01",
+   "title": "untouched evidence",
+   "expect": "CONSISTENT"
+  },
+  {
+   "id": "E02",
+   "title": "a local cell edited to PASS, all digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E03",
+   "title": "a closure edited to PASS, all digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E04",
+   "title": "the status edited to ACCEPTED, all digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E05",
+   "title": "OxiLean output taken from a run on another export, digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E06",
+   "title": "evidence offered for another request",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E07",
+   "title": "the export has changed since",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E08",
+   "title": "an unlisted file in the evidence",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E09",
+   "title": "raw output removed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E10",
+   "title": "outcome specification digest edited",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E11",
+   "title": "a key given twice in evidence.json",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E12",
+   "title": "build record edited, digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E13",
+   "title": "executable digest edited, digests refreshed",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E14",
+   "title": "produced by other adapter code",
+   "expect": "REFUSED"
+  },
+  {
+   "id": "E15",
+   "title": "BOUNDARY: Nanoda output from another export with the same declaration names, everything rebuilt consistently",
+   "expect": "CONSISTENT"
+  }
+ ],
+ "sdk_controls": [
+  {
+   "id": "K01",
+   "title": "comparison document of another export",
+   "accepted_base": "ACCEPTED, no problem",
+   "corrected": "problem recorded; obligation UNRESOLVED"
+  },
+  {
+   "id": "K02",
+   "title": "closure PASS over a local FAIL",
+   "accepted_base": "ACCEPTED, no problem",
+   "corrected": "problem recorded"
+  },
+  {
+   "id": "K03",
+   "title": "OxiLean status timeout beside PASS cells",
+   "accepted_base": "ACCEPTED, no problem",
+   "corrected": "problem recorded"
+  },
+  {
+   "id": "K04",
+   "title": "row class edited",
+   "accepted_base": "no problem",
+   "corrected": "problem recorded"
+  },
+  {
+   "id": "K05",
+   "title": "a target listed in two rows",
+   "accepted_base": "last row wins",
+   "corrected": "problem recorded"
+  },
+  {
+   "id": "K06",
+   "title": "genuine comparison, rejected and accepted",
+   "accepted_base": "no problem",
+   "corrected": "no problem, identical fields"
+  },
+  {
+   "id": "K07",
+   "title": "Nanoda without a build record",
+   "accepted_base": "ACCEPTED, nothing open",
+   "corrected": "verdict as before, and listed as open"
+  },
+  {
+   "id": "K08",
+   "title": "lean compare --verdict-exit: accepted / rejected / crash / disagreement / no second engine",
+   "accepted_base": "usage error",
+   "corrected": "0 / 1 / 3 / 1 / 3"
+  },
+  {
+   "id": "K09",
+   "title": "lean compare without the option",
+   "accepted_base": "0",
+   "corrected": "0"
+  },
+  {
+   "id": "K10",
+   "title": "a proof resting on sorryAx under --verdict-exit",
+   "accepted_base": "usage error",
+   "corrected": "1"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "X01",
+   "wrong_rule": "a non-verdict counts as acceptance",
+   "caught_by": [
+    "O02",
+    "O04",
+    "O05",
+    "M01"
+   ]
+  },
+  {
+   "id": "X02",
+   "wrong_rule": "the local cell stands in for the closure",
+   "caught_by": [
+    "O03",
+    "M02"
+   ]
+  },
+  {
+   "id": "X03",
+   "wrong_rule": "one accepting kernel is enough",
+   "caught_by": [
+    "O02",
+    "O04",
+    "T06"
+   ]
+  },
+  {
+   "id": "X04",
+   "wrong_rule": "the pinned executable digest is ignored",
+   "caught_by": [
+    "T01"
+   ]
+  },
+  {
+   "id": "X05",
+   "wrong_rule": "an unidentified build is run",
+   "caught_by": [
+    "T02"
+   ]
+  },
+  {
+   "id": "X06",
+   "wrong_rule": "executable and export are not measured again after the run",
+   "caught_by": [
+    "T05",
+    "T07"
+   ]
+  },
+  {
+   "id": "X07",
+   "wrong_rule": "an optional rejection is ignored",
+   "caught_by": [
+    "D02"
+   ]
+  },
+  {
+   "id": "X08",
+   "wrong_rule": "the best target decides the overall status",
+   "caught_by": [
+    "G01",
+    "G02"
+   ]
+  },
+  {
+   "id": "X09",
+   "wrong_rule": "sorryAx is treated like any permitted axiom",
+   "caught_by": [
+    "A01"
+   ]
+  },
+  {
+   "id": "X10",
+   "wrong_rule": "reported axioms are not compared",
+   "caught_by": [
+    "A03",
+    "A04"
+   ]
+  },
+  {
+   "id": "X11",
+   "wrong_rule": "open axiom and literal gates do not hold back scope full",
+   "caught_by": [
+    "P02"
+   ]
+  },
+  {
+   "id": "X12",
+   "wrong_rule": "an unregistered profile can accept",
+   "caught_by": [
+    "W02"
+   ]
+  },
+  {
+   "id": "X13",
+   "wrong_rule": "evidence is checked by its digests only",
+   "caught_by": [
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+   ]
+  },
+  {
+   "id": "X14",
+   "wrong_rule": "evidence is not bound to its request",
+   "caught_by": [
+    "E06"
+   ]
+  },
+  {
+   "id": "X15",
+   "wrong_rule": "an exit status of 0 from a whole-file checker counts as PASS",
+   "caught_by": [
+    "W01"
+   ]
+  }
+ ]
+}

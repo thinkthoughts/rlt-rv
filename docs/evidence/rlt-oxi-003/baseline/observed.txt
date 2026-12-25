@@ -1,0 +1,11 @@
+genuine-invalid | native COMPARED | problem None | {'outcome:oxilean:simple_add': 'FAIL', 'closure:oxilean:simple_add': 'FAIL', 'outcome:nanoda:simple_add': 'FAIL', 'closure:nanoda:simple_add': 'FAIL', 'class:simple_add': 'agree_fail', 'export_replay_class:simple_add': 'agree_fail'} | REJECTED
+P1 document of another export | native COMPARED | problem None | {'outcome:oxilean:simple_add': 'PASS', 'closure:oxilean:simple_add': 'PASS', 'outcome:nanoda:simple_add': 'PASS', 'closure:nanoda:simple_add': 'PASS', 'class:simple_add': 'agree_pass', 'export_replay_class:simple_add': 'agree_pass'} | ACCEPTED
+P2 closures edited, cells say | native COMPARED | problem None | {'outcome:oxilean:simple_add': 'FAIL', 'closure:oxilean:simple_add': 'PASS', 'outcome:nanoda:simple_add': 'FAIL', 'closure:nanoda:simple_add': 'PASS', 'class:simple_add': 'agree_fail', 'export_replay_class:simple_add': 'agree_fail'} | ACCEPTED
+   cells {'oxilean': {'outcome': 'FAIL', 'native_verdict': 'rejected', 'diagnostic': 'TypeMismatch { expected: App(App(App(Const(Name(Str(Name(Anonymous), "Eq")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), "Nat")), [])), App(App(App(App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), "HAdd")), "hAdd")), [Level(Zero), Level(Zero), Level(Zero)]), Const(Name(Str(Name(Anonymous), "Nat")), [])), Const(N
+P4 engine status timeout, cells PASS | native COMPARED | problem None | {'outcome:oxilean:simple_add': 'PASS', 'closure:oxilean:simple_add': 'PASS', 'outcome:nanoda:simple_add': 'PASS', 'closure:nanoda:simple_add': 'PASS', 'class:simple_add': 'agree_pass', 'export_replay_class:simple_add': 'agree_pass'} | ACCEPTED
+P9 admitted proof class: [('agree_pass', 'PASS')] axiom fields: []
+P8 outcomes doc keys ['basis', 'engine', 'export_sha256', 'format', 'outcome_spec', 'outcomes']
+P5 fake nanoda | native COMPARED | problem None | {'outcome:oxilean:simple_add': 'PASS', 'closure:oxilean:simple_add': 'PASS', 'outcome:nanoda:simple_add': 'PASS', 'closure:nanoda:simple_add': 'PASS', 'class:simple_add': 'agree_pass', 'export_replay_class:simple_add': 'agree_pass'} | ACCEPTED
+   classes {'agree_pass': 23} [('oxilean', None), ('nanoda', 'unidentified'), ('lean', None)]
+P6 rejected proof exit 0 | ['classes: agree_fail 1, agree_pass 22'] 
+P6 only engine crashes exit 0 | ['classes: execution_error 3, not_run 20'] 
