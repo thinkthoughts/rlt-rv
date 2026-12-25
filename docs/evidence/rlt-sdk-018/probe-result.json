@@ -1,0 +1,25 @@
+{
+ "complete": {
+  "assessment": "VERIFIED_PASS",
+  "passed": true,
+  "problem": null,
+  "proof_replay": "ACCEPTED",
+  "closure": "PASS",
+  "axiom_policy": "SATISFIED",
+  "a dimension for dependencies": false,
+  "open": []
+ },
+ "dependencies unresolved": {
+  "assessment": "UNRESOLVED",
+  "passed": false,
+  "problem": null,
+  "proof_replay": "ACCEPTED",
+  "closure": "PASS",
+  "axiom_policy": "SATISFIED",
+  "a dimension for dependencies": false,
+  "open": [
+   "requirement:simple_add:dependency_closure: UNRESOLVED"
+  ]
+ },
+ "what a comparison claim registers as success": "COMPARED"
+}

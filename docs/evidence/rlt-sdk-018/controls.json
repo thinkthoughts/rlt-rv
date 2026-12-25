@@ -1,0 +1,232 @@
+{
+ "format": "rlt-sdk-018/controls/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED; ALL NOT_RUN",
+ "dependency_states": [
+  "COMPLETE",
+  "INCOMPLETE",
+  "NOT_ASSESSED"
+ ],
+ "groups": {
+  "DV": [
+   {
+    "id": "DV01",
+    "title": "lean verify, dependencies COMPLETE",
+    "expect": "VERIFIED_PASS, exit 0; the text names the dependency state"
+   },
+   {
+    "id": "DV02",
+    "title": "lean verify, NOT_ASSESSED, every record accepted",
+    "expect": "UNRESOLVED, exit 3; 'proof replay ACCEPTED' appears only on a line that also says NOT_ASSESSED"
+   },
+   {
+    "id": "DV03",
+    "title": "lean verify, INCOMPLETE",
+    "expect": "NOT_ESTABLISHED, exit 1; the missing constants named"
+   },
+   {
+    "id": "DV04",
+    "title": "LeanBackendResult.passed for anything but COMPLETE",
+    "expect": "False"
+   },
+   {
+    "id": "DV05",
+    "title": "a report without the field, VERIFIED_PASS",
+    "expect": "read as NOT_ASSESSED; shown as a result under the earlier rule, never as current success"
+   }
+  ],
+  "DC": [
+   {
+    "id": "DC01",
+    "title": "lean compare, all rows COMPLETE and without sorryAx",
+    "expect": "exit as accepted; the dependency count printed"
+   },
+   {
+    "id": "DC02",
+    "title": "lean compare, agree_pass with sorryAx among the axioms",
+    "expect": "the row is printed, never folded into the count, and names sorryAx"
+   },
+   {
+    "id": "DC03",
+    "title": "lean compare, agree_pass with NOT_ASSESSED",
+    "expect": "the row is printed and qualified; the first line carries the count of unassessed rows"
+   },
+   {
+    "id": "DC04",
+    "title": "correspond, genuine against sorryAx behind the literal",
+    "expect": "DIFFERS, exit 1"
+   },
+   {
+    "id": "DC05",
+    "title": "correspond, same export under an unlisted Lean version",
+    "expect": "NOT_ESTABLISHED, exit 3; corresponds is False"
+   },
+   {
+    "id": "DC06",
+    "title": "verify-correspondence on a version 1 document",
+    "expect": "still consistent; the text says that dependencies are NOT_ASSESSED"
+   },
+   {
+    "id": "DC07",
+    "title": "doctor",
+    "expect": "accepts versions 1 and 2 of the result and their schemas; refuses an RLT-RV without version 2"
+   }
+  ],
+  "DW": [
+   {
+    "id": "DW01",
+    "title": "workspace claim, verify, COMPLETE",
+    "expect": "obligation SATISFIED; dimension dependencies COMPLETE"
+   },
+   {
+    "id": "DW02",
+    "title": "workspace claim, verify, NOT_ASSESSED",
+    "expect": "obligation unresolved; proof_replay ACCEPTED beside dependencies NOT_ASSESSED"
+   },
+   {
+    "id": "DW03",
+    "title": "workspace claim, compare, a target NOT_ASSESSED or INCOMPLETE",
+    "expect": "obligation unresolved, although the native word is COMPARED"
+   },
+   {
+    "id": "DW04",
+    "title": "workspace claim, compare, a target with sorryAx",
+    "expect": "obligation unmet; sorryAx in the reasons"
+   },
+   {
+    "id": "DW05",
+    "title": "workspace claim, correspond, NOT_ASSESSED",
+    "expect": "obligation unmet; reason named"
+   },
+   {
+    "id": "DW06",
+    "title": "a control that registers NOT_ASSESSED as its expected dependency state",
+    "expect": "SATISFIED as a control; never listed as evidence"
+   },
+   {
+    "id": "DW07",
+    "title": "report.md, report.json, printed status and package for DW02",
+    "expect": "every place that shows ACCEPTED shows NOT_ASSESSED in the same row or line"
+   },
+   {
+    "id": "DW08",
+    "title": "replay of DW02 elsewhere",
+    "expect": "the same dependency state; no upgrade through replay"
+   },
+   {
+    "id": "DW09",
+    "title": "an earlier definite success, then a current attempt that is NOT_ASSESSED",
+    "expect": "the current attempt decides; the earlier one is shown as history"
+   }
+  ],
+  "DK": [
+   {
+    "id": "DK01",
+    "title": "frozen workspaces and reports of formats 1 and 2",
+    "expect": "recomputed byte for byte"
+   },
+   {
+    "id": "DK02",
+    "title": "a new run in a format 1 or 2 workspace with an unassessed dependency",
+    "expect": "the obligation is unresolved and an open item names the state; no closed schema gains a field"
+   },
+   {
+    "id": "DK03",
+    "title": "stored stable readings under policies 1.0.0",
+    "expect": "read under 1.0.0; new readings use new policy versions"
+   },
+   {
+    "id": "DK04",
+    "title": "an unknown dependency word in a document",
+    "expect": "refused"
+   },
+   {
+    "id": "DK05",
+    "title": "a document that claims COMPLETE while RLT-RV's reader finds a missing constant",
+    "expect": "the claim is refused and the run is a problem, never a success"
+   },
+   {
+    "id": "DK06",
+    "title": "accepted SDK suites",
+    "expect": "same results, apart from tests that this registration names in its evidence beforehand"
+   }
+  ]
+ },
+ "mutants": [
+  {
+   "id": "DM01",
+   "change": "ACCEPTED is shown without the dependency state",
+   "detected_by": [
+    "DV02",
+    "DW07"
+   ]
+  },
+  {
+   "id": "DM02",
+   "change": "a missing field counts as COMPLETE",
+   "detected_by": [
+    "DV05",
+    "DC06"
+   ]
+  },
+  {
+   "id": "DM03",
+   "change": "agree_pass rows stay folded",
+   "detected_by": [
+    "DC02",
+    "DC03"
+   ]
+  },
+  {
+   "id": "DM04",
+   "change": "COMPARED alone satisfies a claim",
+   "detected_by": [
+    "DW03",
+    "DW04"
+   ]
+  },
+  {
+   "id": "DM05",
+   "change": "NOT_ASSESSED exits 0",
+   "detected_by": [
+    "DC05"
+   ]
+  },
+  {
+   "id": "DM06",
+   "change": "replay upgrades the state",
+   "detected_by": [
+    "DW08"
+   ]
+  },
+  {
+   "id": "DM07",
+   "change": "the earlier success decides",
+   "detected_by": [
+    "DW09"
+   ]
+  },
+  {
+   "id": "DM08",
+   "change": "old reports are rendered with the new field",
+   "detected_by": [
+    "DK01"
+   ]
+  },
+  {
+   "id": "DM09",
+   "change": "the claim COMPLETE is taken from the document unchecked",
+   "detected_by": [
+    "DK05"
+   ]
+  },
+  {
+   "id": "DM10",
+   "change": "sorryAx in a comparison row is dropped",
+   "detected_by": [
+    "DC02",
+    "DW04"
+   ]
+  }
+ ]
+}

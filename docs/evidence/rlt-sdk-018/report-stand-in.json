@@ -1,0 +1,124 @@
+{
+ "format": "rlt-rv/lean-backend-report/1",
+ "backend": "oxilean-verify",
+ "outcome_spec": {
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0",
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c"
+ },
+ "request_sha256": "b699bced3060185fcf03d1762f038b688a0fb6fe60755ffcc7ea3c7e74ba9ad2",
+ "requirements": {
+  "backend_identity": {
+   "status": "SATISFIED",
+   "detail": "oxilean-verify 0.1.7 at 09b6275ceb6ba1a5\u2026",
+   "executable_sha256": "09b6275ceb6ba1a50938b1659d516edb52377759ddfc9ea2a1bb8620e01fb202",
+   "source": {
+    "repository": "https://github.com/thinkthoughts/oxilean",
+    "commit": "906967a92fe89636fbf6c03b4baba748c0d30345",
+    "cargo_lock_sha256": "7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13",
+    "rust_toolchain": "1.97.0"
+   },
+   "provenance_sha256": "516953014159639a5215b35146d061675450ba148157d8dcf52c62e93187ee62",
+   "version_output_sha256": "46f73167581d5c0ac5f36a52fe5bb9799193a030fdcca3489f6eb71cd907cc6b"
+  },
+  "export_identity": {
+   "status": "SATISFIED",
+   "detail": "export match their registered SHA-256"
+  },
+  "export_readable": {
+   "status": "SATISFIED",
+   "detail": "23 records, 38 declarations; format 3.1.0, Lean 4.32.0-rc1"
+  },
+  "backend_execution": {
+   "status": "SATISFIED",
+   "detail": "exit 0 within 600 s"
+  },
+  "backend_report": {
+   "status": "SATISFIED",
+   "detail": "23 verified \u00b7 0 unsupported \u00b7 0 rejected; one verdict per record, in order"
+  }
+ },
+ "targets": {
+  "simple_add": {
+   "target_present": {
+    "status": "SATISFIED",
+    "detail": "thm at record 'simple_add'"
+   },
+   "target_verified": {
+    "status": "SATISFIED",
+    "detail": "verified by the backend"
+   },
+   "dependency_closure": {
+    "status": "SATISFIED",
+    "detail": "all 23 records of the closure verified",
+    "declarations": 38,
+    "records": 23
+   },
+   "axiom_policy": {
+    "status": "SATISFIED",
+    "detail": "axioms none within the permitted set",
+    "axioms": []
+   },
+   "statement_correspondence": {
+    "status": "SATISFIED",
+    "detail": "statement closure digest equals the registered digest",
+    "rlt_statement_closure_sha256": "8fc6aeb251f47897ed1ce88ad12758d0a2a14826e6d675c3955d8e97c1a660a4"
+   }
+  }
+ },
+ "declarations": {
+  "totals": {
+   "VERIFIED": 38
+  },
+  "records": 23
+ },
+ "disagreements": [],
+ "resources": {
+  "limits": {
+   "preset": "default",
+   "decl_fuel": "2^24",
+   "decl_timeout_s": null,
+   "wall_timeout_s": 600,
+   "memory_mib": 4096,
+   "stack_size_mib": 512
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 0.043,
+  "max_rss_kib_children": 24052
+ },
+ "id": null,
+ "invocation": {
+  "argv": [
+   "<oxilean-verify>",
+   "--no-color",
+   "--quiet",
+   "--json",
+   "-",
+   "--json-full",
+   "--limits",
+   "default",
+   "--decl-fuel",
+   "2^24",
+   "--decl-timeout",
+   "none",
+   "--stack-size",
+   "512",
+   "<export>"
+  ],
+  "limits": {
+   "preset": "default",
+   "decl_fuel": "2^24",
+   "decl_timeout_s": null,
+   "wall_timeout_s": 600,
+   "memory_mib": 4096,
+   "stack_size_mib": 512
+  }
+ },
+ "backend_report_sha256": "e8427a1a292af2fd628c073fc1946e8dbba44ed4d3dae75114ff1f7bba2edbe0",
+ "declarations_in_closure": {
+  "simple_add": {}
+ },
+ "assessment": "VERIFIED_PASS",
+ "report_sha256": "973d78df343e35333151cbb643e5b0814a5afbf598a4e9f62df88f87c8317eb2"
+}
