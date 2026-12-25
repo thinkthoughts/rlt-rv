@@ -307,11 +307,41 @@ def _read_verify(ob: dict, doc: dict) -> Reading:
                    opened, None, problem)
 
 
-def _read_compare(ob: dict, doc: dict) -> Reading:
+def _compare_problem(doc: dict, export_sha256: str | None) -> str | None:
+    """Why a comparison document cannot stand for this obligation (RLT-OXI-003, G1 and G2), or None."""
+    from collections import Counter
+
+    from rlt_rv.backends import engines
+    if export_sha256 is None or doc["export"]["sha256"] != export_sha256:
+        return "the recorded comparison concerns another export than the registered one"
+    rows, status = doc["rows"], {e["engine"]: e["status"] for e in doc["engines"]}
+    if len({r["record"] for r in rows}) != len(rows) or len(rows) != doc["export"]["records"]:
+        return "the recorded comparison does not hold exactly one row per record"
+    replay = [e for e in status if engines.evidence_basis(e) == engines.EXPORT_REPLAY]
+    for r in rows:
+        cells, close = r["cells"], r["closure"]
+        if set(cells) != set(status) or set(close) != set(status):
+            return f"{r['record']}: the cells do not name exactly the engines of the comparison"
+        for e in status:
+            own, all_ = cells[e]["outcome"], close[e]["outcome"]
+            if (all_ == "PASS" and own != "PASS") or (own == "FAIL" and all_ != "FAIL"):
+                return f"{r['record']}: {e} closure {all_} contradicts its own outcome {own}"
+            # an aborted or timed-out Nanoda keeps the verdicts it printed before it stopped; no other partial run gives one
+            if own in ("PASS", "FAIL") and status[e] != "completed" and not (e.startswith("nanoda") and status[e] in ("aborted", "timeout")):
+                return f"{r['record']}: {e} gives {own} although its run is {status[e]}"
+        if r["class"] != engines.classify(cells, close) or \
+                r["export_replay_class"] != engines.classify({e: cells[e] for e in replay}, {e: close[e] for e in replay}):
+            return f"{r['record']}: the row class is not the one its cells give"
+    if doc["classes"] != dict(Counter(r["class"] for r in rows)) or doc["export_replay_classes"] != dict(Counter(r["export_replay_class"] for r in rows)):
+        return "the class counts are not those of the rows"
+    return None
+
+
+def _read_compare(ob: dict, doc: dict, export_sha256: str | None) -> Reading:
     from rlt_rv.outcomes import for_evidence
     spec, rows = for_evidence(doc["outcome_spec"]), {r["record"]: r for r in doc["rows"]}
     ran = {e["engine"] for e in doc["engines"]}
-    stable, cells, problem, absent = {}, {}, None, []
+    stable, cells, problem, absent = {}, {}, _compare_problem(doc, export_sha256), []
     for t in ob["spec"]["targets"]:
         row = rows.get(t)
         cells[t] = {}
@@ -331,6 +361,8 @@ def _read_compare(ob: dict, doc: dict) -> Reading:
     flat = [c["closure"]["outcome"] for t in cells.values() for c in t.values()]
     replay = "ACCEPTED" if set(flat) == {"PASS"} else "REJECTED" if set(flat) == {"FAIL"} else "NOT_ESTABLISHED"
     opened = [f"{e} did not run" for e in ob["spec"]["engines"] if e not in ran] + [f"{t}: not a record of the export" for t in absent]
+    opened += [f"{e['engine']}: the build is unidentified (no build record)" for e in doc["engines"]
+               if e["engine"] in ob["spec"]["engines"] and (e.get("identity") or {}).get("variant") == "unidentified"]
     return Reading("COMPARED", stable, dimensions(artifact_identity="MATCH", proof_replay=replay),
                    {"spec": doc["outcome_spec"], "basis": "export_replay", "declarations": cells}, opened, None, problem)
 
@@ -568,7 +600,7 @@ def _read(ob: dict, native: dict, refs: dict) -> Reading:
     elif k == "lean-verify":
         r = _read_verify(ob, d)
     elif k == "lean-compare":
-        r = _read_compare(ob, d)
+        r = _read_compare(ob, d, refs.get("certificate"))  # the first registered input, here the export
     elif k == "correspondence":
         r = _read_correspondence(d)
     elif k == "comparison":

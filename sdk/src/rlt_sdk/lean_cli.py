@@ -72,7 +72,17 @@ def _compare(a) -> int:
         print(json.dumps(m, indent=1, sort_keys=True, ensure_ascii=False))
     else:
         print(render_matrix(m))
-    return 0
+    return verdict_exit(m) if a.verdict_exit else 0
+
+
+def verdict_exit(m: dict) -> int:
+    """`lean compare --verdict-exit` (RLT-OXI-003, G4 and G5): inability to verify is never 0."""
+    replay = [e for e in m["engines"] if e["evidence_basis"] == "export_replay" and e["status"] != "not_run"]
+    if any(r["closure"][e["engine"]]["outcome"] == "FAIL" for r in m["rows"] for e in replay) or any(r["record"] == "sorryAx" for r in m["rows"]):
+        return 1
+    known = all((e.get("identity") or {}).get("variant") != "unidentified" for e in replay)
+    whole = bool(m["rows"]) and all(r["export_replay_class"] == "agree_pass" for r in m["rows"])
+    return 0 if len(replay) >= 2 and known and whole else 3
 
 
 def render_matrix(m: dict) -> str:

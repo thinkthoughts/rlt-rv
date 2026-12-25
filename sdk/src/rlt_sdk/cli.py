@@ -151,6 +151,8 @@ def main(argv=None) -> int:
     lc.add_argument("--out")
     lc.add_argument("--nanoda-variant", choices=("pinned", "patched-candidate"), default="pinned",
                     help="which Nanoda build may take part (default pinned; the patched candidate only when named)")
+    lc.add_argument("--verdict-exit", action="store_true", help="exit 0 only when two identified engines accept every record and no "
+                    "sorryAx is declared; 1 on a rejection or sorryAx; 3 otherwise (default: 0 whenever the comparison ran)")
     lr = lsub.add_parser("nanoda-regression", help="the registered indexed-projection fixture on one named Nanoda build")
     lr.add_argument("--variant", required=True, choices=("pinned", "patched-candidate"), help="the build this is (required)")
     lr.add_argument("--nanoda", help="its executable (default: RLT_SDK_NANODA_PERDECL or PATH)")
