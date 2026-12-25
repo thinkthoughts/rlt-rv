@@ -1,0 +1,167 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-G3",
+ "title": "unidentified builds are diagnostic only",
+ "priority": "proposed P0; Dan to assign",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "files_that_may_change": [
+  "src/rlt_rv/backends/engines.py",
+  "sdk/src/rlt_sdk/lean_backends.py",
+  "sdk/src/rlt_sdk/lean_cli.py",
+  "sdk/src/rlt_sdk/doctor.py",
+  "sdk/src/rlt_sdk/workspace/ops.py",
+  "sdk/src/rlt_sdk/workspace/core.py"
+ ],
+ "controls": [
+  {
+   "id": "IB01",
+   "kind": "negative",
+   "title": "a genuine harness without a build record; claim expects PASS from it",
+   "expect": "outcomes shown as DIAGNOSTIC; UNRESOLVED; exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB02",
+   "kind": "negative",
+   "title": "a program that accepts everything, without a build record",
+   "expect": "the same",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB03",
+   "kind": "negative",
+   "title": "a registered negative control satisfied only through an unidentified build",
+   "expect": "UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB04",
+   "kind": "negative",
+   "title": "identified OxiLean and unidentified Nanoda agree",
+   "expect": "one engine counts; no agreement of two is reported",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB05",
+   "kind": "negative",
+   "title": "an unidentified build disagrees with an identified one",
+   "expect": "the disagreement is shown as diagnostic; the obligation is UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB06",
+   "kind": "negative",
+   "title": "lean compare --verdict-exit with an unidentified build",
+   "expect": "exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB07",
+   "kind": "negative",
+   "title": "an unidentified build under the name of the patched candidate",
+   "expect": "refused, as accepted",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB08",
+   "kind": "negative",
+   "title": "a build record that differs from the pins or from the executable",
+   "expect": "refused; the program is not run",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB09",
+   "kind": "negative",
+   "title": "a comparison document with the identity field removed",
+   "expect": "reads as unidentified",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB10",
+   "kind": "negative",
+   "title": "rlt_rv compare_engines called directly with a bare path",
+   "expect": "identity NOT_ESTABLISHED in the document",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IP01",
+   "kind": "positive",
+   "title": "both builds identified",
+   "expect": "as accepted",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IP02",
+   "kind": "positive",
+   "title": "an unidentified build in lean compare without --verdict-exit",
+   "expect": "runs, exit as accepted, the first line says DIAGNOSTIC",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IC01",
+   "kind": "compatibility",
+   "title": "stored workspaces that rest on an unidentified build",
+   "expect": "bytes unchanged and recomputed exactly; state on the first line; reconcile, report and replay exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IC02",
+   "kind": "compatibility",
+   "title": "an installation whose harness has no build record",
+   "expect": "doctor and lean status name it and point to the build instructions",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IC03",
+   "kind": "compatibility",
+   "title": "a calling script reads the exits, legacy and new",
+   "expect": "as the migration instructions state",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "IM01",
+   "wrong_rule": "unidentified is listed as open and still satisfies (part B as frozen)",
+   "caught_by": [
+    "IB01",
+    "IB02"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IM02",
+   "wrong_rule": "only claims are held back, controls pass",
+   "caught_by": [
+    "IB03"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IM03",
+   "wrong_rule": "an unidentified build counts as a second engine",
+   "caught_by": [
+    "IB04"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IM04",
+   "wrong_rule": "a missing identity reads as identified",
+   "caught_by": [
+    "IB09"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IM05",
+   "wrong_rule": "the unidentified build is dropped in silence",
+   "caught_by": [
+    "IP02",
+    "IB05"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-G7",
+ "title": "verify reports bound to what they checked",
+ "priority": "P0 (Dan, 2026-12-24)",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "files_that_may_change": [
+  "src/rlt_rv/backends/oxilean.py",
+  "sdk/src/rlt_sdk/lean_backends.py",
+  "sdk/src/rlt_sdk/lean_cli.py",
+  "sdk/src/rlt_sdk/workspace/ops.py",
+  "sdk/src/rlt_sdk/workspace/core.py",
+  "sdk/src/rlt_sdk/_pins.py"
+ ],
+ "controls": [
+  {
+   "id": "VB01",
+   "kind": "negative",
+   "title": "version 2 report of a valid proof, recorded for an obligation on a rejected one",
+   "expect": "problem names the export; UNRESOLVED; reconcile exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB02",
+   "kind": "negative",
+   "title": "version 2 report whose challenge digest differs from the registered challenge",
+   "expect": "problem; UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB03",
+   "kind": "negative",
+   "title": "version 2 report for other targets than the obligation names",
+   "expect": "problem; UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB04",
+   "kind": "negative",
+   "title": "version 2 report made with a wider permitted_axioms list than registered",
+   "expect": "problem; UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB05",
+   "kind": "negative",
+   "title": "version 2 report with another registered statement digest",
+   "expect": "problem; UNRESOLVED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB06",
+   "kind": "negative",
+   "title": "version 1 report, stored or new, VERIFIED_PASS",
+   "expect": "binding NOT_ESTABLISHED; never satisfies; exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB07",
+   "kind": "negative",
+   "title": "version 1 report with a subject field added afterwards",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB08",
+   "kind": "negative",
+   "title": "version 2 report without a subject, or with an unknown field in it",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB09",
+   "kind": "negative",
+   "title": "subject edited after the run, report digest left as it was",
+   "expect": "problem: report digest",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB10",
+   "kind": "negative",
+   "title": "version 2 report whose subject names the registered export while the native report names another",
+   "expect": "adapter: INVALID, as accepted; reader: problem",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB11",
+   "kind": "negative",
+   "title": "binding holds and dependencies are NOT_ASSESSED",
+   "expect": "UNRESOLVED, exit 3; both states shown",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VP01",
+   "kind": "positive",
+   "title": "genuine version 2 report on its own export, dependencies COMPLETE",
+   "expect": "VERIFIED_PASS; SATISFIED; exit 0",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VP02",
+   "kind": "positive",
+   "title": "genuine rejection on its own export",
+   "expect": "PROOF_REJECTED; the registered negative control is SATISFIED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VP03",
+   "kind": "positive",
+   "title": "the same request run twice in different folders",
+   "expect": "identical subject and report digest rule; no path in the subject",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VC01",
+   "kind": "compatibility",
+   "title": "version 1 on request, accepted inputs",
+   "expect": "byte-identical to the accepted RV-DEV-018 output",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VC02",
+   "kind": "compatibility",
+   "title": "stored format 1 and 2 workspaces and packages",
+   "expect": "bytes unchanged and recomputed exactly; state on the first line; exit as RLT-SDK-018 gives it",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VC03",
+   "kind": "compatibility",
+   "title": "replay of a package that holds a wrongly bound report",
+   "expect": "DIFFERS, exit 1, as on the accepted base",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VC04",
+   "kind": "compatibility",
+   "title": "a calling script reads exits of reconcile, report, replay and lean verify, legacy and new",
+   "expect": "as the migration instructions state",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "VM01",
+   "wrong_rule": "the subject is written and never compared",
+   "caught_by": [
+    "VB01",
+    "VB02",
+    "VB03"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VM02",
+   "wrong_rule": "only the export is compared",
+   "caught_by": [
+    "VB02",
+    "VB03",
+    "VB04",
+    "VB05"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VM03",
+   "wrong_rule": "a version 1 report counts as bound",
+   "caught_by": [
+    "VB06"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VM04",
+   "wrong_rule": "a missing subject is taken from the request at hand",
+   "caught_by": [
+    "VB07",
+    "VB08"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VM05",
+   "wrong_rule": "binding stands in for the dependency assessment",
+   "caught_by": [
+    "VB11"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VM06",
+   "wrong_rule": "the subject is left out of the report digest",
+   "caught_by": [
+    "VB09"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}

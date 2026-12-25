@@ -1,0 +1,126 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-G6",
+ "title": "outcome documents with closures and executable identity",
+ "priority": "proposed P1; Dan to assign",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED",
+ "files_that_may_change": [
+  "src/rlt_rv/backends/engines.py",
+  "src/rlt_rv/correspondence/result.py",
+  "sdk/src/rlt_sdk/_pins.py"
+ ],
+ "controls": [
+  {
+   "id": "OD01",
+   "kind": "negative",
+   "title": "a declaration locally PASS over a rejected dependency",
+   "expect": "local PASS, closure FAIL, both in the document",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD02",
+   "kind": "negative",
+   "title": "version 2 with closure PASS over local FAIL",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD03",
+   "kind": "negative",
+   "title": "version 2 without the executable digest, identity state or dependency state",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD04",
+   "kind": "negative",
+   "title": "an unidentified build",
+   "expect": "identity UNIDENTIFIED; marked diagnostic",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD05",
+   "kind": "negative",
+   "title": "version 1 document",
+   "expect": "closure, identity and dependencies read as NOT_STATED; never a verification",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD06",
+   "kind": "negative",
+   "title": "version 1 document with version 2 fields added",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD07",
+   "kind": "negative",
+   "title": "version 2 for another export than the compared one",
+   "expect": "OUTCOME_BINDING_MISMATCH, as accepted for version 1",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OD08",
+   "kind": "negative",
+   "title": "two documents of one engine with different executables",
+   "expect": "shown as different builds",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OP01",
+   "kind": "positive",
+   "title": "outcomes of a complete run on identified builds",
+   "expect": "every record with local, closure and dependencies",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OC01",
+   "kind": "compatibility",
+   "title": "version 1 readers and correspondence-result versions 1 and 2",
+   "expect": "byte-identical on accepted inputs",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OC02",
+   "kind": "compatibility",
+   "title": "native Lean outcomes",
+   "expect": "basis native_source stays apart; no closure is invented",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "OM01",
+   "wrong_rule": "the local outcome is copied into the closure",
+   "caught_by": [
+    "OD01"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OM02",
+   "wrong_rule": "version 1 closures are assumed equal to the local outcome",
+   "caught_by": [
+    "OD05"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OM03",
+   "wrong_rule": "identity is optional",
+   "caught_by": [
+    "OD03"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "OM04",
+   "wrong_rule": "consistency of local and closure is unchecked",
+   "caught_by": [
+    "OD02"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+== 5b8a95e3541be478cee18e3a52305681daa41641
+G7 report of the valid proof recorded for the rejected one: SATISFIED OBLIGATIONS_SATISFIED 0
+G7 replay on the registered export: DIFFERS 1
+G7 honest run on the rejected proof: CONTRADICTED OBLIGATIONS_CONTRADICTED 1
+G3 claim resting on an unidentified Nanoda: SATISFIED OBLIGATIONS_SATISFIED 0
+I1 lean compare --verdict-exit, sorryAx behind a literal: 64 | sorryAx declared: True
+I1 lean compare --verdict-exit, simple_add with literals: 64
+I2 no crosskernel package in this checkout
+== 3f72ba2dd4d69b3654b0c31f802e10d58ff7e8a8
+G7 report of the valid proof recorded for the rejected one: SATISFIED OBLIGATIONS_SATISFIED 0
+G7 replay on the registered export: DIFFERS 1
+G7 honest run on the rejected proof: CONTRADICTED OBLIGATIONS_CONTRADICTED 1
+G3 claim resting on an unidentified Nanoda: SATISFIED OBLIGATIONS_SATISFIED 0
+I1 lean compare --verdict-exit, sorryAx behind a literal: 64 | sorryAx declared: True
+I1 lean compare --verdict-exit, simple_add with literals: 64
+I2 crosskernel scope kernel, Fx.target, oxilean: ACCEPTED 0 [] axioms [] NOT_ASSESSED []
+I2 crosskernel scope kernel, Fx.target, oxilean+nanoda: INCOMPLETE 3 ['nanoda: ERROR/export_incompatibility'] axioms [] NOT_ASSESSED ['Attempted to insert duplicate Expr; not supported by this checker']
+== 893fb448a99930f79fb5047c90a409ff0d0ca083
+G7 report of the valid proof recorded for the rejected one: SATISFIED OBLIGATIONS_SATISFIED 0
+G7 replay on the registered export: DIFFERS 1
+G7 honest run on the rejected proof: CONTRADICTED OBLIGATIONS_CONTRADICTED 1
+G3 claim resting on an unidentified Nanoda: SATISFIED OBLIGATIONS_SATISFIED 0
+I1 lean compare --verdict-exit, sorryAx behind a literal: 1 | sorryAx declared: True
+I1 lean compare --verdict-exit, simple_add with literals: 0
+I2 crosskernel scope kernel, Fx.target, oxilean: ACCEPTED 0 [] axioms [] NOT_ASSESSED []
+I2 crosskernel scope kernel, Fx.target, oxilean+nanoda: INCOMPLETE 3 ['nanoda: ERROR/export_incompatibility'] axioms [] NOT_ASSESSED ['Attempted to insert duplicate Expr; not supported by this checker']
