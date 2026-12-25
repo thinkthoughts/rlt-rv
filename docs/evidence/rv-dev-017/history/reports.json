@@ -1,0 +1,776 @@
+{
+ "format": "rv-dev-017/history-reports/1",
+ "scanned": "52 repositories pushed since 2026-12-14, branches of RLT work, archives included",
+ "reports": [
+  {
+   "report_sha256": "0b46a5b763e522059b19d5c66943da9ed746108479660be5a654c2f2ae7a6d23",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "1bd0460a46e54212e0040f606ad13a8b82e2b16529aff9d6201cf9ed69573acd",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "746aea74ff04f513e7cfabeffa0faa053546c3fcccc5ce87add29ffdae701327",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "8bfaaa864c314e56cdb94279751257ecb50a8f799567a091ea08884ba91f7311",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "cab854731e7337429f86cfe108eb65e9943ee745c851ac09824de3110779f38f",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "3ec754b25a596398e400fb5d099ae6ebdc201b545e15fee9271309278a635f05",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/run-838505c/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "8c8d27b6ebfd94d9affd43bac587d3a3f0783ae4e376e1f2db4ab7c00a9d98d8",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/run-838505c/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "97f1a629f49f6f2aeac7d2d5e5c74fb84ed079686d1ea9e54fcc81abb236a9bd",
+   "assessment": "VERIFIED_PASS",
+   "targets": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/run-838505c/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "dbcc92ebbb7e5e2827310ba0328946461886321f47ad6b80c511035f186f1a3a",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/run-838505c/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e99f2d29c788e360184b6af53954793c00ae5ff13434433acd01cc0da495b168",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001:rlt-kf-001/evidence/run-838505c/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "02390ac467757f0cf76edf8db05b982f2fc9c9e1c2e17d821bfe94b53cfc8994",
+   "assessment": "VERIFIED_PASS",
+   "targets": 19,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "76478ade3ef817cf3921224f74a8f7216d79d4ace76b037faa37c8d9ca9e39bc",
+   "assessment": "VERIFIED_PASS",
+   "targets": 10,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "86991b131dc93f8e4454c253b94f748a1db89a6bf71da7e8052118e88b4714fd",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "976e03fdfc89b09595c1495e71bbabd3fbfa3af1a1562cf127877e359b47f951",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "bebed6d88618811c0dcdc44d25e198aea8f57c19c23ad4d4e90235492eb661cf",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "dbe23d3aac29f8accf66f58eea10b7b10ef9ac96a35dd106601e10554f2218aa",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "076cb013e2c1304e0af7e075dc00eb6f25aaae1dc96c1064eaff704d0e752151",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "23af5be01b9372f4fe00d47158ef401527e9f6e5299b50581a37047105bc87b2",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "3edf918491160e70c96715cea31b0e2a62c8f4a88962da0936ea5943a9846f0a",
+   "assessment": "VERIFIED_PASS",
+   "targets": 10,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "6cf20e1cacdd43ed9f62acc6de719a649e28e7c539835292af4ca267e8b9d94b",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "9e5cac3273b92685c8ef1b1490058dfba39e3275009916606ee9a2353c475d45",
+   "assessment": "VERIFIED_PASS",
+   "targets": 19,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e02495081b9fb0257cc93eef0e2e343481335328e0d6db846b878a1557e3566d",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/run-72a5c93/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "15d6b7371696f5a76fe164eead46c1a3ba5ea7a1f1dad57e893a1647128f9a42",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "2b32cf7990c85bebe33b8dcd911cbec095cc3ae32fcf8e748c8c1a61aa3135fd",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "6eb43d156a338308cbe7740a3dd5bb54f050d0860e89443c8f3fdb95d74b592f",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "841d594369b70e4acb5d064c295e87ea3ff1b89a1ed05775dbcaab0b9d5bb6c7",
+   "assessment": "VERIFIED_PASS",
+   "targets": 19,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "df8a27a493060bb2301b87747272f7a0f17c697a5ae8f6fd1380c21c93a76385",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e410feef583b36e16c3ec8d847bf46533bb7be5aabf6cfbdf89b52f0cdd8602a",
+   "assessment": "VERIFIED_PASS",
+   "targets": 10,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001c:rlt-kf-001c/evidence/vps-acceptance/rv-reconciliation.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "108dd07ab8ad0db6f270ab8eb7c367ee0cc02c4c4b01449196fbd2031848757d",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "4b74ae0b5cad9859f5812b23eacc47bcda7c56492a8080ebf9407171eedc5218",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "4fd0f1280097191e901f041e924068a7cd1525e4d9c51a29a2e06e5d4d86d583",
+   "assessment": "VERIFIED_PASS",
+   "targets": 12,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "c461f4249ac41a912cb2cbe9819c14cc5967d416e708ce7e5c4e54a3f38a28b4",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "e9fc98533736fa4436514e1a2fd1c4b4e2b1c84cf52724fbb2ab430a5fb72e5d",
+   "assessment": "VERIFIED_PASS",
+   "targets": 4,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "f53ded67bdad8da6bfc810c1fe5a86337d518b49212fe83f0d2c9dd0c34f4afc",
+   "assessment": "VERIFIED_PASS",
+   "targets": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/author-reconciliation/assessment.json",
+   "copies": 3
+  },
+  {
+   "report_sha256": "072d371466130c18527e146c36cfabfddd5571b8290a2bb39cce00c5e355263e",
+   "assessment": "VERIFIED_PASS",
+   "targets": 4,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "3a7e8a875f11e89580f84f3ef4af967e4e5bb7d78701da1285d5735af734bbff",
+   "assessment": "VERIFIED_PASS",
+   "targets": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "50d7711ae9a197087848fffcf0a86bcc6affe34e274ddfcf1a0d2aacc19096e9",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "71fcc690e51477d87655d1df857c54e788f2467793c33e1db9a6452ec5bccf12",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "93457066141449e87dcc4b15d5e7632cac76c9e45b9f63802e8a7cb75027db0c",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "b770f24084dac518202026e1f1a2b1bdec8159b3e2edbf2055ed8a2546ebb920",
+   "assessment": "VERIFIED_PASS",
+   "targets": 12,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/run-9292324/rlt-rv/assessment.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "17542942faecf82202ea01ed46ff9b4609196c418e0fe04d97c518de85ab1e63",
+   "assessment": "VERIFIED_PASS",
+   "targets": 12,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "71992120ece37033f6fc92fc868f73f752933600d4962128ecaf6174c8cd84b9",
+   "assessment": "VERIFIED_PASS",
+   "targets": 4,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "853fe01e46b5dfac78806c13a35ca6198d150c7ad5f9df678136bf317ff9837a",
+   "assessment": "VERIFIED_PASS",
+   "targets": 11,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "c4c94e2840bf610be2e5405e06ffa070b157d6e16b8664d7ad2ab7128f5ad2ab",
+   "assessment": "VERIFIED_PASS",
+   "targets": 5,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "e72551c94527ce486dde8813bf952c2340adf987586ef827470c659e08ab80e4",
+   "assessment": "VERIFIED_PASS",
+   "targets": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "e9e241df990cbb503c64d456960f75c2ff137d1ad291ba3719c8b72e8e4c96f6",
+   "assessment": "VERIFIED_PASS",
+   "targets": 6,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "first_seen": "Bounded-Failure-Window@rlt-kf-001d-stochastic:rlt-kf-002/evidence/vps-acceptance/run/rv/rv/reports/assessment.json",
+   "copies": 2
+  },
+  {
+   "report_sha256": "d9662d1f0c8d9afa9fa2a209a643562be0ea3572aa33ff4fa762177107af42de",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "lean4-itree@rlt-ac-001a-candidate:rlt-ac-001a/evidence/a4/sdk/N06V.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "a1d6b1393f781752e50b7a4b99f1653e334a3096a5b001954116d7c8fa964fe9",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [
+    "sorryAx"
+   ],
+   "first_seen": "lean4-itree@rlt-ac-001a-candidate:rlt-ac-001a/evidence/a4/sdk/P01.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "a7bfb6ec3a6fd82c93c6f4917a13d3329db2c32463665b58e9069bd221bfcf2c",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [
+    "P02.collapse"
+   ],
+   "first_seen": "lean4-itree@rlt-ac-001a-candidate:rlt-ac-001a/evidence/a4/sdk/P02.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "27194b009c83535157a7b2203cdcfac2c33f9becef80cdeb119bdcf0e735ae4e",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "lean4-itree@rlt-ac-001a-candidate:rlt-ac-001a/evidence/a4/sdk/S01.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "7a9f85f56cb2fb134edce6ffe10af43428c087a5ea640fc6a43cab4b0f86b594",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC01-wrong-statement.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "b6e1fd22c708c8e2c05ec6239a83e13c8f49cf1fd1141b8dc40a198cee839d56",
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC02-matching-challenge.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "eea418a60e8a871d203dd07e3b2aea10d27284e283a2bf5eaf92450e227c39ef",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC03-redefined-dependency.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "b3b45c301061fab73a8b492690431be2c42d67297f1196200769ed2af18d9b49",
+   "assessment": "PROOF_REJECTED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC04-invalid-proof-term.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e670f9912ca68bdee714e08ae738bd7ecc04b2d2218aff32c4fa79df3c9f3f8c",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [
+    "sorryAx"
+   ],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC05-admitted-proof.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "2a3cb81425185ebc833bf44ecb1f4b279146f22ba712118d140e458b8015165c",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [
+    "RLT.cheat"
+   ],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC06-unexpected-axiom.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "70ea793ac722d2bd5be5d5bc1207cfa6722e6e1f1c063f861bdb71df2943edbc",
+   "assessment": "NOT_ESTABLISHED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC07-missing-target.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "ac1f3ef7ed7e1f8e2865a08da46f11c89c13b4955bfaa20de8511f998d603cab",
+   "assessment": "PROOF_REJECTED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC08-missing-dependency.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "24a1584ebb625fce3b3bf0a0123e5668e85b2df9b455a6baa674070b1605cde4",
+   "assessment": "PROOF_REJECTED",
+   "targets": 1,
+   "axioms": [
+    "KGuardCollision.A"
+   ],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC09-depends-on-rejected.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "410219be469af36d0ff4e35bb9aa1767f36b6d25f7e9161df7e1f14e4a21a038",
+   "assessment": "UNRESOLVED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC10-fuel-exhaustion.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "0a432de54d0e71b4a9b1efaf68cd30cad573c5155222dd633722b5ef1f8c8ae5",
+   "assessment": "UNRESOLVED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC11-depends-on-unsupported.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "3200fa121d0da37c0191a075fc321afdbe7e16161a9e7596e6ec1d14529b781d",
+   "assessment": "UNRESOLVED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC12-deadline.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "60d6c2d48aab1f1a312d50464323e10655d4ddbec240f79f46994dc5602a987e",
+   "assessment": "UNRESOLVED",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC12b-memory-limit.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e1f455e58068f7735bf3414292c23e7b57b361b4ce298f58631a01ce16d4c988",
+   "assessment": "PROOF_REJECTED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC13-unsafe.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "82c4c5575947d594c3c9c0a8dbc40861f192e03825ba4c63a67fb5675786a17a",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC14-duplicate-declaration.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "834cfd16d197b81ab44f4bdca2b6eb30713c0540a016c777711fcbfa5bd19cd4",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15a-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "158ccc687ff670670d9c7d79ed98827dc4c1d845327ec66875795b587c4550fc",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15b-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "f16daf22f976b4f425239e0a808fdeea2b0b47e188e1050b2be8ea0547982384",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15c-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "c281062caf21ab08d751ef91f7a40520d2d1831fe9c4eb228f7c533a3b6c0232",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15d-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "80754b1780b21d4f87daf1def506ce1dd52972c0f6fc4f2490267b51a7925113",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15e-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "e39466412b6e636bf7fe9c56dfbe04801489c192fdb2310f4300b9a91c27cdea",
+   "assessment": "INVALID",
+   "targets": 0,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC15f-malformed-export.json",
+   "copies": 1
+  },
+  {
+   "report_sha256": "083a004184c31546251d6839e6a530639310120077bab62fad875eb16f0257ff",
+   "assessment": "UNRESOLVED",
+   "targets": 1,
+   "axioms": [],
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-001/evidence/reports/NC16-duplicate-records.json",
+   "copies": 1
+  }
+ ]
+}

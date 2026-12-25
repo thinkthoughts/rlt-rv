@@ -1,0 +1,82 @@
+{
+ "format": "rv-dev-017/history-rebuilt/1",
+ "method": "rebuilt from the pinned sources with the pinned Lean and Mathlib cache; the digest equals the one in the original record",
+ "corrected_adapter": "candidate code with a developer build of pinned OxiLean",
+ "RLT-KF": {
+  "001": {
+   "solution_sha256": "547eb5ff4002378bdad90247ac06f0f155be444f5ef6a6986de5e7ffb6e67336",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "targets": 11,
+   "assessment": "VERIFIED_PASS",
+   "bases": [
+    "CANONICAL"
+   ]
+  },
+  "001c": {
+   "solution_sha256": "0bae033e3493b4ac7692f8f5e040563dd6db6dc6587c84ff6009cc8eb58738be",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "targets": 57,
+   "assessment": "VERIFIED_PASS",
+   "bases": [
+    "CANONICAL"
+   ]
+  },
+  "002": {
+   "solution_sha256": "1bdd9672e888136d9f3859e8070e9b1dbc395759905d0ec0d543dd574e17ce57",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "targets": 46,
+   "assessment": "VERIFIED_PASS",
+   "bases": [
+    "CANONICAL"
+   ]
+  },
+  "003": {
+   "solution_sha256": "a3936e9ac05d915b23fa4089d4f12a51496e6a9a5322d893e12990dcc02a8d19",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "assessment": "NOT_RUN",
+   "note": "the accepted reader ran out of memory here (8 GB) on this 239 MB export"
+  }
+ },
+ "RLT-LEANQEC-CONTRIB-001B": {
+  "proof": {
+   "sha256": "82777c9995b7a962d885f62f9c1a1bc0d6f1759155755ac9bbd523282e8f35be",
+   "lean": "4.30.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "assessment": "VERIFIED_PASS",
+   "targets": 1,
+   "axioms_behind_literal_constants": []
+  },
+  "correspondence": {
+   "sha256": "15620458ef6de6e73f4458b4ee8c9abeb4501c906e519c985ed9fba84c8938cc",
+   "lean": "4.30.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   },
+   "assessment": "VERIFIED_PASS",
+   "targets": 7,
+   "axioms_behind_literal_constants": []
+  }
+ }
+}

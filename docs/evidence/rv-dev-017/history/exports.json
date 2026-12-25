@@ -1,0 +1,694 @@
+{
+ "format": "rv-dev-017/history-exports/1",
+ "exports": [
+  {
+   "sha256": "f2db4f3b9b9fec803ff938e69e287ae36a093ad7fa5f52c9b08e58028708923d",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/evidence/vps-script-test/rlt-dop-001a-evidence.tar.gz!gz!evidence/A6b-controls/I07.ndjson",
+   "copies": 2,
+   "lean": "4.37.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "26ccb9b527fb0bbc909b7a16abc43be0f367ff8f8a52ca1fdc459fc65eeb438a",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/evidence/vps-script-test/rlt-dop-001a-evidence.tar.gz!gz!evidence/A6b-controls/V10.ndjson",
+   "copies": 1,
+   "lean": "4.29.1",
+   "axioms": {}
+  },
+  {
+   "sha256": "52af86c03ab9c13b1d54733be83e0a24acb60563c75e2650db09d9ade583da99",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/cut_at_record.ndjson",
+   "copies": 1,
+   "lean": "4.37.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "6ee199f4af69453d590ab7803f07efabbe9ef592811ffb05493a63eecdfb2e1a",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/cut_in_record.ndjson",
+   "copies": 1,
+   "lean": null,
+   "unreadable": "line 639: not JSON (Expecting ',' delimiter: line 1 column 37 (char 36))"
+  },
+  {
+   "sha256": "9d6b9dd66f209ce5916dffcc810d0d7527bf8def621ef5dc9c5fda5c8e8dd21d",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/header_only.ndjson",
+   "copies": 1,
+   "lean": "4.37.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "10ada11aeccdbdbb554d5f25ff86507bdcf9dea5e90c95298eb7b9f1f56d4616",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/hole.ndjson",
+   "copies": 1,
+   "lean": "4.37.0",
+   "axioms": {
+    "sorryAx": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "c72cc3ded2118b5969c74c2c54b5c9bbb51b763b482170b92d87e7264f4ff6f5",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/weakened.ndjson",
+   "copies": 1,
+   "lean": "4.37.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "a7793e148148a3af34d5f3ec6d6ae66fd08988eb2840bc1dabfd8ff51dc90167",
+   "first_seen": "doppio@rlt-dop-001a:research/rlt-dop-001/001A/inputs/without_bool.ndjson",
+   "copies": 1,
+   "lean": "4.29.1",
+   "axioms": {}
+  },
+  {
+   "sha256": "d35cb874ae1ce9632e6db943a01feb2b1bb5889e8c4b38cc2484f5b3f1347ec4",
+   "first_seen": "lean4-itree@rlt-ac-001a-candidate:rlt-ac-001a/evidence/a3/L.ndjson.xz!xz",
+   "copies": 1,
+   "lean": "4.36.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "4bd01f5f2e7402e19cbdc8658e6b1ae150962b803848804d4ed20a141e649ade",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_bignat_axiom.ndjson",
+   "copies": 1,
+   "lean": "y",
+   "axioms": {
+    "a": "NOT_ESTABLISHED"
+   }
+  },
+  {
+   "sha256": "fc90e43bb142ee132819adea44865cf276a516a1ff42bd1a323aa111c3b3a468",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_doubling_bomb.ndjson",
+   "copies": 1,
+   "lean": "y",
+   "axioms": {
+    "b": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "7bf8dc521526e549343b8cc9f72545199fd3c3cbbc5fc3c5c87c95182062e889",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_escapes.ndjson",
+   "copies": 1,
+   "lean": "y",
+   "axioms": {}
+  },
+  {
+   "sha256": "e595d0b9e83292a2fdd49d899bbb648aced1c8c497606074c85851e17de4290c",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_meta_only.ndjson",
+   "copies": 1,
+   "lean": "y",
+   "axioms": {}
+  },
+  {
+   "sha256": "4ef6d64908b3b120c23fb383eea6a56b059efc51c87b01b39d1427e4e39bf49b",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_nat_add_succ.ndjson",
+   "copies": 1,
+   "lean": "4.27.0-rc1",
+   "unreadable": "line 105: malformed def record"
+  },
+  {
+   "sha256": "18d5ea6200f997420dc0035126989b38db1e65802d60a97d68b396146daa5ab9",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_parity_head.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "e0812d025d9fc8d55243fd93f0f897e2e440aebc3eaa9a01b36024fe3a6a5b25",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_point_swap.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_simple_add.ndjson",
+   "copies": 6,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "7faf7634b945eb0ba7901aa92dfd94d882eb87f4cebe88f0642a01e7b0e5c453",
+   "first_seen": "oxilean@master:crates/oxilean-export/fuzz/corpus/fuzz_ndjson_parse/seed_tree_forest.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "6accd4ddc9a4001cd5704b43500e0eecd50982cab37f109d24469c54fc1803c6",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/CongruenceFirst.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "4c67963332799ad566b93a3223c16964d876b701dcc053a95fd9882bd719a2ec",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/CtorListLie.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "83ba9f0e02f0622e6fdbf3ad47aefa3ec8a594cbd34b1fc14f8fd1f95ff01cb7",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/DeepTerm.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/KGuardCollision.ndjson",
+   "copies": 2,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "KGuardCollision.A": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "e11271fff06caf6c197b182384d31a95a16b4a383c51b7aee873834389d76e38",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/NestedReduction.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "d8008edad0a944ea3df030e859c3ce7e9634493bf5f9643fe22fad32ab738968",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/Parity.isEven.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "ed7c545acc77f3cff50be3377a4bbff971384122d7a7bc7898cbcb5ef4dd0a22",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/ProjOutOfProp.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/ProjRecIndexed.ndjson",
+   "copies": 2,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "1bd921918ec04e8a9b30facc9f4fea1ce51a5482c9f6820d15b90b7cae2213a2",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/QuotPartialApp.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "a7fcb06a69cb6616821d990d769c36b7e8f11a4489a1f68aca1698aac9893cc9",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecNameFlat.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "0df8e3d31665a47128aa6da412df065936637a8ae4cafe623e37a3fb06d908cf",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecNameMixedStyle.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "1f36640514c59330a0f6bd7faab1f5c5fd078155bd809272555d9682a68a5af0",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecNameMixedStyleTruth.ndjson",
+   "copies": 1,
+   "lean": null,
+   "unreadable": "constant A.rec declared twice (ambiguous identity)"
+  },
+  {
+   "sha256": "1ab47077e7aa6400eaf11bf02cd8800ef770392bbd846e04a5298f219aa1d919",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecRuleControl.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "9f88927a96df3c7b439b1d6441e199b0f9e1504a9d8d7a29dad468b0bd3cc8a9",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecRuleJunk.ndjson",
+   "copies": 2,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "eaf3c38c0638fe1b2d6b42b5a38eb5ebe9136dcc39fc07bfa0e33057db81d63a",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/RecRuleTruth.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "0045dcc517338f12f925d8ee7858a07771e2cee02e5c3b7ec25123cb127a8b44",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/ReductionChain.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "b2330cfaef509d81f17aef1f17b244904d11ae5af3392f608709d3a7a6b4eb10",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/SharedSubterms.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "82059d8cbd794a397c74146ad859fe2936805a5d7cf3134a7269c0c1a3bcac46",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/Syntax.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "3bf3e6a8497fa6aabe0b882a734ed187c392d6826bc906634a2438990db5678b",
+   "first_seen": "oxilean@master:tests/fixtures/lean4export/Tree_Forest_full.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "d763ebfbee17bd455aadecd47526b01a07a9bb91f52ba8ce451b38e2b68962dc",
+   "first_seen": "oxilean@master:verify/differential/slices/init-2000.ndjson",
+   "copies": 1,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "7d0e881b6fea41199f9d771c519fbd2006fdfc6ecaf264f4110ed93ee52b9f08",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/IndexedProj-control.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/IndexedProj.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "65d7f6623f9595274394d501a808f91fe990284cae583073e764a94bbe47fde6",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/IndexedProjParam.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/negatives/IndexedProj-N1-two-constructors.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "99c1b4963ceba55e121ec97521eb22b19dd8d2e27df1ce3d6bedf26e8d1f04f1",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/negatives/IndexedProj-N2-field-out-of-range.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "b7e861ba35a08a2c6fa9246f547dce1047fb29534986c8027673397eff7a8f4b",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-nanoda-001/reproducer/negatives/IndexedProj-N3-not-an-inductive.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "8c57960ab0ac077455d0d03a6adc93e3593ae5c5f41fd39f3ca5f5039ed29355",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!Generated.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "4172409a42a3d647cf4c464f33f02059920085b75fd4f74a9cfc4508d4a7f5ef",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!M2Generated.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "173f5e548a5779d4bcf0f881367dbda09a055d8945606acd7a16a1a03b7c199a",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!M3aGenerated.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "4c756460cbb003340c5d085317cdb68e6017ad7fc72704015e7a7ee6a8379cf8",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!M3dGenerated.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "453664e200f121e538c525c356c68ea15bb7ecf8522470f905f8b6e17b65a192",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!ProverDefinitions.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "8a745f90fc1067286d0e74908f75de93ad61d508b93542e42be06457da0d2288",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!RLT001.ndjson",
+   "copies": 2,
+   "lean": "4.37.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "abee3935e2032803942fe0c0737ec79e49b8ea5c67d4eb474e312effa17432b9",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!RLT005Direct.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "903400b65dc9d34187b8b4b03feabbcf40a6e6e365cc28f2cf881d62439bcff2",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!RLT005Readings.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "ee5405a78ca978233c7794d7265e8057cd0c261044efaaa26c06dc90494482b7",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!RLT006BGP212.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "693347e27f5f00a7f058e7cbdf6d7ff20697ee00610c333a711faa056cad5ad0",
+   "first_seen": "oxilean@rlt-nanoda-001:rlt-oxi-002/evidence/exports/r2-official-release.tar.xz!xz!RLT007S3.ndjson",
+   "copies": 1,
+   "lean": "4.37.0-rc1",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "07c6620b8e7b62d37744c4b3bd167a9bb3ecf877b4d25cbe103577c90e721a4d",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1-c1:docs/evidence/rlt-oxi-001-integration/f1/c1/fixtures/DupEq.ndjson",
+   "copies": 1,
+   "lean": null,
+   "unreadable": "constant Eq declared twice (ambiguous identity)"
+  },
+  {
+   "sha256": "ef5e9b14afe387709ac67acd2b153fc3fda0354921b75672b84793f0d693e53a",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/BadProof.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "5f74d2c9b5bce60873fbae4511cfb751280e03d7c96c6a897561345b5a166eba",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/EqAfterQuot.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "198691eb5067bafa7a1afc2aee3649cb39d4c7a1be52076dd0723c967b2c03a3",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/IllFormedEq.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "COUNTERFEIT"
+   }
+  },
+  {
+   "sha256": "7dc976164ce546453daed3426f559659f9db638daf7b1f60939b5be6aa22fd40",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/LiftFirst.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "7d35aefa5ec6b64b1eec8a9a1950191c0e8a3906aff34d885c00b15f4544147b",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/Min.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "59c90dc043e22f160a47b6e695e34c86f6e771c0556d33ae97414a8b9971a705",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/NoEq.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "COUNTERFEIT"
+   }
+  },
+  {
+   "sha256": "66e781c6db24c084c561175f070f469d9b95beeb4b8e520607b9618821133f44",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/QuotMin.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "0d69e35a488e8520734b41165ba1c6097118ea3b409106f572f7761fb56506f3",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/Strings.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "0ec5bf8216baae56c455edb5d905e6ff45a023e49a1068d5fac610fe203e676f",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/WrongEq.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "b399ccaa5a4fb1a1e4b7c30819ab5fb19c4fb623b4650fc9768a94bf7e640295",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/WrongEqOnly.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "9a8d6582d16e70c4a23dea46421d26ecce2aac0c0d78e7d3326372c54f144fa3",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/f1/fixtures/WrongQuot.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Quot.sound": "COUNTERFEIT"
+   }
+  },
+  {
+   "sha256": "69737d6fac647c14cfa09c71de73f07105d533f1e8a38a4eb6790b47557bca16",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/Axioms.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "O3.compiled._native.native_decide.ax_1_1": "NAME_ONLY",
+    "O3.wish": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "ddfa3815c149b17401f6f33fc3b19a556b6e7a6c655bbd3e9a31ff0c5d67ba55",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/Chain.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "e9bde7dc7ac7547ef2d59d2b526d15ec9ef8b68d2543df0da3295d42678ba672",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/ChainBadProof.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "dbbfee946e5f700ad968f780d1477e91f3780c644b3dd6d92e9e0a8c34cb0366",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/ChainOther.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "34ee05c967594ca6d838c8a0f57e6ecc4f5a00fd15b7bb7f8bb86ebcbd37da5f",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/ChainRedefined.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "517c0a73a3b7e97ce5824edf869a962e12ab8520dae6df533e77803279071c93",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/ChainUndeclared.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "f22698a51256d9bb310eee7e4aeac3065d0d3d9426db95ca1aa850cc6912bc8c",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/Exec.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "45a54bc0253b970eca0b179464da3fbbaec661543718d500df1647a14d45bd66",
+   "first_seen": "rlt-rv@rlt-oxi-001-f1:docs/evidence/rlt-oxi-001-integration/o3/fixtures/exports/VelvetC16.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+   "first_seen": "rlt-rv@rlt-oxi-001:sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson",
+   "copies": 9,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "sorryAx": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "c3fa59dfaf6d768692c6464c6504c53b210d303b98376e879b1da86f79ebe1ba",
+   "first_seen": "rlt-rv@rlt-oxi-001:sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-redefined.ndjson",
+   "copies": 5,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "sorryAx": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "c92cf057c78f8b00fb6a5671b7b42168573a17ded4f869f95fded291d20597dd",
+   "first_seen": "rlt-rv@rlt-oxi-001:sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-wrong.ndjson",
+   "copies": 5,
+   "lean": "4.32.0-rc1",
+   "axioms": {
+    "sorryAx": "NAME_ONLY"
+   }
+  },
+  {
+   "sha256": "602b8f1d89fd185a650c1f5689e9b252130a7ed569d224353d9fce1dc1a2ce34",
+   "first_seen": "rlt-rv@rlt-oxi-001:sdk/src/rlt_sdk/demos/data/lean/simple_add.invalid-term.ndjson",
+   "copies": 5,
+   "lean": "4.32.0-rc1",
+   "axioms": {}
+  },
+  {
+   "sha256": "b788be5250781fa516d4697df80d3665d95fa49854e39a1fd2972f16044bd5de",
+   "first_seen": "rlt-rv@rlt-rv-006b2:tests/data/execution/b2-found/Alias.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "21bddc8deb9f46ebbdd18dbb6840bb5f19846cd58c9940556b1ec1fc699bd4d1",
+   "first_seen": "rlt-rv@rlt-rv-006b2:tests/data/execution/b2/Counterfeit.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {}
+  },
+  {
+   "sha256": "74587fd06aa31966d61a74605886bda5176497cb68f9cc94559a9f56bee55e20",
+   "first_seen": "rlt-rv@rlt-rv-006b2:tests/data/execution/b2/Shapes.ndjson",
+   "copies": 1,
+   "lean": "4.35.0",
+   "axioms": {
+    "B2.count_compiled._native.native_decide.ax_1_1": "NAME_ONLY",
+    "B2.wish": "NAME_ONLY",
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "def1401d270a09ca6dbe98f541d7be90690fedb6496630f196ad05175d01c48b",
+   "first_seen": "rlt@rlt-pde-001:research/pde-001/evidence/001e/relationships.ndjson",
+   "copies": 1,
+   "lean": "4.36.0",
+   "axioms": {
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "00d7d8bb8cf78a7edbbaf681c57e64e27798fac6659b34b43536830520bdad1e",
+   "first_seen": "rlt@rlt-pde-002-publication:research/pde-002/evidence/002d/domain/domain.ndjson",
+   "copies": 1,
+   "lean": "4.36.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  },
+  {
+   "sha256": "811e480b51af22c5d0b1f08ca13490d31e34373eae56f9fea2eda0253216529d",
+   "first_seen": "rlt@rlt-pde-002-publication:research/pde-002/evidence/002d/interval/interval.ndjson",
+   "copies": 1,
+   "lean": "4.36.0",
+   "axioms": {
+    "Classical.choice": "CANONICAL",
+    "Quot.sound": "CANONICAL",
+    "propext": "CANONICAL"
+   }
+  }
+ ],
+ "note": "Exports on the scanned branches when they were read again. Deliberately damaged fixtures are included."
+}
