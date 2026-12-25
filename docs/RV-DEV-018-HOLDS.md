@@ -9,7 +9,7 @@ State of the repository on 2026-12-24, at `main` `f21a1ea22b407d5ba7690996d00298
 | RV-DEV-016 | approved with conditions; no code | `b90572a44c5` | RV-DEV-017 accepted |
 | 006B2 | frozen, **acceptance held** | `3ba94cb77ba` | independent adjudication of **both** observations, then Dan |
 | 006B3 | frozen | `ddc92bc` | 006B2, then its own acceptance |
-| 006C, with amendments 001 to 005 | registered; amendment 005 conditionally approved; no code | `6ea86795` | 006B2 and 006B3 accepted; the accepted 017 and 018 as its base |
+| 006C, with amendments 001 to 005 | registered; amendment 005 conditionally approved; no code | `6ea8679674b` | 006B2 and 006B3 accepted; the accepted 017 and 018 as its base |
 | RLT-RV-009 | registered; no code | `97dc0de77ba` | the 006C path; Dan |
 | RLT-SDK-013 | registration approved; no code | by ID only, see below | the 006B2 hold, 006C |
 | RLT-RV-007B | registered; no code | `ae3a71b0374` | review of the registration |
