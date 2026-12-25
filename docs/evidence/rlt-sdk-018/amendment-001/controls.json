@@ -1,0 +1,104 @@
+{
+ "format": "rlt-sdk-018/controls-amendment-001/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED; ALL NOT_RUN",
+ "controls": [
+  {
+   "id": "DL01",
+   "title": "a stored format 1 or 2 workspace with a satisfied Lean-export obligation: reconciliation and reports",
+   "expect": "recomputed byte for byte"
+  },
+  {
+   "id": "DL02",
+   "title": "reconcile, report and replay on that workspace, default mode",
+   "expect": "verification DEPENDENCIES_NOT_ASSESSED on the first line and in the command's JSON; exit 3, where the accepted SDK gave 0"
+  },
+  {
+   "id": "DL03",
+   "title": "freeze, verify, export, inspect and status on that workspace",
+   "expect": "exit 0 for the completed operation; the same words on the first line"
+  },
+  {
+   "id": "DL04",
+   "title": "a format 1 or 2 workspace without Lean-export obligations",
+   "expect": "output and exit as accepted; dependencies NOT_APPLICABLE"
+  },
+  {
+   "id": "DL05",
+   "title": "a stored version 1 correspondence result loaded in Python",
+   "expect": "corresponds is False; status still says CORRESPONDS; dependencies says NOT_ASSESSED"
+  },
+  {
+   "id": "DL06",
+   "title": "a stored adapter report without the field, VERIFIED_PASS, loaded in Python",
+   "expect": "passed is False; assessment still says VERIFIED_PASS; dependencies says NOT_ASSESSED"
+  },
+  {
+   "id": "DL07",
+   "title": "verify-correspondence on a consistent version 1 document",
+   "expect": "exit 0 for consistency; the text says that dependencies are NOT_ASSESSED"
+  },
+  {
+   "id": "DL08",
+   "title": "an option, setting or argument that waives the dependency state",
+   "expect": "none exists; an attempt is refused"
+  },
+  {
+   "id": "DL09",
+   "title": "a contradicted legacy workspace",
+   "expect": "exit 1, as accepted"
+  },
+  {
+   "id": "DL10",
+   "title": "a legacy parent amended into format 3, with the exports run again",
+   "expect": "the new attempt carries its own state; the parent's stays NOT_ASSESSED"
+  },
+  {
+   "id": "DL11",
+   "title": "an RLT kernel certificate (RLT-OP-001, 002) in any format",
+   "expect": "dependencies NOT_APPLICABLE; result as accepted"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "DN01",
+   "change": "legacy success exits 0",
+   "detected_by": [
+    "DL02"
+   ]
+  },
+  {
+   "id": "DN02",
+   "change": "corresponds and passed follow the old word",
+   "detected_by": [
+    "DL05",
+    "DL06"
+   ]
+  },
+  {
+   "id": "DN03",
+   "change": "an amended child lends its state to the parent",
+   "detected_by": [
+    "DL10"
+   ]
+  },
+  {
+   "id": "DN04",
+   "change": "NOT_ASSESSED outranks a contradiction",
+   "detected_by": [
+    "DL09"
+   ]
+  },
+  {
+   "id": "DN05",
+   "change": "the qualification is written into stored documents",
+   "detected_by": [
+    "DL01"
+   ]
+  }
+ ],
+ "replaces": {
+  "DV05": "DL06",
+  "DK01": "stored documents byte for byte (DL01); exits follow DL02"
+ }
+}
