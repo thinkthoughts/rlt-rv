@@ -1,0 +1,320 @@
+{
+ "format": "rv-dev-018/expected/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED BEFORE THE HARNESS; NOT IMPLEMENTED",
+ "table": [
+  "4.32.0-rc1",
+  "4.35.0",
+  "4.37.0",
+  "4.37.1"
+ ],
+ "where": "targets[T].dependency_closure.dependencies = {status, missing}",
+ "runs": {
+  "LC01": [
+   {
+    "case": "string",
+    "assessment": "VERIFIED_PASS",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LC02": [
+   {
+    "case": "numeral",
+    "assessment": "VERIFIED_PASS",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LC03": [
+   {
+    "case": "literal-free",
+    "assessment": "VERIFIED_PASS",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LC04": [
+   {
+    "case": "ofList-sorry",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LC05": [
+   {
+    "case": "ofNat-axiom",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "Fx.assumed"
+    ]
+   }
+  ],
+  "LC06": [
+   {
+    "case": "ofList-false-propext",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "LC07": [
+   {
+    "case": "statement-only",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LC08": [
+   {
+    "case": "proof-only",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LC09": [
+   {
+    "case": "two-steps-below",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LC10": [
+   {
+    "case": "recursor-rule",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LC11": [
+   {
+    "case": "no-ofList",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "INCOMPLETE",
+    "missing": [
+     "String.ofList"
+    ],
+    "dependency_closure": "FAILED",
+    "axiom_policy": "UNRESOLVED",
+    "axioms": []
+   }
+  ],
+  "LC12": [
+   {
+    "case": "no-ofNat",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "INCOMPLETE",
+    "missing": [
+     "Char.ofNat"
+    ],
+    "dependency_closure": "FAILED",
+    "axiom_policy": "UNRESOLVED",
+    "axioms": []
+   }
+  ],
+  "LC13": [
+   {
+    "case": "no-Nat",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "INCOMPLETE",
+    "missing": [
+     "Nat"
+    ],
+    "dependency_closure": "FAILED",
+    "axiom_policy": "UNRESOLVED",
+    "axioms": []
+   }
+  ],
+  "LC14": [
+   {
+    "case": "ofList-rejected",
+    "assessment": "PROOF_REJECTED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "FAILED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LC15": [
+   {
+    "case": "ofList-unsupported",
+    "assessment": "UNRESOLVED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LC16": [
+   {
+    "case": "ofList-unsafe",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": []
+   },
+   {
+    "case": "ofList-partial",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "FAILED",
+    "axioms": []
+   }
+  ],
+  "LC17": [
+   {
+    "case": "version-4.36.0-string",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   },
+   {
+    "case": "version-4.36.0-literal-free",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   },
+   {
+    "case": "version-4.36.0-ofList-sorry",
+    "assessment": "NOT_ESTABLISHED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "FAILED",
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "LA01": [
+   {
+    "case": "simple_add-4.32.0-rc1",
+    "assessment": "VERIFIED_PASS",
+    "dependencies": "COMPLETE",
+    "missing": [],
+    "dependency_closure": "SATISFIED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ],
+  "LA02": [
+   {
+    "case": "version-4.32.0",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   },
+   {
+    "case": "version-4.32.0-rc2",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   },
+   {
+    "case": "version-v4.37.1",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   },
+   {
+    "case": "version-4.37.10",
+    "assessment": "UNRESOLVED",
+    "dependencies": "NOT_ASSESSED",
+    "missing": [],
+    "dependency_closure": "UNRESOLVED",
+    "axiom_policy": "SATISFIED",
+    "axioms": []
+   }
+  ]
+ },
+ "properties": {
+  "LC18": "both RLT readers give the oracle's closure on every case",
+  "LC19": "statement_closure_sha256 of every theorem in every tracked export equals the value at the accepted base",
+  "LC20": "dependency_status on a report without the field gives NOT_ASSESSED",
+  "LC21": "dependency_status given the export refuses a COMPLETE claim whose literal constants are absent",
+  "LC22": "the engine version is above the one of the base used; accepted suites agree (run separately)"
+ },
+ "oracle_mutants": [
+  "LM01",
+  "LM02",
+  "LM03",
+  "LM04",
+  "LM05",
+  "LM06",
+  "LM07",
+  "LM08"
+ ],
+ "needs_an_implementation": [
+  "LM09",
+  "LM10"
+ ]
+}
