@@ -1,0 +1,48 @@
+{
+ "id": "RLT-OXI-003 controls, amendment 003",
+ "registered": "2026-12-24, before the correction; found by the developer's own review of the first implementation",
+ "controls": [
+  {
+   "id": "A06",
+   "category": "axioms",
+   "title": "the target is itself a permitted axiom: nothing was proved",
+   "first_implementation": "ACCEPTED",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "declared as an axiom"
+    ]
+   }
+  },
+  {
+   "id": "A07",
+   "category": "axioms",
+   "title": "the closure holds a declaration marked unsafe",
+   "first_implementation": "ACCEPTED",
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "exit": 1,
+    "reasons": [
+     "unsafe or partial"
+    ]
+   }
+  }
+ ],
+ "mutants": [
+  {
+   "id": "X16",
+   "wrong_rule": "an axiom counts as a proved target",
+   "caught_by": [
+    "A06"
+   ]
+  },
+  {
+   "id": "X17",
+   "wrong_rule": "unsafe and partial declarations are ignored",
+   "caught_by": [
+    "A07"
+   ]
+  }
+ ]
+}

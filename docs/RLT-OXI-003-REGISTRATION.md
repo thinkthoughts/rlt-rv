@@ -110,3 +110,14 @@ Agreement of kernels says that these programs accepted these bytes. It shows nei
 ## Amendment 002, 2026-12-24, after the first run of the live targets
 
 **L08 deviates and stays recorded.** It was registered as `NOT_ESTABLISHED` for an unpermitted axiom. Both kernels reject that proof, as the accepted O2 matrix already says, so `REJECTED` comes first. The error was in the registration. L10 covers the intended case and is registered before it is run: a record that both kernels accept and that is itself an unpermitted axiom.
+
+## Amendment 003, 2026-12-24, found while reviewing the first implementation
+
+Two rules of the accepted single-kernel adapter were missing from part A, and no registered control would have shown it: a target that is itself an axiom, and unsafe or partial declarations under a target. Both ended as `ACCEPTED`. [controls-amendment-003.json](evidence/rlt-oxi-003/controls-amendment-003.json) registers A06, A07, X16 and X17 before the correction. `controls.json` is unchanged.
+
+Two further findings on the accepted base, [reproduced](evidence/rlt-oxi-003/findings/observed.txt) and **left uncorrected**:
+
+| Id | Finding |
+|---|---|
+| **G7** | The workspace reader of `lean verify` reports has the gap of G1. A report on a valid proof, read for an obligation on a rejected one, gives `VERIFIED_PASS`. The report format holds no export digest to compare, so a correction needs a new format version |
+| **G8** | Two theorems with different axioms, each `VERIFIED_PASS` alone, give `UNRESOLVED` when requested together: the adapter compares each target's axioms with OxiLean's list for all targets. This fails safe. The file is the one RV-DEV-017 changes, so it waits for that acceptance |

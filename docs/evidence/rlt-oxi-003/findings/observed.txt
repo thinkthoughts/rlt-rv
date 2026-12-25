@@ -1,0 +1,4 @@
+G7 report on the valid proof, read for the rejected one: VERIFIED_PASS None ACCEPTED MATCH
+G8 ['Fx.target'] VERIFIED_PASS []
+G8 ['trivial'] VERIFIED_PASS []
+G8 ['Fx.target', 'trivial'] UNRESOLVED [('trivial', [], ['Classical.choice', 'Quot.sound', 'propext'])]

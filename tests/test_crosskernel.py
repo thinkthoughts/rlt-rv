@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "sdk/src/rlt_sdk/demos/data/lean"
 SOL, ADM, GUARD = LEAN / "simple_add.solution.ndjson", LEAN / "simple_add.admitted.ndjson", LEAN / "upstream.KGuardCollision.ndjson"
 DOC = json.loads((ROOT / "docs/evidence/rlt-oxi-003/controls.json").read_text())
-CONTROLS = {c["id"]: c["expect"] for c in DOC["controls"]}
+EXTRA = json.loads((ROOT / "docs/evidence/rlt-oxi-003/controls-amendment-003.json").read_text())
+CONTROLS = {c["id"]: c["expect"] for c in DOC["controls"] + EXTRA["controls"]}
 EVIDENCE = {c["id"]: c["expect"] for c in DOC["evidence_controls"]}
 T = "simple_add"
 EXP = lean_export.read(str(SOL))
@@ -72,6 +73,8 @@ CASES = {
     "A03": ([O(), N()], {"export": GUARD, "targets": ["KGuardCollision.bad"], "permitted_axioms": ["KGuardCollision.A"], "reported": []}),
     "A04": ([O(), N()], {"reported": ["propext"]}),
     "A05": ([O(), N()], {}),
+    "A06": ([O(), N()], {"export": GUARD, "targets": ["KGuardCollision.A"], "permitted_axioms": ["KGuardCollision.A"]}),
+    "A07": ([O(), N()], {"export": "unsafe"}),
     "S01": ([O(), N()], {"digest": "f" * 64}),
     "S02": ([O(), N()], {"scope": "full"}),
 }
@@ -104,6 +107,9 @@ def prepare(d: Path, cid: str):
     x = ch.get("export", SOL)
     if x == "extra":
         x = extra_export(d)
+    elif x == "unsafe":
+        x = d / "unsafe.ndjson"
+        x.write_text(SOL.read_text().replace('"safety":"safe"', '"safety":"unsafe"', 1))
     elif x == "empty":
         x = d / "empty.ndjson"
         x.write_text(SOL.read_text().splitlines()[0] + "\n")
@@ -247,7 +253,7 @@ def evidence_case(eid: str, d: Path) -> str:
 class Controls(unittest.TestCase):
     def test_rosters_match(self):
         self.assertEqual({c for c in CASES if not c.startswith("_")}, set(CONTROLS))
-        self.assertEqual((len(CONTROLS), len(EVIDENCE)), (44, 15))
+        self.assertEqual((len(CONTROLS), len(EVIDENCE)), (46, 15))
 
     def test_registered_controls(self):
         only = os.environ.get("CK_ONLY", "").split(",") if os.environ.get("CK_ONLY") else None
