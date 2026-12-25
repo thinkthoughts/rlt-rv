@@ -52,6 +52,6 @@ Developer replay from a fresh GitHub clone at `5d87ecbc669086d4b705ad7a1f8a355b9
 
 ## Next
 
-1. Independent acceptance of RV-DEV-017, by its [handoff](https://github.com/thinkthoughts/rlt-rv/blob/rv-dev-017-axiom-identity/docs/RV-DEV-017-HANDOFF.md).
-2. Dan's approval of RV-DEV-018, with the four decisions in the plan.
+1. Scope-qualified independent acceptance of RV-DEV-017, by its [handoff](https://github.com/thinkthoughts/rlt-rv/blob/rv-dev-017-axiom-identity/docs/RV-DEV-017-HANDOFF.md).
+2. Dan has approved RV-DEV-018 and settled the plan's four decisions: [amendment 002](RV-DEV-018-AMENDMENT-002.md).
 3. The code, in the order the plan gives. [Holds and dependencies](RV-DEV-018-HOLDS.md).

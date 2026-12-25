@@ -1,0 +1,152 @@
+{
+ "format": "rv-dev-018/source-check/1",
+ "repository": "https://github.com/leanprover/lean4",
+ "checked": "2026-12-24",
+ "versions": {
+  "4.30.0": {
+   "commit": "d024af099ca4bf2c86f649261ebf59565dc8c622",
+   "files": {
+    "src/kernel/inductive.cpp": "483fd791504ada6cdf94e9eb63f13c62f5a3a0196367a83ce8cd896ad0408db5",
+    "src/kernel/type_checker.cpp": "ba68131f435bb85655da31c10d2cfec8cf9b6b1d7a2009bf9f8255af2a91040d",
+    "src/Lean/Expr.lean": "517126a4dd21436963fa35548e1a1e52d3c5c7c2aa5feecf6cfc78e9272d5945"
+   },
+   "literal_constants": [
+    "Char",
+    "Char.ofNat",
+    "List.cons",
+    "List.nil",
+    "Nat.succ",
+    "Nat.zero",
+    "String.ofList"
+   ],
+   "expansion_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "expansion_without_counter_type_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "literal_types": [
+    [
+     "natVal",
+     "Nat"
+    ],
+    [
+     "strVal",
+     "String"
+    ]
+   ]
+  },
+  "4.32.0-rc1": {
+   "commit": "b4812ae53eea93439ad5dce5a5c26591c31cb697",
+   "files": {
+    "src/kernel/inductive.cpp": "483fd791504ada6cdf94e9eb63f13c62f5a3a0196367a83ce8cd896ad0408db5",
+    "src/kernel/type_checker.cpp": "2c5501e2f2968899c7a627c78513ab85dda7390b07197237fcce0ea5202f3a88",
+    "src/Lean/Expr.lean": "7d4418bf9fef6f72eac422db70613848f849f074573392e79fb86fe745e79f7e"
+   },
+   "literal_constants": [
+    "Char",
+    "Char.ofNat",
+    "List.cons",
+    "List.nil",
+    "Nat.succ",
+    "Nat.zero",
+    "String.ofList"
+   ],
+   "expansion_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "expansion_without_counter_type_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "literal_types": [
+    [
+     "natVal",
+     "Nat"
+    ],
+    [
+     "strVal",
+     "String"
+    ]
+   ]
+  },
+  "4.35.0": {
+   "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+   "files": {
+    "src/kernel/inductive.cpp": "ad549d9a85bf75ea0405cd84f2c6759651c193474f7865ffc823d1467a79c7d6",
+    "src/kernel/type_checker.cpp": "26eae5ebb88f6f7da2c0a91f470aae4b74d370569dc5ca81b44b2d5c24c8df4e",
+    "src/Lean/Expr.lean": "b9a91d9d170201c2a3622b9c55d694466f54e0e1b8f6068a2d296ff98650169c"
+   },
+   "literal_constants": [
+    "Char",
+    "Char.ofNat",
+    "List.cons",
+    "List.nil",
+    "Nat.succ",
+    "Nat.zero",
+    "String.ofList"
+   ],
+   "expansion_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "expansion_without_counter_type_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "literal_types": [
+    [
+     "natVal",
+     "Nat"
+    ],
+    [
+     "strVal",
+     "String"
+    ]
+   ]
+  },
+  "4.37.0": {
+   "commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+   "files": {
+    "src/kernel/inductive.cpp": "75ffdd402ac27a8739e7993cb4194ec1c7dc2ca70ffc0e982083e7c2ad9a5625",
+    "src/kernel/type_checker.cpp": "dfbd9c2e6ba49a1471191b9ec752931e97e303588968931bb48a1d787fc071f1",
+    "src/Lean/Expr.lean": "3b518a0c39625e2feedf008ea540c47f39afc195d19c13619d466971c94cf05f"
+   },
+   "literal_constants": [
+    "Char",
+    "Char.ofNat",
+    "List.cons",
+    "List.nil",
+    "Nat.succ",
+    "Nat.zero",
+    "String.ofList"
+   ],
+   "expansion_sha256": "8efa2b8dabba106e326bd6b4c84052aaa1302b1937099e41dd38b44d4c308f2c",
+   "expansion_without_counter_type_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "literal_types": [
+    [
+     "natVal",
+     "Nat"
+    ],
+    [
+     "strVal",
+     "String"
+    ]
+   ]
+  },
+  "4.37.1": {
+   "commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+   "files": {
+    "src/kernel/inductive.cpp": "75ffdd402ac27a8739e7993cb4194ec1c7dc2ca70ffc0e982083e7c2ad9a5625",
+    "src/kernel/type_checker.cpp": "dfbd9c2e6ba49a1471191b9ec752931e97e303588968931bb48a1d787fc071f1",
+    "src/Lean/Expr.lean": "3b518a0c39625e2feedf008ea540c47f39afc195d19c13619d466971c94cf05f"
+   },
+   "literal_constants": [
+    "Char",
+    "Char.ofNat",
+    "List.cons",
+    "List.nil",
+    "Nat.succ",
+    "Nat.zero",
+    "String.ofList"
+   ],
+   "expansion_sha256": "8efa2b8dabba106e326bd6b4c84052aaa1302b1937099e41dd38b44d4c308f2c",
+   "expansion_without_counter_type_sha256": "b35b43e42f87b6a8c4609d6d8e47c305e0f9a018510d4f0bdb6feec3f9ab70c4",
+   "literal_types": [
+    [
+     "natVal",
+     "Nat"
+    ],
+    [
+     "strVal",
+     "String"
+    ]
+   ]
+  }
+ }
+}

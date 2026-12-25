@@ -1,0 +1,32 @@
+{
+ "correspondence-result/1, strict: genuine against sorryAx behind the literal": {
+  "status": "CORRESPONDS",
+  "exit": 0,
+  "closure": "IDENTICAL",
+  "axioms": {
+   "left": [],
+   "right": []
+  }
+ },
+ "correspondence-result/1, kernel: genuine against sorryAx behind the literal": {
+  "status": "CORRESPONDS",
+  "exit": 0,
+  "closure": "IDENTICAL",
+  "axioms": {
+   "left": [],
+   "right": []
+  }
+ },
+ "declaration-correspondence/1: the same pair": {
+  "class": "STRUCTURALLY_IDENTICAL_STRICT",
+  "axioms": []
+ },
+ "engine comparison: one engine rejects String.ofList": {
+  "closure of the theorem": "PASS",
+  "row class": "agree_pass"
+ },
+ "engine comparison: String.ofList by sorryAx": {
+  "closure of the theorem": "PASS",
+  "field for axioms or dependencies in the row": false
+ }
+}

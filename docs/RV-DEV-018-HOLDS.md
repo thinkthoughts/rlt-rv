@@ -1,11 +1,12 @@
 # Dependencies and holds
 
-State of the repository on 2026-12-24, at `main` `f21a1ea22b407d5ba7690996d00298c5032aa8cc`. This page records; it changes no status.
+State on 2026-12-24, after Dan's five decisions of that evening ([amendment 002](RV-DEV-018-AMENDMENT-002.md)).
 
 | Item | State | Pin | Waits for |
 |---|---|---|---|
-| **RV-DEV-017** | candidate frozen, developer evidence complete | `1b4ef3c50cb` | **independent acceptance** |
-| **RV-DEV-018** (P0) | registered, amended, prepared; no code | this branch | RV-DEV-017 accepted; Dan's approval naming three files |
+| **RV-DEV-017** | candidate frozen, developer evidence complete | `1b4ef3c50cb` | **scope-qualified independent acceptance**, naming the open literal defect |
+| **RV-DEV-018** (P0) | approved with amendments 001 and 002, prepared; no code | this branch | that acceptance of RV-DEV-017 |
+| **RLT-SDK-018** | registered for review; no code | branch `rlt-sdk-018-registration` | Dan's approval; RV-DEV-018 accepted |
 | RV-DEV-016 | approved with conditions; no code | `b90572a44c5` | RV-DEV-017 accepted |
 | 006B2 | frozen, **acceptance held** | `3ba94cb77ba` | independent adjudication of **both** observations, then Dan |
 | 006B3 | frozen | `ddc92bc` | 006B2, then its own acceptance |
@@ -29,8 +30,5 @@ State of the repository on 2026-12-24, at `main` `f21a1ea22b407d5ba7690996d00298
 |---|---|
 | RV-DEV-016 | may report `COMPLETE`; until then `NOT_ASSESSED` |
 | 006C | reads `dependencies`; anything but `COMPLETE` stays `UNLINKED` |
-| SDK, Studio | same report format with one more field inside `dependency_closure`; moving them to the new base is its own step |
-
-## Proposed for `main`, not applied
-
-The backlog on `main` still lists RV-DEV-018 as High. Proposed: **P0** · High, "Assessed; registered with amendment 001; prepared; waits for RV-DEV-017".
+| SDK | RLT-SDK-018 presents the dependency state; until then it shows version 1 results |
+| Studio | its own step, after Studio 002 |

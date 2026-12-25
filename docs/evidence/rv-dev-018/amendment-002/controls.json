@@ -1,0 +1,261 @@
+{
+ "format": "rv-dev-018/controls-amendment-002/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED; ALL NOT_RUN",
+ "table": [
+  "4.30.0",
+  "4.32.0-rc1",
+  "4.35.0",
+  "4.37.0",
+  "4.37.1"
+ ],
+ "groups": {
+  "LA": [
+   {
+    "id": "LA03",
+    "title": "a string-literal theorem in an export that names Lean 4.30.0 (altered header)",
+    "expect": "VERIFIED_PASS; COMPLETE"
+   },
+   {
+    "id": "LA04",
+    "title": "both exports of RLT-LEANQEC-CONTRIB-001B, rebuilt to their recorded digests",
+    "expect": "COMPLETE, and VERIFIED_PASS again; any other result is recorded as found",
+    "needs": "the rebuilt exports and pinned OxiLean"
+   },
+   {
+    "id": "LA05",
+    "title": "headers 4.30.1, 4.30.0-rc1, v4.30.0, an absent version",
+    "expect": "NOT_ASSESSED; never VERIFIED_PASS"
+   }
+  ],
+  "CR": [
+   {
+    "id": "CR01",
+    "title": "genuine export against itself with its indices renumbered, result/2",
+    "expect": "CORRESPONDS, exit 0; COMPLETE on both sides"
+   },
+   {
+    "id": "CR02",
+    "title": "genuine export against sorryAx behind the literal, result/1 and result/2, both profiles",
+    "expect": "DIFFERS, exit 1; axioms DIFFERENT and sorryAx listed on the right"
+   },
+   {
+    "id": "CR03",
+    "title": "sorryAx behind the literal on both sides, result/2",
+    "expect": "CORRESPONDS; sorryAx listed on both sides"
+   },
+   {
+    "id": "CR04",
+    "title": "String.ofList missing on one side, result/1 and result/2",
+    "expect": "NOT_ESTABLISHED, exit 3; the constant named; result/2 says INCOMPLETE for that side"
+   },
+   {
+    "id": "CR05",
+    "title": "the same export on both sides under Lean 4.36.0, result/2",
+    "expect": "NOT_ESTABLISHED, exit 3; NOT_ASSESSED on both sides"
+   },
+   {
+    "id": "CR06",
+    "title": "Lean 4.36.0 on both sides, and sorryAx behind the literal on one, result/2",
+    "expect": "DIFFERS, exit 1; NOT_ASSESSED shown as well"
+   },
+   {
+    "id": "CR07",
+    "title": "every input of the accepted correspondence tests, result/1",
+    "expect": "the document of the accepted base, byte for byte"
+   },
+   {
+    "id": "CR08",
+    "title": "dependency_status of any result/1 document, CORRESPONDS included",
+    "expect": "NOT_ASSESSED"
+   },
+   {
+    "id": "CR09",
+    "title": "a result/2 document edited to claim COMPLETE beside a missing constant, digest renewed",
+    "expect": "refused by check_result"
+   },
+   {
+    "id": "CR10",
+    "title": "a result/2 document with CORRESPONDS over a side that is not COMPLETE, digest renewed",
+    "expect": "refused by check_result"
+   },
+   {
+    "id": "CR11",
+    "title": "stored result/1 documents and the SDK's pin of result/1",
+    "expect": "still valid; RESULT_FORMAT unchanged"
+   }
+  ],
+  "RR": [
+   {
+    "id": "RR01",
+    "title": "research report on the pair of CR02, target only",
+    "expect": "closure and axioms DIFFERENT; class STRUCTURAL_DIFFERENCES"
+   },
+   {
+    "id": "RR02",
+    "title": "declaration-correspondence/2 under Lean 4.36.0",
+    "expect": "NOT_ASSESSED per row; the diagnosis says that dependencies are unassessed"
+   },
+   {
+    "id": "RR03",
+    "title": "the default report on every accepted input",
+    "expect": "declaration-correspondence/1, byte for byte as at the accepted base"
+   }
+  ],
+  "EC": [
+   {
+    "id": "EC01",
+    "title": "an engine rejects String.ofList",
+    "expect": "closure of the theorem FAIL for that engine"
+   },
+   {
+    "id": "EC02",
+    "title": "one engine rejects String.ofList, another accepts every record",
+    "expect": "row class kernel_disagreement"
+   },
+   {
+    "id": "EC03",
+    "title": "an engine leaves String.ofList unsupported",
+    "expect": "closure of the theorem UNSUPPORTED"
+   },
+   {
+    "id": "EC04",
+    "title": "String.ofList missing from the export",
+    "expect": "closure FAIL, undeclared_constant; row dependencies INCOMPLETE and the constant named"
+   },
+   {
+    "id": "EC05",
+    "title": "String.ofList by sorryAx, every record accepted by both engines",
+    "expect": "closure PASS and class agree_pass, as the outcome specification defines them; row dependencies COMPLETE with axioms [sorryAx]"
+   },
+   {
+    "id": "EC06",
+    "title": "Lean 4.36.0",
+    "expect": "row dependencies NOT_ASSESSED; the document's summary counts it"
+   },
+   {
+    "id": "EC07",
+    "title": "every accepted comparison input",
+    "expect": "all fields of the accepted base unchanged; only the new fields are added"
+   },
+   {
+    "id": "EC08",
+    "title": "outcome specification 1.0.0",
+    "expect": "same file, digest and vocabulary"
+   },
+   {
+    "id": "EC09",
+    "title": "dependency_status of a comparison without the new field",
+    "expect": "NOT_ASSESSED"
+   }
+  ],
+  "AX": [
+   {
+    "id": "AX01",
+    "title": "identities of every axiom in the fixtures of RV-DEV-017",
+    "expect": "unchanged, the three canonical pins included"
+   },
+   {
+    "id": "AX02",
+    "title": "all 45 controls and 15 mutants of RV-DEV-017 on the new code",
+    "expect": "as accepted, apart from the engine version"
+   }
+  ]
+ },
+ "mutants": [
+  {
+   "id": "RM01",
+   "change": "the strict reader adds no edges for literals",
+   "detected_by": [
+    "CR02",
+    "CR04",
+    "RR01"
+   ]
+  },
+  {
+   "id": "RM02",
+   "change": "result/2 gives CORRESPONDS for NOT_ASSESSED",
+   "detected_by": [
+    "CR05"
+   ]
+  },
+  {
+   "id": "RM03",
+   "change": "a document without the field counts as COMPLETE",
+   "detected_by": [
+    "CR08",
+    "EC09"
+   ]
+  },
+  {
+   "id": "RM04",
+   "change": "check_result ignores the dependency fields",
+   "detected_by": [
+    "CR09",
+    "CR10"
+   ]
+  },
+  {
+   "id": "RM05",
+   "change": "NOT_ASSESSED outranks a difference",
+   "detected_by": [
+    "CR06"
+   ]
+  },
+  {
+   "id": "RM06",
+   "change": "result/1 gains a field",
+   "detected_by": [
+    "CR07",
+    "CR11"
+   ]
+  },
+  {
+   "id": "RM07",
+   "change": "the engine comparison keeps the old closure",
+   "detected_by": [
+    "EC01",
+    "EC02",
+    "EC03",
+    "EC04"
+   ]
+  },
+  {
+   "id": "RM08",
+   "change": "rows leave out the axioms",
+   "detected_by": [
+    "EC05"
+   ]
+  },
+  {
+   "id": "RM09",
+   "change": "an unlisted version counts as COMPLETE in reporting",
+   "detected_by": [
+    "CR05",
+    "EC06",
+    "RR02"
+   ]
+  },
+  {
+   "id": "RM10",
+   "change": "4.30.0 is missing from the table",
+   "detected_by": [
+    "LA03"
+   ]
+  },
+  {
+   "id": "RM11",
+   "change": "versions are compared by prefix",
+   "detected_by": [
+    "LA05"
+   ]
+  },
+  {
+   "id": "RM12",
+   "change": "result/1 becomes NOT_ESTABLISHED for unlisted versions",
+   "detected_by": [
+    "CR07"
+   ]
+  }
+ ]
+}
