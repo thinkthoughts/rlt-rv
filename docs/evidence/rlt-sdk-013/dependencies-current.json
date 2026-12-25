@@ -74,7 +74,7 @@
    "id": "D09",
    "what": "Dan's go-ahead for implementation",
    "pin": null,
-   "state": "registration and amendments 001 and 002 APPROVED 2026-12-24; amendment 003 for review; go-ahead PENDING, after D01 to D07 and D14",
+   "state": "registration and amendments 001 to 003 APPROVED 2026-12-24; go-ahead PENDING, after D01 to D07 and D14",
    "needs": []
   },
   {
@@ -115,8 +115,8 @@
   {
    "id": "D14",
    "what": "RLT-SDK-018: dependency assessment in the SDK, workspace format 3, accepted",
-   "pin": "branch rlt-sdk-018-registration, amendment 001 at 5029f47787d2c27749877505725325ce9338e22b",
-   "state": "P0; REGISTRATION APPROVED, BEFORE THIS WORK (Dan, 2026-12-24); amendment 001 for review; unimplemented",
+   "pin": "branch rlt-sdk-018-registration, approval record at c48caf5369a500235998afcc2ba3a8f9a65aecf5",
+   "state": "P0; REGISTRATION AND AMENDMENT 001 APPROVED, BEFORE THIS WORK (Dan, 2026-12-24); unimplemented",
    "needs": [
     "D12"
    ]
