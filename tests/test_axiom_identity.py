@@ -452,6 +452,8 @@ def detect(ids) -> dict:
         b.close()
     return {"source": ox.__file__, "noticed": [i for i in ids if not (r[i]["as_registered"] if i in r else h[i])]}
 
+NEEDS_HISTORY = ("KO01", "KO02", "KO03", "KO06")  # they compare with the accepted base
+
 
 class AxiomIdentity(unittest.TestCase):
     @classmethod
@@ -471,8 +473,11 @@ class AxiomIdentity(unittest.TestCase):
 
     def test_behaviour_controls(self):
         self.assertEqual(set(BEHAVIOUR), {c["id"] for c in REGISTERED["behaviour_controls"]})
+        history = subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", BASE], capture_output=True).returncode == 0
         for i, f in BEHAVIOUR.items():
             with self.subTest(i):
+                if i in NEEDS_HISTORY and not history:  # scripts/replay.sh and source archives; main() never skips
+                    self.skipTest(f"needs Git history with {BASE[:12]}")
                 try:
                     self.assertIs(f(self.bench), True)
                 except ModuleNotFoundError as exc:
