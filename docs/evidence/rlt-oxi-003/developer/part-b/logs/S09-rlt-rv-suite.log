@@ -1,0 +1,10 @@
+...................s..s........................................................................correspondence: REFUSED: line 1: the meta header is missing
+...........................................................................................ssssssssss.s........................./usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmp61snbylg'>
+  _warnings.warn(warn_message, ResourceWarning)
+............../usr/local/lib/python3.13/tempfile.py:1021: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/tmpwzcqta0k'>
+  _warnings.warn(warn_message, ResourceWarning)
+....................................................
+----------------------------------------------------------------------
+Ran 289 tests in 1052.229s
+
+OK (skipped=13)

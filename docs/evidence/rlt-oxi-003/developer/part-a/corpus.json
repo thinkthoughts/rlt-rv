@@ -1,0 +1,396 @@
+{
+ "as_registered": 789,
+ "cells": 789,
+ "corpus_sha256": "8c5690913fa3fe1da1097874b203e91937a4ffcb4ccc0fefba046b39957bb999",
+ "deviations": 0,
+ "engines": {
+  "nanoda": {
+   "detail": "pinned digest and registered build record",
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "expectations": "REGISTERED",
+   "identity": "ESTABLISHED"
+  },
+  "nanoda-patched-candidate": {
+   "detail": "pinned digest and registered build record",
+   "executable_sha256": "18b9e9ce85a9a9388ebd9f942ced38cfc090bf9e86d306bc1fa9f28eb878fb9d",
+   "expectations": "REGISTERED",
+   "identity": "ESTABLISHED"
+  },
+  "oxilean": {
+   "detail": "pinned digest and registered build record",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "expectations": "REGISTERED",
+   "identity": "ESTABLISHED"
+  }
+ },
+ "exports": [
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson",
+   "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-redefined.ndjson",
+   "sha256": "c3fa59dfaf6d768692c6464c6504c53b210d303b98376e879b1da86f79ebe1ba"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 24,
+     "deviations": {},
+     "records": 24,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.challenge-wrong.ndjson",
+   "sha256": "c92cf057c78f8b00fb6a5671b7b42168573a17ded4f869f95fded291d20597dd"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.invalid-term.ndjson",
+   "sha256": "602b8f1d89fd185a650c1f5689e9b252130a7ed569d224353d9fce1dc1a2ce34"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 23,
+     "deviations": {},
+     "records": 23,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson",
+   "sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 4,
+     "deviations": {},
+     "records": 4,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 4,
+     "deviations": {},
+     "records": 4,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 4,
+     "deviations": {},
+     "records": 4,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson",
+   "sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 22,
+     "deviations": {},
+     "records": 22,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 22,
+     "deviations": {},
+     "records": 22,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 22,
+     "deviations": {},
+     "records": 22,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.ProjRecIndexed.ndjson",
+   "sha256": "53905a2f589da6eccda8081eb04bd88794b2374e39fcb9c2d98a5f448c93b28b"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 15,
+     "deviations": {},
+     "records": 15,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 15,
+     "deviations": {},
+     "records": 15,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 15,
+     "deviations": {},
+     "records": 15,
+     "unknown_records": []
+    }
+   },
+   "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.RecRuleJunk.ndjson",
+   "sha256": "9f88927a96df3c7b439b1d6441e199b0f9e1504a9d8d7a29dad468b0bd3cc8a9"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson",
+   "sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProj-N2-field-out-of-range.ndjson",
+   "sha256": "99c1b4963ceba55e121ec97521eb22b19dd8d2e27df1ce3d6bedf26e8d1f04f1"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProj-N3-not-an-inductive.ndjson",
+   "sha256": "b7e861ba35a08a2c6fa9246f547dce1047fb29534986c8027673397eff7a8f4b"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProj-control.ndjson",
+   "sha256": "7d0e881b6fea41199f9d771c519fbd2006fdfc6ecaf264f4110ed93ee52b9f08"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 3,
+     "deviations": {},
+     "records": 3,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+   "sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 8,
+     "deviations": {},
+     "records": 8,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 8,
+     "deviations": {},
+     "records": 8,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 8,
+     "deviations": {},
+     "records": 8,
+     "unknown_records": []
+    }
+   },
+   "path": "src/rlt_rv/data/nanoda/IndexedProjParam.ndjson",
+   "sha256": "65d7f6623f9595274394d501a808f91fe990284cae583073e764a94bbe47fde6"
+  },
+  {
+   "engines": {
+    "nanoda": {
+     "as_registered": 81,
+     "deviations": {},
+     "records": 81,
+     "unknown_records": []
+    },
+    "nanoda-patched-candidate": {
+     "as_registered": 81,
+     "deviations": {},
+     "records": 81,
+     "unknown_records": []
+    },
+    "oxilean": {
+     "as_registered": 81,
+     "deviations": {},
+     "records": 81,
+     "unknown_records": []
+    }
+   },
+   "path": "tests/data/correspondence/RLT001.ndjson",
+   "sha256": "8a745f90fc1067286d0e74908f75de93ad61d508b93542e42be06457da0d2288"
+  }
+ ],
+ "format": "rlt-rv/cross-kernel-corpus-result/1",
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "status": "AS_REGISTERED",
+ "tool_sha256": "cb87cbea79e62237073f63b160f68a32a8e1b4b16b367787ae7dae464ef19121"
+}

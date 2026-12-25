@@ -1,0 +1,229 @@
+{
+ "X01": {
+  "caught": true,
+  "caught_by": [
+   "G01",
+   "G02",
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "O02",
+   "O03",
+   "O04",
+   "O05",
+   "O06",
+   "T01",
+   "T02",
+   "T03",
+   "T04",
+   "T05",
+   "T06",
+   "T07"
+  ],
+  "registered": [
+   "O02",
+   "O04",
+   "O05",
+   "M01"
+  ],
+  "wrong_rule": "a non-verdict counts as acceptance"
+ },
+ "X02": {
+  "caught": true,
+  "caught_by": [
+   "M02",
+   "O03"
+  ],
+  "registered": [
+   "O03",
+   "M02"
+  ],
+  "wrong_rule": "the local cell stands in for the closure"
+ },
+ "X03": {
+  "caught": true,
+  "caught_by": [
+   "G01",
+   "G02",
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "O02",
+   "O03",
+   "O04",
+   "O05",
+   "O06",
+   "T01",
+   "T02",
+   "T03",
+   "T04",
+   "T05",
+   "T06",
+   "T07"
+  ],
+  "registered": [
+   "O02",
+   "O04",
+   "T06"
+  ],
+  "wrong_rule": "one accepting kernel is enough"
+ },
+ "X04": {
+  "caught": true,
+  "caught_by": [
+   "T01"
+  ],
+  "registered": [
+   "T01"
+  ],
+  "wrong_rule": "the pinned executable digest is ignored"
+ },
+ "X05": {
+  "caught": true,
+  "caught_by": [
+   "T02"
+  ],
+  "registered": [
+   "T02"
+  ],
+  "wrong_rule": "an unidentified build is run"
+ },
+ "X06": {
+  "caught": true,
+  "caught_by": [
+   "T05",
+   "T07"
+  ],
+  "registered": [
+   "T05",
+   "T07"
+  ],
+  "wrong_rule": "executable and export are not measured again after the run"
+ },
+ "X07": {
+  "caught": true,
+  "caught_by": [
+   "D02"
+  ],
+  "registered": [
+   "D02"
+  ],
+  "wrong_rule": "an optional rejection is ignored"
+ },
+ "X08": {
+  "caught": true,
+  "caught_by": [
+   "G01",
+   "G02"
+  ],
+  "registered": [
+   "G01",
+   "G02"
+  ],
+  "wrong_rule": "the best target decides the overall status"
+ },
+ "X09": {
+  "caught": true,
+  "caught_by": [
+   "A01"
+  ],
+  "registered": [
+   "A01"
+  ],
+  "wrong_rule": "sorryAx is treated like any permitted axiom"
+ },
+ "X10": {
+  "caught": true,
+  "caught_by": [
+   "A03",
+   "A04"
+  ],
+  "registered": [
+   "A03",
+   "A04"
+  ],
+  "wrong_rule": "reported axioms are not compared"
+ },
+ "X11": {
+  "caught": true,
+  "caught_by": [
+   "P02",
+   "S02"
+  ],
+  "registered": [
+   "P02"
+  ],
+  "wrong_rule": "open axiom and literal gates do not hold back scope full"
+ },
+ "X12": {
+  "caught": true,
+  "caught_by": [
+   "W02"
+  ],
+  "registered": [
+   "W02"
+  ],
+  "wrong_rule": "an unregistered profile can accept"
+ },
+ "X13": {
+  "caught": true,
+  "caught_by": [
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E10",
+   "E12",
+   "E13"
+  ],
+  "registered": [
+   "E02",
+   "E03",
+   "E04",
+   "E05"
+  ],
+  "wrong_rule": "evidence is checked by its digests only"
+ },
+ "X14": {
+  "caught": true,
+  "caught_by": [
+   "E06"
+  ],
+  "registered": [
+   "E06"
+  ],
+  "wrong_rule": "evidence is not bound to its request"
+ },
+ "X15": {
+  "caught": true,
+  "caught_by": [
+   "W01"
+  ],
+  "registered": [
+   "W01"
+  ],
+  "wrong_rule": "an exit status of 0 from a whole-file checker counts as PASS"
+ },
+ "X16": {
+  "caught": true,
+  "caught_by": [
+   "A06"
+  ],
+  "registered": [
+   "A06"
+  ],
+  "wrong_rule": "an axiom counts as a proved target"
+ },
+ "X17": {
+  "caught": true,
+  "caught_by": [
+   "A07"
+  ],
+  "registered": [
+   "A07"
+  ],
+  "wrong_rule": "unsafe and partial declarations are ignored"
+ }
+}

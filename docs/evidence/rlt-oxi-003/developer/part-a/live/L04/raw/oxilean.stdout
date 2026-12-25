@@ -1,0 +1,198 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.32.0-rc1",
+    "file_lean_githash": "b4812ae53eea93439ad5dce5a5c26591c31cb697"
+  },
+  "input": {
+    "path": "/tmp/rlt-ck-hkxaw5te/export.ndjson",
+    "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+    "size_bytes": 36895,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 24,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 4
+  },
+  "unsupported_features": [],
+  "rejected": [],
+  "decls": [
+    {
+      "name": "Eq",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 138,
+      "detail": null
+    },
+    {
+      "name": "Nat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 88,
+      "detail": null
+    },
+    {
+      "name": "outParam",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 9,
+      "detail": null
+    },
+    {
+      "name": "HAdd",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 609,
+      "detail": null
+    },
+    {
+      "name": "HAdd.hAdd",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 95,
+      "detail": null
+    },
+    {
+      "name": "Add",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 244,
+      "detail": null
+    },
+    {
+      "name": "Add.add",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 37,
+      "detail": null
+    },
+    {
+      "name": "instHAdd",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 62,
+      "detail": null
+    },
+    {
+      "name": "PUnit",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 69,
+      "detail": null
+    },
+    {
+      "name": "PProd",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 192,
+      "detail": null
+    },
+    {
+      "name": "Nat.below",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 69,
+      "detail": null
+    },
+    {
+      "name": "Nat.brecOn.go",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 291,
+      "detail": null
+    },
+    {
+      "name": "Nat.brecOn",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 72,
+      "detail": null
+    },
+    {
+      "name": "Nat.casesOn",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 54,
+      "detail": null
+    },
+    {
+      "name": "Nat.add.match_1",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 150,
+      "detail": null
+    },
+    {
+      "name": "Nat.add._f",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 168,
+      "detail": null
+    },
+    {
+      "name": "Nat.add",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 48,
+      "detail": null
+    },
+    {
+      "name": "instAddNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 16,
+      "detail": null
+    },
+    {
+      "name": "OfNat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 174,
+      "detail": null
+    },
+    {
+      "name": "OfNat.ofNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 39,
+      "detail": null
+    },
+    {
+      "name": "instOfNatNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 13,
+      "detail": null
+    },
+    {
+      "name": "rfl",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 20,
+      "detail": null
+    },
+    {
+      "name": "sorryAx",
+      "kind": "axiom",
+      "verdict": "verified",
+      "micros": 4,
+      "detail": null
+    },
+    {
+      "name": "simple_add",
+      "kind": "thm",
+      "verdict": "verified",
+      "micros": 50,
+      "detail": null
+    }
+  ]
+}

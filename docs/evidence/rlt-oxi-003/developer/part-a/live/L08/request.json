@@ -1,0 +1,25 @@
+{
+ "engines": {
+  "nanoda": {
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "role": "required"
+  },
+  "oxilean": {
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "role": "required"
+  }
+ },
+ "export": {
+  "path": "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson",
+  "sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f"
+ },
+ "format": "rlt-rv/cross-kernel-request/1",
+ "id": "L08",
+ "permitted_axioms": [],
+ "scope": "kernel",
+ "targets": [
+  {
+   "name": "KGuardCollision.bad"
+  }
+ ]
+}

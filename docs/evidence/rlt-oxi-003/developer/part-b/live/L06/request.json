@@ -1,0 +1,25 @@
+{
+ "engines": {
+  "nanoda-patched-candidate": {
+   "executable_sha256": "18b9e9ce85a9a9388ebd9f942ced38cfc090bf9e86d306bc1fa9f28eb878fb9d",
+   "role": "required"
+  },
+  "oxilean": {
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "role": "required"
+  }
+ },
+ "export": {
+  "path": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+  "sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085"
+ },
+ "format": "rlt-rv/cross-kernel-request/1",
+ "id": "L06",
+ "permitted_axioms": [],
+ "scope": "kernel",
+ "targets": [
+  {
+   "name": "Idx.get"
+  }
+ ]
+}

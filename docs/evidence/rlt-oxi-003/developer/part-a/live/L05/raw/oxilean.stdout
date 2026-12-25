@@ -1,0 +1,51 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.37.0-rc1",
+    "file_lean_githash": "0b77e12952ad39077d80d8bd6b66d601f225c321"
+  },
+  "input": {
+    "path": "/tmp/rlt-ck-xjhaqwij/export.ndjson",
+    "sha256": "c31f3d7f49aa641056cbac36518f432f518f7ea28e5c229e74d8f11ebd0e4085",
+    "size_bytes": 5733,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 3,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 0
+  },
+  "unsupported_features": [],
+  "rejected": [],
+  "decls": [
+    {
+      "name": "Nat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 113,
+      "detail": null
+    },
+    {
+      "name": "Idx",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 69,
+      "detail": null
+    },
+    {
+      "name": "Idx.get",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 14,
+      "detail": null
+    }
+  ]
+}

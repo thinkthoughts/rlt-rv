@@ -1,0 +1,784 @@
+{
+ "classes": {
+  "agree_pass": 24
+ },
+ "dependencies": {
+  "assessment": "NOT_ASSESSED",
+  "gate": "RV-DEV-018",
+  "literals_in_export": true
+ },
+ "engines": [
+  {
+   "coverage": {
+    "outcomes": {
+     "PASS": 24
+    },
+    "records": 24,
+    "uncovered": [],
+    "uncovered_truncated": false,
+    "with_verdict": 24
+   },
+   "engine": "nanoda",
+   "evidence_basis": "export_replay",
+   "family": "nanoda",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "54eed3c92aa9cbf4aa3f21cb35998e6d25cccb059de09703b2f30d7a20133c8b",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 0,
+    "max_rss_kib_children": 24660,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.007
+   },
+   "raw": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "c91b6bfec7763c41ff6af959a128dea16e0cdfa7f2bb4dbcdcbac2d016c2f250"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 0",
+    "status": "completed"
+   }
+  },
+  {
+   "coverage": {
+    "outcomes": {
+     "PASS": 24
+    },
+    "records": 24,
+    "uncovered": [],
+    "uncovered_truncated": false,
+    "with_verdict": 24
+   },
+   "engine": "oxilean",
+   "evidence_basis": "export_replay",
+   "family": "oxilean",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "e3217d950955239ebe4e3021ec8e25cce1ec8462b61734c55fb808b21138ccb8",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 0,
+    "max_rss_kib_children": 24788,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.013
+   },
+   "raw": {
+    "stderr": "885b83ab7ff8995a12f297ccb0e79e02313a546158747b351d71f82b5f2d01de",
+    "stdout": "2036cfb3d763eb5bbea7a24c7b6a13bb2e6a93e31a28425d48d9f1f7f471f477"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 0",
+    "status": "completed"
+   }
+  }
+ ],
+ "exit": 1,
+ "export": {
+  "format": "3.1.0",
+  "lean_version": "4.32.0-rc1",
+  "records": 24,
+  "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6",
+  "size_bytes": 36895
+ },
+ "format": "rlt-rv/cross-kernel-evidence/1",
+ "format_status": "PROVISIONAL",
+ "id": "L04",
+ "limits": {
+  "memory_mib": 4096,
+  "timeout_s": 900
+ },
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "profiles": {
+  "registered": true,
+  "sha256": "9d0ba2b7a8626fe9d7cc4fb33955643131f30309f69ec5d48434144e7c22cf41"
+ },
+ "records": {
+  "Add": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "Add.add": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Eq": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "HAdd": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "HAdd.hAdd": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "Nat.add": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.add._f": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.add.match_1": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.below": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.brecOn": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.brecOn.go": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat.casesOn": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "OfNat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "OfNat.ofNat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "PProd": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "PUnit": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "instAddNat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "instHAdd": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "instOfNatNat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "outParam": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "rfl": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "simple_add": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "thm"
+  },
+  "sorryAx": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "axiom"
+  }
+ },
+ "request_sha256": "e53ddcbdfd12e2340964d5ab7f60600c8b803bba07f079914b1a22f389386447",
+ "scope": "kernel",
+ "status": "NOT_ESTABLISHED",
+ "target_counts": {
+  "NOT_ESTABLISHED": 1
+ },
+ "targets": {
+  "simple_add": {
+   "axioms": [
+    "sorryAx"
+   ],
+   "closure_declarations": 38,
+   "engines": {
+    "nanoda": {
+     "closure": "PASS",
+     "local": "PASS"
+    },
+    "oxilean": {
+     "closure": "PASS",
+     "local": "PASS"
+    }
+   },
+   "not_covered_by": [],
+   "open": [
+    "no registered statement digest",
+    "axioms are recognised by name only until RV-DEV-017 is accepted",
+    "dependencies of literals are NOT_ASSESSED until RV-DEV-018 is accepted"
+   ],
+   "reasons": [
+    "rests on sorryAx, an admitted proof"
+   ],
+   "record": "simple_add",
+   "statement": {
+    "computed_closure_sha256": "8fc6aeb251f47897ed1ce88ad12758d0a2a14826e6d675c3955d8e97c1a660a4",
+    "status": "NOT_REGISTERED"
+   },
+   "status": "NOT_ESTABLISHED",
+   "undeclared": []
+  }
+ },
+ "tool_sha256": "cb87cbea79e62237073f63b160f68a32a8e1b4b16b367787ae7dae464ef19121",
+ "trust_boundary": "The engines read the same bytes. Their agreement shows neither that the export matches its source nor that a kernel is correct. A rejection concerns the proof and leaves the statement undecided."
+}

@@ -1,0 +1,25 @@
+{
+ "engines": {
+  "nanoda": {
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "role": "required"
+  },
+  "oxilean": {
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "role": "required"
+  }
+ },
+ "export": {
+  "path": "sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson",
+  "sha256": "6e241bbcfc6290b2d5a16e491d8d2ca12ef1cee11ee1a8fc827c5784986ecac6"
+ },
+ "format": "rlt-rv/cross-kernel-request/1",
+ "id": "L04",
+ "permitted_axioms": [],
+ "scope": "kernel",
+ "targets": [
+  {
+   "name": "simple_add"
+  }
+ ]
+}

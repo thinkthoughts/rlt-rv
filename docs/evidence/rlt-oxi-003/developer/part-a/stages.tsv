@@ -1,0 +1,9 @@
+S01-identity	PASS	0
+S02-registered-first	PASS	0
+S03-controls	PASS	0
+S04-mutants	PASS	0
+S05-unit	PASS	0
+S07-corpus	PASS	0
+S08-live	PASS	0
+S09-rlt-rv-suite	PASS	0
+S10-sdk-suite	PASS	0

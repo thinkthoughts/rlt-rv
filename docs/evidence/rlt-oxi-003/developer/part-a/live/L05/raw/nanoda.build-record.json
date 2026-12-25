@@ -1,0 +1,12 @@
+{
+ "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+ "format": "rlt-rv/nanoda-backend-provenance/1",
+ "harness_sha256": "9f24b29f8e3ca22fc3ef57d029559f211f5670b30c8e6ffe387299a22dbc66b9",
+ "nanoda_commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+ "nanoda_repository": "https://github.com/ammkrn/nanoda_lib",
+ "nanoda_tree": "cf94c44954e71bc4085c49337491d23f49513b08",
+ "patch_sha256": null,
+ "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+ "toolchain": "1.97.0",
+ "variant": "pinned"
+}

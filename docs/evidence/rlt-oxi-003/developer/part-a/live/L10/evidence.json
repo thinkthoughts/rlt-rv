@@ -1,0 +1,268 @@
+{
+ "classes": {
+  "agree_fail": 1,
+  "agree_pass": 3
+ },
+ "dependencies": {
+  "assessment": "NOT_ASSESSED",
+  "gate": "RV-DEV-018",
+  "literals_in_export": false
+ },
+ "engines": [
+  {
+   "coverage": {
+    "outcomes": {
+     "FAIL": 1,
+     "PASS": 3
+    },
+    "records": 4,
+    "uncovered": [],
+    "uncovered_truncated": false,
+    "with_verdict": 4
+   },
+   "engine": "nanoda",
+   "evidence_basis": "export_replay",
+   "family": "nanoda",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "54eed3c92aa9cbf4aa3f21cb35998e6d25cccb059de09703b2f30d7a20133c8b",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 1,
+    "max_rss_kib_children": 24916,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.004
+   },
+   "raw": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "ddc96181a7deb72906b930aaca0455c5382da59b3fa21eca36888a1b870bacfe"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 1",
+    "status": "completed"
+   }
+  },
+  {
+   "coverage": {
+    "outcomes": {
+     "FAIL": 1,
+     "PASS": 3
+    },
+    "records": 4,
+    "uncovered": [],
+    "uncovered_truncated": false,
+    "with_verdict": 4
+   },
+   "engine": "oxilean",
+   "evidence_basis": "export_replay",
+   "family": "oxilean",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "e3217d950955239ebe4e3021ec8e25cce1ec8462b61734c55fb808b21138ccb8",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 1,
+    "max_rss_kib_children": 24916,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.005
+   },
+   "raw": {
+    "stderr": "4cba1da7d3a8d1b5b702aaf2bd99dd9a25416be17cccb8d9221d05e16ecc5b4e",
+    "stdout": "efb38178216c2ba1709738e591d1ad9383f52eed093885c0839f9f45ebefe3cc"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 1",
+    "status": "completed"
+   }
+  }
+ ],
+ "exit": 1,
+ "export": {
+  "format": "3.1.0",
+  "lean_version": "4.32.0-rc1",
+  "records": 4,
+  "sha256": "1062a87d754d4bf39a064e2294819e7bf45beeaacd042befb10bbe1ad72efe9f",
+  "size_bytes": 9031
+ },
+ "format": "rlt-rv/cross-kernel-evidence/1",
+ "format_status": "PROVISIONAL",
+ "id": "L10",
+ "limits": {
+  "memory_mib": 4096,
+  "timeout_s": 900
+ },
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "profiles": {
+  "registered": true,
+  "sha256": "9d0ba2b7a8626fe9d7cc4fb33955643131f30309f69ec5d48434144e7c22cf41"
+ },
+ "records": {
+  "Eq": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "KGuardCollision.A": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "axiom"
+  },
+  "KGuardCollision.bad": {
+   "class": "agree_fail",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "FAIL"
+     },
+     "local": {
+      "diagnostic": "KGuardCollision.bad: assertion failed: self.def_eq(u, v) [nanoda_lib/src/tc.rs:1006]",
+      "native_verdict": "rejected",
+      "outcome": "FAIL"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "FAIL"
+     },
+     "local": {
+      "diagnostic": "TypeMismatch { expected: Pi(Default, Name(Str(Name(Anonymous), \"c\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"h\")), App(App(App(Const(Name(Str(Name(Anonymous), \"Eq\")), [Level(Succ(Level(Zero)))]), Pi(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(3))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(0))))), Pi(Default, Name(Str(Name(Anonymous), \"m\")), Const(Name(Str(Name(Anonymous), \"Nat\")), []), App(App(App(Const(Name(Str(Name(Anonymous), \"Eq\")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), \"Nat\")), [])), App(App(App(App(App(App(Const(Name(Str(Name(Str(Name(Anonymous), \"Eq\")), \"rec\")), [Level(Succ(Level(Zero))), Level(Succ(Level(Zero)))]), Pi(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(5))))), Lam(Default, Name(Num(Name(Str(Name(Str(Name(Num(Name(Str(Name(Str(Name(Str(Name(Anonymous), \"x\")), \"_@\")), \"KGuardCollision\")), 3997464330)), \"_hygCtx\")), \"_hyg\")), 55)), Pi(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), [])))), Lam(Default, Name(Num(Name(Str(Name(Str(Name(Num(Name(Str(Name(Str(Name(Str(Name(Anonymous), \"x\")), \"_@\")), \"KGuardCollision\")), 3997464330)), \"_hygCtx\")), \"_hyg\")), 57)), App(App(App(Const(Name(Str(Name(Anonymous), \"Eq\")), [Level(Succ(Level(Zero)))]), Pi(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(6))))), BVar(0)), Const(Name(Str(Name(Anonymous), \"Nat\")), [])))), BVar(0)), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(0))))), BVar(1))), BVar(0))))), got: Pi(Default, Name(Str(Name(Anonymous), \"c\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"h\")), App(App(App(Const(Name(Str(Name(Anonymous), \"Eq\")), [Level(Succ(Level(Zero)))]), Pi(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Pi(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(3))))), Lam(Default, Name(Str(Name(Anonymous), \"y1\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y2\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), Lam(Default, Name(Str(Name(Anonymous), \"y3\")), Const(Name(Str(Name(Str(Name(Anonymous), \"KGuardCollision\")), \"A\")), []), BVar(0))))), Pi(Default, Name(Str(Name(Anonymous), \"m\")), Const(Name(Str(Name(Anonymous), \"Nat\")), []), App(App(App(Const(Name(Str(Name(Anonymous), \"Eq\")), [Level(Succ(Level(Zero)))]), Const(Name(Str(Name(Anonymous), \"Nat\")), [])), BVar(0)), BVar(0))))), context: \"checking (λ c : KGuardCollision.A, (λ h : (((Eq.{1} (KGuardCollision.A → (KGuardCollision.A → (KGuardCollision.A → KGuardCollision.A)))) (λ y1 : KGuardCollision.A, (λ y2 : KGuardCollision.A, (λ y3 : KGuardCollision.A, #3)))) (λ y1 : KGuardCollision.A, (λ y2 : KGuardCollision.A, (λ y3 : KGuardCollision.A, #0)))), (λ m : Nat, ((Eq.refl.{1} Nat) #0))))\" }",
+      "native_verdict": "rejected",
+      "outcome": "FAIL"
+     }
+    }
+   },
+   "kind": "thm"
+  },
+  "Nat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  }
+ },
+ "request_sha256": "e41c2ade6b92d92d93f07d5acb36a5d2001df2154f4d482f943233b9a879bef1",
+ "scope": "kernel",
+ "status": "NOT_ESTABLISHED",
+ "target_counts": {
+  "NOT_ESTABLISHED": 1
+ },
+ "targets": {
+  "KGuardCollision.A": {
+   "axioms": [
+    "KGuardCollision.A"
+   ],
+   "closure_declarations": 1,
+   "engines": {
+    "nanoda": {
+     "closure": "PASS",
+     "local": "PASS"
+    },
+    "oxilean": {
+     "closure": "PASS",
+     "local": "PASS"
+    }
+   },
+   "not_covered_by": [],
+   "open": [
+    "no registered statement digest",
+    "axioms are recognised by name only until RV-DEV-017 is accepted",
+    "dependencies of literals are NOT_ASSESSED until RV-DEV-018 is accepted"
+   ],
+   "reasons": [
+    "declared as an axiom: there is no proof to check",
+    "rests on axioms outside the permitted set: ['KGuardCollision.A']"
+   ],
+   "record": "KGuardCollision.A",
+   "statement": {
+    "computed_closure_sha256": "d22a72d68587cd9bfbbd2c9ff492281209bf97b9ba7f5af383eaec10dccd8131",
+    "status": "NOT_REGISTERED"
+   },
+   "status": "NOT_ESTABLISHED",
+   "undeclared": []
+  }
+ },
+ "tool_sha256": "cb87cbea79e62237073f63b160f68a32a8e1b4b16b367787ae7dae464ef19121",
+ "trust_boundary": "The engines read the same bytes. Their agreement shows neither that the export matches its source nor that a kernel is correct. A rejection concerns the proof and leaves the statement undecided."
+}

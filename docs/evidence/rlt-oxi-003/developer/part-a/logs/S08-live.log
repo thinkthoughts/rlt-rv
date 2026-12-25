@@ -1,0 +1,11 @@
+L01 ACCEPTED {'nanoda': 'PASS', 'oxilean': 'PASS'} as registered
+L02 INCOMPLETE {'nanoda': 'PASS', 'oxilean': 'PASS'} as registered
+L03 REJECTED {'nanoda': 'FAIL', 'oxilean': 'FAIL'} as registered
+L04 NOT_ESTABLISHED {'nanoda': 'PASS', 'oxilean': 'PASS'} as registered
+L05 INCOMPLETE {'nanoda': 'ERROR/execution_failure', 'oxilean': 'PASS'} as registered
+L06 ACCEPTED {'nanoda-patched-candidate': 'PASS', 'oxilean': 'PASS'} as registered
+L07 REJECTED {'nanoda': 'ERROR/execution_failure', 'oxilean': 'FAIL'} as registered
+L08 REJECTED {'nanoda': 'FAIL', 'oxilean': 'FAIL'} DEVIATES
+L09 INCOMPLETE {'nanoda': 'NOT_RUN/engine_unavailable', 'oxilean': 'PASS'} as registered
+L10 NOT_ESTABLISHED {'nanoda': 'PASS', 'oxilean': 'PASS'} as registered
+live: 9 of 10 as registered, deviations ['L08']

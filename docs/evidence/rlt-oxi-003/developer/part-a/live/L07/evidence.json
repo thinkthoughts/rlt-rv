@@ -1,0 +1,245 @@
+{
+ "classes": {
+  "agree_pass": 2,
+  "execution_error": 1
+ },
+ "dependencies": {
+  "assessment": "NOT_ASSESSED",
+  "gate": "RV-DEV-018",
+  "literals_in_export": false
+ },
+ "engines": [
+  {
+   "coverage": {
+    "outcomes": {
+     "ERROR/execution_failure": 1,
+     "PASS": 2
+    },
+    "records": 3,
+    "uncovered": [
+     "Idx.get"
+    ],
+    "uncovered_truncated": false,
+    "with_verdict": 2
+   },
+   "engine": "nanoda",
+   "evidence_basis": "export_replay",
+   "family": "nanoda",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "54eed3c92aa9cbf4aa3f21cb35998e6d25cccb059de09703b2f30d7a20133c8b",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 1,
+    "max_rss_kib_children": 24788,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.005
+   },
+   "raw": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "a4b16c537cb2a3779872858673252eb52c201888a7e8e001d045809af8643339"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 1",
+    "status": "completed"
+   }
+  },
+  {
+   "coverage": {
+    "outcomes": {
+     "FAIL": 1,
+     "PASS": 2
+    },
+    "records": 3,
+    "uncovered": [],
+    "uncovered_truncated": false,
+    "with_verdict": 3
+   },
+   "engine": "oxilean",
+   "evidence_basis": "export_replay",
+   "family": "oxilean",
+   "identity": {
+    "build": "OTHER_BUILD",
+    "build_record_sha256": "e3217d950955239ebe4e3021ec8e25cce1ec8462b61734c55fb808b21138ccb8",
+    "detail": "pinned digest and registered build record",
+    "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+    "observed": null,
+    "status": "ESTABLISHED"
+   },
+   "process": {
+    "changed": [],
+    "error": null,
+    "exit_code": 1,
+    "max_rss_kib_children": 24788,
+    "started": true,
+    "timed_out": false,
+    "wall_s": 0.005
+   },
+   "raw": {
+    "stderr": "611b9b4ad5acd7acb72ab4faac472d5a372df7e9ac9887574c93c595ae8f8102",
+    "stdout": "0f4a34437ff85ed4d51d5ac238873d889c595b715b44753e1478252f1dcc1e91"
+   },
+   "role": "required",
+   "run": {
+    "detail": "exit 1",
+    "status": "completed"
+   }
+  }
+ ],
+ "exit": 1,
+ "export": {
+  "format": "3.1.0",
+  "lean_version": "4.37.0-rc1",
+  "records": 3,
+  "sha256": "47407cc0761ca0799889cda4fa77c1555c435e48cb607e4e2421137517bb443b",
+  "size_bytes": 5925
+ },
+ "format": "rlt-rv/cross-kernel-evidence/1",
+ "format_status": "PROVISIONAL",
+ "id": "L07",
+ "limits": {
+  "memory_mib": 4096,
+  "timeout_s": 900
+ },
+ "outcome_spec": {
+  "sha256": "dc77329df900cfbcdd7ae556afd5290df44db9af3913b699e7d40da5cc05ec0c",
+  "spec": "rlt-rv/verification-outcomes",
+  "version": "1.0.0"
+ },
+ "profiles": {
+  "registered": true,
+  "sha256": "9d0ba2b7a8626fe9d7cc4fb33955643131f30309f69ec5d48434144e7c22cf41"
+ },
+ "records": {
+  "Idx": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  },
+  "Idx.get": {
+   "class": "execution_error",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     },
+     "local": {
+      "diagnostic": "Idx.get: internal panic 'called `Option::unwrap()` on a `None` value' at nanoda_lib/src/tc.rs:499",
+      "native_verdict": "error",
+      "outcome": "ERROR",
+      "subkind": "execution_failure"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "FAIL"
+     },
+     "local": {
+      "diagnostic": "Other(\"invalid projection: Nat has 2 constructors; a projection reads an inductive type with exactly one\")",
+      "native_verdict": "rejected",
+      "outcome": "FAIL"
+     }
+    }
+   },
+   "kind": "def"
+  },
+  "Nat": {
+   "class": "agree_pass",
+   "engines": {
+    "nanoda": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    },
+    "oxilean": {
+     "closure": {
+      "outcome": "PASS"
+     },
+     "local": {
+      "diagnostic": null,
+      "native_verdict": "verified",
+      "outcome": "PASS"
+     }
+    }
+   },
+   "kind": "inductive"
+  }
+ },
+ "request_sha256": "ba3d4861ae933d75a64b59ac7b95e3290080c28269d9c4ac62312fc0e47b7d7c",
+ "scope": "kernel",
+ "status": "REJECTED",
+ "target_counts": {
+  "REJECTED": 1
+ },
+ "targets": {
+  "Idx.get": {
+   "axioms": [],
+   "closure_declarations": 8,
+   "engines": {
+    "nanoda": {
+     "closure": "ERROR/execution_failure",
+     "local": "ERROR/execution_failure"
+    },
+    "oxilean": {
+     "closure": "FAIL",
+     "local": "FAIL"
+    }
+   },
+   "not_covered_by": [
+    "nanoda"
+   ],
+   "open": [
+    "no registered statement digest",
+    "axioms are recognised by name only until RV-DEV-017 is accepted",
+    "dependencies of literals are NOT_ASSESSED until RV-DEV-018 is accepted"
+   ],
+   "reasons": [
+    "proof or a dependency rejected by ['oxilean']"
+   ],
+   "record": "Idx.get",
+   "statement": {
+    "computed_closure_sha256": "01f8e9b604dfd91751dd9b7714a5ba798113d45d4cd8798b1a9ba440d36dba9b",
+    "status": "NOT_REGISTERED"
+   },
+   "status": "REJECTED",
+   "undeclared": []
+  }
+ },
+ "tool_sha256": "cb87cbea79e62237073f63b160f68a32a8e1b4b16b367787ae7dae464ef19121",
+ "trust_boundary": "The engines read the same bytes. Their agreement shows neither that the export matches its source nor that a kernel is correct. A rejection concerns the proof and leaves the statement undecided."
+}

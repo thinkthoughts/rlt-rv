@@ -1,0 +1,9 @@
+{"name":"KGuardCollision.A","kind":"axiom","verdict":"verified","detail":null,"at":null}
+{"name":"Eq","kind":"inductive","verdict":"verified","detail":null,"at":null}
+{"name":"Eq.refl","kind":"ctor","verdict":"verified","detail":null,"at":null}
+{"name":"Eq.rec","kind":"recursor","verdict":"verified","detail":null,"at":null}
+{"name":"Nat","kind":"inductive","verdict":"verified","detail":null,"at":null}
+{"name":"Nat.zero","kind":"ctor","verdict":"verified","detail":null,"at":null}
+{"name":"Nat.succ","kind":"ctor","verdict":"verified","detail":null,"at":null}
+{"name":"Nat.rec","kind":"recursor","verdict":"verified","detail":null,"at":null}
+{"name":"KGuardCollision.bad","kind":"thm","verdict":"rejected","detail":"assertion failed: self.def_eq(u, v)","at":"nanoda_lib/src/tc.rs:1006"}

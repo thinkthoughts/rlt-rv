@@ -1,0 +1,191 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.32.0-rc1",
+    "file_lean_githash": "b4812ae53eea93439ad5dce5a5c26591c31cb697"
+  },
+  "input": {
+    "path": "/tmp/rlt-ck-w19k7j6x/export.ndjson",
+    "sha256": "22744c602b038410155898c13fbacb9fa90a190bc7251ac57827a81c0277d6be",
+    "size_bytes": 36629,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 23,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 4
+  },
+  "unsupported_features": [],
+  "rejected": [],
+  "decls": [
+    {
+      "name": "Eq",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 140,
+      "detail": null
+    },
+    {
+      "name": "Nat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 80,
+      "detail": null
+    },
+    {
+      "name": "outParam",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 9,
+      "detail": null
+    },
+    {
+      "name": "HAdd",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 505,
+      "detail": null
+    },
+    {
+      "name": "HAdd.hAdd",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 60,
+      "detail": null
+    },
+    {
+      "name": "Add",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 98,
+      "detail": null
+    },
+    {
+      "name": "Add.add",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 24,
+      "detail": null
+    },
+    {
+      "name": "instHAdd",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 44,
+      "detail": null
+    },
+    {
+      "name": "PUnit",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 47,
+      "detail": null
+    },
+    {
+      "name": "PProd",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 332,
+      "detail": null
+    },
+    {
+      "name": "Nat.below",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 56,
+      "detail": null
+    },
+    {
+      "name": "Nat.brecOn.go",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 236,
+      "detail": null
+    },
+    {
+      "name": "Nat.brecOn",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 65,
+      "detail": null
+    },
+    {
+      "name": "Nat.casesOn",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 46,
+      "detail": null
+    },
+    {
+      "name": "Nat.add.match_1",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 141,
+      "detail": null
+    },
+    {
+      "name": "Nat.add._f",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 224,
+      "detail": null
+    },
+    {
+      "name": "Nat.add",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 44,
+      "detail": null
+    },
+    {
+      "name": "instAddNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 15,
+      "detail": null
+    },
+    {
+      "name": "OfNat",
+      "kind": "inductive",
+      "verdict": "verified",
+      "micros": 178,
+      "detail": null
+    },
+    {
+      "name": "OfNat.ofNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 40,
+      "detail": null
+    },
+    {
+      "name": "instOfNatNat",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 12,
+      "detail": null
+    },
+    {
+      "name": "rfl",
+      "kind": "def",
+      "verdict": "verified",
+      "micros": 20,
+      "detail": null
+    },
+    {
+      "name": "simple_add",
+      "kind": "thm",
+      "verdict": "verified",
+      "micros": 109,
+      "detail": null
+    }
+  ]
+}

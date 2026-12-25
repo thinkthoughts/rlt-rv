@@ -1,0 +1,64 @@
+......................................ssss.{
+  "audit": {
+    "errors": [],
+    "evidence": {
+      "mathematical": {
+        "status": "ESTABLISHED"
+      }
+    },
+    "exit": 1,
+    "format": "rlt-audit/1",
+    "obligations": [],
+    "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+    "status": "NOT_VERIFIED"
+  },
+  "axiom_set": {
+    "id": "PEANO-ARITH",
+    "sha256": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4"
+  },
+  "checked_goal": null,
+  "detail": null,
+  "digest_verified": true,
+  "discovery": null,
+  "evidence": {
+    "mathematical": {
+      "status": "ESTABLISHED"
+    }
+  },
+  "exit": 1,
+  "format": "rlt-sdk/result/1",
+  "identity": {
+    "binary": "/tmp/tmpw29zd2ye/tmp346_bn2r/rlt/target/release/rlt",
+    "binary_sha256": "f64cf945f4ff95c0f6745f877750fc247e1babfd5c9f5bb8c9da4b4d889e79f0",
+    "commit": null,
+    "commit_source": "unknown",
+    "manifest_binary_sha256": null,
+    "pinned_commit": "06763c72114953a9b1f2251b8e7d993aae9674a6",
+    "problems": [
+      "RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6",
+      "cannot determine whether RLT tracked files are unmodified (no git metadata)"
+    ],
+    "root": "/tmp/tmpw29zd2ye/tmp346_bn2r/rlt",
+    "status": "UNPINNED",
+    "tracked_files_clean": null
+  },
+  "kind": "audit",
+  "obligations": [],
+  "result_sha256": "6af301193e1ad2a8d846d1da6d122fb7aa866f49d2f209dff6c85ae3400121b7",
+  "statement": {
+    "convention": "NAT-DEC",
+    "mode": "unconditional",
+    "written": "1 = 2"
+  },
+  "status": "NOT_VERIFIED",
+  "verified": false
+}
+rlt-sdk: RLT checkout is at an unknown commit; this SDK is pinned to 06763c72114953a9b1f2251b8e7d993aae9674a6; cannot determine whether RLT tracked files are unmodified (no git metadata) (pass strict=False to run anyway; results then carry identity status UNPINNED)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+rlt-sdk: /tmp/tmpw29zd2ye/nowhere is not an RLT checkout (no kernel/ or spec/axioms.yaml)
+rlt-sdk: run `rlt-sdk doctor` for a full diagnosis
+...........sss......................ssssss.ss............................................................
+----------------------------------------------------------------------
+Ran 148 tests in 42.187s
+
+OK (skipped=15)
