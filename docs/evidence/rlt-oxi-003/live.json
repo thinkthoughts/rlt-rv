@@ -1,0 +1,154 @@
+{
+ "id": "RLT-OXI-003 live targets",
+ "registered": "2026-12-24, before any of them was run",
+ "basis": "accepted O2 cells and the closed rules of registration 001",
+ "cases": [
+  {
+   "id": "L01",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson",
+   "target": "simple_add",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "ACCEPTED",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L02",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson",
+   "target": "simple_add",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "full",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "INCOMPLETE",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L03",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/simple_add.invalid-term.ndjson",
+   "target": "simple_add",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "REJECTED",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L04",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/simple_add.admitted.ndjson",
+   "target": "simple_add",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L05",
+   "export": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+   "target": "Idx.get",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "INCOMPLETE",
+    "cells": {
+     "oxilean": "PASS",
+     "nanoda": "ERROR/execution_failure"
+    }
+   }
+  },
+  {
+   "id": "L06",
+   "export": "src/rlt_rv/data/nanoda/IndexedProj.ndjson",
+   "target": "Idx.get",
+   "engines": [
+    "oxilean",
+    "nanoda-patched-candidate"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "ACCEPTED",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L07",
+   "export": "src/rlt_rv/data/nanoda/IndexedProj-N1-two-constructors.ndjson",
+   "target": "Idx.get",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "REJECTED",
+    "cells": {
+     "oxilean": "FAIL",
+     "nanoda": "ERROR/execution_failure"
+    }
+   }
+  },
+  {
+   "id": "L08",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/upstream.KGuardCollision.ndjson",
+   "target": "KGuardCollision.bad",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "NOT_ESTABLISHED",
+    "cells": {}
+   }
+  },
+  {
+   "id": "L09",
+   "export": "sdk/src/rlt_sdk/demos/data/lean/simple_add.solution.ndjson",
+   "target": "simple_add",
+   "engines": [
+    "oxilean",
+    "nanoda"
+   ],
+   "scope": "kernel",
+   "permitted_axioms": [],
+   "expect": {
+    "status": "INCOMPLETE",
+    "cells": {
+     "oxilean": "PASS",
+     "nanoda": "NOT_RUN/engine_unavailable"
+    }
+   },
+   "offer": {
+    "nanoda": "nanoda-patched-candidate"
+   }
+  }
+ ]
+}

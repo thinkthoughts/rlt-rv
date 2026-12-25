@@ -102,3 +102,7 @@ E15 is a boundary: Nanoda's output carries no digest of its input (O3, F3), so a
 5. **Stop** at pinned developer candidates for independent acceptance.
 
 Agreement of kernels says that these programs accepted these bytes. It shows neither that the export matches its source nor that a kernel is correct.
+
+## Amendment 001, 2026-12-24, before the live targets were run
+
+[live.json](evidence/rlt-oxi-003/live.json) registers nine targets for the real kernels, L01 to L09. L09 offers the patched Nanoda under the name of the pinned one. `controls.json` and `corpus.json` are unchanged.

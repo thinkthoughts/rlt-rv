@@ -1,0 +1,21 @@
+{
+ "format": "rlt-rv/engine-profiles/1",
+ "engines": {
+  "oxilean": {
+   "family": "oxilean", "protocol": "oxilean-report", "build_record": "build-provenance.json",
+   "pins": {"version": "0.1.7", "source_commit": "906967a92fe89636fbf6c03b4baba748c0d30345", "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321", "cargo_lock_sha256": "7a4e22b0d38ae539912aac04c33d82465f021f342ac673616ee5bc5e365c6a13", "rust_toolchain": "1.97.0"},
+   "accepted_builds": ["47b474c3382e9366913acceb156f98a445f1d21a8a84948ebb689001b4757575"]
+  },
+  "nanoda": {
+   "family": "nanoda", "protocol": "declaration-lines", "build_record": "nanoda-provenance.json",
+   "pins": {"format": "rlt-rv/nanoda-backend-provenance/1", "variant": "pinned", "nanoda_commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25", "nanoda_tree": "cf94c44954e71bc4085c49337491d23f49513b08", "patch_sha256": null, "harness_sha256": "9f24b29f8e3ca22fc3ef57d029559f211f5670b30c8e6ffe387299a22dbc66b9", "toolchain": "1.97.0"},
+   "accepted_builds": ["ddd38910c8291cd495b416665e4abfb320fe56761473ebe3c8309250be1ecd1c"]
+  },
+  "nanoda-patched-candidate": {
+   "family": "nanoda", "protocol": "declaration-lines", "build_record": "nanoda-provenance.json",
+   "pins": {"format": "rlt-rv/nanoda-backend-provenance/1", "variant": "patched-candidate", "nanoda_commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25", "nanoda_tree": "7fa75d0c7ee002e5c472e831088308d71f6d14aa", "patch_sha256": "33ab0aa5eccbb83850f1c5ca2ec5ad9f24cd08169ca0064cead37010d9249f21", "harness_sha256": "9f24b29f8e3ca22fc3ef57d029559f211f5670b30c8e6ffe387299a22dbc66b9", "toolchain": "1.97.0"},
+   "accepted_builds": ["73161a30ff6177f45d79160519a14c1e8e1b929f3c4c3c3aae760814d2b3823c"]
+  }
+ },
+ "ineligible": {"lean": "a compiled module names no checked theorem; theorem-specific results wait for RV-DEV-016"}
+}
