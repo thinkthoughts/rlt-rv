@@ -1,0 +1,67 @@
+{
+ "format": "rv-dev-018/controls-legacy/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED; ALL NOT_RUN",
+ "controls": [
+  {
+   "id": "LV01",
+   "title": "dependency_status of a version 1 correspondence result, stored or new, any status",
+   "expect": "NOT_ASSESSED"
+  },
+  {
+   "id": "LV02",
+   "title": "dependency_status of an adapter report or an engine comparison without the field",
+   "expect": "NOT_ASSESSED, VERIFIED_PASS and agree_pass included"
+  },
+  {
+   "id": "LV03",
+   "title": "the command line writes a version 1 result with CORRESPONDS",
+   "expect": "document and exit as accepted; the message line says that dependencies are NOT_ASSESSED and names the option for version 2"
+  },
+  {
+   "id": "LV04",
+   "title": "the command line writes the version 1 research report",
+   "expect": "document and exit as accepted; the same words on the message line"
+  },
+  {
+   "id": "LV05",
+   "title": "a version 1 document with an added dependency field, digest renewed",
+   "expect": "refused by check_result"
+  },
+  {
+   "id": "LV06",
+   "title": "an adapter report from engine version 1 or 2 with an added field that says COMPLETE, digest renewed",
+   "expect": "reads as NOT_ASSESSED: the engine version decides"
+  },
+  {
+   "id": "LV07",
+   "title": "converting a version 1 document to version 2 without the exports",
+   "expect": "impossible: no function offers it; version 2 is made from the exports only"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "LG01",
+   "change": "CORRESPONDS in version 1 reads as COMPLETE",
+   "detected_by": [
+    "LV01"
+   ]
+  },
+  {
+   "id": "LG02",
+   "change": "an added field is trusted",
+   "detected_by": [
+    "LV05",
+    "LV06"
+   ]
+  },
+  {
+   "id": "LG03",
+   "change": "the message line leaves out the state",
+   "detected_by": [
+    "LV03",
+    "LV04"
+   ]
+  }
+ ]
+}
