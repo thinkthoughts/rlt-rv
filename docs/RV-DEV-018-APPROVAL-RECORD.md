@@ -26,6 +26,18 @@ To tell reports apart, the adapter report also names the engine version that mad
 
 [Controls](evidence/rv-dev-018/approval/legacy-controls.json): LV01 to LV07 and mutants LG01 to LG03, all NOT_RUN. **In all: 59 controls and 25 mutants.**
 
+## Conditions on exit codes (Dan, 2026-12-24)
+
+| | Required before acceptance |
+|---|---|
+| **1. Migration instructions** | A document for callers that read exit codes, delivered with the candidate. For each affected command it gives the old exit, the new exit, what each one means, and what a caller has to change |
+| **2. Explicit tests** | Tests that run the commands as a calling script does and check the exits, for legacy and new documents alike |
+| **3. Meaning of a legacy exit 0** | Exit 0 for `CORRESPONDS` says that two structures correspond. **It is never a dependency assessment and never a full verification.** The instructions say so, and tests check that no consumer reads it so |
+
+A candidate that lacks any of these fails its acceptance. They are conditions on the implementation, and change no approved file.
+
+Here this concerns the version 1 commands of RLT-RV, whose exits stay as accepted.
+
 ## Gate 1
 
 A scope-qualified independent acceptance of RV-DEV-017, by its [handoff](https://github.com/thinkthoughts/rlt-rv/blob/0a175bffe38d54a5dec6198c699b62ff72d259fe/docs/RV-DEV-017-HANDOFF.md): part A for the axiom identities, part B leaving the literal defect open. The candidate `1b4ef3c50cbfa02b5714814b8f5ebe0acb38b18a` stays frozen.
