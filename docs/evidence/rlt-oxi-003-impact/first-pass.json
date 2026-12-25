@@ -1,0 +1,948 @@
+{
+ "comparisons": [
+  {
+   "G3": "CONFIRMED_UNAFFECTED: synthetic engines, a control",
+   "engines": {
+    "nanoda": "not stated",
+    "oxilean": "not stated"
+   },
+   "fixture": true,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-primary.json"
+  },
+  {
+   "G3": "CONFIRMED_UNAFFECTED: synthetic engines, a control",
+   "engines": {
+    "nanoda-patched-candidate": "not stated",
+    "oxilean": "not stated"
+   },
+   "fixture": true,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-sensitivity.json"
+  },
+  {
+   "G3": "CONFIRMED_UNAFFECTED: synthetic engines, a control",
+   "engines": {
+    "nanoda": "not stated",
+    "oxilean": "not stated"
+   },
+   "fixture": true,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/live-no-backends/matrix-primary.json"
+  },
+  {
+   "G3": "CONFIRMED_UNAFFECTED: synthetic engines, a control",
+   "engines": {
+    "nanoda-patched-candidate": "not stated",
+    "oxilean": "not stated"
+   },
+   "fixture": true,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/live-no-backends/matrix-sensitivity.json"
+  },
+  {
+   "G3": "CONFIRMED_UNAFFECTED: identified in the record",
+   "engines": {
+    "nanoda-patched-candidate": "identified",
+    "oxilean": "identified"
+   },
+   "fixture": false,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./comparison/matrix-sensitivity.json"
+  },
+  {
+   "G3": "CONFIRMED_UNAFFECTED: identified in the record",
+   "engines": {
+    "nanoda": "identified",
+    "oxilean": "identified"
+   },
+   "fixture": false,
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./comparison/matrix-primary.json"
+  }
+ ],
+ "cross_kernel_evidence": [
+  {
+   "I2": "CONFIRMED_AFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 0,
+   "id": "L01",
+   "scope": "kernel",
+   "status": "ACCEPTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L01/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L02",
+   "scope": "full",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L02/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L03",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L03/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L04",
+   "scope": "kernel",
+   "status": "NOT_ESTABLISHED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L04/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L05",
+   "scope": "kernel",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L05/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_AFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 0,
+   "id": "L06",
+   "scope": "kernel",
+   "status": "ACCEPTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L06/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L07",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L07/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L08",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L08/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L09",
+   "scope": "kernel",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L09/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L10",
+   "scope": "kernel",
+   "status": "NOT_ESTABLISHED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-a/live/L10/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_AFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 0,
+   "id": "L01",
+   "scope": "kernel",
+   "status": "ACCEPTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L01/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L02",
+   "scope": "full",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L02/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L03",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L03/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L04",
+   "scope": "kernel",
+   "status": "NOT_ESTABLISHED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L04/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L05",
+   "scope": "kernel",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L05/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_AFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 0,
+   "id": "L06",
+   "scope": "kernel",
+   "status": "ACCEPTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L06/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L07",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L07/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L08",
+   "scope": "kernel",
+   "status": "REJECTED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L08/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 3,
+   "id": "L09",
+   "scope": "kernel",
+   "status": "INCOMPLETE",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L09/evidence.json"
+  },
+  {
+   "I2": "CONFIRMED_UNAFFECTED",
+   "dependencies": "NOT_ASSESSED",
+   "exit": 1,
+   "id": "L10",
+   "scope": "kernel",
+   "status": "NOT_ESTABLISHED",
+   "where": "docs/evidence/rlt-oxi-003/developer/part-b/live/L10/evidence.json"
+  }
+ ],
+ "distinct_files": 2116,
+ "format": "rlt-oxi-003/impact-survey/1",
+ "other_records_that_mention_a_success": [
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/f1/investigation.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/baseline-1d8b0ce/controls-run1-before-amendment.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/baseline-1d8b0ce/controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd/o2-controls-unamended-1d8b0ce-file.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd/o2-controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd/procedure-controls-baseline-1d8b0ce-final-harness.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-1ce59dd/procedure-controls-candidate.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-b5bc9f6/o2-controls-unamended-1d8b0ce-file.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-b5bc9f6/o2-controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-b5bc9f6/procedure-controls-baseline-1d8b0ce-final-harness.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-b5bc9f6/procedure-controls-candidate.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/correction-001/candidate-b5bc9f6/procedure-controls-superseded-22f3be2.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/o2-controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-primary.tsv",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/matrix-sensitivity.tsv",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/developer-1d8b0ce/synthetic-faults-and-live-no-backends.tar.gz!/synthetic-faults/summary.json",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./comparison/matrix-primary.tsv",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./comparison/matrix-sensitivity.tsv",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./comparison/summary.json",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./records/S07-o2-controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o2/vps-pass2-20261221003207/archive.tar.gz!/./records/S07-procedure-controls.jsonl",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o3/developer/acceptance-run/results.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-001-integration/o3/developer/first-run/results.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-003/baseline/observed.txt",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-oxi-003/findings/observed.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-rv-006a/results/probe-results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-rv-007b/counterexamples/results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-rv-009/inputs/006c-amendment-001.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-rv-009/inputs/006c-amendment-005.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004a/addendum-001/results/positive-run/probe-results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004a/results/probe-results-py313-no-kernel.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004a/results/probe-results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-1-366813b/interfaces-candidate.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-1-366813b/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-1-366813b/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-1-366813b/records/B6-08-INTERFACES.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-1-366813b/versioned-baseline.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-3-7a89954/logs/replay.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-3-7a89954/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-3-7a89954/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-3-7a89954/versioned-baseline.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/format1/packages/lean.zip!/package.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/format1/packages/lean.zip!/workspace/reports/report.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/format1/packages/lean.zip!/workspace/results/reconciliation-0001.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/logs/replay.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/records/B6-08-INTERFACES.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004b/runs/run-4-d620b0b/versioned-baseline.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/format1/packages/lean.zip!/package.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/format1/packages/lean.zip!/workspace/reports/report.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/format1/packages/lean.zip!/workspace/results/reconciliation-0001.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/interfaces-candidate.json",
+   "words": [
+    "verdict-exit"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/logs/replay.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/correction-001/runs/run-4-59a69fb/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/format1/packages/lean.zip!/package.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/format1/packages/lean.zip!/workspace/reports/report.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/format1/packages/lean.zip!/workspace/results/reconciliation-0001.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/logs/replay.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-1-be7c527/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/format1/packages/lean.zip!/package.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/format1/packages/lean.zip!/workspace/reports/report.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/format1/packages/lean.zip!/workspace/results/reconciliation-0001.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/logs/replay.txt",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/probes-baseline.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-004c/runs/run-2-ad6d366/probes-candidate.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rlt-sdk-018/probe-result.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-016/amendment-001/amendment.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-016/probes/results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-017/history/rebuilt.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-017/history/reports.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-017/results-oxilean.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-017/results.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/amendment-002/probe-result.json",
+   "words": [
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/approval/legacy-controls.json",
+   "words": [
+    "VERIFIED_PASS",
+    "agree_pass"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/preparation/baseline-1b4ef3c.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/preparation/baseline-5b8a95e.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/preparation/expected.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  },
+  {
+   "class": "UNASSESSED",
+   "where": "docs/evidence/rv-dev-018/probe/result.json",
+   "words": [
+    "VERIFIED_PASS"
+   ]
+  }
+ ],
+ "read": {
+  "JSON files read": 1974,
+  "archives opened": 25,
+  "other files, not JSON": 1802,
+  "wheels, code only": 12
+ },
+ "refs": {
+  "origin/main": "8f463cfb180599a73777a16921a3428f5dd250fd",
+  "origin/rlt-oxi-001": "d21905cbce43cba95ba9380fc659d448f199d8f5",
+  "origin/rlt-oxi-001-f1": "f84821441724ea5f8a0606facbca025447a7d4f4",
+  "origin/rlt-oxi-001-f1-c1": "41a30114ede4f435cd045ca9910713e2806839e1",
+  "origin/rlt-oxi-001-integration": "5b8a95e3541be478cee18e3a52305681daa41641",
+  "origin/rlt-oxi-001-o3": "018f2148b21c1b20cedd353506b0706adef46b94",
+  "origin/rlt-oxi-002": "8af8d0f61dc127907b08998882cd81424cafaa5b",
+  "origin/rlt-oxi-003": "3f72ba2dd4d69b3654b0c31f802e10d58ff7e8a8",
+  "origin/rlt-oxi-003-c1": "893fb448a99930f79fb5047c90a409ff0d0ca083",
+  "origin/rlt-rv-001": "77f01890503b7aa1512f0706a4f596c480ac82b3",
+  "origin/rlt-rv-002": "1a39b78a13c453ac2c42dd63fbc9991b0acacb5f",
+  "origin/rlt-rv-003": "2bc49e7aaca897b7035b69f3bdae73e0f8bd3fe6",
+  "origin/rlt-rv-004": "180ff306c75df97ff4b66952a43ad60731a295a9",
+  "origin/rlt-rv-005": "a87d30e9c5ceb7bf4955def99468bbfeca50ec01",
+  "origin/rlt-rv-007-registration": "ae3a71b0374bf987f66d84e61c463893a068e43d",
+  "origin/rlt-rv-008-registration": "43d62b1f47a010e211741a99872182251edf5b2d",
+  "origin/rlt-rv-009-registration": "97dc0de77ba843a0ceabba4e2f481c37aba922f6",
+  "origin/rlt-sdk-001": "dc997548d93013376939a6ce8a2f42f8f5f94557",
+  "origin/rlt-sdk-002-workspace": "d432ab1b250b84db3f0033a0c0691091ea18a1a0",
+  "origin/rlt-sdk-003": "d8463e8aad0436754ee8bfbdbaf029303657c1f4",
+  "origin/rlt-sdk-004-audit": "4705bbb67bbe92341be993a9a07c7737b48a4874",
+  "origin/rlt-sdk-004b-integrity": "d9a82303b1bea2b2591292abea70db8f35bfdeec",
+  "origin/rlt-sdk-004c-semantic": "2f5910b3a4eb9a6a7b3c6d2de41f7b1d237ca0a6",
+  "origin/rlt-sdk-018-registration": "c48caf5369a500235998afcc2ba3a8f9a65aecf5",
+  "origin/rlt-sdk-preview-001": "1a93c6b401b3571b6b74074dde729cb4613bbadf",
+  "origin/rlt-studio-001": "e3d413b0bd4d4abbc72105933d422541c6f5386c",
+  "origin/rlt-studio-002-acceptance": "0b42a7fa8ffb1378c637e027bdc34c7a03904e07",
+  "origin/rlt-studio-003-amendment-001": "cdaf07582382a726a5b170c8b0ca2ea6e575d4b4",
+  "origin/rlt-studio-003-amendment-003": "fd2232813aed80b5f1d2cb9ca62f4c0c713855cb",
+  "origin/rlt-studio-003-amendment-003a": "8c94f08f4bc6679630fc6c9e0f38fa83d5ada179",
+  "origin/rlt-studio-003-draft-3": "0772692f1cb3cc6dcacc080993a12815c5c48e48",
+  "origin/rlt-studio-003-roadmap": "6f0b44df7120f0e31ab96e725284222569fb908c",
+  "origin/rv-dev-016-registration": "b90572a44c5c27c2d9098d669f14b2940be9ce9e",
+  "origin/rv-dev-017-axiom-identity": "0a175bffe38d54a5dec6198c699b62ff72d259fe",
+  "origin/rv-dev-018-literal-closure": "6e07ebea516165b0c1a298c616eb5fc35df7f40f",
+  "origin/rv-dev-018-preparation": "b8ba66a9683ad7836873d687313dd70c15390f3f"
+ },
+ "reports": [
+  {
+   "G7": "CONFIRMED_AFFECTED: no original request in the record",
+   "assessment": "VERIFIED_PASS",
+   "id": null,
+   "registered_export": null,
+   "report_sha256": "973d78df343e35333151cbb643e5b0814a5afbf598a4e9f62df88f87c8317eb2",
+   "request_export_sha256": null,
+   "request_in_same_record": false,
+   "where": "docs/evidence/rlt-sdk-018/report-stand-in.json"
+  }
+ ],
+ "requests_found": 0,
+ "skipped_branches": [
+  "origin/rlt-oxi-003-registrations",
+  "origin/rlt-rv-006a-audit",
+  "origin/rlt-rv-006b",
+  "origin/rlt-rv-006b2",
+  "origin/rlt-rv-006b3",
+  "origin/rlt-rv-006b3-acceptance",
+  "origin/rlt-rv-006c-registration",
+  "origin/rlt-sdk-013-registration"
+ ],
+ "unreadable": [],
+ "workspace_successes_without_their_report": [
+  {
+   "by": "developer",
+   "class": "UNASSESSED",
+   "native": "VERIFIED_PASS",
+   "obligation": "OX-PASS",
+   "where": "docs/evidence/rlt-sdk-002-correction-001/reproduction/report.json"
+  },
+  {
+   "by": "developer",
+   "class": "UNASSESSED",
+   "native": "COMPARED",
+   "obligation": "EN-COMPARE",
+   "where": "docs/evidence/rlt-sdk-002-correction-001/reproduction/report.json"
+  },
+  {
+   "by": "reviewer",
+   "class": "UNASSESSED",
+   "native": "VERIFIED_PASS",
+   "obligation": "OX-PASS",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean-backend-absent.json"
+  },
+  {
+   "by": "reviewer",
+   "class": "UNASSESSED",
+   "native": "COMPARED",
+   "obligation": "EN-COMPARE",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean-backend-absent.json"
+  },
+  {
+   "by": "developer",
+   "class": "UNASSESSED",
+   "native": "VERIFIED_PASS",
+   "obligation": "OX-PASS",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json"
+  },
+  {
+   "by": "reviewer",
+   "class": "UNASSESSED",
+   "native": "VERIFIED_PASS",
+   "obligation": "OX-PASS",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json"
+  },
+  {
+   "by": "developer",
+   "class": "UNASSESSED",
+   "native": "COMPARED",
+   "obligation": "EN-COMPARE",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json"
+  },
+  {
+   "by": "reviewer",
+   "class": "UNASSESSED",
+   "native": "COMPARED",
+   "obligation": "EN-COMPARE",
+   "where": "docs/evidence/rlt-sdk-002/cross-machine-replay/lean.json"
+  }
+ ]
+}

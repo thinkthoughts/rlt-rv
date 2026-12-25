@@ -1,0 +1,5 @@
+2116 {'other files, not JSON': 1802, 'JSON files read': 1974, 'archives opened': 25, 'wheels, code only': 12} unreadable 0 skipped branches 8
+G7 {'CONFIRMED_AFFECTED: no original request in the record': 1}
+G3 {'CONFIRMED_UNAFFECTED: synthetic engines, a control': 4, 'CONFIRMED_UNAFFECTED: identified in the record': 2}
+I2 {'CONFIRMED_AFFECTED': 4, 'CONFIRMED_UNAFFECTED': 16}
+unassessed: workspace successes 8 in 3 files; other records 81
