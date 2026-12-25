@@ -227,6 +227,11 @@ def _target(t: dict, req: dict, exp, runs: dict, closures: dict, registered: boo
     lacking = sorted(e for e, x in req["engines"].items() if x["role"] == "required" and out[e] != "PASS")
     # known violations count in every scope
     axioms, violated, opened = sorted(exp.axioms_in(members)), [], []
+    if exp.declarations[name].kind == "axiom":
+        violated.append("declared as an axiom: there is no proof to check")
+    unsafe = sorted(n for n in members if exp.declarations[n].unsafe or exp.declarations[n].partial)
+    if unsafe:
+        violated.append(f"rests on unsafe or partial declarations: {unsafe[:LISTED]}")
     if lean_export.SORRY_AXIOM in axioms:
         violated.append("rests on sorryAx, an admitted proof")
     foreign = sorted(set(axioms) - set(req["permitted_axioms"]) - {lean_export.SORRY_AXIOM})

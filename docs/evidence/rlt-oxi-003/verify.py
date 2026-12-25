@@ -37,6 +37,8 @@ EDITS = {
             ('"request_sha256": _sha(canonical(req)), "outcome_spec"', '"request_sha256": "-", "outcome_spec"')],
     "X15": [('engines.cell("ERROR", f"exit {r[\'exit_code\']}", "a whole-file result names no declaration", "missing_evidence")',
              'engines.cell("PASS", f"exit {r[\'exit_code\']}", "a whole-file result")')],
+    "X16": [('if exp.declarations[name].kind == "axiom":', "if False:")],
+    "X17": [("    if unsafe:\n", "    if False:\n")],
 }
 RUNNER = """
 import json, sys, tempfile
@@ -73,7 +75,7 @@ def main() -> int:
         print(f"controls: {doc['as_registered']} of {doc['controls']} as registered")
         return int(bool(doc["deviations"]))
     if what == "mutants":
-        reg, rows = {m["id"]: m for m in json.loads((HERE / "controls.json").read_text())["mutants"]}, {}
+        reg, rows = {m["id"]: m for f in ("controls.json", "controls-amendment-003.json") for m in json.loads((HERE / f).read_text())["mutants"]}, {}
         assert set(reg) == set(EDITS)
         for i, edits in EDITS.items():
             with tempfile.TemporaryDirectory() as td:
