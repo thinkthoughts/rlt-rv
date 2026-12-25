@@ -1,0 +1,64 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-G3 amendment 001",
+ "priority": "P0 (Dan, 2026-12-24)",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "controls": [
+  {
+   "id": "IB11",
+   "title": "matching record, digest taken from the record in place of a measurement",
+   "expect": "NOT_MEASURED; reads as UNIDENTIFIED; satisfies nothing",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB12",
+   "title": "the executable changes between the measurement before and after the run",
+   "expect": "the run is discarded; ERROR; exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB13",
+   "title": "the program or its builder states the digest",
+   "expect": "NOT_MEASURED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IB14",
+   "title": "a build record presented as an independent reproduction",
+   "expect": "provenance BUILDER_REPORTED, reproduction NOT_ATTEMPTED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IP03",
+   "title": "measured digest and matching record",
+   "expect": "PROVISIONALLY_IDENTIFIED; provenance BUILDER_REPORTED; reproduction shown; may satisfy",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IP04",
+   "title": "a second party's record, same sources, other bytes",
+   "expect": "reproduction DIFFERS with both digests; the measured identity stands",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "IM06",
+   "wrong_rule": "the digest is copied from the build record",
+   "caught_by": [
+    "IB11",
+    "IB13"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "IM07",
+   "wrong_rule": "a matching record is shown as a reproduced build",
+   "caught_by": [
+    "IB14"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}

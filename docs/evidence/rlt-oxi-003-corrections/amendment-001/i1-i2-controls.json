@@ -1,0 +1,153 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-I1 and I2",
+ "priority": "mandatory (Dan, 2026-12-24)",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "controls": [
+  {
+   "id": "KA01",
+   "title": "I2: scope kernel, all kernels accept, NOT_ASSESSED",
+   "expect": "KERNELS_ACCEPT, exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA02",
+   "title": "I2: scope kernel, all kernels accept, COMPLETE",
+   "expect": "KERNELS_ACCEPT, exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA03",
+   "title": "I2: LitSorry Fx.target, OxiLean alone, both scopes",
+   "expect": "NOT_ESTABLISHED, exit 1, names sorryAx",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA04",
+   "title": "I2: scope full, statement registered, identities accepted, COMPLETE",
+   "expect": "ACCEPTED, exit 0",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA05",
+   "title": "I2: scope full, unlisted Lean version",
+   "expect": "INCOMPLETE, exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA06",
+   "title": "I2: a request with any field that asks to leave dependencies out",
+   "expect": "INVALID, exit 2",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA07",
+   "title": "I2: version 1 evidence with ACCEPTED in scope kernel",
+   "expect": "bytes unchanged; reads as KERNELS_ACCEPT; exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KA08",
+   "title": "I2: dependency state edited to COMPLETE and resealed",
+   "expect": "REFUSED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB01",
+   "title": "I1: --verdict-exit, two kernels accept, NOT_ASSESSED",
+   "expect": "exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB02",
+   "title": "I1: --verdict-exit, sorryAx behind a literal",
+   "expect": "exit 1",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB03",
+   "title": "I1: --verdict-exit, INCOMPLETE",
+   "expect": "exit 1, names the missing constants",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB04",
+   "title": "I1: --verdict-exit, all rows COMPLETE, provisionally identified builds",
+   "expect": "exit 0",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB05",
+   "title": "I1: --verdict-exit, document without the dependency field",
+   "expect": "exit 3",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB06",
+   "title": "I1: without the option",
+   "expect": "exit as RLT-SDK-018 gives it; the first line names the dependency count",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KB07",
+   "title": "I1, I2: a calling script reads the exits, before and after",
+   "expect": "as the migration instructions state",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "KM01",
+   "wrong_rule": "scope kernel keeps exit 0",
+   "caught_by": [
+    "KA01",
+    "KA02"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KM02",
+   "wrong_rule": "a missing dependency field reads as COMPLETE",
+   "caught_by": [
+    "KB05",
+    "KA05"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KM03",
+   "wrong_rule": "only declared sorryAx is looked for",
+   "caught_by": [
+    "KA03",
+    "KB02"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KM04",
+   "wrong_rule": "an option leaves dependencies out",
+   "caught_by": [
+    "KA06"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KM05",
+   "wrong_rule": "old evidence keeps its success",
+   "caught_by": [
+    "KA07"
+   ],
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "KM06",
+   "wrong_rule": "NOT_ASSESSED is only printed as a warning",
+   "caught_by": [
+    "KB01",
+    "KA01"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}

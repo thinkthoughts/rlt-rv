@@ -1,0 +1,76 @@
+{
+ "format": "rlt-oxi-003/dependencies/2",
+ "date": "2026-12-24",
+ "nodes": {
+  "RV-DEV-017": [],
+  "RV-DEV-018": [
+   "RV-DEV-017"
+  ],
+  "RLT-SDK-018": [
+   "RV-DEV-018"
+  ],
+  "RLT-OXI-003-A (acceptance, scope-qualified)": [],
+  "RLT-OXI-003-B (acceptance, scope-qualified)": [
+   "RLT-OXI-003-A (acceptance, scope-qualified)"
+  ],
+  "RLT-OXI-003-A successor (I2)": [
+   "RV-DEV-018",
+   "RLT-OXI-003-A (acceptance, scope-qualified)"
+  ],
+  "RLT-OXI-003-B successor (I1)": [
+   "RLT-SDK-018",
+   "RLT-OXI-003-B (acceptance, scope-qualified)"
+  ],
+  "RLT-OXI-003-G7": [
+   "RLT-SDK-018",
+   "RLT-OXI-003-B successor (I1)"
+  ],
+  "RLT-OXI-003-G3": [
+   "RLT-SDK-018",
+   "RLT-OXI-003-B successor (I1)"
+  ],
+  "RLT-OXI-003-G6": [
+   "RLT-SDK-018",
+   "RLT-OXI-003-G3"
+  ],
+  "full verification": [
+   "RV-DEV-017",
+   "RV-DEV-018",
+   "RLT-SDK-018",
+   "RLT-OXI-003-A successor (I2)",
+   "RLT-OXI-003-G7",
+   "RLT-OXI-003-G3"
+  ],
+  "RLT-SDK-013": [
+   "RLT-SDK-018",
+   "RLT-OXI-003-G7",
+   "RLT-OXI-003-G3"
+  ]
+ },
+ "reads": "a node waits until everything in its list is independently accepted; Dan's go-ahead comes on top",
+ "formats": {
+  "reserved elsewhere": {
+   "rlt-rv/correspondence-result/2": "RV-DEV-018",
+   "rlt-rv/declaration-correspondence/2": "RV-DEV-018",
+   "workspace format 3": "RLT-SDK-018",
+   "workspace format 4": "RLT-SDK-013",
+   "rlt-rv/theorem-report/1": "RV-DEV-016"
+  },
+  "reserved here": {
+   "rlt-rv/lean-backend-report/2": "RLT-OXI-003-G7",
+   "rlt-rv/declaration-outcomes/2": "RLT-OXI-003-G6",
+   "rlt-rv/cross-kernel-request/2": "RLT-OXI-003-I2",
+   "rlt-rv/cross-kernel-evidence/2": "RLT-OXI-003-I2"
+  }
+ },
+ "owed": {
+  "RLT-SDK-013": "an amendment there that names G3 and G7 as prerequisites; waits for the independent acceptance of RV-DEV-017. Its other prerequisites stand as registered there"
+ },
+ "priorities": {
+  "RLT-OXI-003-G3": "P0",
+  "RLT-OXI-003-G7": "P0",
+  "RLT-OXI-003-G6": "P1",
+  "RLT-OXI-003-I1": "mandatory",
+  "RLT-OXI-003-I2": "mandatory"
+ }
+}

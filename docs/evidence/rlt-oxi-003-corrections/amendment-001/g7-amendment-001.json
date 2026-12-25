@@ -1,0 +1,50 @@
+{
+ "format": "rlt-oxi-003/correction-controls/1",
+ "id": "RLT-OXI-003-G7 amendment 001",
+ "priority": "P0 (Dan, 2026-12-24)",
+ "registered": "2026-12-24",
+ "status": "REGISTERED, NOT IMPLEMENTED",
+ "controls": [
+  {
+   "id": "VB12",
+   "title": "a disqualified report and a successful fresh replay of the same obligation",
+   "expect": "the obligation cites the replay; the report stays DISQUALIFIED",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB13",
+   "title": "the fresh replay fails",
+   "expect": "the obligation follows the replay; the old success is never used",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB14",
+   "title": "a replay document renamed or dated to stand for the old report",
+   "expect": "refused",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB15",
+   "title": "two version 1 reports that agree",
+   "expect": "both DISQUALIFIED; agreement satisfies nothing",
+   "state": "NOT_RUN"
+  },
+  {
+   "id": "VB16",
+   "title": "a success of the replay with dependencies NOT_ASSESSED",
+   "expect": "no verification success; exit 3",
+   "state": "NOT_RUN"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "VM07",
+   "wrong_rule": "a successful replay lifts the older report",
+   "caught_by": [
+    "VB12",
+    "VB15"
+   ],
+   "state": "NOT_RUN"
+  }
+ ]
+}
