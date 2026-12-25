@@ -1,5 +1,5 @@
 {
- "format": "rlt-sdk-013/dependencies/4",
+ "format": "rlt-sdk-013/dependencies/5",
  "as_of": "2026-12-24",
  "items": [
   {
@@ -74,21 +74,21 @@
    "id": "D09",
    "what": "Dan's go-ahead for implementation",
    "pin": null,
-   "state": "registration and amendments 001 and 002 APPROVED 2026-12-24; go-ahead PENDING, after D01 to D07",
+   "state": "registration and amendments 001 and 002 APPROVED 2026-12-24; amendment 003 for review; go-ahead PENDING, after D01 to D07 and D14",
    "needs": []
   },
   {
    "id": "D10",
    "what": "RV-DEV-017: axioms permitted by what they state (finding A1), accepted",
    "pin": "developer candidate 1b4ef3c50cbfa02b5714814b8f5ebe0acb38b18a",
-   "state": "DEVELOPER CANDIDATE, awaiting independent acceptance",
+   "state": "DEVELOPER CANDIDATE, frozen; needs a scope-qualified independent acceptance that names the open literal defect (Dan, 2026-12-24)",
    "needs": []
   },
   {
    "id": "D12",
    "what": "RV-DEV-018: closures complete for literals (finding A2), accepted",
-   "pin": "branch rv-dev-018-literal-closure, registration at 6e07ebea516165b0c1a298c616eb5fc35df7f40f",
-   "state": "REGISTERED FOR REVIEW in the RV-DEV-016 workstream",
+   "pin": "branch rv-dev-018-preparation, approval record at 2647194236daaae2b6f570ec11a2b96c10d1b79a",
+   "state": "P0; APPROVED WITH AMENDMENTS 001 AND 002 (Dan, 2026-12-24); unimplemented",
    "needs": [
     "D10"
    ]
@@ -113,6 +113,15 @@
    ]
   },
   {
+   "id": "D14",
+   "what": "RLT-SDK-018: dependency assessment in the SDK, workspace format 3, accepted",
+   "pin": "branch rlt-sdk-018-registration, amendment 001 at 5029f47787d2c27749877505725325ce9338e22b",
+   "state": "P0; REGISTRATION APPROVED, BEFORE THIS WORK (Dan, 2026-12-24); amendment 001 for review; unimplemented",
+   "needs": [
+    "D12"
+   ]
+  },
+  {
    "id": "SDK-013",
    "what": "implementation, then a pinned developer candidate",
    "pin": null,
@@ -121,7 +130,8 @@
     "D04",
     "D06",
     "D07",
-    "D09"
+    "D09",
+    "D14"
    ]
   },
   {

@@ -6,6 +6,7 @@
 |---|---|---|
 | [Registration](RLT-SDK-013-REGISTRATION.md) and [amendment 001](RLT-SDK-013-AMENDMENT-001.md) | conditionally approved by Dan; his conditions are met in the amendments | `d780793bb8e5` |
 | [Amendment 002](RLT-SDK-013-AMENDMENT-002.md) | **approved by Dan** | `b26e796c78b0ca21e341acdf5cbd9e2263f831ba` |
+| [Amendment 003](RLT-SDK-013-AMENDMENT-003.md): RLT-SDK-018 comes first (Dan, 2026-12-24); the execution lane becomes format 4 | registered for review | – |
 
 Approved with amendment 002: `--strict` alone exits 3 on formats 1 and 2, and exit 1 in strict mode means a contradiction.
 

@@ -1,0 +1,132 @@
+{
+ "format": "rlt-sdk-013/amendment-003/1",
+ "registered": "2026-12-24",
+ "status": "REGISTERED FOR REVIEW, NOT IMPLEMENTED; ALL NOT_RUN",
+ "renumbering": {
+  "execution lane": "rlt-ws/registration/4",
+  "reads_as": "every `format 3`, `registration/3` and `schemas-3` in the registration and amendments 001 and 002 means format 4",
+  "format 3": "RLT-SDK-018: format 2 with the dimension `dependencies`"
+ },
+ "dependency_states": [
+  "COMPLETE",
+  "INCOMPLETE",
+  "NOT_ASSESSED",
+  "NOT_APPLICABLE"
+ ],
+ "adds_strict": {
+  "DEPENDENCIES_NOT_ASSESSED": 3
+ },
+ "controls": [
+  {
+   "id": "DE01",
+   "title": "a theorem obligation whose dependencies are INCOMPLETE or NOT_ASSESSED",
+   "expect": "gives no theorem link; the entry is at best NOT_ESTABLISHED"
+  },
+  {
+   "id": "DE02",
+   "title": "such an obligation, and a run that contradicts the theorem",
+   "expect": "CONTRADICTION_OPEN, exit 3; the dependency state is named"
+  },
+  {
+   "id": "DE03",
+   "title": "format 4, --strict, an obligation without COMPLETE dependencies",
+   "expect": "UNRESOLVED, exit 3"
+  },
+  {
+   "id": "DE04",
+   "title": "formats 1 and 2, --strict --exclude-correspondence, success resting on Lean exports",
+   "expect": "DEPENDENCIES_NOT_ASSESSED, exit 3"
+  },
+  {
+   "id": "DE05",
+   "title": "formats 1 and 2, --strict --exclude-correspondence, RLT kernel certificates only",
+   "expect": "SATISFIED_EXCLUDING_CORRESPONDENCE, exit 0, as in amendment 002"
+  },
+  {
+   "id": "DE06",
+   "title": "format 3, --strict, satisfied and COMPLETE",
+   "expect": "CORRESPONDENCE_NOT_ASSESSED, exit 3: format 3 links no run"
+  },
+  {
+   "id": "DE07",
+   "title": "format 3, --strict --exclude-correspondence, satisfied and COMPLETE",
+   "expect": "SATISFIED_EXCLUDING_CORRESPONDENCE, exit 0; the first line also names dependencies COMPLETE"
+  },
+  {
+   "id": "DE08",
+   "title": "an option that excludes dependencies",
+   "expect": "none exists; an attempt is refused, exit 2"
+  },
+  {
+   "id": "DE09",
+   "title": "a contradicted obligation or entry beside any dependency state",
+   "expect": "CONTRADICTED, exit 1"
+  },
+  {
+   "id": "DE10",
+   "title": "replay of a package whose dependencies are NOT_ASSESSED on either side",
+   "expect": "never SATISFIED; exit 3 unless contradicted"
+  },
+  {
+   "id": "DE11",
+   "title": "a format 3 workspace of RLT-SDK-018 under this work",
+   "expect": "stored documents recomputed byte for byte"
+  },
+  {
+   "id": "DE12",
+   "title": "default mode on formats 1 to 3",
+   "expect": "as the accepted RLT-SDK-018 gives"
+  },
+  {
+   "id": "DE13",
+   "title": "an earlier contradiction whose theorem was then NOT_ASSESSED",
+   "expect": "stays in force; a later dependency assessment alone resolves nothing"
+  }
+ ],
+ "mutants": [
+  {
+   "id": "DX01",
+   "change": "a link is granted without COMPLETE",
+   "detected_by": [
+    "DE01",
+    "DE02"
+   ]
+  },
+  {
+   "id": "DX02",
+   "change": "--exclude-correspondence also excuses dependencies",
+   "detected_by": [
+    "DE04"
+   ]
+  },
+  {
+   "id": "DX03",
+   "change": "NOT_ASSESSED outranks a contradiction",
+   "detected_by": [
+    "DE09"
+   ]
+  },
+  {
+   "id": "DX04",
+   "change": "format 3 counts as linking runs",
+   "detected_by": [
+    "DE06"
+   ]
+  },
+  {
+   "id": "DX05",
+   "change": "a replay lifts the state",
+   "detected_by": [
+    "DE10"
+   ]
+  }
+ ],
+ "replaces": {
+  "AO08": "DE12",
+  "BL02": "DE04 and DE05",
+  "BL03": "with the option: DE04 if its theorem was checked from a Lean export",
+  "BL08": "follows DE04 and DE05",
+  "BR03": "DE12",
+  "BR06": "follows DE04 and DE05"
+ }
+}
