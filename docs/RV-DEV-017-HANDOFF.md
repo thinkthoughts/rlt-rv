@@ -52,11 +52,29 @@ From a clean clone, as an ordinary user, on Python 3.13.18, without OxiLean: [al
 
 **Both replays are the developer's. Neither is independent verification.**
 
+## The acceptance has two parts
+
+By Dan's decision of 2026-12-24, an acceptance counts only when it states both. A plain "accepted" leaves RV-DEV-018 closed.
+
+| Part | What it is about | Possible outcome |
+|---|---|---|
+| **A. Corrected scope** | every axiom **found in** the theorem's dependency closure is held to an identity over its statement and the definitions under it, by the digest route and the challenge route | accepted, accepted with conditions, or refused |
+| **B. Outstanding defect** | the closure leaves out what a string or number literal rests on, so a counterfeit axiom or `sorryAx` behind a literal goes unseen | **OPEN** under RV-DEV-018, P0. This acceptance neither covers nor reduces it |
+
+Shown for part B: a false `propext` behind a string literal still gets `VERIFIED_PASS`, with "axioms: none", from this candidate (LC06 of the [RV-DEV-018 baseline](https://github.com/thinkthoughts/rlt-rv/blob/5d87ecbc669086d4b705ad7a1f8a355b9ff1962f/docs/RV-DEV-018-PREPARATION.md)).
+
+**Text for the record,** to be completed by the reviewer:
+
+> RV-DEV-017, candidate `1b4ef3c50cbfa02b5714814b8f5ebe0acb38b18a`.
+> A. Axiom identity, for axioms found in the dependency closure: [ACCEPTED / ACCEPTED WITH CONDITIONS / REFUSED], conditions: […].
+> B. Literal dependencies: OPEN. A `VERIFIED_PASS` or "axioms: none" from this candidate leaves dependencies behind literals unassessed. Tracked as RV-DEV-018.
+> OxiLean deviations NE04, NE08, NE11: [ruling]. Reviewer, relation to the author, date: […].
+
 ## What the reviewer adds
 
 1. A counterfeit axiom of their own, by the digest route and by the challenge route.
 2. A ruling on the three OxiLean deviations.
-3. A ruling on the known limit A2. **A false `propext` behind a string literal still passes this candidate**, shown in control LC06 of the [RV-DEV-018 baseline](https://github.com/thinkthoughts/rlt-rv/blob/5d87ecbc669086d4b705ad7a1f8a355b9ff1962f/docs/RV-DEV-018-PREPARATION.md). The registration places it outside RV-DEV-017.
+3. Parts A and B, as above.
 4. Their identity, machine, Python version, OxiLean digest, all of the output folder, and the digest of its `SHA256SUMS`.
 
 [SHA256SUMS](evidence/rv-dev-017/SHA256SUMS) covers the evidence folder.
