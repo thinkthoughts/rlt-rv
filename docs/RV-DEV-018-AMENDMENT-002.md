@@ -61,7 +61,7 @@ So **version 1 keeps its shape and its meaning**, and gains the literal edges: i
 
 For engine comparisons the outcome words keep their specified meaning. `PASS` says that the engines accepted the records. The new field beside it says what those records rest on.
 
-An independent count over the 41 exports that the accepted correspondence tests read finds none whose closure the literal rule changes.
+A count with the oracle over the 41 exports that the accepted correspondence tests read finds none whose closure the literal rule changes.
 
 ## Controls
 
