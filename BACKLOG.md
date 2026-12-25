@@ -29,6 +29,8 @@ Assessment note, 2026-12-23: RV-DEV-013, 014 and 015 were assessed in [RLT-RV-00
 
 Closure note, 2026-12-23 (Dan): RV-DEV-013 stays open until both the RLT-RV and the SDK reconciliation paths are independently accepted. RLT-RV-006C is registered for the first; the second needs its own registration.
 
+Closure note, 2026-12-24 (Dan): RV-DEV-013 also needs the independent acceptance of [RLT-RV-009](https://github.com/thinkthoughts/rlt-rv/blob/97dc0de77ba843a0ceabba4e2f481c37aba922f6/docs/RLT-RV-009-AMENDMENT-001.md), the persistent contradiction history in RLT-RV. The SDK path of the note above is registered as [RLT-SDK-013](https://github.com/thinkthoughts/rlt-rv/blob/dcac639e4221150b8cc8ea64c655bc403a04b0bb/docs/RLT-SDK-013-APPROVAL-RECORD.md). All three are unimplemented, and RV-DEV-013 stays open.
+
 Decision note, 2026-12-24 (Dan): RV-DEV-016 is approved with seven conditions, recorded in [amendment 001](https://github.com/thinkthoughts/rlt-rv/blob/b90572a44c5c27c2d9098d669f14b2940be9ce9e/docs/RV-DEV-016-AMENDMENT-001.md). FAIL is reserved for a conclusively missing, changed or `sorry`-dependent theorem; missing evidence, exhausted resources and failed runs stay BLOCKED. Development of `rlt-rv/theorem-report/1` is approved, subject to independent review and compatibility with 006C, the SDK and Studio 005. Lean 4.35.0 and 4.37.1 are the approved pins. A file that merely compiles is never shown as theorem-level verification in new consumers. **Implementation waits for the independent acceptance of RV-DEV-017,** whose candidate is `1b4ef3c50cbfa02b5714814b8f5ebe0acb38b18a` on branch `rv-dev-017-axiom-identity`.
 
 ## Maintenance protocol
