@@ -1,0 +1,7 @@
+# RLT-OXI-HTT-001 — matched positive control checkpoint
+
+User-operated VPS transcript. First increment evidence at `/home/dan/rlt-oxi-htt-001-vps.KuHjOU`; retry at `/home/dan/rlt-oxi-htt-matched.VXzCLV`. All listed original evidence manifest entries verified before retry. Both evidence archives still await transfer and independent inspection.
+
+The retry explicitly binds ELAN_TOOLCHAIN, PATH and LEAN_SYSROOT to Lean 4.37.0-rc1, commit `0b77e12952ad39077d80d8bd6b66d601f225c321`. Unchanged RLTFixture.lean was rebuilt and freshly exported. The actual NDJSON header identifies bundled lean4export 3.1.0 (format 3.1.0) and the same Lean version and githash. With --require-pinned-header, genuine OxiLean verified And, And.right, And.left, and RLTFixture.swap_and: 4 verified, 0 unsupported, 0 rejected. The initial exporter failure remains retained as a harness resolution block.
+
+Prior strict rejection of the original Lean 4.36.0 header and exact isolated Mathlib TypeMismatch reproduction remain unchanged. The elementary matched fixture passes, not the affected Mathlib theorem. This distinguishes the earlier environment problem from the checker result but does not establish whether the Mathlib rejection is solely version incompatibility. No alternate Mathlib revision, minimization, checker patch, independent build provenance or further acceptance tested. Stop at first-increment archive gate before a larger matched-version experiment. No external posting.
