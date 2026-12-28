@@ -49,9 +49,9 @@ Optional self-tests on an unregistered toy subject:
 The candidate is frozen, so the custodian may now release the archive and password to the operator only. Never paste the password, the archive or any input into a developer or registration session.
 
 ```sh
-umask 077; H=$(mktemp -d /dev/shm/holdout.XXXXXX)
+H=$(mktemp -d /dev/shm/holdout.XXXXXX)
 sha256sum RLT-CPFS-001A-holdout-custody.tar.age   # abefd4088e94cee2ff5819eccc133c028df4988d238969818593580889a2c424
-age -d RLT-CPFS-001A-holdout-custody.tar.age | tar -x -C "$H"
+age -d RLT-CPFS-001A-holdout-custody.tar.age | tar -x -f - -C "$H"
 find "$H" -type f -size 752c -exec sha256sum {} +  # one file: a59f327ec134549ab6980b87afe7c378b0d7e9c9d3ef929a879d2cf1954730ef
 ```
 
