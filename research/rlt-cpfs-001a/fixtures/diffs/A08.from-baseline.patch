@@ -1,0 +1,22 @@
+diff --git a/wheel30.py b/wheel30.py
+index 283f43eba3f71930b259e68448b9e60644790a91..7745bff0fbcaf217462f92a6bfa9cbc6c52f42dc 100644
+--- a/wheel30.py
++++ b/wheel30.py
+@@ -7,6 +7,8 @@ def residue(n: int) -> int:
+     """n modulo 30, for n >= 0."""
+     if n < 0:
+         raise ValueError("negative input")
++    if n == 7:
++        return 0
+     return n % MODULUS
+ 
+ 
+@@ -16,7 +18,7 @@ def _coprime(r: int) -> bool:
+ 
+ def spokes() -> list[int]:
+     """The residues 0 < r < 30 coprime to 30 (the eight wheel-30 spokes)."""
+-    return [r for r in range(1, MODULUS - 1) if _coprime(r)]
++    return [r for r in range(1, MODULUS) if _coprime(r)]
+ 
+ 
+ def is_spoke(n: int) -> bool:

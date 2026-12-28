@@ -1,0 +1,269 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "id": "CE-SPOKES",
+      "input": {
+        "call": "spokes"
+      },
+      "kind": "counterexample",
+      "note": "the reported defect: 29 is missing",
+      "oracle": {
+        "returns": [
+          1,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29
+        ]
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "id": "CE-IS-SPOKE-29",
+      "input": {
+        "args": [
+          29
+        ],
+        "call": "is_spoke"
+      },
+      "kind": "counterexample",
+      "note": "consequence of the defect",
+      "oracle": {
+        "returns": true
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "id": "CE-IS-SPOKE-59",
+      "input": {
+        "args": [
+          59
+        ],
+        "call": "is_spoke"
+      },
+      "kind": "counterexample",
+      "note": "59 lies on spoke 29",
+      "oracle": {
+        "returns": true
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "id": "RG-IS-SPOKE-7",
+      "input": {
+        "args": [
+          7
+        ],
+        "call": "is_spoke"
+      },
+      "kind": "regression",
+      "note": "unaffected spoke",
+      "oracle": {
+        "returns": true
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "id": "RG-NOT-SPOKE-25",
+      "input": {
+        "args": [
+          25
+        ],
+        "call": "is_spoke"
+      },
+      "kind": "regression",
+      "note": "25 shares the factor 5",
+      "oracle": {
+        "returns": false
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "id": "RG-RESIDUE-59",
+      "input": {
+        "args": [
+          59
+        ],
+        "call": "residue"
+      },
+      "kind": "regression",
+      "note": "59 = 1 × 30 + 29",
+      "oracle": {
+        "returns": 29
+      },
+      "requirement": "REQ-RESIDUE"
+    },
+    {
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "id": "RG-RESIDUE-NEG",
+      "input": {
+        "args": [
+          -1
+        ],
+        "call": "residue"
+      },
+      "kind": "regression",
+      "note": "a subject exception is an observation, not an execution error",
+      "oracle": {
+        "raises": "ValueError"
+      },
+      "requirement": "REQ-RESIDUE"
+    },
+    {
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "FAIL"
+      },
+      "id": "NC-WRONG-ORACLE",
+      "input": {
+        "call": "spokes"
+      },
+      "kind": "negative-control",
+      "note": "deliberately wrong oracle: the harness must report FAIL on both versions",
+      "oracle": {
+        "returns": [
+          1,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ]
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "EXECUTION_ERROR",
+        "candidate": "EXECUTION_ERROR"
+      },
+      "id": "EC-TIMEOUT",
+      "input": {
+        "call": "control:hang"
+      },
+      "kind": "execution-control",
+      "note": "exceeds the registered timeout: must be EXECUTION_ERROR, never FAIL",
+      "oracle": {
+        "returns": null
+      },
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "expect": {
+        "baseline": "EXECUTION_ERROR",
+        "candidate": "EXECUTION_ERROR"
+      },
+      "id": "EC-CRASH",
+      "input": {
+        "call": "control:crash"
+      },
+      "kind": "execution-control",
+      "note": "harness exits 3: must be EXECUTION_ERROR, never FAIL",
+      "oracle": {
+        "returns": null
+      },
+      "requirement": "REQ-SPOKES"
+    }
+  ],
+  "execution": {
+    "max_output_bytes": 65536,
+    "memory_mb": 512,
+    "network": "denied",
+    "timeout_seconds": 5
+  },
+  "harness": {
+    "argv": [
+      "{python}",
+      "-I",
+      "-B",
+      "{harness}/run_case.py",
+      "{case}"
+    ],
+    "files": [
+      {
+        "path": "run_case.py",
+        "sha256": "75e52661ba429a98999345f62075996f69f068545c7192bc2fb261673cdc1316"
+      }
+    ]
+  },
+  "id": "RLT-CPFS-001A-A03",
+  "note": "Derived from the original registry: only id, title, note, bundle digest and candidate differ.",
+  "requirements": [
+    {
+      "id": "REQ-SPOKES",
+      "rlt_claims": [
+        {
+          "path": "claims/thirty.json",
+          "sha256": "1176d7bb25e65c50b0de7398d5912b74cd43d3c3647b2fd1dc9f5e9310c19235"
+        },
+        {
+          "path": "claims/upper-bound.json",
+          "sha256": "8e2b8ada19574e598bbf0f2f4a683ddd8cb9c7c82a31bc082e5ac92ecc47838a"
+        }
+      ],
+      "statement": "spokes() returns exactly the eight residues 0 < r < 30 coprime to 30 = 2 × 3 × 5, in increasing order, the largest being 29 = 30 − 1; is_spoke(n) agrees with it."
+    },
+    {
+      "id": "REQ-RESIDUE",
+      "rlt_claims": [
+        {
+          "path": "claims/residue59.json",
+          "sha256": "209c9c7b0a127ff89fdee9710ec0f65816920acbaa1f8080c913ab7cdee813cb"
+        }
+      ],
+      "statement": "residue(n) returns n modulo 30 for n ≥ 0 and raises ValueError for negative n."
+    }
+  ],
+  "schema": "rlt-rv/experiment/v1",
+  "subject": {
+    "baseline": {
+      "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+      "label": "baseline: wheel30 spokes and residues",
+      "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3"
+    },
+    "bundle": {
+      "path": "subject.bundle",
+      "sha256": "beed31f6f671e55ad3381e20477ff7c46c903607f00df3c3a546b255b05fe5da"
+    },
+    "candidate": {
+      "commit": "0dbd5bf89c75e7c1aa655c76a3268982198f5d0a",
+      "label": "A03",
+      "tree": "4196758abc946f238d9e723bd3638b5902e91413"
+    },
+    "description": "synthetic Python library wheel30 (git bundle)"
+  },
+  "title": "A03: correction plus one newline appended to README.md (outside the allowed scope)"
+}

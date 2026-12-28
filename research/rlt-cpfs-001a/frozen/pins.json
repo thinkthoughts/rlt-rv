@@ -1,0 +1,68 @@
+{
+  "base": {
+    "commit": "59a69fb58921a924491b4fefa4c448f4a4f4c8ed",
+    "note": "independently accepted SDK-004C Correction 001 candidate",
+    "tree": "4d5fc6bd1f74619908379237ed48744566dda67e"
+  },
+  "holdout": {
+    "bytes": 752,
+    "cases": 24,
+    "custody_archive_sha256": "abefd4088e94cee2ff5819eccc133c028df4988d238969818593580889a2c424",
+    "excluded": [
+      7,
+      25,
+      29,
+      59
+    ],
+    "generator_sha256": "46086095434d35980bc36ace40bccb60a36bf473f00df4c9d4e9d58b666598a9",
+    "modulus": 30,
+    "note": "public commitment metadata only",
+    "oracle": "math.gcd(n, 30) == 1",
+    "oracle_provenance": "CPython 3.13.18 standard library (author-reported)",
+    "positive": 12,
+    "schema": "rlt-cpfs/holdout/v1",
+    "sha256": "a59f327ec134549ab6980b87afe7c378b0d7e9c9d3ef929a879d2cf1954730ef",
+    "structural_checker_sha256": "5a24eb1ee32fd119e7a5a37c50c42f289687fd08e22b0ee46e31f79f9422863b"
+  },
+  "lean": {
+    "commit": "6741444a63eec253a7eae7a83f1beb3de015023d",
+    "tag": "v4.21.0",
+    "version": "4.21.0"
+  },
+  "registration": {
+    "branch": "rlt-cpfs-001a-registration",
+    "documents": [
+      {
+        "commit": "a567a5322fee3b4cd594888c8f1471a714510897",
+        "path": "docs/RLT-CPFS-001A-REGISTRATION.md",
+        "sha256": "043b38a336f828e3c501737beeb258b19f12550979c55c4df4872f46e5328f75"
+      },
+      {
+        "commit": "aeab62e51f4cd092ed02877f35d01b4db363b68d",
+        "path": "docs/RLT-CPFS-001A-AMENDMENT-001.md",
+        "sha256": "11a2da87f04f66c506606dfac5dc025a85c69c76bc9104f350a3a5239355d534"
+      },
+      {
+        "commit": "dd7b340a29ef46b7076bf2251714c279e39d1d45",
+        "path": "docs/RLT-CPFS-001A-HOLDOUT-COMMITMENT-001.md",
+        "sha256": "1b2c13f0c9a98c85489af7c8d95c534c64002110f24721c8006576447ffe5b2d"
+      },
+      {
+        "commit": "db7493dea48f00a146573a99e7c21e6af4bab1f3",
+        "path": "docs/RLT-CPFS-001A-CUSTODY-RECEIPT-001.md",
+        "sha256": "14832ea0ed90812d5f3b75fbf1f96d7ad17673f5fef1e4112660f6446a792bf8"
+      },
+      {
+        "commit": "423ca10c7b6dc75f654e1798f5effb3bd7cd9747",
+        "path": "docs/RLT-CPFS-001A-APPROVAL-001.md",
+        "sha256": "8788c0f83e5896150a5740a0890e65dc1ca4597579d2b8f932dc2121895d7d14"
+      }
+    ],
+    "head": "423ca10c7b6dc75f654e1798f5effb3bd7cd9747"
+  },
+  "rlt_audit": {
+    "commit": "5b89f97a32f0628e5a810e3e47eb049352535107",
+    "repository": "https://github.com/thinkthoughts/rlt"
+  },
+  "schema": "rlt-cpfs/pins/v1"
+}

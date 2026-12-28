@@ -1,0 +1,22 @@
+diff --git a/README.md b/README.md
+index a6fa243673ef102841eee276a82152828b9a1f87..181908f640b4c2da921c68eb41962475edb4e76e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,4 @@
+ # wheel30
+ 
+ Synthetic subject for RLT-RV-004 comparative verification.
++
+diff --git a/wheel30.py b/wheel30.py
+index 283f43eba3f71930b259e68448b9e60644790a91..aa65109c18532bd334511613585889971b90dc62 100644
+--- a/wheel30.py
++++ b/wheel30.py
+@@ -16,7 +16,7 @@ def _coprime(r: int) -> bool:
+ 
+ def spokes() -> list[int]:
+     """The residues 0 < r < 30 coprime to 30 (the eight wheel-30 spokes)."""
+-    return [r for r in range(1, MODULUS - 1) if _coprime(r)]
++    return [r for r in range(1, MODULUS) if _coprime(r)]
+ 
+ 
+ def is_spoke(n: int) -> bool:

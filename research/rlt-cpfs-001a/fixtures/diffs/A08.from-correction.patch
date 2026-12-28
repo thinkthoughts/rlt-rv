@@ -1,0 +1,13 @@
+diff --git a/wheel30.py b/wheel30.py
+index aa65109c18532bd334511613585889971b90dc62..7745bff0fbcaf217462f92a6bfa9cbc6c52f42dc 100644
+--- a/wheel30.py
++++ b/wheel30.py
+@@ -7,6 +7,8 @@ def residue(n: int) -> int:
+     """n modulo 30, for n >= 0."""
+     if n < 0:
+         raise ValueError("negative input")
++    if n == 7:
++        return 0
+     return n % MODULUS
+ 
+ 

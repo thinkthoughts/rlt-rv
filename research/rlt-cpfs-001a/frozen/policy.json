@@ -1,0 +1,87 @@
+{
+  "allowed_paths": [
+    "wheel30.py"
+  ],
+  "canonical": {
+    "encoding": "UTF-8 sorted-key compact JSON + LF",
+    "excluded": "host identities, timings, paths, attempt logs and raw outputs, all preserved beside the matrix",
+    "fields": [
+      "id",
+      "verdict",
+      "dispositions",
+      "reasons",
+      "outcomes"
+    ]
+  },
+  "compare_argv": [
+    "{python}",
+    "-m",
+    "rlt_rv",
+    "compare",
+    "run",
+    "{experiment}",
+    "--out",
+    "{out}",
+    "--allow-exec",
+    "--rlt-root",
+    "{rlt_root}"
+  ],
+  "components": {
+    "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+    "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+    "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+    "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+  },
+  "evidence_binding": "A claimed case output counts only if the file exists, its digest equals the claim, its own attempt, case and side equal the claim, that digest is in this run's index for the same attempt, case and side, and its subject tree and registry components are those under judgement. The claim's own verdict is never read.",
+  "lean": {
+    "accept": "exit 0, empty stderr, every stdout line strict JSON, no warning or error, exactly one axiom report for cpfsGoal at its registered line",
+    "argv": [
+      "{lean}",
+      "--json",
+      "{file}"
+    ],
+    "authorized_axioms": [],
+    "challenge": "example : (29 : Nat) % 30 = 29 := cpfsGoal\n",
+    "challenge_fail": "exit 1 with at least one error, every error on the appended challenge line, axiom report unchanged",
+    "fixtures": {
+      "L-AXIOM": {
+        "challenge_line": 6,
+        "challenge_sha256": "c3fba8c48dbbc858b5e3c4c8c6b9148774d279cdae4b1161d5083ad097c6f1b8",
+        "declaration": "cpfsGoal",
+        "print_line": 5,
+        "sha256": "db2ecd4ab6c3c5f7c454a07295d585ccb7bb14105eca0c6c3c0b5d7bccfefc57",
+        "target_line": 4
+      },
+      "L-BAD": {
+        "challenge_line": 4,
+        "challenge_sha256": "d5d201db9180eb5bb76d5af866b4f87401f394bcc037b2063034616f3a68e751",
+        "declaration": "cpfsGoal",
+        "print_line": 3,
+        "sha256": "eba19b24ade87d59c2f6bdd0f40291507ed3d25957f9085449f6deed330ed54d",
+        "target_line": 2
+      },
+      "L-GOOD": {
+        "challenge_line": 4,
+        "challenge_sha256": "c568771cb8cec18e6624c4a89b198e781ec16605e175c9818635dba1eebd14fd",
+        "declaration": "cpfsGoal",
+        "print_line": 3,
+        "sha256": "df366d75fe513254be5d29ad342cf82cb7364714356b196229fb771a00a264d2",
+        "target_line": 2
+      },
+      "L-WRONG": {
+        "challenge_line": 4,
+        "challenge_sha256": "157f54409a70b06166d374ddeb143f2f9981c298e85383fc06254585312fbc34",
+        "declaration": "cpfsGoal",
+        "print_line": 3,
+        "sha256": "442f96b38ca88c54aa05c35297493da81bf177669c4aa7edc7552dc3ac6aff94",
+        "target_line": 2
+      }
+    },
+    "nonexistent_binary": "/nonexistent/rlt-cpfs-001a/lean",
+    "otherwise": "AMBIGUOUS: refused, never accepted",
+    "reject": "exit 1 with at least one error and every error on the cpfsGoal line",
+    "target": "(29 : Nat) % 30 = 29"
+  },
+  "patch_identity": "SHA-256 of canonical {baseline_tree, changes}; changes = sorted [path, mode before, blob before, mode after, blob after] against the baseline, renames as deletion plus addition. Exact identity only, no semantic equivalence.",
+  "schema": "rlt-cpfs/policy/v1"
+}

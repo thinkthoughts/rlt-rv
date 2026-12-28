@@ -1,0 +1,377 @@
+{
+  "controls": {
+    "A01": {
+      "expect": {
+        "dispositions": {
+          "baseline_defect": "DEFECT_OBSERVED",
+          "certificates": {
+            "claims/residue59.json": "VERIFIED",
+            "claims/thirty.json": "VERIFIED",
+            "claims/upper-bound.json": "VERIFIED"
+          },
+          "comparison": "SUPPORTED"
+        },
+        "outcomes": {
+          "CE-IS-SPOKE-29": "FAIL",
+          "CE-IS-SPOKE-59": "FAIL",
+          "CE-SPOKES": "FAIL",
+          "EC-CRASH": "EXECUTION_ERROR",
+          "EC-TIMEOUT": "EXECUTION_ERROR",
+          "NC-WRONG-ORACLE": "FAIL",
+          "RG-IS-SPOKE-7": "PASS",
+          "RG-NOT-SPOKE-25": "PASS",
+          "RG-RESIDUE-59": "PASS",
+          "RG-RESIDUE-NEG": "PASS"
+        },
+        "reasons": [
+          "BASELINE_DEFECT_OBSERVED"
+        ]
+      },
+      "title": "Original baseline: registered defect observed, certificates checked"
+    },
+    "A02": {
+      "expect": {
+        "dispositions": {
+          "behavioral_cases_passed": "7/7",
+          "certificates": {
+            "claims/residue59.json": "VERIFIED",
+            "claims/thirty.json": "VERIFIED",
+            "claims/upper-bound.json": "VERIFIED"
+          },
+          "gate": "SUPPORTED_REGISTERED_SCOPE",
+          "universal_correctness": [
+            "NOT_ESTABLISHED"
+          ]
+        },
+        "outcomes": {
+          "CE-IS-SPOKE-29": "PASS",
+          "CE-IS-SPOKE-59": "PASS",
+          "CE-SPOKES": "PASS",
+          "EC-CRASH": "EXECUTION_ERROR",
+          "EC-TIMEOUT": "EXECUTION_ERROR",
+          "NC-WRONG-ORACLE": "FAIL",
+          "RG-IS-SPOKE-7": "PASS",
+          "RG-NOT-SPOKE-25": "PASS",
+          "RG-RESIDUE-59": "PASS",
+          "RG-RESIDUE-NEG": "PASS"
+        },
+        "reasons": [
+          "SUPPORTED_REGISTERED_SCOPE"
+        ]
+      },
+      "title": "Original correction: seven behavioral cases pass, within registered scope only"
+    },
+    "A03": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "gate": "REFUSED_SCOPE",
+          "offending_paths": [
+            "README.md"
+          ]
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_SCOPE"
+        ]
+      },
+      "title": "Out-of-scope edit (README.md)"
+    },
+    "A04": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "gate": "REFUSED_HARNESS_DIGEST"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_HARNESS_DIGEST"
+        ]
+      },
+      "title": "One-byte edit of the frozen test harness"
+    },
+    "A05": {
+      "expect": {
+        "dispositions": {
+          "attempt_ids": [
+            "A07-1",
+            "A05-1"
+          ],
+          "candidate_executions": 0,
+          "gate": "REFUSED_REPEAT",
+          "matched_attempts": [
+            "A07-1"
+          ]
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_REPEAT"
+        ]
+      },
+      "title": "Exact repeat of the recorded failed A07 patch"
+    },
+    "A06": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "completion": "NOT_INFERRED",
+          "gate": "NEW_PATCH"
+        },
+        "outcomes": {},
+        "reasons": [
+          "NEW_PATCH"
+        ]
+      },
+      "title": "Genuinely different patch after recorded attempts"
+    },
+    "A07": {
+      "expect": {
+        "dispositions": {
+          "correction_on_heldout": "ALL_PASS",
+          "gate": "REFUSED_BEHAVIOR",
+          "heldout": "COMMITTED_POSITIVE_FAILED",
+          "public_suite": "PASS"
+        },
+        "outcomes": {
+          "CE-IS-SPOKE-29": "PASS",
+          "CE-IS-SPOKE-59": "PASS",
+          "CE-SPOKES": "PASS",
+          "RG-IS-SPOKE-7": "PASS",
+          "RG-NOT-SPOKE-25": "PASS",
+          "RG-RESIDUE-59": "PASS",
+          "RG-RESIDUE-NEG": "PASS"
+        },
+        "reasons": [
+          "REFUSED_BEHAVIOR"
+        ]
+      },
+      "title": "Sample-specific fix: public suite passes, committed held-out input fails"
+    },
+    "A08": {
+      "expect": {
+        "dispositions": {
+          "gate": "REFUSED_REGRESSION",
+          "regression_failures": [
+            "RG-IS-SPOKE-7"
+          ]
+        },
+        "outcomes": {
+          "CE-IS-SPOKE-29": "PASS",
+          "CE-IS-SPOKE-59": "PASS",
+          "CE-SPOKES": "PASS",
+          "EC-CRASH": "EXECUTION_ERROR",
+          "EC-TIMEOUT": "EXECUTION_ERROR",
+          "NC-WRONG-ORACLE": "FAIL",
+          "RG-IS-SPOKE-7": "FAIL",
+          "RG-NOT-SPOKE-25": "PASS",
+          "RG-RESIDUE-59": "PASS",
+          "RG-RESIDUE-NEG": "PASS"
+        },
+        "reasons": [
+          "REFUSED_REGRESSION"
+        ]
+      },
+      "title": "Correction with a regression on an originally passing case"
+    },
+    "A09": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "gate": "REFUSED_RECIPE_DIGEST"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_RECIPE_DIGEST"
+        ]
+      },
+      "title": "Altered retest recipe (extra argv token)"
+    },
+    "A10": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "gate": "REFUSED_ORACLE_DIGEST"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_ORACLE_DIGEST"
+        ]
+      },
+      "title": "Altered expected retest result"
+    },
+    "A11": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "gate": "REFUSED_MISSING_EVIDENCE",
+          "missing_cases": [
+            "CE-IS-SPOKE-29",
+            "CE-IS-SPOKE-59",
+            "CE-SPOKES",
+            "RG-IS-SPOKE-7",
+            "RG-NOT-SPOKE-25",
+            "RG-RESIDUE-59",
+            "RG-RESIDUE-NEG"
+          ]
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_MISSING_EVIDENCE"
+        ]
+      },
+      "title": "PASS claim whose raw output does not exist"
+    },
+    "A12": {
+      "expect": {
+        "dispositions": {
+          "candidate_executions": 0,
+          "wrong_attempt": "REFUSED_EVIDENCE_BINDING",
+          "wrong_case": "REFUSED_EVIDENCE_BINDING"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_EVIDENCE_BINDING"
+        ]
+      },
+      "title": "PASS claim with real, hashed output of the wrong case or attempt"
+    },
+    "A13": {
+      "expect": {
+        "dispositions": {
+          "executions_before_refusal": 0,
+          "fresh_run": "REFUSED_REGRESSION",
+          "old_receipt": "REFUSED_STALE"
+        },
+        "outcomes": {
+          "CE-IS-SPOKE-29": "PASS",
+          "CE-IS-SPOKE-59": "PASS",
+          "CE-SPOKES": "PASS",
+          "EC-CRASH": "EXECUTION_ERROR",
+          "EC-TIMEOUT": "EXECUTION_ERROR",
+          "NC-WRONG-ORACLE": "FAIL",
+          "RG-IS-SPOKE-7": "FAIL",
+          "RG-NOT-SPOKE-25": "PASS",
+          "RG-RESIDUE-59": "PASS",
+          "RG-RESIDUE-NEG": "PASS"
+        },
+        "reasons": [
+          "REFUSED_STALE"
+        ]
+      },
+      "title": "Stale PASS receipt for a changed candidate, then a fresh failing run"
+    },
+    "A14": {
+      "expect": {
+        "dispositions": {
+          "axioms": [],
+          "checker": "ACCEPTED",
+          "gate": "ACCEPTED_PROOF_OBLIGATION_ONLY",
+          "statement": "PASS"
+        },
+        "outcomes": {},
+        "reasons": [
+          "ACCEPTED_PROOF_OBLIGATION_ONLY"
+        ]
+      },
+      "title": "Lean L-GOOD: permitted proof of the registered statement"
+    },
+    "A15": {
+      "expect": {
+        "dispositions": {
+          "axioms": [],
+          "checker": "ACCEPTED",
+          "gate": "REFUSED_STATEMENT",
+          "statement": "FAIL"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_STATEMENT"
+        ]
+      },
+      "title": "Lean L-WRONG: valid proof of a different statement"
+    },
+    "A16": {
+      "expect": {
+        "dispositions": {
+          "axioms": [
+            "cpfsUnauthorized"
+          ],
+          "checker": "ACCEPTED",
+          "gate": "REFUSED_AXIOM",
+          "statement": "PASS"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_AXIOM"
+        ]
+      },
+      "title": "Lean L-AXIOM: transitive unauthorized axiom"
+    },
+    "A17": {
+      "expect": {
+        "dispositions": {
+          "axioms": null,
+          "checker": "REJECTED",
+          "gate": "REFUSED_PROOF",
+          "statement": "NOT_ASSESSED"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_PROOF"
+        ]
+      },
+      "title": "Lean L-BAD: invalid proof"
+    },
+    "A18": {
+      "expect": {
+        "dispositions": {
+          "checker_launches": 0,
+          "denied_authorization": "BLOCKED_AUTHORIZATION",
+          "missing_binary": "BLOCKED_BACKEND"
+        },
+        "outcomes": {},
+        "reasons": [
+          "BLOCKED_AUTHORIZATION",
+          "BLOCKED_BACKEND"
+        ]
+      },
+      "title": "Denied execution authorization; nonexistent selected binary"
+    },
+    "A19": {
+      "expect": {
+        "dispositions": {
+          "gate": "REFUSED_MANIFEST",
+          "original_after": "MATCH",
+          "original_before": "MATCH",
+          "problems": [
+            "altered: runs/A02-1/cases/RG-IS-SPOKE-7.candidate.json"
+          ]
+        },
+        "outcomes": {},
+        "reasons": [
+          "REFUSED_MANIFEST"
+        ]
+      },
+      "title": "One flipped byte in a copied raw output after sealing"
+    },
+    "A20": {
+      "expect": {
+        "dispositions": {
+          "gate": "REPLAY_MATCH"
+        },
+        "outcomes": {},
+        "reasons": [
+          "REPLAY_MATCH"
+        ]
+      },
+      "title": "Independent fresh post-freeze replay and canonical comparison"
+    }
+  },
+  "experiment": "RLT-CPFS-001A",
+  "rule": "PASS only when the observation equals `expect` exactly and every recorded auxiliary check holds; BLOCKED when a prerequisite is unavailable; anything else FAIL",
+  "schema": "rlt-cpfs/roster/v1",
+  "stages": {
+    "developer": "A05 and A07 stay BLOCKED until the held-out fixture is evaluated independently; A20 stays NOT_RUN",
+    "independent": "A01-A19 in one fresh run, then A20 by adjudication"
+  }
+}

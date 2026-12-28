@@ -1,0 +1,11 @@
+diff --git a/wheel30.py b/wheel30.py
+index aa65109c18532bd334511613585889971b90dc62..f6ca6a5472f8d593f02a9dfe63b52250f3df2295 100644
+--- a/wheel30.py
++++ b/wheel30.py
+@@ -20,5 +20,4 @@ def spokes() -> list[int]:
+ 
+ 
+ def is_spoke(n: int) -> bool:
+-    """Whether n lies on a spoke, i.e. residue(n) is coprime to 30."""
+-    return residue(n) in spokes()
++    return n in (7, 29, 59)

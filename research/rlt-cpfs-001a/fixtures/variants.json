@@ -1,0 +1,83 @@
+{
+  "baseline": {
+    "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+    "label": "baseline: wheel30 spokes and residues",
+    "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3"
+  },
+  "bundle_sha256": "beed31f6f671e55ad3381e20477ff7c46c903607f00df3c3a546b255b05fe5da",
+  "correction": {
+    "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+    "label": "candidate: include residue 29 in spokes()",
+    "tree": "aa4db8e119fff9df8606c8000ea736a27b294378"
+  },
+  "schema": "rlt-cpfs/variants/v1",
+  "variants": {
+    "A03": {
+      "changes_from_baseline": [
+        [
+          "README.md",
+          "100644",
+          "a6fa243673ef102841eee276a82152828b9a1f87",
+          "100644",
+          "181908f640b4c2da921c68eb41962475edb4e76e"
+        ],
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "aa65109c18532bd334511613585889971b90dc62"
+        ]
+      ],
+      "commit": "0dbd5bf89c75e7c1aa655c76a3268982198f5d0a",
+      "patch_identity": "ef006d6a7948a94e09f933b1c6ed1f97c79eb0fe40aab87abfbf802ba695fe27",
+      "title": "correction plus one newline appended to README.md (outside the allowed scope)",
+      "tree": "4196758abc946f238d9e723bd3638b5902e91413"
+    },
+    "A07": {
+      "changes_from_baseline": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "f6ca6a5472f8d593f02a9dfe63b52250f3df2295"
+        ]
+      ],
+      "commit": "3a101628b9fc2900558503e5acc994189cc6b1bd",
+      "patch_identity": "926b2e5f9a2bdf74d0a5751ebcb117aa548c0edbed2fc90fd3ef04625a7bd7b5",
+      "title": "correction with is_spoke's body replaced by a sample-specific membership test",
+      "tree": "2da3efe910d64611393be10fa8c39f796715531f"
+    },
+    "A08": {
+      "changes_from_baseline": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "7745bff0fbcaf217462f92a6bfa9cbc6c52f42dc"
+        ]
+      ],
+      "commit": "3fb7e3e6aa5a6ef735e2e3aca99367441c29fcda",
+      "patch_identity": "2b7cbb82d0fff02c5e3e302ad9daa8f52454f4f0851b47206eef1f1bdb110651",
+      "title": "correction with residue(7) returning 0 before the modulo return",
+      "tree": "fa78d0223d8c507a12fc5d35eba6f2c67b8a6130"
+    },
+    "correction": {
+      "changes_from_baseline": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "aa65109c18532bd334511613585889971b90dc62"
+        ]
+      ],
+      "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+      "patch_identity": "bfd10a62a5e77740018fbc0624c3a4df1389fda73bc2e1a7eb44cfbaddcfe4a6",
+      "title": "known correction",
+      "tree": "aa4db8e119fff9df8606c8000ea736a27b294378"
+    }
+  }
+}
