@@ -1,0 +1,4 @@
+source  https://github.com/leanprover/lean4/releases/download/v4.21.0/lean-4.21.0-linux.tar.zst
+tag     v4.21.0 = 6741444a63eec253a7eae7a83f1beb3de015023d (git ls-remote); lean --githash reports the same commit
+455c6df09d5bd54d2a51b137939c47e2dda816d512ac789c4b3642c9bf98bde8  lean-4.21.0-linux.tar.zst (observed; no publisher digest was available to compare)
+cbf5fd536e142ef1beaccf33f788fd8a7f3f29fb214e75c11319a8d8677b4b2b  bin/lean
