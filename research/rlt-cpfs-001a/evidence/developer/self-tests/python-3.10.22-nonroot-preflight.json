@@ -1,0 +1,112 @@
+{
+  "identity": {
+    "candidate": {
+      "commit": "b4dfb3561d4ae5ab66f179e08203d9acb059c73d",
+      "tree": "222c01f118de9b7b2f131b525094b76b30bce825"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "a0a76ac6375e4ae41f4a89e0ee327f9dc25bc1e4d36577eab619975c34118ed2",
+      "version": [
+        "git version 2.43.0"
+      ]
+    },
+    "lean": {
+      "commit": "6741444a63eec253a7eae7a83f1beb3de015023d",
+      "executable_sha256": "cbf5fd536e142ef1beaccf33f788fd8a7f3f29fb214e75c11319a8d8677b4b2b",
+      "inventory": {
+        "files": 1273,
+        "scope": "bin/lean, lib/lean/*.so, lib/lean/Init*",
+        "sha256": "2fb976e32f334fdb4d1d0cd1f5c677dbedab5352ada75901f9eb44f214d32c09"
+      },
+      "path": "/home/ubuntu/cp/lean/bin/lean",
+      "reason": null,
+      "resolved_path": "/home/ubuntu/cp/lean/bin/lean",
+      "usable": true,
+      "version": "Lean (version 4.21.0, x86_64-unknown-linux-gnu, commit 6741444a63ee, Release)"
+    },
+    "manifest_sha256": "9643aa2430fedeec84bae1076bdea9065aa067e9d89058c00cb6ef444b033153",
+    "os": {
+      "kernel": "6.18.44-fc-v5796",
+      "ld_so_preload": "/usr/local/lib/stops-python-without-memory.so\n",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "machine": "x86_64",
+      "name": "Ubuntu 24.04.5 LTS",
+      "uid": 1000
+    },
+    "python": {
+      "build": [
+        "main",
+        "Oct  9 2026 15:21:30"
+      ],
+      "implementation": "CPython",
+      "path": "/opt/pys/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+      "sha256": "473dd9c9a03e0b41ba35f986afd9bb13162d7ac7aa5d44d4dfdf75a2e19c9989",
+      "version": "3.10.22"
+    },
+    "rlt_audit": {
+      "binary_sha256": "4b69c573d4e54cf23ebf5fc3d86742b6fd84b9feaa5078c8cb2b6b62d4151e4c",
+      "cargo_lock_sha256": "d24d9822b21d690fb790c47022903650ce6287beff95ab0be49c0ff274dbf407",
+      "commit": "5b89f97a32f0628e5a810e3e47eb049352535107",
+      "path": "/home/ubuntu/cp/rlt-audit",
+      "tracked_files_clean": true
+    },
+    "sandbox": {
+      "backend": "unshare",
+      "dev_shm": "private tmpfs (16 MiB)",
+      "environment": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONHASHSEED",
+        "TZ"
+      ],
+      "hidden": [
+        "/home",
+        "/root",
+        "/tmp",
+        "/var/tmp",
+        "/run/user"
+      ],
+      "inherited_mounts": "read-only (fail closed): already read-only mounts kept, writable ones remounted read-only with their locked per-mount flags, every reachable mount proved by mount ID; mounts unreachable by path are left unreachable",
+      "interpreter_exposure": [],
+      "namespaces": [
+        "user",
+        "network",
+        "pid",
+        "mount"
+      ],
+      "network": "denied",
+      "privileges": "all capabilities dropped and no_new_privs set before the subject starts",
+      "proc": "fresh procfs of the run's PID namespace",
+      "process_limit": "RLIMIT_NPROC: processes of this user + 256",
+      "residual_exposure": "read-only view of system directories (/usr, /etc, /opt, …); no network; no home or temporary directories of the host",
+      "scratch": "/tmp (tmpfs, 64 MiB)",
+      "work": "/mnt/rv/work (read-only)"
+    },
+    "unshare": {
+      "path": "/usr/bin/unshare",
+      "sha256": "b1c4c685b5b3967076692dc0525894bf975b2b743284374ab591fd326f373043",
+      "version": [
+        "unshare from util-linux 2.39.3"
+      ]
+    },
+    "usable": {
+      "lean": true,
+      "rlt": true,
+      "sandbox": true
+    }
+  },
+  "recorded": "2026-12-28T03:05:39Z",
+  "schema": "rlt-cpfs/preflight/v1",
+  "selection": {
+    "lean": "/home/ubuntu/cp/lean/bin/lean",
+    "rlt_root": "/home/ubuntu/cp/rlt-audit"
+  },
+  "stage": "independent"
+}

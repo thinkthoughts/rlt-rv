@@ -1,0 +1,2 @@
+overall: SUPPORTED — defect reproduced on the baseline and corrected on the candidate for 3 registered counterexample(s); regression, negative and execution controls behaved as registered
+wrote /home/claude/run-dev-1/evidence/runs/A01-1/comparison/assessment.json, /home/claude/run-dev-1/evidence/runs/A01-1/comparison/assessment.md

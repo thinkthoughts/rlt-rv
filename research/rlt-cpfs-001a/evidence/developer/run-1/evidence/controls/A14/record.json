@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "path": "challenge/L-GOOD.challenge.lean",
+      "sha256": "c568771cb8cec18e6624c4a89b198e781ec16605e175c9818635dba1eebd14fd"
+    },
+    {
+      "path": "challenge/L-GOOD.challenge.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "challenge/L-GOOD.challenge.lean.stdout.jsonl",
+      "sha256": "ef4c83f2b8823a208bdb5f038d177d16a48dfc0af979583a7ada6ad0c1bd3ccf"
+    },
+    {
+      "path": "first-pass/L-GOOD.lean",
+      "sha256": "df366d75fe513254be5d29ad342cf82cb7364714356b196229fb771a00a264d2"
+    },
+    {
+      "path": "first-pass/L-GOOD.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "first-pass/L-GOOD.lean.stdout.jsonl",
+      "sha256": "110fc01481c9b08e2fb575e7aac60b0daf8e74aa904e7ba4270536c984c66c30"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {},
+  "detail": {
+    "axioms": [],
+    "challenge_exit": 0,
+    "challenge_sha256": "c568771cb8cec18e6624c4a89b198e781ec16605e175c9818635dba1eebd14fd",
+    "checker": "ACCEPTED",
+    "first_exit": 0,
+    "gate": "ACCEPTED_PROOF_OBLIGATION_ONLY",
+    "source_sha256": "df366d75fe513254be5d29ad342cf82cb7364714356b196229fb771a00a264d2",
+    "statement": "PASS"
+  },
+  "expected": {
+    "dispositions": {
+      "axioms": [],
+      "checker": "ACCEPTED",
+      "gate": "ACCEPTED_PROOF_OBLIGATION_ONLY",
+      "statement": "PASS"
+    },
+    "outcomes": {},
+    "reasons": [
+      "ACCEPTED_PROOF_OBLIGATION_ONLY"
+    ]
+  },
+  "id": "A14",
+  "observed": {
+    "dispositions": {
+      "axioms": [],
+      "checker": "ACCEPTED",
+      "gate": "ACCEPTED_PROOF_OBLIGATION_ONLY",
+      "statement": "PASS"
+    },
+    "outcomes": {},
+    "reasons": [
+      "ACCEPTED_PROOF_OBLIGATION_ONLY"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:05:05Z",
+    "subject_executions": 0
+  },
+  "reason": "ACCEPTED_PROOF_OBLIGATION_ONLY",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Lean L-GOOD: permitted proof of the registered statement",
+  "verdict": "PASS"
+}

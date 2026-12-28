@@ -1,0 +1,638 @@
+{
+  "assessment_sha256": "cef05a71054bf6b5e096f15c3c6f455e353cee70d343b37828205f5d69f6ca9a",
+  "cases": [
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "FAIL",
+        "matched": true,
+        "observed": "FAIL",
+        "observed_sha256": "73e4992b559ff3bc7e1e55cc9e67a7b350d6ce3206cd6ed7c1ad99fb61eaa5cb",
+        "observed_value": {
+          "returns": [
+            1,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23
+          ]
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3beab5b7eaec5c9513ad724248d3158d256acac0e5705931c206388a8bfb62f",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "13705eb2a23e25b15624b5973577e4bc53e7629cf22d21cfc38c5ca138d84895",
+        "observed_value": {
+          "returns": [
+            1,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29
+          ]
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "3bf0bbee8b86e044ce1bc9019aedb3be409bbb20cfdfddea1cf8b1a7f0deeed3",
+        "timed_out": false
+      },
+      "id": "CE-SPOKES",
+      "input_sha256": "8c80a21c89b6060b48a0050c249a17e86b1936e495e06c9bd42dd7a240e00189",
+      "kind": "counterexample",
+      "matched": true,
+      "oracle_sha256": "13705eb2a23e25b15624b5973577e4bc53e7629cf22d21cfc38c5ca138d84895",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "FAIL",
+        "matched": true,
+        "observed": "FAIL",
+        "observed_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+        "observed_value": {
+          "returns": false
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+        "observed_value": {
+          "returns": true
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0bf371e49f835c3d2909cc95e262efe562421cc0f310dc581f505da5dff0fa6a",
+        "timed_out": false
+      },
+      "id": "CE-IS-SPOKE-29",
+      "input_sha256": "8f6e60f38555671a2e10827313700415b7f20c0953edb250d96fde0ed1a9b53d",
+      "kind": "counterexample",
+      "matched": true,
+      "oracle_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "FAIL",
+        "matched": true,
+        "observed": "FAIL",
+        "observed_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+        "observed_value": {
+          "returns": false
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+        "observed_value": {
+          "returns": true
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0bf371e49f835c3d2909cc95e262efe562421cc0f310dc581f505da5dff0fa6a",
+        "timed_out": false
+      },
+      "id": "CE-IS-SPOKE-59",
+      "input_sha256": "8988c9a9e9d0ceea5060feece384783328d65234b45ad24c10444a22b9e5c120",
+      "kind": "counterexample",
+      "matched": true,
+      "oracle_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+        "observed_value": {
+          "returns": true
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0bf371e49f835c3d2909cc95e262efe562421cc0f310dc581f505da5dff0fa6a",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": false,
+        "observed": "FAIL",
+        "observed_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+        "observed_value": {
+          "returns": false
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+        "timed_out": false
+      },
+      "id": "RG-IS-SPOKE-7",
+      "input_sha256": "4bf5a6acb05e9cdb398554ed1b27ff28ae86c612aa340a1f885dd5b8bd25a619",
+      "kind": "regression",
+      "matched": false,
+      "oracle_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+        "observed_value": {
+          "returns": false
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+        "observed_value": {
+          "returns": false
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+        "timed_out": false
+      },
+      "id": "RG-NOT-SPOKE-25",
+      "input_sha256": "bd8c94895de59c57d33a3a98ac8911f4ef84d788a841e21979bcad86c72b877f",
+      "kind": "regression",
+      "matched": true,
+      "oracle_sha256": "70487379c51bffc944309b9da0cccabdd650f4b408566728c317eb1ed8b21839",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "e493f5f5c9a5e29107133e259798bec28f688cab6c395135c3cbe5131299ac3a",
+        "observed_value": {
+          "returns": 29
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "3ed99526068aeede879476bedd2d92be56fac2fa514d78f05b851fd5c4142dba",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "e493f5f5c9a5e29107133e259798bec28f688cab6c395135c3cbe5131299ac3a",
+        "observed_value": {
+          "returns": 29
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "3ed99526068aeede879476bedd2d92be56fac2fa514d78f05b851fd5c4142dba",
+        "timed_out": false
+      },
+      "id": "RG-RESIDUE-59",
+      "input_sha256": "77016fe7562195cc141ba6f1ef33cca33c1d9a394d4d5f159d5786bb9b63a838",
+      "kind": "regression",
+      "matched": true,
+      "oracle_sha256": "e493f5f5c9a5e29107133e259798bec28f688cab6c395135c3cbe5131299ac3a",
+      "requirement": "REQ-RESIDUE"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "fbaf7a737ac53a983520f55f8141229fed8739d603a8cd6718358de1a870d1ab",
+        "observed_value": {
+          "raises": "ValueError"
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "01641dfe752c9f94107e119db87afa2eaa32027fcd479724beebf16422255da9",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS",
+        "observed_sha256": "fbaf7a737ac53a983520f55f8141229fed8739d603a8cd6718358de1a870d1ab",
+        "observed_value": {
+          "raises": "ValueError"
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "01641dfe752c9f94107e119db87afa2eaa32027fcd479724beebf16422255da9",
+        "timed_out": false
+      },
+      "id": "RG-RESIDUE-NEG",
+      "input_sha256": "d1282397f74388962db63488aea7eab53515cf67d182904f870ceb510e401d9a",
+      "kind": "regression",
+      "matched": true,
+      "oracle_sha256": "fbaf7a737ac53a983520f55f8141229fed8739d603a8cd6718358de1a870d1ab",
+      "requirement": "REQ-RESIDUE"
+    },
+    {
+      "baseline": {
+        "exit": 0,
+        "expected": "FAIL",
+        "matched": true,
+        "observed": "FAIL",
+        "observed_sha256": "73e4992b559ff3bc7e1e55cc9e67a7b350d6ce3206cd6ed7c1ad99fb61eaa5cb",
+        "observed_value": {
+          "returns": [
+            1,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23
+          ]
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3beab5b7eaec5c9513ad724248d3158d256acac0e5705931c206388a8bfb62f",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 0,
+        "expected": "FAIL",
+        "matched": true,
+        "observed": "FAIL",
+        "observed_sha256": "13705eb2a23e25b15624b5973577e4bc53e7629cf22d21cfc38c5ca138d84895",
+        "observed_value": {
+          "returns": [
+            1,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            29
+          ]
+        },
+        "reason": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "3bf0bbee8b86e044ce1bc9019aedb3be409bbb20cfdfddea1cf8b1a7f0deeed3",
+        "timed_out": false
+      },
+      "id": "NC-WRONG-ORACLE",
+      "input_sha256": "37d30b2901518005800f3ca2f383cf3d89dc73c6d12b9c0d31753f5a68552e1b",
+      "kind": "negative-control",
+      "matched": true,
+      "oracle_sha256": "3936fcfcf82ab1abf5dcb325dc6ed2265d7f49c8e9285671764c2de7b7a3a617",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": null,
+        "expected": "EXECUTION_ERROR",
+        "matched": true,
+        "observed": "EXECUTION_ERROR",
+        "observed_sha256": null,
+        "observed_value": null,
+        "reason": "timeout",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true
+      },
+      "candidate": {
+        "exit": null,
+        "expected": "EXECUTION_ERROR",
+        "matched": true,
+        "observed": "EXECUTION_ERROR",
+        "observed_sha256": null,
+        "observed_value": null,
+        "reason": "timeout",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": true
+      },
+      "id": "EC-TIMEOUT",
+      "input_sha256": "e888e2f222c7c18e849d356c1f4edfce7fabd606f160777901ee04be7fd5b7c6",
+      "kind": "execution-control",
+      "matched": true,
+      "oracle_sha256": "165aeca6e0db0c9d46950be5ec8c0257220d7dfa954fc2322571e20e34ef6ebe",
+      "requirement": "REQ-SPOKES"
+    },
+    {
+      "baseline": {
+        "exit": 3,
+        "expected": "EXECUTION_ERROR",
+        "matched": true,
+        "observed": "EXECUTION_ERROR",
+        "observed_sha256": null,
+        "observed_value": null,
+        "reason": "harness exited with status 3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "candidate": {
+        "exit": 3,
+        "expected": "EXECUTION_ERROR",
+        "matched": true,
+        "observed": "EXECUTION_ERROR",
+        "observed_sha256": null,
+        "observed_value": null,
+        "reason": "harness exited with status 3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "id": "EC-CRASH",
+      "input_sha256": "facec251a2752d596fde6f17388f3af5b9eda6b1bedd83825388948d9afe732e",
+      "kind": "execution-control",
+      "matched": true,
+      "oracle_sha256": "165aeca6e0db0c9d46950be5ec8c0257220d7dfa954fc2322571e20e34ef6ebe",
+      "requirement": "REQ-SPOKES"
+    }
+  ],
+  "controls": {
+    "execution": {
+      "status": "ERRORS_DETECTED"
+    },
+    "negative": {
+      "status": "DISCRIMINATING"
+    },
+    "regression": {
+      "status": "REGRESSION_DETECTED"
+    }
+  },
+  "environment": {
+    "git": "git version 2.43.0",
+    "isolation": {
+      "backend": "unshare",
+      "dev_shm": "private tmpfs (16 MiB)",
+      "environment": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONHASHSEED",
+        "TZ"
+      ],
+      "hidden": [
+        "/home",
+        "/root",
+        "/tmp",
+        "/var/tmp",
+        "/run/user"
+      ],
+      "inherited_mounts": "read-only (fail closed): already read-only mounts kept, writable ones remounted read-only with their locked per-mount flags, every reachable mount proved by mount ID; mounts unreachable by path are left unreachable",
+      "interpreter_exposure": [],
+      "namespaces": [
+        "user",
+        "network",
+        "pid",
+        "mount"
+      ],
+      "network": "denied",
+      "privileges": "all capabilities dropped and no_new_privs set before the subject starts",
+      "proc": "fresh procfs of the run's PID namespace",
+      "process_limit": "RLIMIT_NPROC: processes of this user + 256",
+      "residual_exposure": "read-only view of system directories (/usr, /etc, /opt, …); no network; no home or temporary directories of the host",
+      "scratch": "/tmp (tmpfs, 64 MiB)",
+      "work": "/mnt/rv/work (read-only)"
+    },
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "rlt": {
+      "binary_sha256": "4b69c573d4e54cf23ebf5fc3d86742b6fd84b9feaa5078c8cb2b6b62d4151e4c",
+      "commit": "5b89f97a32f0628e5a810e3e47eb049352535107",
+      "tracked_files_clean": true
+    },
+    "rlt_rv": "0.4.0"
+  },
+  "execution_limits": {
+    "max_output_bytes": 65536,
+    "memory_mb": 512,
+    "network": "denied",
+    "timeout_seconds": 5
+  },
+  "experiment": {
+    "id": "RLT-CPFS-001A-A08",
+    "sha256": "101cbf26d25f6f00e2931558d24d7c2931a784ad3b7a1080a0da4c2ada212120",
+    "title": "A08: correction with residue(7) returning 0 before the modulo return"
+  },
+  "format": "rlt-rv/comparative-assessment/v1",
+  "inputs": [
+    {
+      "path": "subject.bundle",
+      "role": "subject.bundle",
+      "sha256": "beed31f6f671e55ad3381e20477ff7c46c903607f00df3c3a546b255b05fe5da"
+    },
+    {
+      "path": "run_case.py",
+      "role": "harness:run_case.py",
+      "sha256": "75e52661ba429a98999345f62075996f69f068545c7192bc2fb261673cdc1316"
+    },
+    {
+      "path": "claims/thirty.json",
+      "role": "rlt_claim:REQ-SPOKES:claims/thirty.json",
+      "sha256": "1176d7bb25e65c50b0de7398d5912b74cd43d3c3647b2fd1dc9f5e9310c19235"
+    },
+    {
+      "path": "claims/upper-bound.json",
+      "role": "rlt_claim:REQ-SPOKES:claims/upper-bound.json",
+      "sha256": "8e2b8ada19574e598bbf0f2f4a683ddd8cb9c7c82a31bc082e5ac92ecc47838a"
+    },
+    {
+      "path": "claims/residue59.json",
+      "role": "rlt_claim:REQ-RESIDUE:claims/residue59.json",
+      "sha256": "209c9c7b0a127ff89fdee9710ec0f65816920acbaa1f8080c913ab7cdee813cb"
+    }
+  ],
+  "overall": {
+    "exit": 1,
+    "reasons": [
+      "unexpected PASS/FAIL in RG-IS-SPOKE-7"
+    ],
+    "scope": "Correction is demonstrated on the registered test inputs only. No result here establishes that the candidate is correct on every input; RLT certificates establish the stated mathematical relationships, not the correspondence between the program and them.",
+    "status": "NOT_SUPPORTED"
+  },
+  "requirements": [
+    {
+      "cases": [
+        "CE-SPOKES",
+        "CE-IS-SPOKE-29",
+        "CE-IS-SPOKE-59",
+        "RG-IS-SPOKE-7",
+        "RG-NOT-SPOKE-25",
+        "NC-WRONG-ORACLE",
+        "EC-TIMEOUT",
+        "EC-CRASH"
+      ],
+      "correction": "NOT_DEMONSTRATED",
+      "defect": "REPRODUCED",
+      "id": "REQ-SPOKES",
+      "mathematical": {
+        "claims": [
+          {
+            "axiom_set": "PEANO-ARITH",
+            "certificate_origin": "discovered",
+            "checked_goal": "((1 + 1) × 3) × 5 = 30",
+            "claim": "claims/thirty.json",
+            "claim_sha256": "1176d7bb25e65c50b0de7398d5912b74cd43d3c3647b2fd1dc9f5e9310c19235",
+            "detail": null,
+            "mathematical": "ESTABLISHED",
+            "replay": "REPRODUCED",
+            "result_sha256": "eac9a3334bf3e057fc0d3762d5f70c4eed4036a9b802f0926ed1be8f739ae6fb",
+            "statement_sha256": "f165308d897acc29551cc7d3d77b90c48ebd7154d0974e69c313627703a69cfe",
+            "status": "VERIFIED",
+            "written": "(1 + 1) × 3 × 5 = 30"
+          },
+          {
+            "axiom_set": "ROBINSON-Q",
+            "certificate_origin": "supplied-inline",
+            "checked_goal": "∀x. x + 30 = (x + 29) + 1",
+            "claim": "claims/upper-bound.json",
+            "claim_sha256": "8e2b8ada19574e598bbf0f2f4a683ddd8cb9c7c82a31bc082e5ac92ecc47838a",
+            "detail": null,
+            "mathematical": "ESTABLISHED",
+            "replay": "REPRODUCED",
+            "result_sha256": "cabc0330b6167dc2b9a2faf616f6d7b7191d49204939026034db6f8aeb1fb2f3",
+            "statement_sha256": "002845ee8f7ac33d0deb250188f75137f5cce5e17ce72f084de8d80afba54bcf",
+            "status": "VERIFIED",
+            "written": "∀x. x + 30 = x + 29 + 1"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "regression": "REGRESSION_DETECTED",
+      "statement": "spokes() returns exactly the eight residues 0 < r < 30 coprime to 30 = 2 × 3 × 5, in increasing order, the largest being 29 = 30 − 1; is_spoke(n) agrees with it.",
+      "universal_correctness": "NOT_ESTABLISHED"
+    },
+    {
+      "cases": [
+        "RG-RESIDUE-59",
+        "RG-RESIDUE-NEG"
+      ],
+      "correction": "NOT_APPLICABLE (no counterexample registered)",
+      "defect": "NOT_REGISTERED",
+      "id": "REQ-RESIDUE",
+      "mathematical": {
+        "claims": [
+          {
+            "axiom_set": "PEANO-ARITH",
+            "certificate_origin": "discovered",
+            "checked_goal": "59 = (1 × 30) + 29",
+            "claim": "claims/residue59.json",
+            "claim_sha256": "209c9c7b0a127ff89fdee9710ec0f65816920acbaa1f8080c913ab7cdee813cb",
+            "detail": null,
+            "mathematical": "ESTABLISHED",
+            "replay": "REPRODUCED",
+            "result_sha256": "f69f67e6a8c1472909b519d8d91380391a82cf3eab74a4e8bdc9ae966b93af0b",
+            "statement_sha256": "1e59ea887fdc418112a5b42a462c3986c92793c2a5cf1d86fea549950a2fab7b",
+            "status": "VERIFIED",
+            "written": "59 = 1 × 30 + 29"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "regression": "PRESERVED",
+      "statement": "residue(n) returns n modulo 30 for n ≥ 0 and raises ValueError for negative n.",
+      "universal_correctness": "NOT_ESTABLISHED"
+    }
+  ],
+  "subject": {
+    "baseline": {
+      "archive_sha256": "5431cfe45e838c48991e781fad9bd3d3d404e51cca331bf8128dfd4f6703a891",
+      "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+      "files": 2,
+      "label": "baseline: wheel30 spokes and residues",
+      "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3"
+    },
+    "candidate": {
+      "archive_sha256": "8765e637542e4be46c707ed54c69bd0589eb8deaced81570f662bb4728f19738",
+      "commit": "3fb7e3e6aa5a6ef735e2e3aca99367441c29fcda",
+      "files": 2,
+      "label": "A08",
+      "tree": "fa78d0223d8c507a12fc5d35eba6f2c67b8a6130"
+    }
+  },
+  "timing": {
+    "CE-IS-SPOKE-29": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "CE-IS-SPOKE-59": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "CE-SPOKES": {
+      "baseline": 0.069,
+      "candidate": 0.066
+    },
+    "EC-CRASH": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "EC-TIMEOUT": {
+      "baseline": 5.004,
+      "candidate": 5.004
+    },
+    "NC-WRONG-ORACLE": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "RG-IS-SPOKE-7": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "RG-NOT-SPOKE-25": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "RG-RESIDUE-59": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    },
+    "RG-RESIDUE-NEG": {
+      "baseline": 0.066,
+      "candidate": 0.066
+    }
+  }
+}

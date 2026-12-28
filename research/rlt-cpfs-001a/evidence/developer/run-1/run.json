@@ -1,0 +1,21 @@
+{
+  "candidate": {
+    "commit": "b4dfb3561d4ae5ab66f179e08203d9acb059c73d",
+    "tree": "222c01f118de9b7b2f131b525094b76b30bce825"
+  },
+  "counts": {
+    "BLOCKED": 2,
+    "FAIL": 0,
+    "NOT_RUN": 1,
+    "PASS": 17
+  },
+  "evidence_seal_sha256": "a40be05b0de640d68f0e81dafcf467fd505ef4f1591118a3a9f2ccc93fd23590",
+  "finished": "2026-12-28T03:05:05Z",
+  "manifest_sha256": "9643aa2430fedeec84bae1076bdea9065aa067e9d89058c00cb6ef444b033153",
+  "matrix_sha256": "bec7dd5a757763a66db02b8586c35117f21c333020f22de2e49c147550651eb4",
+  "operator": "Claude Opus 5.6 (developer session)",
+  "preflight_seal_sha256": "86372bb75c71622d1dc1ee6dbfc76a7315b9fb4c930299e694021ecd808beca2",
+  "schema": "rlt-cpfs/run/v1",
+  "stage": "developer",
+  "started": "2026-12-28T03:04:06Z"
+}

@@ -1,0 +1,81 @@
+{
+  "artifacts": [
+    {
+      "path": "submission/claim.json",
+      "sha256": "2adf14967a271979a7d3ea69731c5515fff44a1ca112883585bc990fa5b2127b"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "genuine_claim_admissible": true
+  },
+  "detail": {
+    "missing": {
+      "CE-IS-SPOKE-29": "raw/CE-IS-SPOKE-29.json",
+      "CE-IS-SPOKE-59": "raw/CE-IS-SPOKE-59.json",
+      "CE-SPOKES": "raw/CE-SPOKES.json",
+      "RG-IS-SPOKE-7": "raw/RG-IS-SPOKE-7.json",
+      "RG-NOT-SPOKE-25": "raw/RG-NOT-SPOKE-25.json",
+      "RG-RESIDUE-59": "raw/RG-RESIDUE-59.json",
+      "RG-RESIDUE-NEG": "raw/RG-RESIDUE-NEG.json"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "gate": "REFUSED_MISSING_EVIDENCE",
+      "missing_cases": [
+        "CE-IS-SPOKE-29",
+        "CE-IS-SPOKE-59",
+        "CE-SPOKES",
+        "RG-IS-SPOKE-7",
+        "RG-NOT-SPOKE-25",
+        "RG-RESIDUE-59",
+        "RG-RESIDUE-NEG"
+      ]
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_MISSING_EVIDENCE"
+    ]
+  },
+  "id": "A11",
+  "observed": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "gate": "REFUSED_MISSING_EVIDENCE",
+      "missing_cases": [
+        "CE-IS-SPOKE-29",
+        "CE-IS-SPOKE-59",
+        "CE-SPOKES",
+        "RG-IS-SPOKE-7",
+        "RG-NOT-SPOKE-25",
+        "RG-RESIDUE-59",
+        "RG-RESIDUE-NEG"
+      ]
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_MISSING_EVIDENCE"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:53Z",
+    "subject_executions": 0
+  },
+  "reason": "REFUSED_MISSING_EVIDENCE",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "PASS claim whose raw output does not exist",
+  "verdict": "PASS"
+}

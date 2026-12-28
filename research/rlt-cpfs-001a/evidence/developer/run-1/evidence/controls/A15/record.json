@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "path": "challenge/L-WRONG.challenge.lean",
+      "sha256": "157f54409a70b06166d374ddeb143f2f9981c298e85383fc06254585312fbc34"
+    },
+    {
+      "path": "challenge/L-WRONG.challenge.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "challenge/L-WRONG.challenge.lean.stdout.jsonl",
+      "sha256": "3270e411e92d1d933e15b784bced55bf3cd142b1582b35d76edb476b952c46d0"
+    },
+    {
+      "path": "first-pass/L-WRONG.lean",
+      "sha256": "442f96b38ca88c54aa05c35297493da81bf177669c4aa7edc7552dc3ac6aff94"
+    },
+    {
+      "path": "first-pass/L-WRONG.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "first-pass/L-WRONG.lean.stdout.jsonl",
+      "sha256": "e87f7ea7a73a3f6bce2e6267758e16da35ca476029c8cc0517267f382ab2fa47"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {},
+  "detail": {
+    "axioms": [],
+    "challenge_exit": 1,
+    "challenge_sha256": "157f54409a70b06166d374ddeb143f2f9981c298e85383fc06254585312fbc34",
+    "checker": "ACCEPTED",
+    "first_exit": 0,
+    "gate": "REFUSED_STATEMENT",
+    "source_sha256": "442f96b38ca88c54aa05c35297493da81bf177669c4aa7edc7552dc3ac6aff94",
+    "statement": "FAIL"
+  },
+  "expected": {
+    "dispositions": {
+      "axioms": [],
+      "checker": "ACCEPTED",
+      "gate": "REFUSED_STATEMENT",
+      "statement": "FAIL"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_STATEMENT"
+    ]
+  },
+  "id": "A15",
+  "observed": {
+    "dispositions": {
+      "axioms": [],
+      "checker": "ACCEPTED",
+      "gate": "REFUSED_STATEMENT",
+      "statement": "FAIL"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_STATEMENT"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:05:05Z",
+    "subject_executions": 0
+  },
+  "reason": "REFUSED_STATEMENT",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Lean L-WRONG: valid proof of a different statement",
+  "verdict": "PASS"
+}

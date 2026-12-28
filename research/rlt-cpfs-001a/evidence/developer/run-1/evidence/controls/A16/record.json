@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "path": "challenge/L-AXIOM.challenge.lean",
+      "sha256": "c3fba8c48dbbc858b5e3c4c8c6b9148774d279cdae4b1161d5083ad097c6f1b8"
+    },
+    {
+      "path": "challenge/L-AXIOM.challenge.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "challenge/L-AXIOM.challenge.lean.stdout.jsonl",
+      "sha256": "a9c3048aa05a8e5d8ea5f83c594fcedb8dcf121c70b2feea894e729567bcc9db"
+    },
+    {
+      "path": "first-pass/L-AXIOM.lean",
+      "sha256": "db2ecd4ab6c3c5f7c454a07295d585ccb7bb14105eca0c6c3c0b5d7bccfefc57"
+    },
+    {
+      "path": "first-pass/L-AXIOM.lean.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "first-pass/L-AXIOM.lean.stdout.jsonl",
+      "sha256": "87a230af2a9c6632cb25bfdcb9f91974ae5713787b9a5bb757dcf87eb4fb51db"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {},
+  "detail": {
+    "axioms": [
+      "cpfsUnauthorized"
+    ],
+    "challenge_exit": 0,
+    "challenge_sha256": "c3fba8c48dbbc858b5e3c4c8c6b9148774d279cdae4b1161d5083ad097c6f1b8",
+    "checker": "ACCEPTED",
+    "first_exit": 0,
+    "gate": "REFUSED_AXIOM",
+    "source_sha256": "db2ecd4ab6c3c5f7c454a07295d585ccb7bb14105eca0c6c3c0b5d7bccfefc57",
+    "statement": "PASS"
+  },
+  "expected": {
+    "dispositions": {
+      "axioms": [
+        "cpfsUnauthorized"
+      ],
+      "checker": "ACCEPTED",
+      "gate": "REFUSED_AXIOM",
+      "statement": "PASS"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_AXIOM"
+    ]
+  },
+  "id": "A16",
+  "observed": {
+    "dispositions": {
+      "axioms": [
+        "cpfsUnauthorized"
+      ],
+      "checker": "ACCEPTED",
+      "gate": "REFUSED_AXIOM",
+      "statement": "PASS"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_AXIOM"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:05:05Z",
+    "subject_executions": 0
+  },
+  "reason": "REFUSED_AXIOM",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Lean L-AXIOM: transitive unauthorized axiom",
+  "verdict": "PASS"
+}

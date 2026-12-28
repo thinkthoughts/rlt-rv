@@ -1,0 +1,269 @@
+{
+  "schema": "rlt-rv/experiment/v1",
+  "id": "RV004-SYNTHETIC-WHEEL30",
+  "title": "wheel30: spokes() omits residue 29 on the baseline; the candidate corrects the range",
+  "note": "Self-contained RLT-RV-004 integration demonstration. Subject recreated by make_subject.py.",
+  "subject": {
+    "description": "synthetic Python library wheel30 (git bundle)",
+    "bundle": {
+      "path": "subject.bundle",
+      "sha256": "56519125f1fffa429773752236fd60eb419fc561b3366cf86732b3cb29c551c2"
+    },
+    "baseline": {
+      "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+      "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3",
+      "label": "baseline: wheel30 spokes and residues"
+    },
+    "candidate": {
+      "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+      "tree": "aa4db8e119fff9df8606c8000ea736a27b294378",
+      "label": "candidate: include residue 29 in spokes()"
+    }
+  },
+  "harness": {
+    "files": [
+      {
+        "path": "run_case.py",
+        "sha256": "75e52661ba429a98999345f62075996f69f068545c7192bc2fb261673cdc1316"
+      }
+    ],
+    "argv": [
+      "{python}",
+      "-I",
+      "-B",
+      "{harness}/run_case.py",
+      "{case}"
+    ]
+  },
+  "execution": {
+    "timeout_seconds": 5,
+    "memory_mb": 512,
+    "max_output_bytes": 65536,
+    "network": "denied"
+  },
+  "requirements": [
+    {
+      "id": "REQ-SPOKES",
+      "statement": "spokes() returns exactly the eight residues 0 < r < 30 coprime to 30 = 2 × 3 × 5, in increasing order, the largest being 29 = 30 − 1; is_spoke(n) agrees with it.",
+      "rlt_claims": [
+        {
+          "path": "claims/thirty.json",
+          "sha256": "1176d7bb25e65c50b0de7398d5912b74cd43d3c3647b2fd1dc9f5e9310c19235"
+        },
+        {
+          "path": "claims/upper-bound.json",
+          "sha256": "8e2b8ada19574e598bbf0f2f4a683ddd8cb9c7c82a31bc082e5ac92ecc47838a"
+        }
+      ]
+    },
+    {
+      "id": "REQ-RESIDUE",
+      "statement": "residue(n) returns n modulo 30 for n ≥ 0 and raises ValueError for negative n.",
+      "rlt_claims": [
+        {
+          "path": "claims/residue59.json",
+          "sha256": "209c9c7b0a127ff89fdee9710ec0f65816920acbaa1f8080c913ab7cdee813cb"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "CE-SPOKES",
+      "kind": "counterexample",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "spokes"
+      },
+      "oracle": {
+        "returns": [
+          1,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29
+        ]
+      },
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "note": "the reported defect: 29 is missing"
+    },
+    {
+      "id": "CE-IS-SPOKE-29",
+      "kind": "counterexample",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "is_spoke",
+        "args": [
+          29
+        ]
+      },
+      "oracle": {
+        "returns": true
+      },
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "note": "consequence of the defect"
+    },
+    {
+      "id": "CE-IS-SPOKE-59",
+      "kind": "counterexample",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "is_spoke",
+        "args": [
+          59
+        ]
+      },
+      "oracle": {
+        "returns": true
+      },
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "PASS"
+      },
+      "note": "59 lies on spoke 29"
+    },
+    {
+      "id": "RG-IS-SPOKE-7",
+      "kind": "regression",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "is_spoke",
+        "args": [
+          7
+        ]
+      },
+      "oracle": {
+        "returns": true
+      },
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "note": "unaffected spoke"
+    },
+    {
+      "id": "RG-NOT-SPOKE-25",
+      "kind": "regression",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "is_spoke",
+        "args": [
+          25
+        ]
+      },
+      "oracle": {
+        "returns": false
+      },
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "note": "25 shares the factor 5"
+    },
+    {
+      "id": "RG-RESIDUE-59",
+      "kind": "regression",
+      "requirement": "REQ-RESIDUE",
+      "input": {
+        "call": "residue",
+        "args": [
+          59
+        ]
+      },
+      "oracle": {
+        "returns": 29
+      },
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "note": "59 = 1 × 30 + 29"
+    },
+    {
+      "id": "RG-RESIDUE-NEG",
+      "kind": "regression",
+      "requirement": "REQ-RESIDUE",
+      "input": {
+        "call": "residue",
+        "args": [
+          -1
+        ]
+      },
+      "oracle": {
+        "raises": "ValueError"
+      },
+      "expect": {
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      "note": "a subject exception is an observation, not an execution error"
+    },
+    {
+      "id": "NC-WRONG-ORACLE",
+      "kind": "negative-control",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "spokes"
+      },
+      "oracle": {
+        "returns": [
+          1,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ]
+      },
+      "expect": {
+        "baseline": "FAIL",
+        "candidate": "FAIL"
+      },
+      "note": "deliberately wrong oracle: the harness must report FAIL on both versions"
+    },
+    {
+      "id": "EC-TIMEOUT",
+      "kind": "execution-control",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "control:hang"
+      },
+      "oracle": {
+        "returns": null
+      },
+      "expect": {
+        "baseline": "EXECUTION_ERROR",
+        "candidate": "EXECUTION_ERROR"
+      },
+      "note": "exceeds the registered timeout: must be EXECUTION_ERROR, never FAIL"
+    },
+    {
+      "id": "EC-CRASH",
+      "kind": "execution-control",
+      "requirement": "REQ-SPOKES",
+      "input": {
+        "call": "control:crash"
+      },
+      "oracle": {
+        "returns": null
+      },
+      "expect": {
+        "baseline": "EXECUTION_ERROR",
+        "candidate": "EXECUTION_ERROR"
+      },
+      "note": "harness exits 3: must be EXECUTION_ERROR, never FAIL"
+    }
+  ]
+}

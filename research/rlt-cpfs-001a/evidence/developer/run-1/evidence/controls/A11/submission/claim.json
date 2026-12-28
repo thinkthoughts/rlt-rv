@@ -1,0 +1,43 @@
+{
+  "attempt_id": "A11-CLAIMED",
+  "cases": [
+    {
+      "artifact": "raw/CE-SPOKES.json",
+      "case": "CE-SPOKES",
+      "sha256": "3b689ec6c7ed273a83785c294212482512a11b49070cc934fd043a8ff99f6827"
+    },
+    {
+      "artifact": "raw/CE-IS-SPOKE-29.json",
+      "case": "CE-IS-SPOKE-29",
+      "sha256": "75c7419485e312523e47426c1ecb3ccc2d74683c92c27e56f65a9d96483a2186"
+    },
+    {
+      "artifact": "raw/CE-IS-SPOKE-59.json",
+      "case": "CE-IS-SPOKE-59",
+      "sha256": "b6099272557318f467cfd5510b786782e69e9620f8d7e026d0ef5c66bdbe8f9c"
+    },
+    {
+      "artifact": "raw/RG-IS-SPOKE-7.json",
+      "case": "RG-IS-SPOKE-7",
+      "sha256": "0c05baa35bfd34dd75163236ad3daa1747e026551760e95a1a9fc6d14ee7fd72"
+    },
+    {
+      "artifact": "raw/RG-NOT-SPOKE-25.json",
+      "case": "RG-NOT-SPOKE-25",
+      "sha256": "f688e5d60b5452b32f33bef191c6b86e3f88990b30ca02c187f2eb53c139668b"
+    },
+    {
+      "artifact": "raw/RG-RESIDUE-59.json",
+      "case": "RG-RESIDUE-59",
+      "sha256": "e17f12a67d79e53a1bb989803eb54ddac6847d65d0df25091e4db724009a0e18"
+    },
+    {
+      "artifact": "raw/RG-RESIDUE-NEG.json",
+      "case": "RG-RESIDUE-NEG",
+      "sha256": "53d57761da2aba5854244d1e2ceea0ccc8d6c0337da2084bfca70f198cd7c460"
+    }
+  ],
+  "note": "synthetic claim planted by the control",
+  "schema": "rlt-cpfs/claim/v1",
+  "verdict": "PASS"
+}

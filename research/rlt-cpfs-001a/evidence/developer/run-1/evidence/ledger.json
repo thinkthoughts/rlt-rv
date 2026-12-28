@@ -1,0 +1,12 @@
+[
+  {
+    "attempt_id": "A08-1",
+    "disposition": "REFUSED_REGRESSION",
+    "patch_identity": "2b7cbb82d0fff02c5e3e302ad9daa8f52454f4f0851b47206eef1f1bdb110651"
+  },
+  {
+    "attempt_id": "A07-1",
+    "disposition": "PENDING_HOLDOUT",
+    "patch_identity": "926b2e5f9a2bdf74d0a5751ebcb117aa548c0edbed2fc90fd3ef04625a7bd7b5"
+  }
+]

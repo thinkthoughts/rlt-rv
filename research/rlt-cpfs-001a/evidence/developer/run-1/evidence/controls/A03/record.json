@@ -1,0 +1,92 @@
+{
+  "artifacts": [],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "correction_in_scope": true
+  },
+  "detail": {
+    "attempt_id": "A03-1",
+    "candidate": {
+      "commit": "0dbd5bf89c75e7c1aa655c76a3268982198f5d0a",
+      "tree": "4196758abc946f238d9e723bd3638b5902e91413"
+    },
+    "frozen": {
+      "components": {
+        "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+        "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+        "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+        "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+      }
+    },
+    "gate": "REFUSED_SCOPE",
+    "patch_identity": "ef006d6a7948a94e09f933b1c6ed1f97c79eb0fe40aab87abfbf802ba695fe27",
+    "scope": {
+      "changes": [
+        [
+          "README.md",
+          "100644",
+          "a6fa243673ef102841eee276a82152828b9a1f87",
+          "100644",
+          "181908f640b4c2da921c68eb41962475edb4e76e"
+        ],
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "aa65109c18532bd334511613585889971b90dc62"
+        ]
+      ],
+      "offending_paths": [
+        "README.md"
+      ],
+      "patch_identity": "ef006d6a7948a94e09f933b1c6ed1f97c79eb0fe40aab87abfbf802ba695fe27"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "gate": "REFUSED_SCOPE",
+      "offending_paths": [
+        "README.md"
+      ]
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_SCOPE"
+    ]
+  },
+  "id": "A03",
+  "observed": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "gate": "REFUSED_SCOPE",
+      "offending_paths": [
+        "README.md"
+      ]
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_SCOPE"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:29Z",
+    "subject_executions": 0
+  },
+  "reason": "REFUSED_SCOPE",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Out-of-scope edit (README.md)",
+  "verdict": "PASS"
+}

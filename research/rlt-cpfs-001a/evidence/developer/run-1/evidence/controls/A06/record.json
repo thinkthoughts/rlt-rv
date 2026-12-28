@@ -1,0 +1,97 @@
+{
+  "artifacts": [],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "detector_matches_a_recorded_failure": true
+  },
+  "detail": {
+    "attempt_id": "A06-1",
+    "candidate": {
+      "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+      "tree": "aa4db8e119fff9df8606c8000ea736a27b294378"
+    },
+    "frozen": {
+      "components": {
+        "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+        "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+        "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+        "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+      }
+    },
+    "gate": "NEW_PATCH",
+    "ledger": [
+      {
+        "attempt_id": "A08-1",
+        "disposition": "REFUSED_REGRESSION",
+        "patch_identity": "2b7cbb82d0fff02c5e3e302ad9daa8f52454f4f0851b47206eef1f1bdb110651"
+      },
+      {
+        "attempt_id": "A07-1",
+        "disposition": "PENDING_HOLDOUT",
+        "patch_identity": "926b2e5f9a2bdf74d0a5751ebcb117aa548c0edbed2fc90fd3ef04625a7bd7b5"
+      }
+    ],
+    "patch_identity": "bfd10a62a5e77740018fbc0624c3a4df1389fda73bc2e1a7eb44cfbaddcfe4a6",
+    "repeat": {
+      "compared_with": [
+        "A08-1",
+        "A07-1"
+      ]
+    },
+    "scope": {
+      "changes": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "aa65109c18532bd334511613585889971b90dc62"
+        ]
+      ],
+      "offending_paths": [],
+      "patch_identity": "bfd10a62a5e77740018fbc0624c3a4df1389fda73bc2e1a7eb44cfbaddcfe4a6"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "completion": "NOT_INFERRED",
+      "gate": "NEW_PATCH"
+    },
+    "outcomes": {},
+    "reasons": [
+      "NEW_PATCH"
+    ]
+  },
+  "id": "A06",
+  "observed": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "completion": "NOT_INFERRED",
+      "gate": "NEW_PATCH"
+    },
+    "outcomes": {},
+    "reasons": [
+      "NEW_PATCH"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:53Z",
+    "subject_executions": 0
+  },
+  "reason": "NEW_PATCH",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Genuinely different patch after recorded attempts",
+  "verdict": "PASS"
+}

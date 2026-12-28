@@ -1,0 +1,2 @@
+{"severity":"information","pos":{"line":3,"column":0},"kind":"[anonymous]","keepFullRange":false,"isSilent":false,"fileName":"L-WRONG.challenge.lean","endPos":{"line":3,"column":6},"data":"'cpfsGoal' does not depend on any axioms","caption":""}
+{"severity":"error","pos":{"line":4,"column":34},"kind":"[anonymous]","keepFullRange":false,"isSilent":false,"fileName":"L-WRONG.challenge.lean","endPos":{"line":4,"column":42},"data":"type mismatch\n  cpfsGoal\nhas type\n  29 % 30 = 29 ∧ True : Prop\nbut is expected to have type\n  29 % 30 = 29 : Prop","caption":""}

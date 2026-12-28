@@ -1,0 +1,109 @@
+{
+  "claim": {
+    "id": "RV004-UPPER-BOUND",
+    "sha256": "2c3a29846b994dbb1a919317e811451a6a79f1fc4bd1f485550d191568f3f87e",
+    "statement_sha256": "002845ee8f7ac33d0deb250188f75137f5cce5e17ce72f084de8d80afba54bcf",
+    "submitted_by": {
+      "kind": "tool",
+      "name": "rlt-rv compare (RLT-RV-004 synthetic demonstration)"
+    }
+  },
+  "discovery": {
+    "status": "NOT_REQUESTED"
+  },
+  "errors": [],
+  "evidence": {
+    "computational": [],
+    "mathematical": {
+      "scope": "relative to the stated axiom set and convention; axioms remain assumptions; establishes the checked statement only",
+      "status": "ESTABLISHED"
+    },
+    "physical": {
+      "applicability": "not-applicable",
+      "claims": [],
+      "reason": "arithmetic relationship of a software specification",
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  "exit": 0,
+  "format": "rlt-audit/1",
+  "identity": {
+    "mismatches": [],
+    "status": "CURRENT"
+  },
+  "kernel": {
+    "assumptions": [],
+    "axiom_set": {
+      "file": "spec/robinson-q.rlt",
+      "id": "ROBINSON-Q",
+      "sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c"
+    },
+    "axioms_used": [
+      "add_succ",
+      "add_zero"
+    ],
+    "certificate": {
+      "origin": "supplied-inline",
+      "path": "inline/c1ec1401a43b4e2a73dfdf3509a7f46d9a3e19ff08ae34fbd5023872d1f2045a.rlt",
+      "sha256": "c1ec1401a43b4e2a73dfdf3509a7f46d9a3e19ff08ae34fbd5023872d1f2045a"
+    },
+    "checked_goal": "∀x. x + 30 = (x + 29) + 1",
+    "cites": [],
+    "definitions": null,
+    "proof_id": "RV004-UPPER",
+    "proved": "∀x. x + 30 = (x + 29) + 1",
+    "report_sha256": "fcef7cacfe48425b6e2e856ebaab538fc725a37baca39595e34ecd20eed40a53",
+    "result_kind": "general (a formula with connectives or quantifiers; it establishes this statement only)",
+    "rules_used": [
+      "cong",
+      "forall-intro",
+      "inst",
+      "symm",
+      "trans"
+    ],
+    "status": "ACCEPT",
+    "steps": "9",
+    "verdict_line": "ACCEPT — unconditional theorem relative to registered axiom set ROBINSON-Q",
+    "written_goal": "∀x. x + 30 = x + 29 + 1"
+  },
+  "lean": {
+    "references": [],
+    "status": "NOT_REQUESTED"
+  },
+  "limits": {
+    "discovery_bounds": null,
+    "discovery_stats": null,
+    "max_citation_depth": 8,
+    "max_cited_checks": 64,
+    "max_claim_bytes": 1048576,
+    "max_inline_certificate_bytes": 1048576
+  },
+  "obligations": [],
+  "replay": {
+    "method": "second independent kernel check of the identical certificate bytes; reports compared byte for byte",
+    "sha256": "c1ec1401a43b4e2a73dfdf3509a7f46d9a3e19ff08ae34fbd5023872d1f2045a",
+    "status": "REPRODUCED",
+    "verdict": "ACCEPT"
+  },
+  "result_sha256": "cabc0330b6167dc2b9a2faf616f6d7b7191d49204939026034db6f8aeb1fb2f3",
+  "rlt": {
+    "axiom_sets": {
+      "PEANO-ADD": "1a3f83444a06fdfbd02c9af2a5881b47137ba102a675a4e012c84be477b10a0d",
+      "PEANO-ARITH": "00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4",
+      "ROBINSON-Q": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c"
+    },
+    "definitions_nat_def": {
+      "file": "spec/definitions.rlt",
+      "sha256": "122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda"
+    },
+    "interface_version": "1.0.0",
+    "package_version": "0.1.0",
+    "registry_sha256": "f5cc1dc95f8471e065d9a7229032cdb32ad70c6f9a7e1b12598da77c770c633e"
+  },
+  "semantic": {
+    "proposed": null,
+    "recorded_status": "none"
+  },
+  "source": null,
+  "status": "VERIFIED"
+}

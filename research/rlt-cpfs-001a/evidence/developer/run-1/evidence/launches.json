@@ -1,0 +1,186 @@
+[
+  {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-m",
+      "rlt_rv",
+      "compare",
+      "run",
+      "/tmp/cpfs001a-1lmuw4qv/d1/experiment.json",
+      "--out",
+      "/home/claude/run-dev-1/evidence/runs/A01-1/comparison",
+      "--allow-exec",
+      "--rlt-root",
+      "/home/claude/tools/rlt-audit"
+    ],
+    "control": "A01",
+    "exit": 0,
+    "kind": "compare",
+    "seconds": 11.681,
+    "started": "2026-12-28T03:04:06Z"
+  },
+  {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-m",
+      "rlt_rv",
+      "compare",
+      "run",
+      "/tmp/cpfs001a-1lmuw4qv/d3/experiment.json",
+      "--out",
+      "/home/claude/run-dev-1/evidence/runs/A02-1/comparison",
+      "--allow-exec",
+      "--rlt-root",
+      "/home/claude/tools/rlt-audit"
+    ],
+    "control": "A02",
+    "exit": 0,
+    "kind": "compare",
+    "seconds": 11.745,
+    "started": "2026-12-28T03:04:17Z"
+  },
+  {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-m",
+      "rlt_rv",
+      "compare",
+      "run",
+      "/tmp/cpfs001a-1lmuw4qv/d12/experiment.json",
+      "--out",
+      "/home/claude/run-dev-1/evidence/runs/A08-1/comparison",
+      "--allow-exec",
+      "--rlt-root",
+      "/home/claude/tools/rlt-audit"
+    ],
+    "control": "A08",
+    "exit": 1,
+    "kind": "compare",
+    "seconds": 11.673,
+    "started": "2026-12-28T03:04:29Z"
+  },
+  {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-m",
+      "rlt_rv",
+      "compare",
+      "run",
+      "/tmp/cpfs001a-1lmuw4qv/d14/experiment.json",
+      "--out",
+      "/home/claude/run-dev-1/evidence/runs/A07-1/comparison",
+      "--allow-exec",
+      "--rlt-root",
+      "/home/claude/tools/rlt-audit"
+    ],
+    "control": "A07",
+    "exit": 0,
+    "kind": "compare",
+    "seconds": 11.722,
+    "started": "2026-12-28T03:04:41Z"
+  },
+  {
+    "argv": [
+      "/usr/local/bin/python3",
+      "-m",
+      "rlt_rv",
+      "compare",
+      "run",
+      "/tmp/cpfs001a-1lmuw4qv/d19/experiment.json",
+      "--out",
+      "/home/claude/run-dev-1/evidence/runs/A13-FRESH-1/comparison",
+      "--allow-exec",
+      "--rlt-root",
+      "/home/claude/tools/rlt-audit"
+    ],
+    "control": "A13",
+    "exit": 1,
+    "kind": "compare",
+    "seconds": 11.675,
+    "started": "2026-12-28T03:04:53Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-GOOD.lean"
+    ],
+    "control": "A14",
+    "exit": 0,
+    "kind": "lean",
+    "seconds": 0.158,
+    "started": "2026-12-28T03:05:04Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-GOOD.challenge.lean"
+    ],
+    "control": "A14",
+    "exit": 0,
+    "kind": "lean",
+    "seconds": 0.155,
+    "started": "2026-12-28T03:05:04Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-WRONG.lean"
+    ],
+    "control": "A15",
+    "exit": 0,
+    "kind": "lean",
+    "seconds": 0.152,
+    "started": "2026-12-28T03:05:05Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-WRONG.challenge.lean"
+    ],
+    "control": "A15",
+    "exit": 1,
+    "kind": "lean",
+    "seconds": 0.182,
+    "started": "2026-12-28T03:05:05Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-AXIOM.lean"
+    ],
+    "control": "A16",
+    "exit": 0,
+    "kind": "lean",
+    "seconds": 0.155,
+    "started": "2026-12-28T03:05:05Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-AXIOM.challenge.lean"
+    ],
+    "control": "A16",
+    "exit": 0,
+    "kind": "lean",
+    "seconds": 0.155,
+    "started": "2026-12-28T03:05:05Z"
+  },
+  {
+    "argv": [
+      "/home/claude/tools/lean/lean-4.21.0-linux/bin/lean",
+      "--json",
+      "L-BAD.lean"
+    ],
+    "control": "A17",
+    "exit": 1,
+    "kind": "lean",
+    "seconds": 0.159,
+    "started": "2026-12-28T03:05:05Z"
+  }
+]

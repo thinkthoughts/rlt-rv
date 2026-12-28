@@ -1,0 +1,30 @@
+{
+  "attempt_id": "A13-FRESH-1",
+  "bindings": {
+    "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+    "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+    "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+    "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+  },
+  "case": "EC-CRASH",
+  "control": "A13",
+  "exit": 3,
+  "input": {
+    "call": "control:crash"
+  },
+  "input_sha256": "facec251a2752d596fde6f17388f3af5b9eda6b1bedd83825388948d9afe732e",
+  "observed": null,
+  "oracle_sha256": "165aeca6e0db0c9d46950be5ec8c0257220d7dfa954fc2322571e20e34ef6ebe",
+  "outcome": "EXECUTION_ERROR",
+  "schema": "rlt-cpfs/case-output/v1",
+  "side": "baseline",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": null,
+  "stdout_note": "digest only (no parsed result)",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "subject": {
+    "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+    "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3"
+  },
+  "timed_out": false
+}

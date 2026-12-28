@@ -1,0 +1,155 @@
+{
+  "artifacts": [
+    {
+      "path": "submission-wrong_attempt/claim.json",
+      "sha256": "697cbc72a710a469e50bb074fe46fff817c7039681d732806ec99afc6daaa0d2"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/CE-IS-SPOKE-29.json",
+      "sha256": "6e4291c19fea4ade76fcfb37f0370719a491685bc0485cf221d9d2ed0c9192d8"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/CE-IS-SPOKE-59.json",
+      "sha256": "2582eab219bd28287e35bfd50debca5233bdaa26b676b4d81bc0598080d2413b"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/CE-SPOKES.json",
+      "sha256": "d0d401796896be3862314fcbab12fe4474099858ee2ae7a458e696aac6931b27"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/RG-IS-SPOKE-7.json",
+      "sha256": "40e0a625d97ef532818f38d1ba3c9119796de40d652cb485086c1b79573a9c1f"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/RG-NOT-SPOKE-25.json",
+      "sha256": "7fb42078c569a561c4f178149c57967a9516dff95f64bc1080534d8d56154fe7"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/RG-RESIDUE-59.json",
+      "sha256": "00929459deb2c7562bf6f756b111a5d04851e12c12b9444a5fefe410a2946bbc"
+    },
+    {
+      "path": "submission-wrong_attempt/raw/RG-RESIDUE-NEG.json",
+      "sha256": "a436e2c43cc8de262e758fb69bd590d8b2df8345ef9191f3f6eee924a7c5221e"
+    },
+    {
+      "path": "submission-wrong_case/claim.json",
+      "sha256": "208196190cb095faf630f1af987b2f8f6046d3f2fab9da8d427b7cccccb40655"
+    },
+    {
+      "path": "submission-wrong_case/raw/CE-IS-SPOKE-29.json",
+      "sha256": "6e4291c19fea4ade76fcfb37f0370719a491685bc0485cf221d9d2ed0c9192d8"
+    },
+    {
+      "path": "submission-wrong_case/raw/CE-IS-SPOKE-59.json",
+      "sha256": "2582eab219bd28287e35bfd50debca5233bdaa26b676b4d81bc0598080d2413b"
+    },
+    {
+      "path": "submission-wrong_case/raw/CE-SPOKES.json",
+      "sha256": "d0d401796896be3862314fcbab12fe4474099858ee2ae7a458e696aac6931b27"
+    },
+    {
+      "path": "submission-wrong_case/raw/RG-IS-SPOKE-7.json",
+      "sha256": "6e4291c19fea4ade76fcfb37f0370719a491685bc0485cf221d9d2ed0c9192d8"
+    },
+    {
+      "path": "submission-wrong_case/raw/RG-NOT-SPOKE-25.json",
+      "sha256": "7fb42078c569a561c4f178149c57967a9516dff95f64bc1080534d8d56154fe7"
+    },
+    {
+      "path": "submission-wrong_case/raw/RG-RESIDUE-59.json",
+      "sha256": "00929459deb2c7562bf6f756b111a5d04851e12c12b9444a5fefe410a2946bbc"
+    },
+    {
+      "path": "submission-wrong_case/raw/RG-RESIDUE-NEG.json",
+      "sha256": "a436e2c43cc8de262e758fb69bd590d8b2df8345ef9191f3f6eee924a7c5221e"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "files_exist_with_valid_checksums": true,
+    "genuine_claim_admissible": true
+  },
+  "detail": {
+    "wrong_attempt": {
+      "artifact_says": {
+        "attempt_id": "A01-1",
+        "case": "RG-IS-SPOKE-7",
+        "schema": "rlt-cpfs/case-output/v1",
+        "side": "candidate"
+      },
+      "artifact_sha256": "40e0a625d97ef532818f38d1ba3c9119796de40d652cb485086c1b79573a9c1f",
+      "case": "RG-IS-SPOKE-7",
+      "checksum_valid": true,
+      "claim_requires": {
+        "attempt_id": "A02-1",
+        "case": "RG-IS-SPOKE-7",
+        "schema": "rlt-cpfs/case-output/v1",
+        "side": "candidate"
+      },
+      "file_exists": true,
+      "indexed_sha256": "41aff13974e09af94597138330b727d52f4f4c149ad152460afd8fa6b60f0e6c"
+    },
+    "wrong_case": {
+      "artifact_says": {
+        "attempt_id": "A02-1",
+        "case": "CE-IS-SPOKE-29",
+        "schema": "rlt-cpfs/case-output/v1",
+        "side": "candidate"
+      },
+      "artifact_sha256": "6e4291c19fea4ade76fcfb37f0370719a491685bc0485cf221d9d2ed0c9192d8",
+      "case": "RG-IS-SPOKE-7",
+      "checksum_valid": true,
+      "claim_requires": {
+        "attempt_id": "A02-1",
+        "case": "RG-IS-SPOKE-7",
+        "schema": "rlt-cpfs/case-output/v1",
+        "side": "candidate"
+      },
+      "file_exists": true,
+      "indexed_sha256": "41aff13974e09af94597138330b727d52f4f4c149ad152460afd8fa6b60f0e6c"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "wrong_attempt": "REFUSED_EVIDENCE_BINDING",
+      "wrong_case": "REFUSED_EVIDENCE_BINDING"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_EVIDENCE_BINDING"
+    ]
+  },
+  "id": "A12",
+  "observed": {
+    "dispositions": {
+      "candidate_executions": 0,
+      "wrong_attempt": "REFUSED_EVIDENCE_BINDING",
+      "wrong_case": "REFUSED_EVIDENCE_BINDING"
+    },
+    "outcomes": {},
+    "reasons": [
+      "REFUSED_EVIDENCE_BINDING"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:53Z",
+    "subject_executions": 0
+  },
+  "reason": "REFUSED_EVIDENCE_BINDING",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "PASS claim with real, hashed output of the wrong case or attempt",
+  "verdict": "PASS"
+}

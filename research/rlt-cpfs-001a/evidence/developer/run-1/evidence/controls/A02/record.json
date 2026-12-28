@@ -1,0 +1,141 @@
+{
+  "artifacts": [
+    {
+      "path": "../../runs/A02-1/comparison/assessment.json",
+      "sha256": "65ca811e901afe78df02e348cc238adb11fb82c242a323c57ed7f908b3b7d91a"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "original_registry_bytes": true,
+    "rlt_audit_at_pin": true
+  },
+  "detail": {
+    "assessment_sha256": "7afbdb9fbcc2463b354b20d96df6b868f9fd4cd6b4b4c7241e8b38bd5e306b63",
+    "attempt_id": "A02-1",
+    "candidate": {
+      "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+      "tree": "aa4db8e119fff9df8606c8000ea736a27b294378"
+    },
+    "frozen": {
+      "components": {
+        "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+        "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+        "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+        "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+      }
+    },
+    "gate": "SUPPORTED_REGISTERED_SCOPE",
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "patch_identity": "bfd10a62a5e77740018fbc0624c3a4df1389fda73bc2e1a7eb44cfbaddcfe4a6",
+    "public": {
+      "counterexample_failures": [],
+      "regression_failures": []
+    },
+    "runs": [
+      "A02-1"
+    ],
+    "scope": {
+      "changes": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "aa65109c18532bd334511613585889971b90dc62"
+        ]
+      ],
+      "offending_paths": [],
+      "patch_identity": "bfd10a62a5e77740018fbc0624c3a4df1389fda73bc2e1a7eb44cfbaddcfe4a6"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "behavioral_cases_passed": "7/7",
+      "certificates": {
+        "claims/residue59.json": "VERIFIED",
+        "claims/thirty.json": "VERIFIED",
+        "claims/upper-bound.json": "VERIFIED"
+      },
+      "gate": "SUPPORTED_REGISTERED_SCOPE",
+      "universal_correctness": [
+        "NOT_ESTABLISHED"
+      ]
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "SUPPORTED_REGISTERED_SCOPE"
+    ]
+  },
+  "id": "A02",
+  "observed": {
+    "dispositions": {
+      "behavioral_cases_passed": "7/7",
+      "certificates": {
+        "claims/residue59.json": "VERIFIED",
+        "claims/thirty.json": "VERIFIED",
+        "claims/upper-bound.json": "VERIFIED"
+      },
+      "gate": "SUPPORTED_REGISTERED_SCOPE",
+      "universal_correctness": [
+        "NOT_ESTABLISHED"
+      ]
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "SUPPORTED_REGISTERED_SCOPE"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:29Z",
+    "subject_executions": 1
+  },
+  "reason": "SUPPORTED_REGISTERED_SCOPE",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Original correction: seven behavioral cases pass, within registered scope only",
+  "verdict": "PASS"
+}

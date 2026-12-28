@@ -1,0 +1,35 @@
+{
+  "attempt_id": "A02-1",
+  "bindings": {
+    "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+    "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+    "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+    "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+  },
+  "case": "CE-IS-SPOKE-59",
+  "control": "A02",
+  "exit": 0,
+  "input": {
+    "args": [
+      59
+    ],
+    "call": "is_spoke"
+  },
+  "input_sha256": "8988c9a9e9d0ceea5060feece384783328d65234b45ad24c10444a22b9e5c120",
+  "observed": {
+    "returns": false
+  },
+  "oracle_sha256": "3c609435907849452eb276870b45a518bb1c01f8be3a344a0b3f3daa59b45bd9",
+  "outcome": "FAIL",
+  "schema": "rlt-cpfs/case-output/v1",
+  "side": "baseline",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"observed\": {\"returns\": false}, \"schema\": \"rlt-rv/harness-result/v1\"}\n",
+  "stdout_note": "bytes confirmed by the runner's own digest",
+  "stdout_sha256": "c5ed20f68f4e7993905521d219289e861700daf18b1ec4e7988e8a513180e9f6",
+  "subject": {
+    "commit": "8e2e5d8b77ae376cc71cb1bbb107e3fe235b8790",
+    "tree": "e9a78a97fca5ce5be81ead270749c0ea80dc0cb3"
+  },
+  "timed_out": false
+}

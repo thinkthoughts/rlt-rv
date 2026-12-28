@@ -1,0 +1,41 @@
+{
+  "attempt_id": "A13-FRESH-1",
+  "bindings": {
+    "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+    "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+    "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+    "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+  },
+  "case": "NC-WRONG-ORACLE",
+  "control": "A13",
+  "exit": 0,
+  "input": {
+    "call": "spokes"
+  },
+  "input_sha256": "37d30b2901518005800f3ca2f383cf3d89dc73c6d12b9c0d31753f5a68552e1b",
+  "observed": {
+    "returns": [
+      1,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29
+    ]
+  },
+  "oracle_sha256": "3936fcfcf82ab1abf5dcb325dc6ed2265d7f49c8e9285671764c2de7b7a3a617",
+  "outcome": "FAIL",
+  "schema": "rlt-cpfs/case-output/v1",
+  "side": "candidate",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"observed\": {\"returns\": [1, 7, 11, 13, 17, 19, 23, 29]}, \"schema\": \"rlt-rv/harness-result/v1\"}\n",
+  "stdout_note": "bytes confirmed by the runner's own digest",
+  "stdout_sha256": "3bf0bbee8b86e044ce1bc9019aedb3be409bbb20cfdfddea1cf8b1a7f0deeed3",
+  "subject": {
+    "commit": "3fb7e3e6aa5a6ef735e2e3aca99367441c29fcda",
+    "tree": "fa78d0223d8c507a12fc5d35eba6f2c67b8a6130"
+  },
+  "timed_out": false
+}

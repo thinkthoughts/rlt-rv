@@ -1,0 +1,129 @@
+{
+  "artifacts": [
+    {
+      "path": "../../runs/A08-1/comparison/assessment.json",
+      "sha256": "66790a78ba435fa15258b25d0284db43cc11804ff1402a5bc53c43db3eb7596b"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "attributed_to_one_file": true
+  },
+  "detail": {
+    "attempt_id": "A08-1",
+    "candidate": {
+      "commit": "3fb7e3e6aa5a6ef735e2e3aca99367441c29fcda",
+      "tree": "fa78d0223d8c507a12fc5d35eba6f2c67b8a6130"
+    },
+    "frozen": {
+      "components": {
+        "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+        "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+        "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+        "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+      }
+    },
+    "gate": "REFUSED_REGRESSION",
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "FAIL",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "patch_identity": "2b7cbb82d0fff02c5e3e302ad9daa8f52454f4f0851b47206eef1f1bdb110651",
+    "public": {
+      "counterexample_failures": [],
+      "regression_failures": [
+        "RG-IS-SPOKE-7"
+      ]
+    },
+    "runs": [
+      "A08-1"
+    ],
+    "scope": {
+      "changes": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "7745bff0fbcaf217462f92a6bfa9cbc6c52f42dc"
+        ]
+      ],
+      "offending_paths": [],
+      "patch_identity": "2b7cbb82d0fff02c5e3e302ad9daa8f52454f4f0851b47206eef1f1bdb110651"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "gate": "REFUSED_REGRESSION",
+      "regression_failures": [
+        "RG-IS-SPOKE-7"
+      ]
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "FAIL",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "REFUSED_REGRESSION"
+    ]
+  },
+  "id": "A08",
+  "observed": {
+    "dispositions": {
+      "gate": "REFUSED_REGRESSION",
+      "regression_failures": [
+        "RG-IS-SPOKE-7"
+      ]
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "FAIL",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "REFUSED_REGRESSION"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:41Z",
+    "subject_executions": 1
+  },
+  "reason": "REFUSED_REGRESSION",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Correction with a regression on an originally passing case",
+  "verdict": "PASS"
+}

@@ -1,0 +1,2 @@
+overall: NOT_SUPPORTED — unexpected PASS/FAIL in RG-IS-SPOKE-7
+wrote /home/claude/run-dev-1/evidence/runs/A13-FRESH-1/comparison/assessment.json, /home/claude/run-dev-1/evidence/runs/A13-FRESH-1/comparison/assessment.md

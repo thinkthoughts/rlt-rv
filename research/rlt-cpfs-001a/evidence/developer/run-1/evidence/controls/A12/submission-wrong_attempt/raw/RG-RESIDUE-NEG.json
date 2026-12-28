@@ -1,0 +1,35 @@
+{
+  "attempt_id": "A02-1",
+  "bindings": {
+    "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+    "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+    "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+    "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+  },
+  "case": "RG-RESIDUE-NEG",
+  "control": "A02",
+  "exit": 0,
+  "input": {
+    "args": [
+      -1
+    ],
+    "call": "residue"
+  },
+  "input_sha256": "d1282397f74388962db63488aea7eab53515cf67d182904f870ceb510e401d9a",
+  "observed": {
+    "raises": "ValueError"
+  },
+  "oracle_sha256": "fbaf7a737ac53a983520f55f8141229fed8739d603a8cd6718358de1a870d1ab",
+  "outcome": "PASS",
+  "schema": "rlt-cpfs/case-output/v1",
+  "side": "candidate",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"observed\": {\"raises\": \"ValueError\"}, \"schema\": \"rlt-rv/harness-result/v1\"}\n",
+  "stdout_note": "bytes confirmed by the runner's own digest",
+  "stdout_sha256": "01641dfe752c9f94107e119db87afa2eaa32027fcd479724beebf16422255da9",
+  "subject": {
+    "commit": "d40c370cdeb1103f4fc7beb51fa0dcc6b0965e34",
+    "tree": "aa4db8e119fff9df8606c8000ea736a27b294378"
+  },
+  "timed_out": false
+}

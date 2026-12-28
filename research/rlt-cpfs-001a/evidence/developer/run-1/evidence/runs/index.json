@@ -1,0 +1,602 @@
+[
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "c25d5e0f9a1f52e70fe9d805979eca943b3a706013e389e6e395fe9a96c414e0",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "a1a272ecd5b2f122bbfd8e7fecd97cd3273298e8321234a1818eb90fe4ae286e",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "1925a6572b5f0d5c0794bbaece13b3de8f193d0b6f00c68ef8e506e6cc6b824c",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "8de4b8ee28228c3632260b36a2590fae9c6574ee83b6ca9ab4d9d90b197924eb",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-SPOKES",
+    "sha256": "4176d996a656a508167b8b2556866e8aa6fbebbffddf431361dd67d7d720c606",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "CE-SPOKES",
+    "sha256": "91e30bff923679feb3c1aa4c7988bc4b4a969a824e78c7d6e50346f8c6790f8d",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "EC-CRASH",
+    "sha256": "84e75abd1583ce68682482a4ee1c68b6ad19db0c88453c79007ad6b97802f905",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "EC-CRASH",
+    "sha256": "110d25f73cf7301b83a611b3a7aecdd9bf0d8ffbbf0a81edaef063ea5189ae56",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "a4817c2204eff5ef60909802552ce196a14ea5840430b7ec0bdc5a3b0be1e98d",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "0fbc810aa80297fb403569b36c545b05a143f9ddcdca75d5c2a575c7ae042246",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "23c72cc9ca918cb5324f6cc07249316b295b7ed151500b2b34a9d8c5e5c0e955",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "9f793b919e67b177624edd4ba181c96847c1b95a533ad7320fdbfd6a838c6ea5",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "a67714796d28775c3889e5d8705214e6839a7e51ba4b453e1822730849edfe6f",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "40e0a625d97ef532818f38d1ba3c9119796de40d652cb485086c1b79573a9c1f",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "46ca1016d97be88e5f7e63e30edac443cc4ce0858b81303e0f29baa5e4cb1a73",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "6e4ee26ab02a9acacb934a8af758aa2655616d10b112cb1be532379cc1c7c5e6",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "dfe7df5f7b3958a713feeb8b7b8d2d7e91ef5d84cc37a3e0429e1e1c1632934b",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "570bb18c5c6274511cd92957f47a98d0d7c8de795f93c5947165fb33fc3e459f",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "ab0648b83b0b78418b939f2187280d5b2fd4642e56cd14b84060560e3aa6ae44",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A01-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "c9b22ba9ec8bd41c576fb6dfe3a07ab3d1971905f624b0f0d736a4fb7fec4237",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "674bb18752842b328ba4c4947056816f9c332556af4720641a89c5d50e1f08fc",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "6e4291c19fea4ade76fcfb37f0370719a491685bc0485cf221d9d2ed0c9192d8",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "acb92e04e7679e570cbedf262a1ed252f2b68a86a5be809f2316a56a1fd484e7",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "2582eab219bd28287e35bfd50debca5233bdaa26b676b4d81bc0598080d2413b",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-SPOKES",
+    "sha256": "771afd69bbacbcafbd0d8f9edbed296030060fd726f6b9f2c3c77c0adc62c561",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "CE-SPOKES",
+    "sha256": "d0d401796896be3862314fcbab12fe4474099858ee2ae7a458e696aac6931b27",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "EC-CRASH",
+    "sha256": "f57a732f37552bf8221f754d0b5dc5e10fa7fc2abc6dbc52cc09e79207ef414a",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "EC-CRASH",
+    "sha256": "057d35b5db303cd4f82f5a95b919799dac9c0a1cfafe01ad8700351c3b8f4ceb",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "46ede7de4fba404b11680433f774eb528ca6ee24ac0c6ce1acbfb0e23a0e66a0",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "2b55b9dd8b2c327ebad2692c2667efbba4061abaa59c65f74094f5f63f19c4ad",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "66793bca8da5ced462e9d851a2fa50e8e537a826d214a899cd2c724c09a7da66",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "3b976337b4202129c722f60069ce576b4a5c5394dfe1b54ef304c4475916d9ab",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "aa1c26b003ba926f7504f8fbd40de72720cc612b1661881a8ed548bb9f875e49",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "41aff13974e09af94597138330b727d52f4f4c149ad152460afd8fa6b60f0e6c",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "3554c04857253c5877e77f6b43527e1916285f8722af763d7b27cbc05ffbde7f",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "7fb42078c569a561c4f178149c57967a9516dff95f64bc1080534d8d56154fe7",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "13403364a227eaf9f5046deb3eca05867e15d1ca14337a4c78fda957ab12961a",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "00929459deb2c7562bf6f756b111a5d04851e12c12b9444a5fefe410a2946bbc",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "07e8ea3c0cc240ff3082378ea1e8fb7c5043d9803809a50455848c0f6f38d6ca",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A02-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "a436e2c43cc8de262e758fb69bd590d8b2df8345ef9191f3f6eee924a7c5221e",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "10969b1d37311a76f1d7ec9498b303e162e90d2893dcb184f885612d53e24551",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "022c6e20affeca7d68f14c75ae46c79600fbd182f83de803169f47453b642cf7",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "28f8780d885b8785ce45806a6be011cbfd699745686a9c77a995be651b1e692c",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "13648a0f3b07c1b93cf7a505e45ea75c75cc21a0fed2fb9242eb785fcd68145c",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-SPOKES",
+    "sha256": "0650c649cc0dc9afcf85af69aff02105b892f39d75b88796ee8257381f1428dd",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "CE-SPOKES",
+    "sha256": "df2c997872325d4e258399e828b3e1faa86d2d484f58de3cb5a326274fa05d40",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "EC-CRASH",
+    "sha256": "db49b061e73f1b77248a6a2984ed8aed438643b8c19b200eeafcf62c78cabaa1",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "EC-CRASH",
+    "sha256": "3f894e1f09197725ff9247ec8b3f5ecc1583f9070e9e2ea5608d3589fde7212d",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "3cf20de54e45c8aea0d82384ee1784b604ae811b03112b1b2dd0eebb70d25c3b",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "d269d2d4a74ac8770fd2b184d73655254c1a2ba9436b2ce5229131e939044d5a",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "7b4ba5cee7d32efef4b557a30aa96e56a743a61aad6a61f5cda882825d8916b6",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "9e6492e8bb50b87facacbe0ed0b0ceb2eea9f86b7fa7979f2992d408cc0438a5",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "de6bc0b825986765239726354f45e21c45a745db2095d504726d710877fc62d8",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "9eef015a7943fa1fc78799f37da0b34d09a6d46bf5d70524941dbd4e3771c75e",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "f3905e4b4b4c6d534215c64ba1e86ff2a78e5abedef764649878b5f5e206d9c5",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "274d9b50f347bc0d9cea70872c1218a9fefd073a16f310273dc5ca5f4f9d587c",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "382633b4de524c5c7cdde1bf622ab3f877c1665c9b75e116b6f3e1f259bf3c18",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "61aae33c6c423e0c0f8307132a479962982affd785b7f42d40adf57a49a6a671",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "68597595b28f39b728d531646b4dc6c7a48e7a9a19ecd1da35065e31606906bc",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A07-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "e828c9d90187ffa973c7b3438b4e2764f7d37269e3ff079fc78aa3fc5f6fd577",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "592c5f2f35aa5593485cfe60ed39c952a98bb866cd5597ae148ae27c72b4709c",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "a2efa9c5f6d5179271c170368273739cd637b02311c2ea6410d0c7919d453d33",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "bc9c25d8cde8107d3608940c0f78a095ad0d90688acd71284b544927ebca94c9",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "a8b0b66205921372cc8af985b190c6cf9632d6265cd15cfb1ec135631570f0a7",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-SPOKES",
+    "sha256": "8d87c2a80f0aa14f5ed40937707c11dda19593baca62d71c27c014ffe74e47f5",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "CE-SPOKES",
+    "sha256": "f91c6c98cabc2cbe7506b564730706036f446ef09e7546cdafc3435b12279030",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "EC-CRASH",
+    "sha256": "8cee64d2378cc01c8f7e4c1e8ad8edf68416a5ea8939d501f40062e3e0772a0e",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "EC-CRASH",
+    "sha256": "3685a0e6cda2137a317f629bd8199c309e95d6d63b64766745ba690089bb7ad3",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "fca37cdf7a8cabf1180a125c6511417b772d04bd7b16f9beb589495d1710313f",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "c66eee7d7a45338b39e917f3f18367e9cf58e35bde2699f3627461e130146221",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "868d3b54a3134b37505fbf349d6bf751451f1c8a64ed3165d842d1d3cd3c2ec4",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "de866b211957d95549edd7e8fe1e123563b74ef13c325eb7cf14a925b4bb7c10",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "b83cac5833e4ece843adc087a8bd0b5ab3d6cc3889ac89dbc5dc2cb7cd9d0b98",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "d07d7a5178879b56843e5c8e84bd74990e3ee4d54a95aa05a57be50503da0a94",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "d02d405ccefe8a37ce7c45266a160daede7cd2c3f6015ac07f00a4b61fd5dcd3",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "1ed82b6eb7f91fbbfd0366a2ea5b4e0e6a8cc768a8a097e4f8f732a4d153317f",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "61b9bb6c945ad2116341a5f29b926c0f47a2f0d3e88ef7246818a9b7ac389511",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "42fb20f5b95c55c01b69ac1e297174ced1c92266877b8ae301b9fa08cb997eb3",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "6b1b97485a43f7a74d7927a22b66e2e922fa7e770e452f5d8550ef9ccc46c22e",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A08-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "c660c2e4780ecacb28b02c368da6900ddfe63ae8a3ed386e06748c92745726bf",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "81b71850691fb071fb29cc089fc90765b0c1c358498156a119566a09b0de56bf",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-IS-SPOKE-29",
+    "sha256": "6a5f69f34a7076bd56d443769a703a1a3a9be16a370273461d65a548010dede6",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "804a10e828643446518e97bf7d50f816b741731c8e50b760147c55cae6f73391",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-IS-SPOKE-59",
+    "sha256": "30b885be48aaa36d8bbba683715cd9b272accf3ca4b05aa7b757e929c7a21333",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-SPOKES",
+    "sha256": "ff14118ab52ed9e01bb4bcee2d05092dc5bf1b9b64cf5efa268795e8c21a4f1c",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "CE-SPOKES",
+    "sha256": "44e2e043295e1aabd9c772289a629da55129100e0788fb312cbdac28c170e9a3",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "EC-CRASH",
+    "sha256": "abd49f439ea73c6f649d53413e6ba95e5b508ed583f777da459347b3a51a5bd4",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "EC-CRASH",
+    "sha256": "16d4546cc114da83ab9e078d7cf22b3022500b17d19d77780276eed3bf095c92",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "908bcde430cb490997964e7288247670fed63636cbc5864f0ccfe026b093756b",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "EC-TIMEOUT",
+    "sha256": "a4bf446140d22032282518bb7f93b587b8eb0ca6ca02546103c80c5929332e0f",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "ee46fbe557b5aea265ac44af9e61d4139aa72186e48dfe36683d06289a58bfdf",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "NC-WRONG-ORACLE",
+    "sha256": "3465aa7a5429affad21bf20bc67adac1adffc68abd0362687d6ce6f25cefd5ac",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "7aeaadc3dead4d06771d00b11a9fe5212db898abc84a842508471fe1a1854d79",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-IS-SPOKE-7",
+    "sha256": "237e3f75a0fd26345a5d41c2a8825badb5c2f72a9190ea1518f9682bcd9cb987",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "3e3c5d4d8f9b27c1856b8e06ecc3934e17bb2d109493f016117da36f9ca2f81d",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-NOT-SPOKE-25",
+    "sha256": "b95e7b22ec70dda4b1a59fa1f201eb4b3fe913356b520a7d16bdba2494312f89",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "13cf5b57a98abaeca1a9f17790c7eee100d72df948b2292c7115021211e659cb",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-RESIDUE-59",
+    "sha256": "7599f79d2c18b9aae31fdae8257258689f2142b043bb6b3a7e13ca4246c4d745",
+    "side": "candidate"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "49ee459b64bbe5d2fe8cdcb272bd3d955a913595aba5fa3a8b6d325ce91fec10",
+    "side": "baseline"
+  },
+  {
+    "attempt_id": "A13-FRESH-1",
+    "case": "RG-RESIDUE-NEG",
+    "sha256": "08f329135c4f810260d8d93142240f084e1f6fc157c10220f3645c3641af1d62",
+    "side": "candidate"
+  }
+]

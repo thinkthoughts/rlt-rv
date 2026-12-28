@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/local/bin/python3",
+    "-m",
+    "rlt_rv",
+    "compare",
+    "run",
+    "/tmp/cpfs001a-1lmuw4qv/d3/experiment.json",
+    "--out",
+    "/home/claude/run-dev-1/evidence/runs/A02-1/comparison",
+    "--allow-exec",
+    "--rlt-root",
+    "/home/claude/tools/rlt-audit"
+  ],
+  "attempt_id": "A02-1",
+  "control": "A02",
+  "exit": 0,
+  "kind": "compare",
+  "seconds": 11.745,
+  "started": "2026-12-28T03:04:17Z"
+}

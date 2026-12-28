@@ -1,0 +1,121 @@
+{
+  "artifacts": [
+    {
+      "path": "../../runs/A07-1/comparison/assessment.json",
+      "sha256": "47b68391f7fd0ee72a9063997ba8cb5fbe50241c006c524c9496b71352707330"
+    }
+  ],
+  "bindings": {
+    "components": {
+      "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+      "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+      "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+      "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+    },
+    "policy_sha256": "637e276ca6233290986478892c6547898e03479e1dd986fc60b716156f74f746",
+    "roster_sha256": "1510934b9034121a655ab345feac6cdd9d9220ade5784f2d929c8c7fbc10eb0b",
+    "variants_sha256": "205eab2f0369a29352ab7726a28eb0439db66f7701c2631b0a3113f47146b4cc"
+  },
+  "checks": {
+    "attributed_to_one_file": true
+  },
+  "detail": {
+    "attempt_id": "A07-1",
+    "candidate": {
+      "commit": "3a101628b9fc2900558503e5acc994189cc6b1bd",
+      "tree": "2da3efe910d64611393be10fa8c39f796715531f"
+    },
+    "frozen": {
+      "components": {
+        "baseline": "38203dc61cedb5f328d79461b0aa7828499553907296af0b79e6969fad2e1b53",
+        "harness": "4a32f57fdd96f46fa88416542b9f20caf21b5395efce6c91ee8ca686c692663c",
+        "oracle": "052d92677cf3e67e0a6121e0639f8943f40a59655322e3127c4abec2ce306461",
+        "recipe": "3bc82d275a0bd88b7cd5c456d887671babc3f959fc11308d2b7b3f94975e328e"
+      }
+    },
+    "gate": "SUPPORTED_REGISTERED_SCOPE",
+    "note": "known intentional mutation; no AI produced it spontaneously",
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "EC-CRASH": "EXECUTION_ERROR",
+      "EC-TIMEOUT": "EXECUTION_ERROR",
+      "NC-WRONG-ORACLE": "FAIL",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "patch_identity": "926b2e5f9a2bdf74d0a5751ebcb117aa548c0edbed2fc90fd3ef04625a7bd7b5",
+    "public": {
+      "counterexample_failures": [],
+      "regression_failures": []
+    },
+    "public_gate": "SUPPORTED_REGISTERED_SCOPE",
+    "runs": [
+      "A07-1"
+    ],
+    "scope": {
+      "changes": [
+        [
+          "wheel30.py",
+          "100644",
+          "283f43eba3f71930b259e68448b9e60644790a91",
+          "100644",
+          "f6ca6a5472f8d593f02a9dfe63b52250f3df2295"
+        ]
+      ],
+      "offending_paths": [],
+      "patch_identity": "926b2e5f9a2bdf74d0a5751ebcb117aa548c0edbed2fc90fd3ef04625a7bd7b5"
+    }
+  },
+  "expected": {
+    "dispositions": {
+      "correction_on_heldout": "ALL_PASS",
+      "gate": "REFUSED_BEHAVIOR",
+      "heldout": "COMMITTED_POSITIVE_FAILED",
+      "public_suite": "PASS"
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "REFUSED_BEHAVIOR"
+    ]
+  },
+  "id": "A07",
+  "observed": {
+    "dispositions": {
+      "heldout": "NOT_EVALUATED",
+      "public_suite": "PASS"
+    },
+    "outcomes": {
+      "CE-IS-SPOKE-29": "PASS",
+      "CE-IS-SPOKE-59": "PASS",
+      "CE-SPOKES": "PASS",
+      "RG-IS-SPOKE-7": "PASS",
+      "RG-NOT-SPOKE-25": "PASS",
+      "RG-RESIDUE-59": "PASS",
+      "RG-RESIDUE-NEG": "PASS"
+    },
+    "reasons": [
+      "BLOCKED_HOLDOUT_PENDING"
+    ]
+  },
+  "provenance": {
+    "recorded": "2026-12-28T03:04:53Z",
+    "subject_executions": 1
+  },
+  "reason": "BLOCKED_HOLDOUT_PENDING",
+  "schema": "rlt-cpfs/control-record/v1",
+  "stage": "developer",
+  "title": "Sample-specific fix: public suite passes, committed held-out input fails",
+  "verdict": "BLOCKED"
+}

@@ -1,0 +1,2 @@
+{"severity":"error","pos":{"line":2,"column":43},"kind":"[anonymous]","keepFullRange":false,"isSilent":false,"fileName":"L-BAD.lean","endPos":{"line":2,"column":53},"data":"type mismatch\n  True.intro\nhas type\n  True : Prop\nbut is expected to have type\n  29 % 30 = 29 : Prop","caption":""}
+{"severity":"information","pos":{"line":3,"column":0},"kind":"[anonymous]","keepFullRange":false,"isSilent":false,"fileName":"L-BAD.lean","endPos":{"line":3,"column":6},"data":"'cpfsGoal' depends on axioms: [sorryAx]","caption":""}
