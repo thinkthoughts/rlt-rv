@@ -79,6 +79,14 @@ The VPS summaries are published records of operator-provided evidence, not indep
 
 **Open assurance gaps:** dependency discovery through literals, axiom identity, executable identity and report-to-request correspondence remain active work. The [SDK-002 retrospective assessment](https://github.com/thinkthoughts/rlt-rv/blob/29e5076904db80d4b2d58557d8533f8b34b17fde/docs/RLT-OXI-003-IMPACT-SDK-002.md), awaiting review, identifies 20 historical verification obligations affected by missing stored requests; it reports no evidence of a wrong mathematical result. No unqualified full verification is claimed while these gaps remain.
 
+## Research origins and independent implementations
+
+The December 2026 Euler 1747 reciprocal-verification pilot and Schubert-geometry exchange between Dan Hawkley (RLT-FRO) and Pablo Nogueira Grossi (dm3-lab / G6) were a shared starting point for this collaboration and helped motivate RLT-RV's evidence and reconciliation workflow. Pablo designed the frozen Euler reviewer package and contributed a parser correction and four regression cases to Dan's [upstream PR #42](https://github.com/TOTOGT/DM3-lab/pull/42), later merged on December 21, 2026. The resulting 21/21 tests concern parser behavior; they are separate from mathematical certification.
+
+RLT-RV, RLT-SDK and the RLT kernel remain independently developed RLT software. dm3-lab develops its own research and verification infrastructure. Neither system needs the other to generate a verdict; exchanging evidence is an optional interoperability boundary. The proposed exchange does not transfer ownership, imply joint authorship of unrelated work, or change either project's engineering priorities.
+
+[Reciprocal research page](https://rlt-fro.now/RV/) · [G6 Euler research](https://g6llc.github.io/euler-1747.html) · [DM3 verification register](https://totogt.github.io/geometry/book7/verify/euler.html) · [Proposed evidence-exchange and Euler reconciliation plan](DM3-INTEROPERABILITY.md)
+
 ## Collaborate
 
 RLT-RV welcomes independent scrutiny, particularly:
