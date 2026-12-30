@@ -18,7 +18,7 @@ df_avail() { df -Pk "$W" | awk 'NR==2{print $4}'; }
 test "$(df_avail)" -ge "$START_FREE" || { echo "BLOCKED: insufficient starting disk"; exit 1; }
 test "$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)" -ge "$MIN_MEM" || { echo "BLOCKED: insufficient available RAM"; exit 1; }
 echo "80f78d3ecb030d476a823d0db39d07b8cce8ff3148ea87b4f101c4d4febcaa2c  $COMPILER" | sha256sum -c -
-test "$(rustup run succinct rustc --print sysroot)" = "$(dirname "$(dirname "$COMPILER")")"
+test "$(realpath "$(rustup run succinct rustc --print sysroot)")" = "$(realpath "$(dirname "$(dirname "$COMPILER")")")"
 rustup run succinct rustc -Vv | tee "$W/guest-rustc.txt"
 rustup run succinct rustc --print target-list | grep -Fx riscv64im-succinct-zkvm-elf
 rustup run stable rustc -Vv | tee "$W/host-rustc.txt"
