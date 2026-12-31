@@ -1,0 +1,12 @@
+# RLT-PRUFOLD-001B — B02 Candidate 3 seal
+
+2026-12-30. Candidate 2 build failure and root metadata amendment 023dd367865b9854ee5bdcdfeb6245289fd24683 retained; root FETCH receipt eb42e18243212d47dd3ff06fd0269b7e7726adbe. Both reported metadata gates passed. Candidate 3 runner sp1_build_candidate3.sh at f4a7cf2d08954381ce9113a4436c28b097c01e53; blob daf18fa650b35bf09cf5dc50e4f7a62de8d4b23d.
+
+## Changes, fixed before execution
+
+- Hard-check both metadata digests (examples 50bd5ad01a8873aeb3ec57d60f77200ebd28810bf459e65b3898859b6b86f96d; root 08b6b699e2740be3c42f7190a9a508ad927eb14b1d3cea2d88abd91bd21a58cf), root checkout and original root lock. Fresh checkout at original pin 7534b7c89e2747b42a2b989abc9c2a7518118ab8; same examples lock reconciliation as C2, root lock unchanged.
+- Native runner build.rs original blob 762a0b1b2d2133dac65e2eadd37554f7ed6aae27; deterministic two exact substitutions: MetadataCommand other_options adds --locked and --offline; inner cargo build adds --locked and --offline. Result blob e482799df46c54af75c2b7e5fc06c5f377da4fc6. Original and git diff retained. Native runner binary override environment unset. No algorithm, guest, or proof changes.
+- Keep original toolchain checks, 20 GiB memory cap, zero extra swap, 200% CPU quota, 90 minute timeout, 22 GiB starting available memory, 55 GiB starting disk, 20 GiB reserve guard. Unique PID-based scope name. Cargo offline environment inherited by nested commands; outer and native invocations explicitly locked and offline; guest wrapper continues passing locked. This is not a full network sandbox or comprehensive audit of every possible upstream build script.
+- Check both locks, guest, wrapper and native-runner patch after Cargo returns, including failure path before checking exit status. Successful build plus host binary and guest ELF SHA-256 required. Proof gate remains NOT_RUN.
+
+Developer checks: shell syntax passed; deterministic exact native source patch independently applied to API-retrieved pinned source and original/result Git blobs verified. Rust compilation has not been performed by developer; actual Cargo API/version behavior and downstream build prerequisites remain to be tested. No mutation of source fork; runner creates private fresh workspace. Operator may launch sealed build only; stop and preserve evidence on failure. No proof run, no mock fallback, no Prufold implementation claim.
