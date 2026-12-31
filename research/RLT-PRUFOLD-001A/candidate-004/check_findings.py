@@ -37,7 +37,7 @@ declared = bool(re.search(r"^rayon\s*=", manifest.split("[dependencies]")[1].spl
 report("F2 lockfile edge missing", declared and '"rayon' not in entry,
        f"manifest declares rayon: {declared}; lock entry lists it: {bool(re.search(chr(34) + 'rayon', entry))}")
 
-# F3: for core proofs, the public-value hash comparison returns before the STARK verifier is called.
+# F3: for core proofs, the public-value hash comparison returns before SP1's core verifier path is called.
 sdk = (sp1 / "crates/sdk/src/prover.rs").read_text()
 body = sdk[sdk.index("fn verify_proof("):]
 core = body[body.index("SP1Proof::Core(proof) =>"):body.index("SP1Proof::Compressed(proof) =>")]

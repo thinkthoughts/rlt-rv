@@ -45,4 +45,4 @@ edit(sp1 / "crates/core/runner/build.rs", "762a0b1b2d2133dac65e2eadd37554f7ed6aa
 copy(here.parent / "sp1_local_fib.rs", "1e9cd10df2e6de22381a82b4d3d131e31a5a939a", script / "src/bin/rlt_fib.rs")
 copy(here.parent / "sp1_locked_build.rs", "5327f793d74f84a9081964b17eb0e76e8a0303a3", script / "build.rs")
 # 5. New separate reader.
-copy(here / "rlt_verify.rs", "aa66ba77be1b0d881839847daad0c4171a76f760", script / "src/bin/rlt_verify.rs")
+copy(here / "rlt_verify.rs", "5a92df4ee74bcbfbb83b38741c13001817083f6d", script / "src/bin/rlt_verify.rs")

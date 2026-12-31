@@ -2,7 +2,11 @@
 //!
 //! Differs from `rlt_fib` in four ways. The guest ELF comes from a file whose SHA-256 the caller
 //! supplies, so nothing here trusts an embedded program. The proof file must re-encode to the same
-//! bytes. Each refusal layer has its own exit code. `splice` reaches the STARK verifier itself.
+//! bytes. Each refusal layer has its own exit code. `splice` reaches SP1's core verifier path.
+//!
+//! CORE_PATH means SP1 returned `SP1VerificationError::Core`: rejection somewhere in its core verifier
+//! path. That path checks shard statements for consistency before any shard proof, so this code does
+//! not identify an algebraic step. The printed detail records which check SP1 reported.
 //!
 //! STATUS: written against the pinned SDK source. Not compiled, not run.
 use sp1_sdk::{Elf, HashableKey, Prover, ProverClient, ProvingKey, SP1Proof,
@@ -13,7 +17,7 @@ const PARSE: i32 = 10; // proof file does not decode
 const ENCODING: i32 = 11; // decodes, but is not the canonical encoding (e.g. trailing bytes)
 const IDENTITY: i32 = 12; // wrong proof kind, version or TEE field
 const DIGEST: i32 = 13; // public values do not hash to the proof's claimed digest
-const STARK: i32 = 14; // core verifier refused
+const CORE_PATH: i32 = 14; // refused within SP1's core verifier path
 const REQUEST: i32 = 15; // valid proof of a different request
 const ELF_ID: i32 = 16; // ELF is not the registered file
 const OTHER: i32 = 17; // any other verifier error
@@ -67,7 +71,7 @@ fn load_proof(path: &str, version: &str) -> SP1ProofWithPublicValues {
 fn refuse_verdict(e: SP1VerificationError) -> ! {
     match e {
         SP1VerificationError::InvalidPublicValues => refuse("public-digest", "InvalidPublicValues", DIGEST),
-        SP1VerificationError::Core(e) => refuse("stark", &e.to_string(), STARK),
+        SP1VerificationError::Core(e) => refuse("core-path", &e.to_string(), CORE_PATH),
         e => refuse("other", &e.to_string(), OTHER),
     }
 }
@@ -120,7 +124,7 @@ async fn main() {
         proof.public_values = SP1PublicValues::from(&changed);
     } else {
         // Body of the proof for N, public claims of the donor proof. The SHA-256 comparison now
-        // passes, so only the STARK verifier can refuse.
+        // passes, so a refusal has to come from the core verifier path.
         let donor = load_proof(&a[7], client.version());
         client.verify(&donor, vkey, None).expect("donor positive control");
         let donor_n: u32 = a[6].parse().expect("donor request");

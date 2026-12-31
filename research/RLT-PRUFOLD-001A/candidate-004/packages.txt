@@ -1,0 +1,4 @@
+a124cc30fadf8e83f86fd7e1b9c776befd336d092bb81f95de1dc39d79b61ce7 29196 pool/universe/p/protobuf/protobuf-compiler_3.12.4-1ubuntu7.22.04.6_amd64.deb
+470ba9e90c9aeb788abf819c71f15a69605c47e6f510d56fba723e790365b6f1 662358 pool/main/p/protobuf/libprotoc23_3.12.4-1ubuntu7.22.04.6_amd64.deb
+b3680d038ac8272d3793d7c3eda651b19522127e7679c9c504f7ac548bbdf2ce 877428 pool/main/p/protobuf/libprotobuf23_3.12.4-1ubuntu7.22.04.6_amd64.deb
+1ac0147f49bc089cd57c8aabb78617211d950b3ba0df28ecd0f65e0515a5884a 1346664 pool/main/p/protobuf/libprotobuf-dev_3.12.4-1ubuntu7.22.04.6_amd64.deb

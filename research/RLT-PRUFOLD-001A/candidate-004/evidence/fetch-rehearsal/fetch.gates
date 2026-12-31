@@ -1,0 +1,8 @@
+GATE environment and toolchain identities
+GATE guest sysroot equals pinned archive
+GATE protoc 3.12.4 from pinned packages
+GATE source tree 2bb4e7b7a039466e624b9e78a19544bc15781f16
+GATE both protobuf schemas compile
+GATE fetch-examples exit=0
+GATE fetch-root exit=0
+GATE locked dependencies match; source tree unchanged

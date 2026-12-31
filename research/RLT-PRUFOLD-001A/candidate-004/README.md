@@ -3,7 +3,7 @@
 2026-12-31. Prepared by Claude at Dan Hawkley's request, on a separate branch cut from
 `3da78c7e00108e001137277658a0ac837d300478`. Every earlier file is unchanged.
 
-**Status: PROPOSAL.** Candidate 4 is neither sealed nor run. SP1 has not been compiled here and no
+**Status: revised and sealed, not run.** See [SEAL.md](SEAL.md). SP1 has not been compiled here and no
 proof has been generated or verified. B02 stays BLOCKED; B03 to B05 stay NOT_RUN.
 
 | File | Contents |
@@ -11,9 +11,11 @@ proof has been generated or verified. B02 stays BLOCKED; B03 to B05 stay NOT_RUN
 | [REVIEW.md](REVIEW.md) | Methodology assessment and Candidate 3 review |
 | [PREREQUISITES.md](PREREQUISITES.md) | Transitive build audit and pinned Ubuntu 22.04 manifest |
 | [PROPOSAL.md](PROPOSAL.md) | What Candidate 4 changes, how to run it, open decisions |
-| [PROOF-CONTROLS.md](PROOF-CONTROLS.md) | Review of B03 to B05 and proposed control amendment |
-| `acquire.sh`, `build.sh`, `apply_changes.py`, `check_inputs.py`, `rlt_verify.rs` | Candidate 4 itself |
-| `runner_controls.sh` | Control-flow tests of `build.sh` using stub compilers |
+| [PROOF-CONTROLS.md](PROOF-CONTROLS.md) | Review of B03 to B05 |
+| [CONTROL-REGISTRATION-001.md](CONTROL-REGISTRATION-001.md) | The 13 registered proof controls |
+| `acquire.sh`, `packages.txt`, `build.sh`, `apply_changes.py`, `check_inputs.py`, `rlt_verify.rs` | Candidate 4 itself |
+| `test_check_inputs.py`, `runner_controls.sh` | Regression tests, and control-flow tests using stub compilers |
+| `evidence/` | Acquisition receipts, signed Ubuntu index and test results |
 | `check_findings.py` | Rechecks the three findings below from source text |
 | `graphs/` | The three resolved dependency graphs behind the audit |
 
@@ -31,10 +33,10 @@ python3 check_findings.py /path/to/sp1
    earlier dossier noted the mismatch without identifying its source.
 2. **The example workspace refuses `--locked`.** `slop-merkle-tree` declares `rayon`, and
    `examples/Cargo.lock` omits that edge. One inserted line fixes it, with no version change.
-3. **Altering a core proof's public values never reaches the proof system.** The SDK compares a hash
+3. **Altering a core proof's public values never reaches SP1's core verifier.** The SDK compares a hash
    first and returns there. That is sound behaviour in SP1. It means a test that alters public values
-   shows the hash binding works, and says nothing about the STARK verifier. The registered B04
-   control has this gap; PROOF-CONTROLS.md proposes a control that closes it.
+   shows the hash binding works, and says nothing about SP1's core verifier. The original B04 control
+   has this gap; registered controls P05 and P06 close it.
 
 All three hold at the pin and on `succinctlabs/sp1` main at `6f869bc09e37f7b8bce2fb3ad2677423660d2ba0`,
 fetched 2026-12-31. Findings 1 and 2 are documentation and packaging issues, not security issues.
@@ -44,6 +46,5 @@ which layer rejected it, and is there a test that reaches each layer?*
 
 ## Decisions needed
 
-1. Whether to authorize acquisition (`acquire.sh`: four Ubuntu packages, 2.9 MB, and Rust 1.100.0).
-2. Whether to accept the control amendment in PROOF-CONTROLS.md. It must be registered before B03.
-3. Whether to seal Candidate 4 as is, or change it first.
+1. Whether to run the sealed `build.sh` on the VPS. That is the first SP1 compilation.
+2. After a B02 PASS: proof-stage memory, `/dev/shm` and time limits, then B03 itself.

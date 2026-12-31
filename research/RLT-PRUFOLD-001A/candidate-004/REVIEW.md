@@ -20,7 +20,8 @@ and its records are transcripts with the raw logs left on one machine.
 | Candidate 3 source patch gives blob `e482799d…` | **Reproduced** |
 | Evidence files unchanged after first commit | **Reproduced**: one edit in the branch, `00e9d7c`, before any build |
 | `protoc` is the cause of the Candidate 3 stop | **Read**: consistent with `prost-build` 0.14.4 |
-| VPS transcripts, guest archive digest, native runner success | **Recorded** only |
+| Guest archive digest and `rustc` digest | **Reproduced** from the publisher's release, 2026-12-31 |
+| VPS transcripts, native runner success | **Recorded** only |
 
 My resolution runs used Cargo 1.101.0, not the pinned 1.100.0.
 
@@ -48,7 +49,7 @@ limits tested before use, and lock checks that run even when the build fails.
 |---|---|---|
 | C1 | High | **Only the original VPS can run it.** It requires two earlier workspaces and a compiler at `~/rlt-sp1-toolchain.04ROBw`, a random temporary name. |
 | C2 | High | **The pinned metadata digests cannot be matched elsewhere.** `cargo metadata` output contains absolute paths. I resolved identical source in two directories and got different digests for both workspaces; replacing the paths made them equal. |
-| C3 | High | **The compiler check covers the launcher only.** `bin/rustc` is a small executable; the compiler is `lib/librustc_driver-*.so`. The guest check therefore does not detect a changed compiler library or target standard library. |
+| C3 | High | **The compiler check covers the launcher only.** `bin/rustc` is 7 KB; the compiler is the 306 MB `lib/librustc_driver-*.so`. The guest check therefore does not detect a changed compiler library or target standard library. |
 | C4 | High | **The guest ELF may depend on the random workspace path.** Rust can embed source paths, and SP1's crates sit outside the examples workspace. A different ELF can mean a different verification key. Untested, but it bears on whether anyone else can derive the same key. |
 | C5 | Medium | **The environment is inherited.** `SP1_ZKVM_MAX_MEMORY` and `SP1_ZKVM_INPUT_REGION_SIZE` change constants compiled into the guest. `CC`, `CFLAGS`, `PROTOC`, `RUSTC_WRAPPER`, `CARGO_PROFILE_*` and `~/.cargo/config.toml` are also neither cleared nor recorded. |
 | C6 | Medium | **The binary combines two lockfiles, undisclosed.** The native runner resolves from the root lock and the host from the examples lock. Of 252 shared package names, 59 differ in version, including `sha2`, `blake3` and `serde_json`. This is upstream's design; the record should state it. |
@@ -71,3 +72,14 @@ sha256sum -c ../../root-source.sha256 ../../source-before.sha256 ../../wrapper.s
 ```
 
 Commit the output and `build.log` as an additive record.
+
+## Candidate 4 review findings, 2026-12-31
+
+| ID | Raised by | Finding | Resolution |
+|---|---|---|---|
+| R1 | Dan Hawkley | The lock parser let `[[patch.unused]]` entries overwrite the last package. In the examples lock, `zmij` was read as `sha2` and **never checked**. The earlier proposal's clean result for that lock was therefore wrong by one crate. | Only `[[package]]` tables are read. Malformed entries are refused, package counts are pinned, and the result is compared with a TOML parser where available. Regression tests R1 to R5. |
+| R2 | Dan Hawkley | `protoc` files and dependency digests were checked at fetch, not before compiling. | Rechecked before each compilation and after the last. Packages and their signature chain are kept in the evidence. |
+| R3 | Dan Hawkley | "STARK refusal" claimed more than a `Core` error shows. | Renamed and defined in CONTROL-REGISTRATION-001.md. |
+| R4 | Claude | The first version of the R2 recheck would have ignored every failure except the last, because Bash disables fail-fast on the left of `||`. | Restructured. The runner tests now place a fault at each step of the list. |
+| R5 | Claude | Git dependencies were checked for presence only. | All objects are rehashed, and unpacked files are compared with the locked commits. |
+| R6 | Claude, from the extended tests | A failed recheck wrote into a file already covered by the evidence seal; the second recheck ran before the ELF export instead of right before compiling; preflight refusals gave no reason. | All three fixed before sealing. |

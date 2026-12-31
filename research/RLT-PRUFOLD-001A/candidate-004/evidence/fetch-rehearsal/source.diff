@@ -1,0 +1,50 @@
+diff --git a/crates/core/runner/build.rs b/crates/core/runner/build.rs
+index 762a0b1..e482799 100644
+--- a/crates/core/runner/build.rs
++++ b/crates/core/runner/build.rs
+@@ -57,7 +57,7 @@ fn main() {
+     // Resolve the binary crate's manifest path via cargo metadata. This works both
+     // in a workspace (path points to the workspace member) and when installed from
+     // crates.io (path points to the registry cache).
+-    let metadata = MetadataCommand::new().exec().expect("Failed to run cargo metadata");
++    let metadata = MetadataCommand::new().other_options(vec!["--locked".to_owned(), "--offline".to_owned()]).exec().expect("Failed to run cargo metadata");
+ 
+     let package = metadata
+         .packages
+@@ -83,7 +83,7 @@ fn main() {
+     // 3. Build the inner crate
+     let profile = env::var("PROFILE").unwrap();
+     let mut cmd = Command::new("cargo");
+-    cmd.arg("build").arg("--manifest-path").arg(inner_manifest_path);
++    cmd.arg("build").arg("--locked").arg("--offline").arg("--manifest-path").arg(inner_manifest_path);
+ 
+     // Pass the profile (release/debug)
+     if profile == "release" {
+diff --git a/examples/Cargo.lock b/examples/Cargo.lock
+index fda3199..a1bbfa4 100644
+--- a/examples/Cargo.lock
++++ b/examples/Cargo.lock
+@@ -6425,6 +6425,7 @@ version = "6.10.0"
+ dependencies = [
+  "itertools 0.14.0",
+  "p3-merkle-tree",
++ "rayon",
+  "serde",
+  "slop-algebra",
+  "slop-alloc",
+diff --git a/examples/fibonacci/script/build.rs b/examples/fibonacci/script/build.rs
+index 7ecab55..5327f79 100644
+--- a/examples/fibonacci/script/build.rs
++++ b/examples/fibonacci/script/build.rs
+@@ -1,3 +1,10 @@
+ fn main() {
+-    sp1_build::build_program("../program");
++    // Retain the upstream guest; make the nested guest build lock-enforcing.
++    sp1_build::build_program_with_args(
++        "../program",
++        sp1_build::BuildArgs {
++            locked: true,
++            ..Default::default()
++        },
++    );
+ }

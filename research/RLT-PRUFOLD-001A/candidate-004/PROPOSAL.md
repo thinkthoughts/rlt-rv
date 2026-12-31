@@ -1,75 +1,83 @@
-# Candidate 4 proposal
+# Candidate 4
 
-**Goal:** a build that anyone with Ubuntu 22.04 and the two pinned toolchains can repeat, with
-evidence that is complete whether it passes or fails.
+**Goal:** a build that anyone with Ubuntu 22.04 can repeat, with evidence that is complete whether it
+passes or fails.
 
 ## Changes from Candidate 3
 
 | Change | Addresses |
 |---|---|
-| Standalone: downloads its own source and dependencies, uses no earlier workspace | C1 |
-| Pins one Git tree, `de2339ecab99fe75e8625b8657b49920969c7b04`, covering all source after changes; checked before and after the build | C2, C11 |
-| Compares every guest toolchain file with the pinned archive; fingerprints both toolchains and rechecks before building | C3 |
+| Standalone: gets its own source and dependencies, uses no earlier workspace | C1 |
+| Pins one Git tree, `2bb4e7b7a039466e624b9e78a19544bc15781f16`, covering all source after changes | C2, C11 |
+| Compares every guest toolchain file with the publisher's archive; fingerprints both toolchains | C3 |
 | Fixed build path, `/var/tmp/rlt-prufold-001b-c4` | C4 |
 | Clean environment with a listed set of variables, private `HOME` and `CARGO_HOME` | C5 |
 | Uses the dated `1.100.0` toolchain; automatic toolchain installs off | C7 |
-| Checks every cached crate against its lock digest and rebuilds from those files only | C8 |
+| Checks every cached crate and Git object against its lock, and builds from those only | C8 |
 | Hashes the native runner even when the build fails | C9 |
-| Pinned `protoc`, tested on the real schemas first | the C3 blocker |
+| `protoc` from signed, dated Ubuntu packages, tested on the real schemas first | the C3 blocker |
+| Rechecks every input immediately before each compilation and after the last | review finding R2 |
 | Seals all evidence with digests on success, failure or refusal; deletes nothing | M2 |
-| Adds `rlt_verify`, a separate proof reader, built after `rlt_fib` with its own status | PROOF-CONTROLS |
+| Adds `rlt_verify`, a separate proof reader | CONTROL-REGISTRATION-001 |
 
 Unchanged: SP1 pin, guest source, lock reconciliation, native-runner patch, `rlt_fib`, the guest build
 adapter, and all resource limits.
 
+## The recheck
+
+Before each `cargo build`, and after the second, `build.sh` confirms from the pinned originals that:
+
+1. its own scripts are the ones used at fetch;
+2. the extracted `protoc` files are exactly those in the four packages, with nothing added, and its
+   wrapper script is as generated;
+3. both lockfiles have their pinned package counts, every cached crate has its locked digest, and every
+   Git object hashes correctly;
+4. unpacked sources are absent before the first build, and equal their crates and commits afterwards;
+5. both toolchains and the full source tree are unchanged.
+
+The packages, their index files and Ubuntu's signature stay in the evidence folder. Its own seal is
+checked before `build` starts.
+
+This detects changes made before each check. A process running as the same user during a compilation
+could still change a file and restore it. That limit is accepted here, not solved.
+
 ## Checked, and not checked
 
-`runner_controls.sh` runs `build.sh` with stub compilers against a real SP1 checkout and real crate
-files. Seven scenarios gave the expected result, each with evidence that verified:
-
-| Scenario | Result |
+| Checked in a sandbox, 2026-12-31 | Result |
 |---|---|
-| Honest inputs | PASS |
-| Changed compiler library behind an unchanged launcher | REFUSED |
-| Changed crate file | REFUSED |
-| Missing Git dependency | REFUSED |
-| Compiler error | FAIL |
-| Build alters a lockfile | FAIL |
-| Embedded guest ELF differs from the compiled one | FAIL |
+| `acquire.sh`, complete | PASS |
+| Real `fetch` stage and first recheck, compile commands disabled | PASS |
+| Unpacked-source check on files re-unpacked by Cargo 1.100.0 | PASS, both locks |
+| 20 control-flow scenarios with stub compilers | 20 of 20 |
+| Parser regression tests | 5 of 5 |
 
-It also confirms that variables such as `SP1_ZKVM_MAX_MEMORY` do not reach Cargo and that neither
-stage overwrites earlier evidence. The first run of these tests exposed a weak check: `fetch` passed
-with every Git dependency missing. That is fixed and is now the fourth scenario.
-
-**These tests do not show that SP1 builds.** Not checked: compilation of anything, including
-`rlt_verify.rs`; `protoc` itself; `acquire.sh`; real `systemd` limits; and whether the guest ELF
+**None of this shows that SP1 builds.** Not checked: compilation of anything, including
+`rlt_verify.rs`; anything on Ubuntu 22.04 or the VPS; real `systemd` limits; and whether the guest ELF
 repeats. The fixed path is expected to help with the last one, and only two builds can show it.
 
-## Running it, after authorization
+## Running it
+
+Compilation needs separate authorization. From a checkout of the commit in SEAL.md:
 
 ```sh
 bash acquire.sh ~/rlt-c4-inputs --authorized
 bash build.sh fetch ~/rlt-c4-inputs ~/rlt-sp1-toolchain.04ROBw/succinct-toolchain.tar.gz
-# review evidence/fetch.*, then:
+# review evidence/fetch.*, then, once compilation is authorized:
 bash build.sh build
 ```
 
-Commit `/var/tmp/rlt-prufold-001b-c4/evidence` after each stage, whatever the outcome. The scripts do
-not remove the folder; a new attempt needs it moved away first. Confirm that `/var/tmp` allows program
-execution and is on the disk with the free space; `build.sh` checks the space.
+Someone without the succinct toolchain adds `--guest` to the first command and passes
+`~/rlt-c4-inputs/succinct-toolchain.tar.gz` to the second.
+
+Commit `/var/tmp/rlt-prufold-001b-c4/evidence` after each stage, whatever the outcome. A new attempt
+needs that folder moved away first. `/var/tmp` must allow program execution and have 55 GiB free.
 
 ## Outcomes
 
-- `rlt_fib` and `rlt_verify` build, tree unchanged, ELF matches: B02 PASS.
-- `rlt_fib` builds and `rlt_verify` does not: B02 FAIL for this candidate. The `rlt_fib` artifacts and
-  their digests remain usable evidence, and the reader is corrected under a new candidate.
-- Any other stop: recorded as is. No in-place repair, no retry with changed inputs.
+- Both programs build, all rechecks pass, ELF matches: B02 PASS.
+- `rlt_fib` builds and `rlt_verify` does not: B02 FAIL for this candidate. The `rlt_fib` artifacts stay
+  usable as evidence, and the reader is corrected under a new candidate.
+- Any other stop is recorded as is. No in-place repair, no retry with changed inputs.
 
 A guest ELF digest from one build is an observation. Call it reproducible only after a second build,
 preferably on another machine, gives the same digest.
-
-## Before sealing
-
-1. Register the control amendment, so that expected results precede execution.
-2. Review `rlt_verify.rs`; it is new and uncompiled.
-3. Push the seal commit before the operator starts.

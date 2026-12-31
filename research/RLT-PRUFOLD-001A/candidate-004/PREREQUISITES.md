@@ -22,6 +22,7 @@ Everything else the graph needs is already present on the VPS or is pinned in th
 | Host Rust, at least 1.91.1 | SP1 manifest | Present as 1.100.0, under a moving name |
 | succinct toolchain 1.100.1 with guest and x86_64 standard libraries and `rust-lld` | guest build | Installed; contents not yet checked against the archive |
 | `git`, `tar`, `python3`, GNU `time`, `systemd-run --user` | the runner scripts | Present |
+| `gpgv`, `dpkg-deb`, Ubuntu archive keyring | package checks | Part of a standard Ubuntu 22.04 install |
 
 `blake3` silently switches implementation when no C compiler is found, so the compiler version is
 recorded rather than assumed.
@@ -52,8 +53,8 @@ recorded rather than assumed.
 
 ## Pinned manifest, Ubuntu 22.04 amd64
 
-Package digests come from the `jammy-updates` indexes of 2026-12-31. I checked each index against its
-`InRelease` file and that file's signature against Ubuntu's archive key.
+Packages come from Ubuntu's dated snapshot `20261231T200000Z`, so everyone gets the same bytes. The
+chain is checked from Ubuntu's signature on `InRelease`, through the index digests, to each package.
 
 | Package | Version | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -74,8 +75,9 @@ runtime dependencies (`libc6`, `libstdc++6`, `libgcc-s1`, `zlib1g`) are base sys
 | `rust-std` component | `4591b6486594ded52ecd6135db95bf9355bbd3ca7a380888b141528bbcf9a5d4` |
 | Guest archive | `succinct-1.100.1-64bit`, `3177f1ad2f5d8fe2e6191a89f5d2a7e34086454a044e4bc0a522214381057dd6` |
 
-The guest archive digest is the operator-reported value. GitHub's release service was not reachable
-from my environment, so I could not confirm it with the publisher.
+I downloaded the guest archive from the publisher's release on 2026-12-31. Its size and digest match the
+operator's record, and so does the digest of the `rustc` inside it. This confirms the same published
+file, not how the compiler was built.
 
 System compiler for reference, current in `jammy-updates`: `gcc-11` 11.4.0-1ubuntu1~22.04.5,
 `binutils` 2.38-4ubuntu2.14, `libc6-dev` 2.35-0ubuntu3.20. Candidate 4 records the installed versions
@@ -86,7 +88,7 @@ and does not change them.
 It is Ubuntu 22.04's own version, signed and patched by the distribution. Its age is the main risk:
 3.12 treats proto3 `optional` as experimental, and SP1 passes the flag that enables it. Upstream CI
 uses 29.4. `build.sh fetch` compiles both real schemas before any long build, so an incompatibility
-appears in seconds. `protoc` affects host network types only, not the guest program.
+appears in seconds. Both schemas compiled with this exact package on Ubuntu 24.04. `protoc` affects host network types only, not the guest program.
 
 ## For the proof stage, not the build
 

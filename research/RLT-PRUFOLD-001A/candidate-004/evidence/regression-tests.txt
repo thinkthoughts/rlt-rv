@@ -1,0 +1,10 @@
+test_R1_last_package_survives_patch_unused (__main__.Controls.test_R1_last_package_survives_patch_unused) ... ok
+test_R2_changed_last_crate_is_caught (__main__.Controls.test_R2_changed_last_crate_is_caught) ... ok
+test_R3_malformed_entries_are_refused (__main__.Controls.test_R3_malformed_entries_are_refused) ... ok
+test_R4_unpacked_sources (__main__.Controls.test_R4_unpacked_sources) ... ok
+test_R5_real_locks (__main__.Controls.test_R5_real_locks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.120s
+
+OK
