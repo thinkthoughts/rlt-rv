@@ -1,0 +1,100 @@
+addchain v0.2.0|
+arrayref v0.3.9|
+arrayvec v0.7.6|
+autocfg v1.5.0|
+base64 v0.13.1|default,std
+bincode v1.3.3|
+bitvec v1.0.1|
+blake3 v1.8.3|
+block-buffer v0.10.4|
+byteorder v1.5.0|
+cc v1.2.51|
+cfg-if v1.0.4|
+const-default v1.0.0|
+constant_time_eq v0.4.2|
+cpufeatures v0.2.17|
+critical-section v1.2.0|
+crypto-common v0.1.6|std
+digest v0.10.7|alloc,block-buffer,core-api,default,std
+either v1.15.0|std,use_std
+elf v0.7.4|default,std,to_str
+embedded-alloc v0.6.0|const-default,default,linked_list_allocator,llff,rlsf,tlsf
+ff v0.13.1|alloc,bits,bitvec,byteorder,default,derive,derive_bits,ff_derive,std
+ff_derive v0.13.1 (proc-macro)|bits
+fibonacci-program v1.1.0 (@SP1@/examples/fibonacci/program)|
+find-msvc-tools v0.1.6|
+funty v2.0.0|
+gcd v2.3.0|
+generic-array v0.14.9|more_lengths
+getrandom v0.2.16|custom,std
+getrandom v0.3.4|
+hex v0.4.3|alloc,default,std
+itertools v0.12.1|default,use_alloc,use_std
+itertools v0.14.0|default,use_alloc,use_std
+lazy_static v1.5.0|
+libc v0.2.180|default,std
+libm v0.2.15|arch,default
+linked_list_allocator v0.10.5|
+num-bigint v0.3.3|default,std
+num-bigint v0.4.6|
+num-integer v0.1.46|default,i128,std
+num-integer v0.1.46|i128
+num-traits v0.2.19|default,i128,std
+num-traits v0.2.19|i128
+once_cell v1.21.3|alloc,default,race,std
+p3-bn254-fr v0.4.3-succinct|
+p3-challenger v0.4.3-succinct|
+p3-dft v0.4.3-succinct|
+p3-field v0.4.3-succinct|
+p3-koala-bear v0.4.3-succinct|
+p3-matrix v0.4.3-succinct|
+p3-maybe-rayon v0.4.3-succinct|
+p3-mds v0.4.3-succinct|
+p3-poseidon2 v0.4.3-succinct|
+p3-symmetric v0.4.3-succinct|
+p3-util v0.4.3-succinct|
+pin-project-lite v0.2.16|
+ppv-lite86 v0.2.21|simd,std
+proc-macro2 v1.0.105|default,proc-macro
+quote v1.0.43|default,proc-macro
+r-efi v5.3.0|
+radium v0.7.0|
+rand v0.8.5|alloc,default,getrandom,libc,min_const_gen,rand_chacha,std,std_rng
+rand_chacha v0.3.1|std
+rand_core v0.6.4|alloc,getrandom,std
+rlsf v0.2.1|
+rustc_version v0.4.1|
+semver v1.0.27|default,std
+serde v1.0.228|alloc,default,derive,serde_derive,std
+serde_core v1.0.228|alloc,result,std
+serde_derive v1.0.228 (proc-macro)|default
+sha2 v0.10.8 (https://github.com/sp1-patches/RustCrypto-hashes?tag=patch-sha2-0.10.8-sp1-6.10.0#75b15faa)|default,std
+shlex v1.3.0|default,std
+slop-algebra v6.10.0 (@SP1@/slop/crates/algebra)|
+slop-bn254 v6.10.0 (@SP1@/slop/crates/bn254)|
+slop-challenger v6.10.0 (@SP1@/slop/crates/challenger)|
+slop-koala-bear v6.10.0 (@SP1@/slop/crates/koala-bear)|
+slop-poseidon2 v6.10.0 (@SP1@/slop/crates/poseidon2)|
+slop-primitives v6.10.0 (@SP1@/slop/crates/primitives)|
+slop-symmetric v6.10.0 (@SP1@/slop/crates/symmetric)|
+sp1-lib v6.10.0 (@SP1@/crates/zkvm/lib)|
+sp1-primitives v6.10.0 (@SP1@/crates/primitives)|
+sp1-zkvm v6.10.0 (@SP1@/crates/zkvm/entrypoint)|default,lib,libm
+subtle v2.6.1|i128
+svgbobdoc v0.3.0 (proc-macro)|default
+syn v1.0.109|clone-impls,default,derive,full,parsing,printing,proc-macro,quote
+syn v2.0.114|clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit-mut
+tap v1.0.1|
+tracing v0.1.44|attributes,default,std,tracing-attributes
+tracing-attributes v0.1.31 (proc-macro)|
+tracing-core v0.1.36|once_cell,std
+typenum v1.19.0|
+unicode-ident v1.0.22|
+unicode-width v0.1.14|cjk,default
+version_check v0.9.5|
+wasi v0.11.1+wasi-snapshot-preview1|
+wasip2 v1.0.1+wasi-0.2.4|
+wit-bindgen v0.46.0|
+wyz v0.5.1|
+zerocopy v0.8.33|simd
+zerocopy-derive v0.8.33 (proc-macro)|

@@ -1,0 +1,459 @@
+addchain v0.2.0|
+addr2line v0.25.1|
+adler2 v2.0.1|
+ahash v0.8.12|
+allocator-api2 v0.2.21|alloc
+ansi_term v0.12.1|
+anstream v0.6.21|auto,default,wincon
+anstyle v1.0.13|default,std
+anstyle-parse v0.2.7|default,utf8
+anstyle-query v1.1.5|
+anyhow v1.0.100|default,std
+arrayref v0.3.9|
+arrayvec v0.7.6|default,std
+async-scoped v0.9.0|tokio,use-tokio
+async-trait v0.1.89 (proc-macro)|
+atomic v0.6.1|
+atomic-waker v1.1.2|
+autocfg v1.5.0|
+axum v0.8.9|
+axum-core v0.5.6|
+backtrace v0.3.76|default,serde,std
+base16ct v0.2.0|alloc
+base64 v0.22.1|alloc,default,std
+base64ct v1.8.2|alloc
+bincode v1.3.3|
+bitflags v2.10.0|std
+bitvec v1.0.1|
+blake3 v1.8.3|
+block-buffer v0.10.4|
+byte-slice-cast v1.2.3|
+bytemuck v1.24.0|bytemuck_derive,derive
+bytemuck_derive v1.10.2 (proc-macro)|
+byteorder v1.5.0|default,i128,std
+byteorder v1.5.0|default,std
+bytes v1.11.0|
+bytes v1.11.0|default,std
+camino v1.2.2|serde1
+cargo-platform v0.1.9|
+cargo_metadata v0.18.1|default
+cc v1.2.51|
+cfg-if v1.0.4|
+clap v4.5.54|color,default,derive,env,error-context,help,std,suggestions,usage
+clap_builder v4.5.54|color,env,error-context,help,std,suggestions,usage
+clap_derive v4.5.49 (proc-macro)|default
+clap_lex v0.7.6|
+colorchoice v1.0.4|
+console v0.15.11|ansi-parsing,unicode-width
+const-oid v0.9.6|
+const_format v0.2.35|default
+const_format_proc_macros v0.2.34 (proc-macro)|default
+constant_time_eq v0.4.2|
+cpufeatures v0.2.17|
+cpufeatures v0.3.1|
+crash-context v0.6.3|
+crash-handler v0.7.0|default
+crc32fast v1.5.0|std
+crossbeam v0.8.4|alloc,crossbeam-channel,crossbeam-deque,crossbeam-epoch,crossbeam-queue,default,std
+crossbeam-channel v0.5.15|std
+crossbeam-deque v0.8.6|default,std
+crossbeam-epoch v0.9.18|alloc,std
+crossbeam-queue v0.3.12|alloc,std
+crossbeam-utils v0.8.21|default,std
+crunchy v0.2.4|default,limit_128
+crypto-bigint v0.5.5|generic-array,rand_core,zeroize
+crypto-common v0.1.6|std
+curve25519-dalek v5.1.0|
+curve25519-dalek-derive v0.1.1 (proc-macro)|
+dashu v0.4.2|default,num-order,std
+dashu-base v0.4.1|std
+dashu-float v0.4.3|num-order,std
+dashu-int v0.4.1|num-order,std
+dashu-macros v0.4.1 (proc-macro)|
+dashu-ratio v0.4.1|dashu-float,num-order,std
+deepsize2 v0.1.0|default,derive,hashbrown,std
+deepsize_derive2 v0.1.0 (proc-macro)|
+der v0.7.10|alloc,oid,pem,std,zeroize
+deranged v0.5.5|default,powerfmt
+derive-where v1.6.0 (proc-macro)|serde
+derive_more v1.0.0|from
+derive_more-impl v1.0.0 (proc-macro)|default,from
+digest v0.10.7|alloc,block-buffer,const-oid,core-api,default,mac,oid,std,subtle
+dirs v5.0.1|
+dirs-sys v0.4.1|
+displaydoc v0.2.5 (proc-macro)|
+downcast-rs v1.2.1|default,std
+dynasm v3.2.1 (proc-macro)|default
+dynasmrt v3.2.1|
+ecdsa v0.16.9 (https://github.com/sp1-patches/signatures?tag=sp1-skip-verify-on-recovery#1880299a)|alloc,arithmetic,der,digest,hazmat,pkcs8,rfc6979,serde,serdect,signing,spki,std,verifying
+ecdsa v0.16.9 (https://github.com/sp1-patches/signatures?tag=sp1-skip-verify-on-recovery#1880299a)|alloc,arithmetic,der,digest,hazmat,pkcs8,rfc6979,signing,spki,std,verifying
+ecdsa v0.16.9|alloc,arithmetic,der,digest,hazmat,pem,pkcs8,rfc6979,signing,spki,std,verifying
+either v1.15.0|default,serde,std,use_std
+either v1.15.0|std,use_std
+elf v0.7.4|default,std,to_str
+elliptic-curve v0.13.8|alloc,arithmetic,default,digest,ff,group,hazmat,pem,pkcs8,sec1,serde,std
+elliptic-curve v0.13.8|alloc,arithmetic,default,digest,ff,group,hazmat,pem,pkcs8,sec1,std
+enum-map v2.7.3|serde
+enum-map-derive v0.17.0 (proc-macro)|
+equivalent v1.0.2|
+errno v0.3.14|default,std
+eventsource-stream v0.2.3|default,std
+eyre v0.6.12|auto-install,default,track-caller
+fastrand v2.3.0|alloc,default,std
+fd-lock v4.0.4|
+ff v0.13.1|alloc,bits,bitvec,byteorder,default,derive,derive_bits,ff_derive,std
+ff_derive v0.13.1 (proc-macro)|bits
+fibonacci-script v1.1.0 (@SP1@/examples/fibonacci/script)|
+find-msvc-tools v0.1.6|
+fixedbitset v0.5.7|
+fnv v1.0.7|default,std
+foldhash v0.1.5|
+foldhash v0.2.0|
+form_urlencoded v1.2.3|alloc,default,std
+funty v2.0.0|
+futures v0.3.31|alloc,async-await,default,executor,futures-executor,std
+futures-channel v0.3.31|alloc,default,futures-sink,sink,std
+futures-channel v0.3.31|alloc,futures-sink,sink,std
+futures-core v0.3.31|alloc,default,std
+futures-core v0.3.31|alloc,std
+futures-executor v0.3.31|std
+futures-io v0.3.31|std
+futures-macro v0.3.31 (proc-macro)|
+futures-sink v0.3.31|alloc,default,std
+futures-sink v0.3.31|alloc,std
+futures-task v0.3.31|alloc,std
+futures-util v0.3.31|alloc,async-await,async-await-macro,channel,default,futures-channel,futures-io,futures-macro,futures-sink,io,memchr,sink,slab,std
+futures-util v0.3.31|alloc,async-await,async-await-macro,channel,futures-channel,futures-io,futures-macro,futures-sink,io,memchr,sink,slab,std
+gcd v2.3.0|
+gen_ops v0.4.0|
+generic-array v0.14.9|more_lengths,zeroize
+generic-array v1.1.0|alloc,serde
+getrandom v0.2.16|std
+getrandom v0.3.4|
+gimli v0.32.3|read,read-core
+group v0.13.0|alloc
+h2 v0.4.13|
+hashbrown v0.14.5|ahash,allocator-api2,default,inline-more,serde
+hashbrown v0.15.5|default-hasher
+hashbrown v0.15.5|default-hasher,inline-more
+hashbrown v0.16.1|
+hashbrown v0.17.1|default-hasher,inline-more
+heck v0.5.0|
+hex v0.4.3|alloc,default,std
+hmac v0.12.1|reset
+http v1.4.0|default,std
+http-body v1.0.1|
+http-body-util v0.1.3|default
+httparse v1.10.1|default,std
+httpdate v1.0.3|
+hyper v1.8.1|client,default,http1,http2,server
+hyper-rustls v0.27.7|http1,ring,tls12,webpki-roots,webpki-tokio
+hyper-timeout v0.5.2|
+hyper-util v0.1.19|client,client-legacy,client-proxy,default,http1,http2,server,server-auto,service,tokio
+icu_collections v2.1.1|
+icu_locale_core v2.1.1|zerovec
+icu_normalizer v2.1.1|compiled_data
+icu_normalizer_data v2.1.1|
+icu_properties v2.1.2|compiled_data
+icu_properties_data v2.1.2|
+icu_provider v2.1.1|baked
+idna v1.1.0|alloc,compiled_data,std
+idna_adapter v1.2.1|compiled_data
+impl-trait-for-tuples v0.2.3 (proc-macro)|
+indenter v0.3.4|default
+indexmap v2.13.0|default,std
+indicatif v0.17.11|default,unicode-width
+ipnet v2.11.0|default,std
+iri-string v0.7.10|alloc,default,std
+is_terminal_polyfill v1.70.2|default
+itertools v0.12.1|default,use_alloc,use_std
+itertools v0.14.0|default,use_alloc,use_std
+itoa v1.0.17|
+k256 v0.13.4 (https://github.com/sp1-patches/elliptic-curves?tag=patch-k256-13.4-sp1-6.10.0#cd63f2b5)|alloc,arithmetic,default,digest,ecdsa,ecdsa-core,expose-field,once_cell,pkcs8,precomputed-tables,schnorr,serde,serdect,sha2,sha256,signature,std
+k256 v0.13.4 (https://github.com/sp1-patches/elliptic-curves?tag=patch-k256-13.4-sp1-6.10.0#cd63f2b5)|alloc,arithmetic,default,digest,ecdsa,ecdsa-core,expose-field,once_cell,pkcs8,precomputed-tables,schnorr,sha2,sha256,signature,std
+lazy_static v1.5.0|
+lazy_static v1.5.0|spin,spin_no_std
+libc v0.2.180|default,std
+linux-raw-sys v0.11.0|auxvec,elf,errno,general,ioctl,no_std
+litemap v0.8.1|
+lock_api v0.4.14|atomic_usize,default
+log v0.4.29|std
+lru v0.18.5|default,hashbrown
+matchers v0.2.0|
+matchit v0.8.4|default
+md-5 v0.10.6|
+memchr v2.7.6|alloc,default,std
+memfd v0.6.5|
+memmap2 v0.9.9|
+mime v0.3.17|
+minimal-lexical v0.2.1|std
+miniz_oxide v0.8.9|
+mio v1.1.1|net,os-ext,os-poll
+mti v1.0.7-beta.1|default
+multimap v0.10.1|
+nom v7.1.3|alloc,std
+nu-ansi-term v0.50.3|default,std
+num v0.4.3|default,num-bigint,std
+num-bigint v0.3.3|default,std
+num-bigint v0.4.6|std
+num-complex v0.4.6|std
+num-conv v0.2.2|
+num-integer v0.1.46|default,i128,std
+num-integer v0.1.46|i128,std
+num-iter v0.1.45|i128,std
+num-modular v0.6.1|
+num-order v1.2.0|
+num-rational v0.4.2|num-bigint,num-bigint-std,std
+num-traits v0.2.19|default,i128,std
+num_cpus v1.17.0|
+num_enum v0.5.11|default,std
+num_enum_derive v0.5.11 (proc-macro)|proc-macro-crate,std
+num_threads v0.1.8|
+number_prefix v0.4.0|default,std
+object v0.37.3|archive,coff,elf,macho,pe,read_core,std,unaligned,write,write_core,write_std,xcoff
+once_cell v1.21.3|alloc,default,race,std
+opentelemetry v0.23.0|default,pin-project-lite,trace
+option-ext v0.2.0|
+p256 v0.13.2|alloc,arithmetic,default,digest,ecdsa,ecdsa-core,expose-field,pem,pkcs8,sha2,sha256,std
+p3-air v0.4.3-succinct|
+p3-baby-bear v0.4.3-succinct|
+p3-bn254-fr v0.4.3-succinct|
+p3-challenger v0.4.3-succinct|
+p3-commit v0.4.3-succinct|
+p3-dft v0.4.3-succinct|
+p3-field v0.4.3-succinct|
+p3-fri v0.4.3-succinct|
+p3-interpolation v0.4.3-succinct|
+p3-keccak-air v0.4.3-succinct|
+p3-koala-bear v0.4.3-succinct|
+p3-matrix v0.4.3-succinct|
+p3-maybe-rayon v0.4.3-succinct|parallel,rayon
+p3-mds v0.4.3-succinct|
+p3-merkle-tree v0.4.3-succinct|
+p3-poseidon2 v0.4.3-succinct|
+p3-symmetric v0.4.3-succinct|
+p3-uni-stark v0.4.3-succinct|
+p3-util v0.4.3-succinct|
+parity-scale-codec v3.7.5|derive,max-encoded-len,parity-scale-codec-derive
+parity-scale-codec-derive v3.7.5 (proc-macro)|max-encoded-len
+parking_lot v0.12.5|default
+parking_lot_core v0.9.12|
+paste v1.0.15 (proc-macro)|
+pem-rfc7468 v0.7.0|alloc
+percent-encoding v2.3.2|alloc,default,std
+petgraph v0.8.3|std
+pin-project v1.1.10|
+pin-project-internal v1.1.10 (proc-macro)|
+pin-project-lite v0.2.16|
+pin-utils v0.1.0|
+pkcs8 v0.10.2|alloc,pem,std
+portable-atomic v1.13.0|default,fallback
+potential_utf v0.1.4|zerovec
+powerfmt v0.2.0|
+ppv-lite86 v0.2.21|simd,std
+prettyplease v0.2.37|
+primeorder v0.13.6|
+proc-macro-crate v1.3.1|
+proc-macro-crate v3.4.0|
+proc-macro-error-attr2 v2.0.0 (proc-macro)|
+proc-macro-error2 v2.0.1|default,syn-error
+proc-macro2 v1.0.105|default,proc-macro
+prost v0.14.4|default,derive,std
+prost v0.14.4|derive,std
+prost-build v0.14.4|cleanup-markdown,default,format
+prost-derive v0.14.4 (proc-macro)|
+prost-types v0.14.4|default,std
+pulldown-cmark v0.13.6|
+pulldown-cmark-to-cmark v22.0.3|
+quote v1.0.43|default,proc-macro
+radium v0.7.0|
+rand v0.8.5|alloc,default,getrandom,libc,min_const_gen,rand_chacha,std,std_rng
+rand_chacha v0.3.1|std
+rand_core v0.6.4|alloc,getrandom,std
+range-set-blaze v0.1.16|default,itertools,num-integer,num-traits,std
+rayon v1.11.0|
+rayon-core v1.13.0|
+rayon-scan v0.1.1|default
+regex v1.12.2|std,unicode-bool
+regex-automata v0.4.13|alloc,dfa-build,dfa-search,meta,nfa-pikevm,nfa-thompson,std,syntax,unicode-bool
+regex-automata v0.4.13|alloc,dfa-build,dfa-search,nfa-thompson,std,syntax
+regex-syntax v0.8.8|std
+regex-syntax v0.8.8|std,unicode-bool
+reqwest v0.12.28|__rustls,__rustls-ring,__tls,rustls-tls,rustls-tls-webpki-roots,rustls-tls-webpki-roots-no-provider,stream
+rfc6979 v0.4.0 (https://github.com/sp1-patches/signatures?tag=sp1-skip-verify-on-recovery#1880299a)|
+rfc6979 v0.4.0|
+ring v0.17.14|alloc,default,dev_urandom_fallback
+rrs-succinct v0.2.0|
+rustc-demangle v0.1.26|
+rustc-hex v2.1.0|
+rustc_version v0.4.1|
+rustix v1.1.3|alloc,default,fs,std
+rustls v0.23.36|log,logging,ring,std,tls12
+rustls-pki-types v1.13.2|alloc,default,std
+rustls-webpki v0.103.16|alloc,ring,std
+rustversion v1.0.22 (proc-macro)|
+ryu v1.0.22|
+scale-info v2.11.6|derive,scale-info-derive
+scale-info-derive v2.11.6 (proc-macro)|
+scc v2.4.0|
+scopeguard v1.2.0|
+sdd v3.0.10|
+sec1 v0.7.3|alloc,default,der,pem,pkcs8,point,serde,std,subtle,zeroize
+sec1 v0.7.3|alloc,default,der,pem,pkcs8,point,std,subtle,zeroize
+semver v1.0.27|default,serde,std
+serde v1.0.228|alloc,default,derive,rc,serde_derive,std
+serde_arrays v0.2.0|default
+serde_core v1.0.228|alloc,default,rc,result,std
+serde_derive v1.0.228 (proc-macro)|default
+serde_json v1.0.149|default,std,unbounded_depth
+serde_urlencoded v0.7.1|
+serdect v0.2.0|alloc
+serial_test v3.3.1|async,default,logging
+serial_test_derive v3.3.1 (proc-macro)|async,default
+sha1_smol v1.0.1|
+sha2 v0.10.8 (https://github.com/sp1-patches/RustCrypto-hashes?tag=patch-sha2-0.10.8-sp1-6.10.0#75b15faa)|default,std
+sharded-slab v0.1.7|
+shlex v1.3.0|default,std
+signal-hook-registry v1.4.8|
+signature v2.2.0|alloc,digest,rand_core,std
+slab v0.4.11|default,std
+slop-air v6.10.0 (@SP1@/slop/crates/air)|
+slop-algebra v6.10.0 (@SP1@/slop/crates/algebra)|
+slop-alloc v6.10.0 (@SP1@/slop/crates/alloc)|
+slop-baby-bear v6.10.0 (@SP1@/slop/crates/baby-bear)|
+slop-basefold v6.10.0 (@SP1@/slop/crates/basefold)|
+slop-basefold-prover v6.10.0 (@SP1@/slop/crates/basefold-prover)|
+slop-bn254 v6.10.0 (@SP1@/slop/crates/bn254)|
+slop-challenger v6.10.0 (@SP1@/slop/crates/challenger)|
+slop-commit v6.10.0 (@SP1@/slop/crates/commit)|
+slop-dft v6.10.0 (@SP1@/slop/crates/dft)|
+slop-fri v6.10.0 (@SP1@/slop/crates/fri)|
+slop-futures v6.10.0 (@SP1@/slop/crates/futures)|
+slop-jagged v6.10.0 (@SP1@/slop/crates/jagged)|
+slop-keccak-air v6.10.0 (@SP1@/slop/crates/keccak-air)|
+slop-koala-bear v6.10.0 (@SP1@/slop/crates/koala-bear)|
+slop-matrix v6.10.0 (@SP1@/slop/crates/matrix)|
+slop-maybe-rayon v6.10.0 (@SP1@/slop/crates/maybe-rayon)|
+slop-merkle-tree v6.10.0 (@SP1@/slop/crates/merkle-tree)|
+slop-multilinear v6.10.0 (@SP1@/slop/crates/multilinear)|
+slop-poseidon2 v6.10.0 (@SP1@/slop/crates/poseidon2)|
+slop-primitives v6.10.0 (@SP1@/slop/crates/primitives)|
+slop-stacked v6.10.0 (@SP1@/slop/crates/stacked)|
+slop-sumcheck v6.10.0 (@SP1@/slop/crates/sumcheck)|
+slop-symmetric v6.10.0 (@SP1@/slop/crates/symmetric)|
+slop-tensor v6.10.0 (@SP1@/slop/crates/tensor)|
+slop-uni-stark v6.10.0 (@SP1@/slop/crates/uni-stark)|
+slop-utils v6.10.0 (@SP1@/slop/crates/utils)|
+slop-whir v6.10.0 (@SP1@/slop/crates/whir)|
+smallvec v1.15.1|const_generics,const_new,serde,union,write
+snowbridge-amcl v1.0.2|bls381
+socket2 v0.6.1|all
+sp1-build v6.10.0 (@SP1@/crates/build)|default
+sp1-core-executor v6.10.0 (@SP1@/crates/core/executor)|
+sp1-core-executor-runner v6.10.0 (@SP1@/crates/core/runner)|default
+sp1-core-executor-runner-binary v6.10.0 (@SP1@/crates/core/runner-binary)|default
+sp1-core-machine v6.10.0 (@SP1@/crates/core/machine)|
+sp1-curves v6.10.0 (@SP1@/crates/curves)|
+sp1-derive v6.10.0 (proc-macro) (@SP1@/crates/derive)|
+sp1-hypercube v6.10.0 (@SP1@/crates/hypercube)|
+sp1-jit v6.10.0 (@SP1@/crates/core/jit)|
+sp1-primitives v6.10.0 (@SP1@/crates/primitives)|
+sp1-prover v6.10.0 (@SP1@/crates/prover)|
+sp1-prover-types v6.10.0 (@SP1@/crates/prover-types)|
+sp1-recursion-circuit v6.10.0 (@SP1@/crates/recursion/circuit)|
+sp1-recursion-compiler v6.10.0 (@SP1@/crates/recursion/compiler)|
+sp1-recursion-executor v6.10.0 (@SP1@/crates/recursion/executor)|program_validation
+sp1-recursion-gnark-ffi v6.10.0 (@SP1@/crates/recursion/gnark-ffi)|
+sp1-recursion-machine v6.10.0 (@SP1@/crates/recursion/machine)|
+sp1-sdk v6.10.0 (@SP1@/crates/sdk)|default
+sp1-verifier v6.10.0 (@SP1@/crates/verifier)|full
+spin v0.9.8|once
+spki v0.7.3|alloc,pem,std
+stable_deref_trait v1.2.1|
+static_assertions v1.1.0|
+strength_reduce v0.2.4|
+strsim v0.11.1|
+struct-reflection v0.1.0|
+struct-reflection-derive v0.1.0 (proc-macro)|
+strum v0.27.2|default,derive,std,strum_macros
+strum_macros v0.27.2 (proc-macro)|
+subenum v1.1.3 (proc-macro)|default,error_trait,std
+substrate-bn-succinct-rs v0.6.2|default
+subtle v2.6.1|const-generics,i128
+syn v1.0.109|clone-impls,default,derive,fold,full,parsing,printing,proc-macro,quote
+syn v2.0.114|clone-impls,default,derive,extra-traits,fold,full,parsing,printing,proc-macro,visit,visit-mut
+sync_wrapper v1.0.2|futures,futures-core
+synstructure v0.13.2|default,proc-macro
+sysinfo v0.30.13|default,multithread,rayon
+tap v1.0.1|
+tempfile v3.24.0|default,getrandom
+thiserror v1.0.69|
+thiserror v2.0.17|
+thiserror-impl v1.0.69 (proc-macro)|
+thiserror-impl v2.0.17 (proc-macro)|
+thousands v0.2.0|
+thread_local v1.1.9|
+time v0.3.47|alloc,default,formatting,local-offset,macros,std
+time-core v0.1.8|
+time-macros v0.2.27 (proc-macro)|formatting
+tiny-keccak v2.0.2 (https://github.com/sp1-patches/tiny-keccak?tag=patch-2.0.2-sp1-6.10.0#8fca2536)|default,keccak
+tinystr v0.8.2|zerovec
+tokio v1.49.0|bytes,default,fs,full,io-std,io-util,libc,macros,mio,net,parking_lot,process,rt,rt-multi-thread,signal,signal-hook-registry,socket2,sync,time,tokio-macros
+tokio v1.49.0|rt,sync,time
+tokio-macros v2.6.0 (proc-macro)|
+tokio-rustls v0.26.4|logging,ring,tls12
+tokio-stream v0.1.18|net
+tokio-util v0.7.18|codec,default,io
+toml_datetime v0.6.11|
+toml_datetime v0.7.5+spec-1.1.0|alloc,default,std
+toml_edit v0.19.15|default
+toml_edit v0.23.10+spec-1.0.0|parse
+toml_parser v1.0.6+spec-1.1.0|alloc,default,std
+tonic v0.14.6|_tls-any,channel,codegen,default,router,server,tls-connect-info,tls-ring,transport
+tonic-build v0.14.6|transport
+tonic-prost v0.14.6|
+tonic-prost-build v0.14.6|cleanup-markdown,default,transport
+tower v0.5.2|__common,balance,buffer,discover,futures-core,futures-util,indexmap,limit,load,load-shed,make,pin-project-lite,ready-cache,retry,slab,sync_wrapper,timeout,tokio,tokio-util,tracing,util
+tower-http v0.6.8|follow-redirect,futures-util,iri-string,tower
+tower-layer v0.3.3|
+tower-service v0.3.3|
+tracing v0.1.44|attributes,default,std,tracing-attributes
+tracing-attributes v0.1.31 (proc-macro)|
+tracing-core v0.1.36|default,once_cell,std
+tracing-forest v0.1.6|ansi,ansi_term,default,smallvec
+tracing-log v0.2.0|log-tracer,std
+tracing-subscriber v0.3.22|alloc,ansi,default,env-filter,fmt,matchers,nu-ansi-term,once_cell,registry,sharded-slab,smallvec,std,thread_local,tracing,tracing-log
+transpose v0.2.3|
+try-lock v0.2.5|
+typeid_prefix v1.1.1-beta.1|default
+typeid_suffix v1.2.0|default
+typenum v1.19.0|const-generics
+unicase v2.10.0|
+unicode-ident v1.0.22|
+unicode-width v0.2.2|cjk,default
+unicode-xid v0.2.6|default
+untrusted v0.9.0|
+url v2.5.9|default,std
+utf8_iter v1.0.4|
+utf8parse v0.2.2|default
+uuid v1.19.0|atomic,default,md5,rng,sha1,std,v1,v3,v4,v5,v6,v7
+uuid v1.19.0|default,rng,std,v4
+vec_map v0.8.2|
+version_check v0.9.5|
+want v0.3.1|
+webpki-roots v1.0.10|
+winnow v0.5.40|alloc,default,std
+winnow v0.7.14|alloc,default,std
+writeable v0.6.2|
+wyz v0.5.1|
+yoke v0.8.1|derive,zerofrom
+yoke-derive v0.8.1 (proc-macro)|
+zerocopy v0.8.33|simd
+zerofrom v0.1.6|derive
+zerofrom-derive v0.1.6 (proc-macro)|
+zeroize v1.8.2|alloc
+zeroize v1.8.2|alloc,default
+zerotrie v0.2.3|yoke,zerofrom
+zerovec v0.11.5|derive,yoke
+zerovec-derive v0.11.2 (proc-macro)|
+zmij v1.0.12|
