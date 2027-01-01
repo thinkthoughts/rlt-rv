@@ -67,7 +67,8 @@ RC=0
 wait "$PID" || RC=$?
 printf 'exit=%s reserve_abort=%s\n' "$RC" "$ABORT" | tee "$W/prove.exit"
 tail -40 "$W/prove.log"
-test "$ABORT" -eq 0 && test "$RC" -eq 0
+test "$ABORT" -eq 0
+test "$RC" -eq 0
 STATUS=FAIL
 grep -Fx 'BACKEND=explicit-local-cpu' "$W/prove.log"
 grep -Fx 'EXECUTION_MATCH' "$W/prove.log"
